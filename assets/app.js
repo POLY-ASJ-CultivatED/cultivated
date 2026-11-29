@@ -272,11 +272,42 @@
 
 
 
+  /* 从浏览器后退缓存恢复时，上一页残留的筛选状态会原样回来；统一退回「全部」 */
+  var filterRestoreBound = false;
+  function bindFilterRestore() {
+    if (filterRestoreBound || typeof window.addEventListener !== "function") return;
+    filterRestoreBound = true;
+    window.addEventListener("pageshow", function (e) {
+      if (!e || !e.persisted) return;
+      var g = document.getElementById("works");
+      if (!g || !g.dataset.filterKey) return;
+      delete g.dataset.filterKey;
+      var bar = g.parentNode.querySelector(".works-filter");
+      if (bar) {
+        bar.querySelectorAll(".chip").forEach(function (b) {
+          var on = b.getAttribute("data-key") === "";
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      g.querySelectorAll(".card").forEach(function (c) { c.style.display = ""; });
+    });
+  }
+
   /* 按提交人筛选：上传条目加入后也要补出新按钮 */
   function addFilter(grid, items) {
+    bindFilterRestore();
     var people = [];
     items.forEach(function (it) { if (it.by && people.indexOf(it.by) < 0) people.push(it.by); });
     if (!people.length) return;
+    /* 只要还有作品没标提交人，按人筛选必然把它们整批藏掉，看起来像「作品没了」；这种情况宁可不给筛选条 */
+    var unowned = items.filter(function (it) { return !it.by; }).length;
+    if (unowned) {
+      var stale = grid.parentNode.querySelector(".works-filter");
+      if (stale) stale.parentNode.removeChild(stale);
+      delete grid.dataset.filterKey;
+      return;
+    }
     var names = [{ key: "", label: { zh: "全部", en: "All" } }].concat(
       people.map(function (n) { return { key: n, label: { zh: n, en: n } }; })
     );
@@ -427,7 +458,7 @@
       });
       if (limit > 0) list = list.slice(0, limit);
       el.innerHTML = list.map(function (o) { return cardHtml(o.w, o.i); }).join("");
-      addFilter(el, D.works.filter(function (w) { return w.by; }));
+      addFilter(el, D.works);
       if (el.dataset.filterKey) {
         var filterKey = el.dataset.filterKey;
         el.querySelectorAll(".card").forEach(function (c) {
