@@ -294,23 +294,19 @@
     });
   }
 
+  var NO_OWNER = "__none__";
+
   /* 按提交人筛选：上传条目加入后也要补出新按钮 */
   function addFilter(grid, items) {
     bindFilterRestore();
     var people = [];
     items.forEach(function (it) { if (it.by && people.indexOf(it.by) < 0) people.push(it.by); });
     if (!people.length) return;
-    /* 只要还有作品没标提交人，按人筛选必然把它们整批藏掉，看起来像「作品没了」；这种情况宁可不给筛选条 */
-    var unowned = items.filter(function (it) { return !it.by; }).length;
-    if (unowned) {
-      var stale = grid.parentNode.querySelector(".works-filter");
-      if (stale) stale.parentNode.removeChild(stale);
-      delete grid.dataset.filterKey;
-      return;
-    }
     var names = [{ key: "", label: { zh: "全部", en: "All" } }].concat(
       people.map(function (n) { return { key: n, label: { zh: n, en: n } }; })
     );
+    var noOwner = items.filter(function (it) { return !it.by; }).length;
+    if (noOwner) names.push({ key: NO_OWNER, label: { zh: "未标注 " + noOwner, en: "Unassigned " + noOwner } });
     var activeKey = grid.dataset.filterKey || "";
     if (!names.some(function (o) { return o.key === activeKey; })) activeKey = "";
     grid.dataset.filterKey = activeKey;
@@ -335,9 +331,15 @@
       return '<button type="button" class="chip' + (on ? " on" : "") + '" data-key="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(o.label)) + "</button>";
     }).join("");
 
+    var showCard = function (card, key) {
+      var owner = card.getAttribute("data-by");
+      if (!key) return true;
+      if (key === NO_OWNER) return !owner;
+      return owner === key;
+    };
     var apply = function (key) {
       grid.querySelectorAll(".card").forEach(function (c) {
-        c.style.display = !key || c.getAttribute("data-by") === key ? "" : "none";
+        c.style.display = showCard(c, key) ? "" : "none";
       });
     };
     var filterVTSeq = 0;
@@ -462,7 +464,9 @@
       if (el.dataset.filterKey) {
         var filterKey = el.dataset.filterKey;
         el.querySelectorAll(".card").forEach(function (c) {
-          c.style.display = !filterKey || c.getAttribute("data-by") === filterKey ? "" : "none";
+          var owner = c.getAttribute("data-by");
+          var show = !filterKey || owner === filterKey || (filterKey === NO_OWNER && !owner);
+          c.style.display = show ? "" : "none";
         });
       }
       markCardForTransition(el);
