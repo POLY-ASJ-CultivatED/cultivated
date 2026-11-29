@@ -1,0 +1,12 @@
+name: probe-tools
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 看看构建机上有什么
+        run: |
+          (soffice --version || echo 'no-soffice') 2>&1
+          (ffmpeg -version | head -1 || echo 'no-ffmpeg') 2>&1
+          (convert -version | head -1 || echo 'no-imagemagick') 2>&1
+          (pdftoppm -v || echo 'no-poppler') 2>&1
