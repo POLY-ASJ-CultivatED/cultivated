@@ -1,0 +1,935 @@
+/* CultivatED — site behaviour
+ * 语言切换 + 从 data.js 渲染列表 + 滚动入场动画。没有依赖，双击 index.html 也能跑。
+ */
+(function () {
+  "use strict";
+
+  var D = window.CE_DATA || {};
+  var lang = "zh";
+
+  /* ---------------- language ---------------- */
+  var saved = "en";
+  try { saved = localStorage.getItem("ce-lang") || "en"; } catch (e) {}
+  var lang = saved === "zh" ? "zh" : "en";
+
+  function t(v) {
+    if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
+    return v == null ? "" : v;
+  }
+
+  var STATUS = {
+    done: { zh: "已完成", en: "Done" },
+    wip: { zh: "进行中", en: "In progress" },
+    todo: { zh: "还没开始", en: "Not started" }
+  };
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function applyStatic() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-zh]").forEach(function (el) {
+      var v = el.getAttribute("data-" + lang);
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll("[data-zh-title]").forEach(function (el) {
+      var v = el.getAttribute("data-" + lang + "-title");
+      if (v != null) document.title = v;
+    });
+    document.querySelectorAll("[data-tip-zh]").forEach(function (el) {
+      var v = el.getAttribute("data-tip-" + lang);
+      if (v != null) {
+        el.setAttribute("aria-label", v);
+        el.setAttribute("title", v);
+      }
+    });
+    var btn = document.querySelector("[data-lang-toggle]");
+    if (btn) {
+      // 图标按钮：只切状态，不写文字，避免把 svg 冲掉
+      btn.classList.toggle("on", lang === "en");
+      btn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+      var label = lang === "en" ? "切换到中文 / Switch to Chinese" : "切换到英文 / Switch to English";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+  }
+
+  var langVTSeq = 0;
+  function setLang(next) {
+    if (next === lang) return;
+    lang = next;
+    try {
+      localStorage.setItem("ce-lang", lang);
+    } catch (e) {}
+
+    var update = function () {
+      applyStatic();
+      renderAll();
+      document.dispatchEvent(new CustomEvent("ce:langchange", { detail: { lang: lang } }));
+      if (window.CE_MOTION && window.CE_MOTION.rescan) window.CE_MOTION.rescan();
+    };
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && document.startViewTransition) {
+      var seq = ++langVTSeq;
+      document.documentElement.classList.add("lang-vt");
+      var vt = document.startViewTransition(update);
+      var done = function () {
+        if (seq === langVTSeq) document.documentElement.classList.remove("lang-vt");
+      };
+      vt.finished.then(done, done);
+    } else {
+      update();
+      if (!reduce) {
+        var main = document.querySelector("main");
+        if (main && main.animate) main.animate(
+          [{ opacity: 0.55 }, { opacity: 1 }],
+          { duration: 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+      }
+    }
+  }
+
+  /* ---------------- renderers ---------------- */
+  function mount(id) {
+    return document.getElementById(id);
+  }
+
+  function renderStats() {
+    var el = mount("stats");
+    if (!el || !D.stats) return;
+    el.innerHTML = D.stats
+      .map(function (s) {
+        return (
+          '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(t(s.label)) + "</span></div>"
+        );
+      })
+      .join("");
+  }
+
+
+  function renderEvidenceFiles() {
+    var el = mount("evidence-files");
+    if (!el || !D.evidenceFiles) return;
+    el.innerHTML = D.evidenceFiles
+      .map(function (f, i) {
+        var thumb = f.dir + "/thumb.jpg";
+        return (
+          '<a class="ev-card reveal" href="preview.html?ev=' + i + '">' +
+          '<span class="ev-id">' + esc(f.id) + "</span>" +
+          '<div class="ev-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async"></div>' +
+          '<div class="ev-body"><b>' + esc(t(f.title)) + "</b>" +
+          '<span class="ev-span">' + esc(t(f.span)) + "</span>" +
+          '<p>' + esc(t(f.note)) + "</p></div></a>"
+        );
+      })
+      .join("");
+  }
+
+
+
+  function renderBike() {
+    var el = mount("bike-grid");
+    if (!el || !D.bikeRecords) return;
+    var B = D.bikeRecords, html = "";
+    for (var i = 1; i <= B.count; i++) {
+      var n = pad2(i);
+      html +=
+        '<a class="bike-cell reveal" href="preview.html?bike=1&n=' + (i - 1) + '" title="' + esc("#" + i) + '">' +
+        '<img src="' + esc(B.thumb) + "/t" + n + '.jpg" alt="" loading="lazy" decoding="async">' +
+        '<span class="bike-no">' + i + "</span></a>";
+    }
+    el.innerHTML = html;
+    if (el._heightAnim) {
+      el._heightAnim.cancel();
+      el._heightAnim = null;
+      el.style.overflow = "";
+      el.style.contentVisibility = "";
+    }
+    // 60 张平铺太长（手机上 1.2 万像素），先给前 12 张，其余点开再看
+    if (B.count > 12) {
+      var open = el.dataset.expanded === "1";
+      el.classList.toggle("is-collapsed", !open);
+      var oldMore = el.parentNode.querySelector(".bike-more");
+      if (oldMore) oldMore.remove();
+      var more = document.createElement("button");
+      more.type = "button";
+      more.className = "bike-more";
+      more.setAttribute("aria-controls", "bike-grid");
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = function () {
+        return open
+          ? (lang === "zh" ? "收起" : "Collapse")
+          : (lang === "zh" ? "展开全部 " + B.count + " 次" : "Show all " + B.count + " rides");
+      };
+      more.textContent = label();
+      more.addEventListener("click", function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (el._heightAnim) {
+          el._heightAnim.cancel(); el._heightAnim = null; el.style.overflow = "";
+        }
+        el.style.contentVisibility = "visible";
+        var from = el.getBoundingClientRect().height;
+        open = !open;
+        el.dataset.expanded = open ? "1" : "0";
+        el.classList.toggle("is-collapsed", !open);
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+        more.textContent = label();
+        if (reduce || !el.animate) {
+          if (open && window.CE_MOTION && window.CE_MOTION.rescan) window.CE_MOTION.rescan();
+          el.style.contentVisibility = "";
+          return;
+        }
+        el.style.overflow = "hidden";
+        var to = el.scrollHeight;
+        var anim = el.animate(
+          [{ height: from + "px" }, { height: to + "px" }],
+          { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+        );
+        el._heightAnim = anim;
+        anim.finished.then(function () {
+          if (el._heightAnim !== anim) return;
+          el.style.overflow = "";
+          el.style.contentVisibility = "";
+          el._heightAnim = null;
+        }, function () {});
+        if (open && window.CE_MOTION && window.CE_MOTION.rescan) window.CE_MOTION.rescan();
+      });
+      el.parentNode.insertBefore(more, el.nextSibling);
+    }
+    var note = mount("bike-note");
+    if (note) note.textContent = t(B.note);
+  }
+
+  function renderSteps() {
+    var el = mount("steps-block");
+    if (!el || !D.stepsInfo) return;
+    var S = D.stepsInfo;
+    var head = '<div class="steps-head"><span class="steps-target">' +
+      (lang === "zh" ? "目标 " : "Goal ") + esc(t(S.target)) + "</span></div>";
+    var cards = S.months
+      .map(function (m) {
+        return (
+          '<div class="steps-card reveal">' +
+          '<span class="steps-month">' + esc(t(m.label)) + "</span>" +
+          '<b class="steps-avg">' + esc(m.avg) + '<i>' + (lang === "zh" ? " 步/天" : " steps/day") + "</i></b>" +
+          '<span class="steps-total">' + (lang === "zh" ? "共走 " : "total ") + esc(m.total) + (lang === "zh" ? " 步" : " steps") + "</span>" +
+          '<span class="steps-met">' + esc(t(m.met)) + "</span>" +
+          '<div class="steps-shots">' +
+          '<a href="' + esc(m.img) + '" target="_blank" rel="noopener"><img src="' + esc(m.img) + '" alt="" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "日均" : "daily average") + '"></a>' +
+          '<a href="' + esc(m.cal) + '" target="_blank" rel="noopener"><img src="' + esc(m.cal) + '" alt="" loading="lazy" decoding="async" data-label="' + esc(lang === "zh" ? "达成日历" : "goal calendar") + '"></a>' +
+          "</div></div>"
+        );
+      })
+      .join("");
+    el.innerHTML = head + '<div class="steps-grid">' + cards + "</div>" +
+      '<p class="steps-note">' + esc(t(S.note)) + "</p>";
+  }
+
+  function renderTeam() {
+    var el = mount("team");
+    if (!el || !D.team) return;
+    el.innerHTML = D.team
+      .map(function (m) {
+        var pill = m.status
+          ? '<span class="pill ' + esc(m.status) + '">' + esc(t(STATUS[m.status] || STATUS.todo)) + "</span>"
+          : "";
+        var doing = m.doing ? '<em class="doing">' + esc(t(m.doing)) + "</em>" : "";
+        return (
+          '<div class="member reveal"><b>' + esc(m.name) + "</b><span>" + esc(t(m.role)) +
+          "</span><i>" + esc(m.tag) + "</i>" + pill + doing + "</div>"
+        );
+      })
+      .join("");
+  }
+
+  function renderPhases() {
+    var el = mount("phases");
+    if (!el || !D.phases) return;
+    el.innerHTML = D.phases
+      .map(function (p) {
+        return (
+          '<div class="phase reveal"><div class="when">' + esc(p.when) +
+          "<small>" + esc(t(p.whenSub)) + "</small></div>" +
+          '<div><h3>' + esc(t(p.title)) + "</h3><p>" + esc(t(p.body)) + "</p></div></div>"
+        );
+      })
+      .join("");
+  }
+
+  var T = {
+    preview: { zh: "点开预览", en: "Preview" },
+    open: { zh: "打开", en: "Open" },
+    image: { zh: "图片", en: "Image" },
+    reader: { zh: "阅读器打开", en: "Open in reader" }
+  };
+
+
+
+  /* 按提交人筛选：上传条目加入后也要补出新按钮 */
+  function addFilter(grid, items) {
+    var people = [];
+    items.forEach(function (it) { if (it.by && people.indexOf(it.by) < 0) people.push(it.by); });
+    if (!people.length) return;
+    var names = [{ key: "", label: { zh: "全部", en: "All" } }].concat(
+      people.map(function (n) { return { key: n, label: { zh: n, en: n } }; })
+    );
+    var activeKey = grid.dataset.filterKey || "";
+    if (!names.some(function (o) { return o.key === activeKey; })) activeKey = "";
+    grid.dataset.filterKey = activeKey;
+
+    var bar = grid.parentNode.querySelector(".works-filter");
+    if (bar) {
+      bar.setAttribute("aria-label", lang === "zh" ? "按提交人筛选" : "Filter by contributor");
+      bar.innerHTML = names.map(function (o) {
+        var on = o.key === activeKey;
+        return '<button type="button" class="chip' + (on ? " on" : "") + '" data-key="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(o.label)) + "</button>";
+      }).join("");
+      return;
+    }
+    grid.dataset.filtered = "1";
+
+    bar = document.createElement("div");
+    bar.className = "works-filter";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", lang === "zh" ? "按提交人筛选" : "Filter by contributor");
+    bar.innerHTML = names.map(function (o) {
+      var on = o.key === activeKey;
+      return '<button type="button" class="chip' + (on ? " on" : "") + '" data-key="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(o.label)) + "</button>";
+    }).join("");
+
+    var apply = function (key) {
+      grid.querySelectorAll(".card").forEach(function (c) {
+        c.style.display = !key || c.getAttribute("data-by") === key ? "" : "none";
+      });
+    };
+    var filterVTSeq = 0;
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-key]");
+      if (!btn || btn.classList.contains("on")) return;
+      bar.querySelectorAll(".chip").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var key = btn.getAttribute("data-key");
+      grid.dataset.filterKey = key;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !document.startViewTransition) {
+        apply(key);
+        return;
+      }
+      var seq = ++filterVTSeq;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+      cards.forEach(function (c, i) { c.style.viewTransitionName = "work-card-" + i; });
+      var vt = document.startViewTransition(function () { apply(key); });
+      var done = function () {
+        if (seq === filterVTSeq) cards.forEach(function (c) { c.style.viewTransitionName = ""; });
+      };
+      vt.finished.then(done, done);
+    });
+    grid.parentNode.insertBefore(bar, grid);
+    apply(grid.dataset.filterKey || "");
+  }
+
+  /* 上传条目 → 作品卡。字段对齐 cardHtml 的期望，避免两套渲染 */
+  function uploadToWork(it) {
+    var label = {
+      image: { zh: "图片", en: "Image" },
+      pdf: "PDF",
+      video: { zh: "视频", en: "Video" },
+      deck: "PPTX", doc: "DOCX", sheet: "XLSX", slides: "KEY",
+      archive: { zh: "压缩包", en: "Archive" }
+    }[it.kind] || "FILE";
+    var badge = typeof label === "string" ? label : null;
+    var day = String(it.at || "").slice(0, 10);
+    return {
+      title: { zh: it.title, en: it.title },
+      desc: { zh: it.desc || "", en: it.desc || "" },
+      status: "done",
+      badge: badge,
+      date: { zh: day.replace(/-/g, "."), en: day },
+      href: it.url,
+      order: -1,
+      upId: it.id,
+      by: it.by,
+      preview: it.preview && it.preview.src
+        ? { kind: "pdf", src: it.preview.src, fallback: it.preview.fallback }
+        : null,
+      cover: it.kind === "image" ? it.url : "",
+      downloads: [{ href: it.url, label: { zh: "下载", en: "Download" } }]
+    };
+  }
+
+  function cardHtml(w, i) {
+    var corner = "";
+    if (w.preview && w.preview.kind === "pdf" && w.preview.fallback) {
+      var cc = w.preview.fallback.count;
+      corner = '<span class="corner">' + (w.corner || (w.order === 0 ? "EN · " + cc + "p" : "中文 · " + cc + "p")) + "</span>";
+    }
+    var cover = w.cover
+      ? '<div class="cover"><img src="' + esc(w.cover) + '" alt="" loading="lazy" decoding="async">' + corner + "</div>"
+      : '<div class="cover">' + esc(w.badge || "CE") + "</div>";
+    var tag = '<span class="pill ' + esc(w.status) + '">' + esc(t(STATUS[w.status] || STATUS.todo)) + "</span>";
+    var meta = [w.badge, w.by, t(w.date)].filter(Boolean).map(esc).join(" · ");
+    var acts = "";
+    if (w.preview) {
+      acts += '<span class="act go">' + esc(t(T.preview)) + " →</span>";
+    } else if (w.href) {
+      acts += '<span class="act go">' + esc(t(T.open)) + " →</span>";
+    }
+    if (w.preview && w.preview.kind === "pdf") {
+      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t({ zh: "原始记录", en: "Raw records" })) + "</a>";
+    }
+    if (w.downloads) {
+      acts += w.downloads
+        .map(function (d) {
+          return '<a class="act dl" href="' + esc(d.href) + '" download>' + esc(t(d.label)) + "</a>";
+        })
+        .join("");
+    }
+    var inner =
+      cover +
+      '<div class="body"><div class="foot">' + tag + "<span>" + meta + "</span></div>" +
+      "<h3>" + esc(t(w.title)) + "</h3><p>" + esc(t(w.desc)) + "</p>" +
+      (acts ? '<div class="acts">' + acts + "</div>" : "") +
+      "</div>";
+    var hit = "";
+    if (w.preview) {
+      var target = w.upId
+        ? "preview.html?up=" + encodeURIComponent(w.upId)
+        : "preview.html?w=" + i;
+      hit = '<a class="card-hit" href="' + target + '" aria-label="' + esc(t(T.preview)) + '"></a>';
+    } else if (w.href) {
+      hit = '<a class="card-hit" href="' + esc(w.href) + '" aria-label="' + esc(t(T.open)) + '"></a>';
+    }
+    var byAttr = w.by ? ' data-by="' + esc(w.by) + '"' : "";
+    return '<div class="card reveal"' + byAttr + ">" + hit + inner + "</div>";
+  }
+
+  function renderWorks() {
+    var el = mount("works");
+    if (!el || !D.works) return;
+    var limit = parseInt(el.getAttribute("data-limit") || "0", 10);
+
+    function paint() {
+      var list = D.works.map(function (w, i) { return { w: w, i: i }; });
+      list.sort(function (a, b) {
+        var ao = typeof a.w.order === "number" ? a.w.order : 99;
+        var bo = typeof b.w.order === "number" ? b.w.order : 99;
+        return ao === bo ? a.i - b.i : ao - bo;
+      });
+      if (limit > 0) list = list.slice(0, limit);
+      el.innerHTML = list.map(function (o) { return cardHtml(o.w, o.i); }).join("");
+      addFilter(el, D.works.filter(function (w) { return w.by; }));
+      if (el.dataset.filterKey) {
+        var filterKey = el.dataset.filterKey;
+        el.querySelectorAll(".card").forEach(function (c) {
+          c.style.display = !filterKey || c.getAttribute("data-by") === filterKey ? "" : "none";
+        });
+      }
+      markCardForTransition(el);
+      observeReveals();
+    }
+
+    paint();
+
+    // 组员上传的：只有作品库整页才掺，首页只留 3 件固定作品
+    if (limit > 0) return;
+    fetch("uploads/index.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var items = ((data && data.items) || []).filter(function (it) { return !it.hidden; });
+        if (!items.length || el.dataset.uploadsDone) return;
+        el.dataset.uploadsDone = "1";
+        // 编进 D.works：阅读器按下标取内容，动态插卡片会点错
+        D.works = items.map(uploadToWork).concat(D.works);
+        paint();
+      })
+      .catch(function () {});
+  }
+
+  /* 点开作品时，把被点的那张封面命名成共享元素，
+     阅读器里对应的那一页用同名，浏览器就会让它自己飞过去 */
+  function markCardForTransition(grid) {
+    if (grid.getAttribute("data-vt")) return;
+    grid.setAttribute("data-vt", "1");
+    grid.addEventListener("click", function (ev) {
+      if (!window.CSS || !CSS.supports || !CSS.supports("view-transition-name", "x")) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var a = ev.target.closest && ev.target.closest('a[href^="preview.html"]');
+      if (!a) return;
+      var card = a.closest(".card");
+      var img = card && card.querySelector(".cover img");
+      if (!img) return;
+      img.style.viewTransitionName = "detail-cover";
+    });
+  }
+
+  function renderTransport() {
+    var rows = mount("transport-rows");
+    if (rows && D.transport) {
+      rows.innerHTML = D.transport.rows
+        .map(function (r) {
+          return (
+            '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
+            '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + "</span>" +
+            '<span class="meta">' + esc(r.date) + "</span>" +
+            '<span class="amt">' + esc(r.amount) + "</span></div>"
+          );
+        })
+        .join("");
+      var aside = mount("transport-aside");
+      if (aside) {
+        aside.innerHTML = D.transport.aside
+          .map(function (r) {
+            return (
+              '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
+              '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + "</span>" +
+              '<span class="meta">' + esc(r.date) + "</span>" +
+              '<span class="amt">' + esc(r.amount) + "</span></div>"
+            );
+          })
+          .join("");
+      }
+      var total = mount("transport-total");
+      if (total) {
+        total.innerHTML =
+          "<b>" + esc(D.transport.total) + "</b><span>" + esc(t(D.transport.totalNote)) + "</span>";
+      }
+      var cmp = mount("compare");
+      if (cmp) {
+        cmp.innerHTML = D.transport.compare
+          .map(function (c) {
+            return (
+              '<div class="stat"><b>' + esc(c.value) + "</b><span>" + esc(t(c.label)) + "</span></div>"
+            );
+          })
+          .join("");
+      }
+    }
+  }
+
+  function renderEvidence() {
+    var el = mount("evidence-rows");
+    if (!el || !D.evidence) return;
+    el.innerHTML = D.evidence
+      .map(function (e) {
+        return (
+          '<div class="row"><span class="name">' + esc(t(e.item)) + "</span>" +
+          '<span class="meta">' + esc(t(e.note)) + "</span>" +
+          '<span class="pill ' + esc(e.status) + '">' + esc(t(STATUS[e.status] || STATUS.todo)) + "</span></div>"
+        );
+      })
+      .join("");
+  }
+
+
+  function renderMissions() {
+    var el = mount("missions");
+    if (!el || !D.missions) return;
+    el.innerHTML = D.missions
+      .map(function (m) {
+        var st = m.status || "todo";
+        return (
+          '<article class="mission reveal">' +
+            '<div class="mission-top">' +
+              '<span class="code">' + esc(m.code) + "</span>" +
+              "<h4>" + esc(t(m.title)) + "</h4>" +
+              '<span class="pill ' + esc(st) + '">' + esc(t(STATUS[st] || STATUS.todo)) + "</span>" +
+            "</div>" +
+            '<p class="what">' + esc(t(m.what)) + "</p>" +
+            '<p class="gap">' + esc(t(m.gap)) + "</p>" +
+            '<p class="who">' + esc(m.who) + "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function renderAll() {
+    renderStats();
+    renderTeam();
+    renderEvidenceFiles();
+    renderSteps();
+    renderBike();
+    renderPhases();
+    renderWorks();
+    renderTransport();
+    renderEvidence();
+    renderMissions();
+    observeReveals();
+    mountMotion();
+    prefetchIdle();
+  }
+
+
+
+  /* ---------------- 空闲预取 ---------------- */
+  function prefetchDocument(url) {
+    var absolute = new URL(url, window.location.href).href
+    var links = document.querySelectorAll('link[rel="prefetch"]')
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].href === absolute) return
+    }
+    var link = document.createElement("link")
+    link.rel = "prefetch"
+    link.as = "document"
+    link.href = absolute
+    document.head.appendChild(link)
+  }
+  function prefetchIdle() {
+    var pages = ["story.html", "evidence.html", "works.html", "team.html", "feedback.html"]
+    var run = function () {
+      pages.forEach(function (url) {
+        if (new URL(url, window.location.href).pathname !== window.location.pathname) prefetchDocument(url)
+      })
+    }
+    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 2500 })
+    else setTimeout(run, 1200)
+  }
+
+  /* ---------------- motion ---------------- */
+  function mountMotion() {
+    document.querySelectorAll(".reveal").forEach(function (n) {
+      var i = 0, prev = n.previousElementSibling;
+      while (prev) { if (prev.classList.contains("reveal")) i++; prev = prev.previousElementSibling; }
+      n.style.setProperty("--i", String(Math.min(i, 8)));
+    });
+    document.querySelectorAll(".chart").forEach(function (c) {
+      c.querySelectorAll(".bar").forEach(function (b, i) { b.style.setProperty("--i", String(i)); });
+      if (c.dataset.observed) return;
+      c.dataset.observed = "1";
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { c.classList.add("in"); } });
+        }, { threshold: 0.25 }).observe(c);
+      } else {
+        c.classList.add("in");
+      }
+    });
+
+    var bar = document.querySelector(".scroll-progress");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      document.body.appendChild(bar);
+    }
+
+    var top = document.querySelector(".to-top");
+    if (!top) {
+      top = document.createElement("button");
+      top.className = "to-top";
+      top.type = "button";
+      top.textContent = "↑";
+      document.body.appendChild(top);
+      top.addEventListener("click", function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    top.setAttribute("aria-label", lang === "zh" ? "回到顶部" : "Back to top");
+    top.title = top.getAttribute("aria-label");
+
+    if (!document.body.dataset.topWatch) {
+      document.body.dataset.topWatch = "1";
+      var sentinel = document.createElement("div");
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.cssText = "position:absolute;top:640px;left:0;width:1px;height:1px;pointer-events:none";
+      document.body.appendChild(sentinel);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          top.classList.toggle("on", !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0);
+        }, { threshold: 0 }).observe(sentinel);
+      } else {
+        top.classList.add("on");
+      }
+    }
+  }
+
+  /* ---------------- reveal on scroll ---------------- */
+  var io = null;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal").forEach(function (n) {
+        n.classList.add("in");
+      });
+      return;
+    }
+    if (!io) {
+      io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add("in");
+              io.unobserve(en.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+      );
+    }
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      io.observe(n);
+    });
+  }
+
+  /* ---------------- header: tabs + submit menu ---------------- */
+  function setupHeader() {
+    var tabsWrap = document.querySelector("[data-nav-tabs]")
+    if (!tabsWrap) return
+    var tabs = Array.prototype.slice.call(tabsWrap.querySelectorAll(".nav-tab"))
+    var indicator = tabsWrap.querySelector(".nav-indicator")
+    if (!tabs.length || !indicator) return
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    var currentIndex = tabs.findIndex(function (tab) { return tab.getAttribute("aria-current") === "page" })
+    var hasActive = currentIndex >= 0
+    var activeIndex = hasActive ? currentIndex : 0
+    var gesture = null
+    var holdTimer = 0
+    var suppressClick = false
+    var tabStep = tabs[0].getBoundingClientRect().width
+    var prefetched = false
+
+    function measure() { tabStep = tabs[0].offsetWidth }
+    function step() { return tabStep || tabs[0].getBoundingClientRect().width }
+    function clamp(n, min, max) { return Math.min(max, Math.max(min, n)) }
+    function setIndicator(index, animate, visible) {
+      index = clamp(index, 0, tabs.length - 1)
+      tabsWrap.dataset.active = String(index)
+      indicator.style.opacity = visible === false ? "0" : "1"
+      if (!animate || reduce) indicator.style.transition = "none"
+      else indicator.style.transition = ""
+      indicator.style.transform = "translate3d(" + (index * step()) + "px,0,0)"
+      if (!animate || reduce) {
+        void indicator.offsetWidth
+        indicator.style.transition = ""
+      }
+    }
+    function indexAt(clientX) {
+      var best = 0
+      var distance = Infinity
+      tabs.forEach(function (tab, index) {
+        var rect = tab.getBoundingClientRect()
+        var next = Math.abs(clientX - (rect.left + rect.width / 2))
+        if (next < distance) { best = index; distance = next }
+      })
+      return best
+    }
+    function prefetchTabs() {
+      if (prefetched) return
+      prefetched = true
+      tabs.forEach(function (tab) {
+        if (!tab.href || new URL(tab.href).pathname === window.location.pathname) return
+        prefetchDocument(tab.href)
+      })
+    }
+    function scheduleDragPaint() {
+      if (!gesture || gesture.raf) return
+      gesture.raf = window.requestAnimationFrame(function () {
+        gesture.raf = 0
+        if (!gesture || !gesture.dragging) return
+        var raw = gesture.index + gesture.dx / step()
+        var bounded = clamp(raw, 0, tabs.length - 1)
+        indicator.style.transform = "translate3d(" + (bounded * step()) + "px,0,0)"
+      })
+    }
+
+    setIndicator(activeIndex, false, hasActive)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); setIndicator(activeIndex, false, hasActive) }).catch(function () {})
+    tabs.forEach(function (tab) { tab.draggable = false })
+    tabsWrap.addEventListener("dragstart", function (e) { e.preventDefault() })
+    tabsWrap.addEventListener("selectstart", function (e) { e.preventDefault() })
+    tabsWrap.addEventListener("contextmenu", function (e) { e.preventDefault() })
+    tabsWrap.addEventListener("mouseenter", prefetchTabs)
+    tabsWrap.addEventListener("focusin", prefetchTabs)
+    if (window.requestIdleCallback) window.requestIdleCallback(prefetchTabs, { timeout: 1200 })
+    else window.setTimeout(prefetchTabs, 600)
+
+    function cancelHold() {
+      if (holdTimer) window.clearTimeout(holdTimer)
+      holdTimer = 0
+    }
+    function beginDrag(id) {
+      if (!gesture || gesture.dragging) return
+      gesture.dragging = true
+      indicator.style.opacity = "1"
+      tabsWrap.classList.add("is-dragging")
+      if (gesture.source === "pointer") {
+        try { tabsWrap.setPointerCapture(id) } catch (err) {}
+      }
+      scheduleDragPaint()
+    }
+    function startGesture(e, id, source, type) {
+      if (gesture) return
+      var tab = e.target.closest && e.target.closest(".nav-tab")
+      var index = tab ? tabs.indexOf(tab) : indexAt(e.clientX)
+      measure()
+      prefetchTabs()
+      gesture = { id: id, source: source, type: type, x: e.clientX, y: e.clientY, index: index, dx: 0, dy: 0, dragging: false, touch: type !== "mouse", raf: 0 }
+      if (gesture.touch) holdTimer = window.setTimeout(function () { beginDrag(id) }, 180)
+    }
+    function moveGesture(e, id, source) {
+      if (!gesture || gesture.id !== id || gesture.source !== source) return
+      var dx = e.clientX - gesture.x
+      var dy = e.clientY - gesture.y
+      gesture.dx = dx
+      gesture.dy = dy
+      if (!gesture.dragging) {
+        if (gesture.touch) {
+          if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) {
+            cancelHold()
+            gesture = null
+            return
+          }
+          if (Math.abs(dx) > 12) {
+            cancelHold()
+            gesture = null
+            return
+          }
+          return
+        }
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) beginDrag(id)
+        else return
+      }
+      e.preventDefault()
+      scheduleDragPaint()
+    }
+    function finishGesture(id, source, cancelled) {
+      cancelHold()
+      if (!gesture || gesture.id !== id || gesture.source !== source) return
+      var g = gesture
+      gesture = null
+      if (g.raf) window.cancelAnimationFrame(g.raf)
+      tabsWrap.classList.remove("is-dragging")
+      if (g.source === "pointer") {
+        try { tabsWrap.releasePointerCapture(id) } catch (err) {}
+      }
+      if (!g.dragging || cancelled) {
+        setIndicator(activeIndex, true, hasActive)
+        return
+      }
+      suppressClick = true
+      window.setTimeout(function () { suppressClick = false }, 350)
+      var target = clamp(Math.round(g.index + g.dx / step()), 0, tabs.length - 1)
+      var changed = target !== g.index
+      setIndicator(target, false, hasActive || changed)
+      if (changed) window.requestAnimationFrame(function () { window.location.href = tabs[target].href })
+    }
+
+    tabsWrap.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" || e.button !== 0 || !e.isPrimary) return
+      startGesture(e, e.pointerId, "pointer", e.pointerType)
+    })
+    tabsWrap.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") moveGesture(e, e.pointerId, "pointer")
+    })
+    tabsWrap.addEventListener("pointerup", function (e) {
+      if (e.pointerType !== "mouse") finishGesture(e.pointerId, "pointer", false)
+    })
+    tabsWrap.addEventListener("pointercancel", function (e) {
+      if (e.pointerType !== "mouse") finishGesture(e.pointerId, "pointer", true)
+    })
+    document.addEventListener("pointerup", function (e) {
+      if (e.pointerType !== "mouse") finishGesture(e.pointerId, "pointer", false)
+    })
+    document.addEventListener("pointercancel", function (e) {
+      if (e.pointerType !== "mouse") finishGesture(e.pointerId, "pointer", true)
+    })
+    tabsWrap.addEventListener("click", function (e) {
+      if (!suppressClick) return
+      e.preventDefault()
+      e.stopPropagation()
+    }, true)
+    tabsWrap.addEventListener("keydown", function (e) {
+      var tab = e.target.closest(".nav-tab")
+      if (!tab) return
+      var index = tabs.indexOf(tab)
+      var next = index
+      if (e.key === "ArrowRight") next = Math.min(tabs.length - 1, index + 1)
+      else if (e.key === "ArrowLeft") next = Math.max(0, index - 1)
+      else if (e.key === "Home") next = 0
+      else if (e.key === "End") next = tabs.length - 1
+      else return
+      e.preventDefault()
+      tabs[next].focus()
+      setIndicator(next, true)
+    })
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("focus", function () { setIndicator(index, true, true) })
+      tab.addEventListener("blur", function () { if (!gesture) setIndicator(activeIndex, true, hasActive) })
+    })
+    window.addEventListener("resize", function () { measure(); setIndicator(activeIndex, false, hasActive) })
+
+    var submitWrap = document.querySelector("[data-submit-wrap]")
+    var trigger = submitWrap && submitWrap.querySelector(".submit-trigger")
+    var menu = submitWrap && submitWrap.querySelector(".submit-menu")
+    if (!trigger || !menu) return
+    var menuOpen = false
+    function openMenu(focusFirst) {
+      menuOpen = true
+      menu.inert = false
+      menu.setAttribute("aria-hidden", "false")
+      menu.classList.add("is-open")
+      trigger.setAttribute("aria-expanded", "true")
+      if (focusFirst) window.requestAnimationFrame(function () { menu.querySelector(".submit-item").focus() })
+    }
+    function closeMenu(restoreFocus) {
+      menuOpen = false
+      menu.classList.remove("is-open")
+      menu.setAttribute("aria-hidden", "true")
+      trigger.setAttribute("aria-expanded", "false")
+      menu.inert = true
+      if (restoreFocus) trigger.focus()
+    }
+    trigger.addEventListener("click", function () { menuOpen ? closeMenu(false) : openMenu(false) })
+    trigger.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuOpen) {
+        e.preventDefault()
+        closeMenu(true)
+      } else if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault()
+        openMenu(true)
+      }
+    })
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll(".submit-item"))
+      var index = items.indexOf(document.activeElement)
+      if (e.key === "Escape") {
+        e.preventDefault()
+        closeMenu(true)
+      } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault()
+        var dir = e.key === "ArrowDown" ? 1 : -1
+        items[(index + dir + items.length) % items.length].focus()
+      } else if (e.key === "Tab") {
+        closeMenu(false)
+      }
+    })
+    menu.addEventListener("click", function (e) { if (e.target.closest(".submit-item")) closeMenu(false) })
+    document.addEventListener("click", function (e) { if (menuOpen && !submitWrap.contains(e.target)) closeMenu(false) })
+  }
+
+  /* ---------------- boot ---------------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    applyStatic();
+    setupHeader();
+    renderAll();
+    document.addEventListener("click", function (e) {
+    });
+    var btn = document.querySelector("[data-lang-toggle]");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        setLang(lang === "zh" ? "en" : "zh");
+      });
+    }
+  });
+})();

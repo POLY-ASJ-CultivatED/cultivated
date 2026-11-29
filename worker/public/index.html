@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>提交作品 · CultivatED</title>
+<style>
+  :root{
+    --paper:#f7f4ee; --surface:#fff; --ink:#1f1e1d; --muted:#6f6a61;
+    --faint:#6a6357; --line:#e2ddd2; --accent:#a94e2c; --ok:#2f6b4f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
+       -webkit-text-size-adjust:100%;padding:28px 20px 60px}
+  .wrap{max-width:560px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
+         text-transform:uppercase;color:var(--faint);margin-bottom:26px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  h1{font:500 clamp(26px,7vw,34px)/1.16 var(--serif);margin:0 0 10px}
+  .lede{color:var(--muted);margin:0 0 28px;max-width:44ch}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+  label{display:block;font-size:13px;color:var(--faint);margin:16px 0 6px}
+  input[type=text],textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:9px;font:inherit;color:var(--ink);background:var(--paper)}
+  textarea{min-height:76px;resize:vertical}
+  input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);font:inherit;font-size:14px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink)}
+  button:active{transform:scale(.98)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .drop{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:18px;
+        text-align:center;color:var(--faint);font-size:14px;background:var(--paper)}
+  .drop input{display:block;margin:0 auto 6px;font-size:13px;color:var(--muted)}
+  .bar{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:14px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:transform .1s linear;transform-origin:left}
+  .msg{margin-top:14px;font-size:14px}
+  .msg.err{color:#a3352a}
+  .msg.ok{color:var(--ok)}
+  .who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .who b{font-weight:600}
+  .hint{font-size:12.5px;color:var(--faint);margin-top:10px}
+  .hide{display:none!important}
+  a{color:var(--accent)}
+  ul.formats{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+  ul.formats li{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span>CultivatED · 提交入口</div>
+  <h1>交一份东西上来</h1>
+  <p class="lede">交完直接出现在作品库里，不用等我。标题写清楚是什么，别人一眼能懂。</p>
+
+  <!-- 登录 -->
+  <section class="card" id="login-card">
+    <label for="code">组内邀请码</label>
+    <input id="code" type="text" inputmode="latin" autocomplete="one-time-code" placeholder="例如 A7F2-9K3Q">
+    <div class="row"><button id="login-btn">进去</button></div>
+    <p class="msg err hide" id="login-msg"></p>
+    <p class="hint">邀请码找 Shawn 要，一人一个。进去之后这台手机会记住 90 天。</p>
+  </section>
+
+  <!-- 上传 -->
+  <section class="card hide" id="upload-card">
+    <div class="who"><span>已登录：<b id="who-name">—</b></span>
+      <button class="ghost" id="logout-btn">退出</button></div>
+    <label for="title">标题</label>
+    <input id="title" type="text" placeholder="例如：11 月自拍素材 B 段">
+    <label for="desc">一句话说明（可空）</label>
+    <textarea id="desc" placeholder="这段拍的是什么、谁剪的"></textarea>
+    <div class="drop">
+      <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.mp4,.webm,.mov,.pptx,.docx,.xlsx,.key,.zip">
+      也可以直接把文件选进来 · 图片 / PDF / 视频 / PPTX
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="row"><button id="send-btn">上传</button>
+      <span class="hint" id="send-hint">单文件上限 200MB</span></div>
+    <p class="msg hide" id="send-msg"></p>
+  </section>
+
+  <ul class="formats">
+    <li>图片、PDF、视频：站上能直接看</li>
+    <li>PPTX / DOCX：先给下载，之后我补预览</li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var loginCard = $("#login-card"), uploadCard = $("#upload-card");
+  var loginMsg = $("#login-msg"), sendMsg = $("#send-msg");
+  var bar = $("#bar"), barFill = bar.querySelector("i");
+
+  function show(el, yes) { el.classList.toggle("hide", !yes); }
+  function msg(el, text, kind) {
+    el.textContent = text || "";
+    el.className = "msg" + (kind ? " " + kind : "") + (text ? "" : " hide");
+  }
+
+  fetch("/api/me", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (me) {
+      if (me) enter(me.name);
+    })
+    .catch(function () {});
+
+  function enter(name) {
+    $("#who-name").textContent = name;
+    show(loginCard, false);
+    show(uploadCard, true);
+  }
+
+  $("#login-btn").addEventListener("click", function () {
+    var code = $("#code").value.trim();
+    if (!code) return msg(loginMsg, "先填邀请码", "err");
+    msg(loginMsg, "验证中…");
+    fetch("/api/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code: code })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) return msg(loginMsg, res.d.error || "进不去", "err");
+        msg(loginMsg, "");
+        enter(res.d.name);
+      })
+      .catch(function () { msg(loginMsg, "网络不行，再试一次", "err"); });
+  });
+
+  $("#code").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") $("#login-btn").click();
+  });
+
+  $("#logout-btn").addEventListener("click", function () {
+    fetch("/api/logout", { method: "POST" }).finally(function () {
+      show(uploadCard, false);
+      show(loginCard, true);
+    });
+  });
+
+  $("#send-btn").addEventListener("click", function () {
+    var file = $("#file").files[0];
+    var title = $("#title").value.trim();
+    if (!title) return msg(sendMsg, "标题要填", "err");
+    if (!file) return msg(sendMsg, "还没选文件", "err");
+
+    var fd = new FormData();
+    fd.append("title", title);
+    fd.append("desc", $("#desc").value.trim());
+    fd.append("file", file);
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/upload");
+    xhr.withCredentials = true;
+    bar.style.display = "block";
+    barFill.style.transform = "scaleX(0)";
+    msg(sendMsg, "上传中…");
+
+    xhr.upload.onprogress = function (e) {
+      if (e.lengthComputable) barFill.style.transform = "scaleX(" + (e.loaded / e.total).toFixed(3) + ")";
+    };
+    xhr.onload = function () {
+      var d = {};
+      try { d = JSON.parse(xhr.responseText); } catch (err) {}
+      if (xhr.status >= 200 && xhr.status < 300) {
+        barFill.style.transform = "scaleX(1)";
+        msg(sendMsg, "交好了：" + d.item.title + "（" + d.item.kind + "）", "ok");
+        $("#file").value = "";
+        $("#title").value = "";
+        $("#desc").value = "";
+      } else if (xhr.status === 401) {
+        show(uploadCard, false);
+        show(loginCard, true);
+        msg(loginMsg, "登录过期了，重新输一次邀请码", "err");
+      } else {
+        msg(sendMsg, d.error || "传不上去", "err");
+      }
+    };
+    xhr.onerror = function () { msg(sendMsg, "网络断了，重试一次", "err"); };
+    xhr.send(fd);
+  });
+})();
+</script>
+</body>
+</html>

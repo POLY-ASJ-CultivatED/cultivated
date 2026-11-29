@@ -1,0 +1,374 @@
+/* CultivatED — motion layer
+ * 统一令牌 + 交互反馈 + 入场 + 图片聚焦 + 图表生长。
+ * 只在 html.ce-motion 下生效，JS 不跑或系统「减少动态效果」时自动退化为静态。
+ */
+
+/* ---------------- 令牌 ---------------- */
+:root {
+  --d-fast: 140ms;
+  --d-base: 220ms;
+  --d-slow: 420ms;
+  --d-page: 300ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --stagger: 45ms;
+  --rise: 14px;
+}
+
+/* ---------------- 1. 按下反馈（全站） ---------------- */
+.ce-motion a,
+.ce-motion button,
+.ce-motion .chip,
+.ce-motion .act,
+.ce-motion .lang,
+.ce-motion .pv-btn,
+.ce-motion .card,
+.ce-motion .bike-cell,
+.ce-motion .ev-card {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--d-fast) var(--ease-out),
+              border-color var(--d-base) var(--ease-out),
+              background-color var(--d-base) var(--ease-out),
+              color var(--d-base) var(--ease-out);
+}
+
+.ce-motion a:active,
+.ce-motion button:active,
+.ce-motion .chip:active,
+.ce-motion .act:active,
+.ce-motion .lang:active,
+.ce-motion .pv-btn:active,
+.ce-motion .card:active,
+.ce-motion .bike-cell:active,
+.ce-motion .ev-card:active {
+  transform: scale(0.97);
+}
+
+/* 键盘焦点：清楚、不花哨 */
+.ce-motion a:focus-visible,
+.ce-motion button:focus-visible,
+.ce-motion .chip:focus-visible {
+  outline: 2px solid var(--ink, #1f1e1d);
+  outline-offset: 2px;
+}
+
+/* ---------------- 2. 悬停（只给有鼠标的设备） ---------------- */
+@media (hover: hover) and (pointer: fine) {
+  .ce-motion .card,
+  .ce-motion .ev-card,
+  .ce-motion .bike-cell {
+    transition: transform var(--d-base) var(--ease-out),
+                box-shadow var(--d-base) var(--ease-out),
+                border-color var(--d-base) var(--ease-out);
+  }
+  .ce-motion .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(31, 30, 29, 0.10);
+  }
+  .ce-motion .card .cover img,
+  .ce-motion .card img.thumb {
+    transition: transform 200ms var(--ease-out);
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb {
+    transform: scale(1.04);
+  }
+  .ce-motion .bike-cell:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink, #1f1e1d) !important;
+  }
+}
+
+/* ---------------- 3. 区块入场（统一后覆盖旧的） ---------------- */
+.ce-motion .reveal {
+  opacity: 0;
+  transform: translateY(var(--rise));
+  transition: opacity var(--d-slow) var(--ease-out),
+              transform var(--d-slow) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.ce-motion .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- 4. 图片两段加载：模糊 → 对焦 ---------------- */
+/* 列表里的图只淡入，不做模糊（60 张同时模糊会掉帧） */
+.ce-motion img {
+  opacity: 0;
+  transition: opacity var(--d-base) var(--ease-out);
+}
+.ce-motion img.img-in {
+  opacity: 1;
+}
+/* 只有阅读器里的大图做「模糊 → 对焦」 */
+.ce-motion .pv-page img {
+  filter: blur(6px);
+  transform: scale(1.02);
+  transition: opacity var(--d-base) var(--ease-out),
+              filter var(--d-base) var(--ease-out),
+              transform 600ms var(--ease-out);
+}
+.ce-motion .pv-page img.img-in {
+  filter: none;
+  transform: none;
+}
+/* 头像这类小图不糊，直接淡入 */
+.ce-motion .avatar img,
+.ce-motion .member img,
+.ce-motion img[data-plain] {
+  filter: none;
+  transform: none;
+}
+
+/* ---------------- 5. 图表生长 ---------------- */
+.ce-motion .chart .bar,
+.ce-motion .chart .col {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+.ce-motion .chart.in .bar,
+.ce-motion .chart.in .col {
+  transform: scaleY(1);
+}
+
+/* ---------------- 6. 骨架屏（等待态） ---------------- */
+.sk {
+  background: linear-gradient(90deg,
+    rgba(31, 30, 29, 0.06) 25%,
+    rgba(31, 30, 29, 0.11) 37%,
+    rgba(31, 30, 29, 0.06) 63%);
+  background-size: 400% 100%;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+@keyframes sk-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------------- 7. 导航选中胶囊（滑动） ---------------- */
+.nav { position: relative; }
+.nav-flip a[aria-current="page"] { border-color: transparent !important; }
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  border: 2px solid var(--ink, #1f1e1d);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(0, -50%);
+  transition: transform 240ms var(--ease-out),
+              width 240ms var(--ease-out),
+              opacity 160ms var(--ease-out);
+  z-index: 0;
+}
+.nav-pill.on { opacity: 1; }
+
+/* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
+.ce-motion body.lang-in .wrap,
+.ce-motion body.lang-in .pv-main {
+  animation: ce-lang-in 160ms var(--ease-out) both;
+}
+@keyframes ce-lang-in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ---------------- 9. 阅读器 ---------------- */
+.ce-motion .pv-main {
+  animation: pv-in var(--d-page) var(--ease-out) both;
+}
+@keyframes pv-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.ce-motion .pv-bar {
+  transition: box-shadow var(--d-base) var(--ease-out),
+              background-color var(--d-base) var(--ease-out);
+}
+.ce-motion .pv-bar.stuck {
+  box-shadow: 0 6px 22px rgba(31, 30, 29, 0.10);
+}
+.ce-motion .pv-page {
+  animation: pv-page var(--d-slow) var(--ease-out) both;
+}
+@keyframes pv-page {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* 页码数字滚动切换 */
+.pv-count {
+  transition: opacity 120ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.pv-count.roll {
+  opacity: 0.2;
+  transform: translateY(-3px);
+}
+
+/* ---------------- 10. 返回顶部 ---------------- */
+.ce-motion .to-top {
+  transition: opacity var(--d-base) var(--ease-out),
+              transform var(--d-base) var(--ease-spring),
+              border-color var(--d-base);
+}
+.ce-motion .to-top:not(.on) {
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  pointer-events: none;
+}
+
+/* ---------------- 10b. 交互闭环：滚动 / 筛选 / 语言 / 阅读器 ---------------- */
+html.ce-motion {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--head-h, 72px) + 16px);
+}
+
+@keyframes ce-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ce-motion .scroll-progress {
+  transform-origin: left center;
+  animation: ce-scroll-progress linear both;
+  animation-timeline: scroll(root);
+  transition: none;
+}
+@supports not (animation-timeline: scroll()) {
+  .ce-motion .scroll-progress { display: none; }
+}
+
+.ce-motion .card:focus-within {
+  outline: 2px solid var(--accent, #a94e2c);
+  outline-offset: 4px;
+}
+.ce-motion .ev-card:focus-visible,
+.ce-motion .bike-cell:focus-visible,
+.ce-motion .toc-list a:focus-visible,
+.ce-motion .act:focus-visible,
+.ce-motion .pv-back:focus-visible {
+  outline: 2px solid var(--accent, #a94e2c);
+  outline-offset: 3px;
+}
+.ce-motion .pv-btn[aria-pressed="true"] {
+  color: #17161a;
+  background: #f2efe8;
+  border-color: #f2efe8;
+}
+
+html.lang-vt::view-transition-old(root),
+html.lang-vt::view-transition-new(root),
+html.reader-vt::view-transition-old(root),
+html.reader-vt::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+html.lang-vt::view-transition-old(root) { animation: ce-vt-out 90ms var(--ease-out) both; }
+html.lang-vt::view-transition-new(root) { animation: ce-vt-in 170ms var(--ease-out) both; }
+html.reader-vt::view-transition-old(root) { animation: ce-vt-out 100ms var(--ease-out) both; }
+html.reader-vt::view-transition-new(root) { animation: ce-vt-in 190ms var(--ease-out) both; }
+@keyframes ce-vt-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ce-vt-in { from { opacity: 0; } to { opacity: 1; } }
+
+::view-transition-group(*) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(*) { animation: ce-vt-out 120ms var(--ease-out) both; }
+::view-transition-new(*) { animation: ce-vt-in 180ms var(--ease-out) both; }
+
+/* ---------------- 11. 减少动态效果：全部退化为静态 ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ce-motion .reveal,
+  .ce-motion img {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ce-motion .chart .bar,
+  .ce-motion .chart .col {
+    transform: none !important;
+    transition: none !important;
+  }
+  .ce-motion .pv-main,
+  .ce-motion .pv-page,
+  .ce-motion .scroll-progress {
+    animation: none !important;
+  }
+  .ce-motion .scroll-progress { display: none !important; }
+  html.ce-motion { scroll-behavior: auto; }
+  .ce-motion .toc-list a,
+  .ce-motion .pv-clip { transition: none !important; }
+  .ce-motion a:active,
+  .ce-motion button:active,
+  .ce-motion .card:active {
+    transform: none !important;
+  }
+  .ce-motion .card:hover {
+    transform: none !important;
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb,
+  .ce-motion .bike-cell:hover img {
+    transform: none !important;
+  }
+  .nav-pill { transition: none !important; }
+  .sk { animation: none !important; }
+  .ce-motion .wrap,
+  .ce-motion .pv-main { transition-duration: 1ms !important; }
+}
+
+/* ---------------- 12. 触屏不保留 hover 位移 ---------------- */
+/* 手指点一下会触发 :hover，位移和缩放会「粘住」到下一次点击 */
+@media (hover: none), (pointer: coarse) {
+  .ce-motion .card:hover,
+  .ce-motion .ev-card:hover,
+  .ce-motion .bike-cell:hover,
+  .ce-motion .steps-card:hover,
+  .member:hover,
+  .entry:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb,
+  .bike-cell:hover img,
+  .ev-card:hover .ev-thumb img,
+  .steps-shots a:hover img {
+    transform: none;
+  }
+  .nav a:hover::after { transform: scaleX(0); }
+  .nav a[aria-current]::after { transform: scaleX(1); }
+}
+
+/* ---------------- 13. 卡片 → 阅读器：同一张纸飞过去 ---------------- */
+/* 跨文档视图过渡：只在支持的环境生效，老浏览器直接正常跳转 */
+@view-transition { navigation: auto; }
+
+/* 整页不做交叉淡入，只让共享元素自己动 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(detail-cover) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+::view-transition-old(detail-cover) { animation-duration: 140ms; }
+::view-transition-new(detail-cover) { animation-duration: 220ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(detail-cover),
+  ::view-transition-old(detail-cover),
+  ::view-transition-new(detail-cover) {
+    animation: none;
+  }
+}
