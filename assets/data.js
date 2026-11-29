@@ -8,8 +8,6 @@
  * 也可以填图片路径，比如 "assets/img/poster.jpg"。
  */
 
-const RELEASE = "https://github.com/ShawnSun-debug/cultivated/releases/download/site-assets-v68/";
-
 window.CE_DATA = {
   /* 首页顶部四个数字 */
   stats: [
@@ -22,7 +20,7 @@ window.CE_DATA = {
   /* 团队 */
   team: [
     { name: "Kellie", role: { zh: "主任务 · 视频与统筹", en: "Main mission · video & lead" }, tag: "MAIN" },
-    { name: "Shawn", role: { zh: "主任务 · 海报与文案", en: "Main mission · poster & copy" }, tag: "MAIN" },
+    { name: "Shawn", role: { zh: "主任务 · 汇报、素材、账本与证据", en: "Main mission · deck, clips, ledger & evidence" }, tag: "MAIN" },
     { name: "Leo", role: { zh: "Mission 9 · 手工再生纸", en: "Mission 9 · recycled paper" }, tag: "M9" },
     { name: "Andrew", role: { zh: "Mission 9 · 手工再生纸", en: "Mission 9 · recycled paper" }, tag: "M9" },
     { name: "Nathalie", role: { zh: "Mission 10 · 校园纸张调查", en: "Mission 10 · campus paper survey" }, tag: "M10" },
@@ -105,121 +103,123 @@ window.CE_DATA = {
     {
       order: -1,
       title: { zh: "再生纸 · 从废纸到纸浆", en: "Recycled paper · from waste paper to pulp" },
+      slug: "recycled-paper",
       desc: {
         zh: "Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料，不是成品。",
         en: "Leo and Andrew document collecting, soaking, blending, diluting and rinsing, sheet forming, and drying. The final paper shown is raw material, not a finished sheet."
       },
       status: "done", badge: "PPTX", date: "2026.11.29", by: "Leo + Andrew", corner: "双语 · 8p",
-      href: RELEASE + "OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx",
+      href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx?v=68",
       preview: {
         kind: "pdf",
-        src: RELEASE + "OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf",
+        src: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf?v=68",
         fallback: { dir: "files/preview/leo-andrew-paper", count: 8 }
       },
       downloads: [
-        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: RELEASE + "OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx" },
-        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: RELEASE + "OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf" }
+        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx?v=68" },
+        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf?v=68" }
       ],
+      by: "Leo + Andrew",
       cover: "assets/img/paper-leo-andrew.jpg"
     },
     {
-      order: 1,
-      title: { zh: "主任务汇报 · 中文预告版 7 页", en: "Main mission deck · Chinese trailer, 7 slides" },
-      desc: {
-        zh: "给同学和中文老师的简读版：数字、三件小事、四阶段与分工、证据三组、还缺什么、时间表。",
-        en: "A shorter Chinese copy for classmates and the Chinese-language teacher: numbers, three small changes, phases and roles, evidence, gaps, timeline."
-      },
-      status: "done", badge: "PPTX", date: "2026.11.29",
-      href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx",
-      preview: {
-        kind: "pdf",
-        src: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf",
-        fallback: { dir: "files/preview/trailer-cn", count: 7 }
-      },
-      downloads: [
-        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx" },
-        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf" }
-      ],
-      cover: "assets/img/deck-cn.jpg"
-    },
-    {
       order: 0,
-      title: { zh: "主任务汇报 · 英文预告版 6 页", en: "Main mission deck · English trailer, 6 slides" },
+      title: { zh: "主任务汇报", en: "Main mission deck" },
+      slug: "mission-deck",
       desc: {
-        zh: "给评审的预告版：两个行为数字、三件改动、证据三组、还缺什么、到 12.18 的时间表。完整细节在站上。",
-        en: "The trailer we hand in: two behaviour numbers, three changes, the evidence in three groups, what is missing, and the run to 12.18."
+        zh: "一份汇报，两个语言版本。点进去后可以随时切换：英文 6 页给评审，中文 7 页给同学和中文老师。",
+        en: "One deck, two languages. Open it and switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates."
       },
-      status: "done", badge: "PPTX", date: "2026.11.29",
-      href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx",
+      status: "done", badge: "PPTX", date: "2026.11.29", by: "Shawn", corner: "双语",
+      href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68",
       preview: {
         kind: "pdf",
-        src: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf",
+        src: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68",
         fallback: { dir: "files/preview/trailer-en", count: 6 }
       },
       downloads: [
-        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx" },
-        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf" }
+        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
+        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
       ],
-      cover: "assets/img/deck-en.jpg"
-    },
-    {
-      title: { zh: "A1 海报", en: "A1 poster" },
-      desc: {
-        zh: "594 × 841 mm，五要素：主张、真实画面、三条数据、二维码、署名。版式草案已有。",
-        en: "594 × 841 mm: claim, real photo, three numbers, QR code, eight names. Layout drafted."
-      },
-      status: "wip", badge: "POSTER", date: { zh: "12 月定稿", en: "final in Dec" }, by: "Shawn",
-      href: "", preview: { kind: "image", src: "assets/img/poster.jpg" }, cover: "assets/img/poster.jpg"
+      cover: "assets/img/deck-en.jpg",
+      locales: [
+        {
+          code: "en", label: { zh: "English", en: "English" }, slides: 6,
+          preview: {
+            kind: "pdf",
+            src: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68",
+            fallback: { dir: "files/preview/trailer-en", count: 6 }
+          },
+          downloads: [
+            { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
+            { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
+          ],
+          cover: "assets/img/deck-en.jpg"
+        },
+        {
+          code: "zh", label: { zh: "中文", en: "Chinese" }, slides: 7,
+          preview: {
+            kind: "pdf",
+            src: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68",
+            fallback: { dir: "files/preview/trailer-cn", count: 7 }
+          },
+          downloads: [
+            { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx?v=68" },
+            { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68" }
+          ],
+          cover: "assets/img/deck-cn.jpg"
+        }
+      ]
     },
     {
       title: { zh: "60–90 秒竖屏视频", en: "60–90 second vertical film" },
+      slug: "vertical-film",
       desc: {
         zh: "六段分镜已写完，素材 17 分 43 秒够剪，等粗剪。",
         en: "Six-shot storyboard is written; 17:43 of footage is enough. Waiting on a first cut."
       },
-      status: "wip", badge: "VIDEO", date: { zh: "12 月粗剪", en: "rough cut in Dec" },
+      status: "wip", badge: "VIDEO", date: { zh: "12 月粗剪", en: "rough cut in Dec" }, by: "Shawn",
       href: "", cover: "assets/img/video.jpg"
     },
     {
       title: { zh: "出行账本 · 11 月", en: "Transport ledger · November" },
+      slug: "transport-ledger",
       desc: {
         zh: "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
         en: "Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not public."
       },
-      status: "done", badge: "DATA", date: "11.02–11.20",
+      status: "done", badge: "DATA", date: "11.02–11.20", by: "Shawn",
       href: "evidence.html", cover: "assets/img/ledger.jpg"
     },
     {
       title: { zh: "自拍素材 A / B / C", en: "Self-shot clips A / B / C" },
+      slug: "self-shot-clips",
       desc: {
-        zh: "三段共 17 分 43 秒，画面已打码，可点开看。",
-        en: "Three clips, 17:43 in total, faces blurred."
+        zh: "三段共 17 分 43 秒；素材里有人脸，只公开打码后的封面。",
+        en: "Three clips, 17:43 in total; the footage shows faces, so only blurred stills are published."
       },
-      status: "done", badge: "CLIPS", date: "11.09–11.11",
-      href: "files/videos/",
-      preview: { kind: "video", srcs: [
-        RELEASE + "01-1109-.A.mp4",
-        RELEASE + "02-1110-.B.mp4",
-        RELEASE + "03-1111-.C.mp4"
-      ] },
+      status: "done", badge: "CLIPS", date: "11.09–11.11", by: "Shawn",
+      href: "assets/img/clip-a.jpg",
       cover: "assets/img/clip-a.jpg"
     },
     {
       title: { zh: "四项任务书面材料", en: "Four mission write-ups" },
+      slug: "four-writeups",
       desc: {
         zh: "M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。",
         en: "One per mission — M9, M10, M14 and Level 3 — each with process, numbers and reflection. Due 11.29."
       },
-      status: "todo", badge: "DOC", date: { zh: "11.29", en: "11.29" },
+      status: "todo", badge: "DOC", date: { zh: "11.29", en: "11.29" }, by: "Shawn",
       href: "", cover: ""
     },
     {
       title: { zh: "Our World 书面方案", en: "Our World written proposal" },
+      slug: "ourworld-proposal",
       desc: {
         zh: "最终交上去的那一份，选题在 12 月锁死。",
         en: "The document we finally hand in; the topic locks in December."
       },
-      status: "todo", badge: "PDF", date: "12.18",
+      status: "todo", badge: "PDF", date: "12.18", by: "Shawn",
       href: "", cover: ""
     }
   ],
@@ -237,10 +237,10 @@ window.CE_DATA = {
     months: [
       { label: { zh: "10 月", en: "October" }, avg: "5,095", total: "157,970",
         met: { zh: "达标 16/31 天", en: "16 of 31 days met" },
-        img: "files/evidence/steps/oct-daily.jpg", cal: "files/evidence/steps/oct-calendar.jpg" },
+        img: "files/evidence/steps/oct-daily.jpg?v=68", cal: "files/evidence/steps/oct-calendar.jpg?v=68" },
       { label: { zh: "11 月", en: "November" }, avg: "6,504", total: "182,115",
         met: { zh: "较 10 月 +1,409 步，连续 5 天达标", en: "+1,409 steps vs October, 5-day streak" },
-        img: "files/evidence/steps/nov-daily.jpg", cal: "files/evidence/steps/nov-calendar.jpg" }
+        img: "files/evidence/steps/nov-daily.jpg?v=68", cal: "files/evidence/steps/nov-calendar.jpg?v=68" }
     ],
     note: { zh: "手表步数，目标 5,000 步/天，满圈才算达标。照片已裁掉状态栏。", en: "Watch step count, 5,000 a day; a full ring counts. Status bar cropped." }
   },

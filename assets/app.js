@@ -26,6 +26,7 @@
   function pad2(n) {
     return (n < 10 ? "0" : "") + n;
   }
+  var ASSET_V = "?v=68";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -75,11 +76,15 @@
       document.dispatchEvent(new CustomEvent("ce:langchange", { detail: { lang: lang } }));
       if (window.CE_MOTION && window.CE_MOTION.rescan) window.CE_MOTION.rescan();
     };
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduce && document.startViewTransition) {
+    var reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && typeof document.startViewTransition === "function") {
       var seq = ++langVTSeq;
       document.documentElement.classList.add("lang-vt");
-      var vt = document.startViewTransition(update);
+      var vt;
+      try {
+        vt = document.startViewTransition(update);
+      } catch (e) { vt = null; }
+      if (!vt) { update(); return; }
       var done = function () {
         if (seq === langVTSeq) document.documentElement.classList.remove("lang-vt");
       };
@@ -119,7 +124,7 @@
     if (!el || !D.evidenceFiles) return;
     el.innerHTML = D.evidenceFiles
       .map(function (f, i) {
-        var thumb = f.dir + "/thumb.jpg";
+        var thumb = f.dir + "/thumb.jpg" + ASSET_V;
         return (
           '<a class="ev-card reveal" href="preview.html?ev=' + i + '">' +
           '<span class="ev-id">' + esc(f.id) + "</span>" +
@@ -142,7 +147,7 @@
       var n = pad2(i);
       html +=
         '<a class="bike-cell reveal" href="preview.html?bike=1&n=' + (i - 1) + '" title="' + esc("#" + i) + '">' +
-        '<img src="' + esc(B.thumb) + "/t" + n + '.jpg" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(B.thumb) + "/t" + n + '.jpg' + ASSET_V + '" alt="" loading="lazy" decoding="async">' +
         '<span class="bike-no">' + i + "</span></a>";
     }
     el.innerHTML = html;
@@ -272,7 +277,8 @@
 
 
 
-  /* 从浏览器后退缓存恢复时，上一页残留的筛选状态会原样回来；统一退回「全部」 */
+  /* 从浏览器后退缓存恢复时，上一页残留的筛选状态会原样回来；
+     统一退回「全部」，别让人以为作品只剩一件 */
   var filterRestoreBound = false;
   function bindFilterRestore() {
     if (filterRestoreBound || typeof window.addEventListener !== "function") return;
@@ -294,19 +300,24 @@
     });
   }
 
-  var NO_OWNER = "__none__";
-
   /* 按提交人筛选：上传条目加入后也要补出新按钮 */
   function addFilter(grid, items) {
     bindFilterRestore();
     var people = [];
     items.forEach(function (it) { if (it.by && people.indexOf(it.by) < 0) people.push(it.by); });
     if (!people.length) return;
+    /* 只要还有作品没标提交人，按人筛选就必然把它们整批藏掉，
+       看起来像「作品没了」；这种情况宁可不给筛选条 */
+    var unowned = items.filter(function (it) { return !it.by; }).length;
+    if (unowned) {
+      var gone = grid.parentNode.querySelector(".works-filter");
+      if (gone) gone.parentNode.removeChild(gone);
+      delete grid.dataset.filterKey;
+      return;
+    }
     var names = [{ key: "", label: { zh: "全部", en: "All" } }].concat(
       people.map(function (n) { return { key: n, label: { zh: n, en: n } }; })
     );
-    var noOwner = items.filter(function (it) { return !it.by; }).length;
-    if (noOwner) names.push({ key: NO_OWNER, label: { zh: "未标注 " + noOwner, en: "Unassigned " + noOwner } });
     var activeKey = grid.dataset.filterKey || "";
     if (!names.some(function (o) { return o.key === activeKey; })) activeKey = "";
     grid.dataset.filterKey = activeKey;
@@ -331,15 +342,9 @@
       return '<button type="button" class="chip' + (on ? " on" : "") + '" data-key="' + esc(o.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(t(o.label)) + "</button>";
     }).join("");
 
-    var showCard = function (card, key) {
-      var owner = card.getAttribute("data-by");
-      if (!key) return true;
-      if (key === NO_OWNER) return !owner;
-      return owner === key;
-    };
     var apply = function (key) {
       grid.querySelectorAll(".card").forEach(function (c) {
-        c.style.display = showCard(c, key) ? "" : "none";
+        c.style.display = !key || c.getAttribute("data-by") === key ? "" : "none";
       });
     };
     var filterVTSeq = 0;
@@ -353,15 +358,17 @@
       });
       var key = btn.getAttribute("data-key");
       grid.dataset.filterKey = key;
-      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce || !document.startViewTransition) {
+      var reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || typeof document.startViewTransition !== "function") {
         apply(key);
         return;
       }
       var seq = ++filterVTSeq;
       var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
       cards.forEach(function (c, i) { c.style.viewTransitionName = "work-card-" + i; });
-      var vt = document.startViewTransition(function () { apply(key); });
+      var vt = null;
+      try { vt = document.startViewTransition(function () { apply(key); }); } catch (e) { vt = null; }
+      if (!vt) { apply(key); cards.forEach(function (c) { c.style.viewTransitionName = ""; }); return; }
       var done = function () {
         if (seq === filterVTSeq) cards.forEach(function (c) { c.style.viewTransitionName = ""; });
       };
@@ -400,6 +407,34 @@
     };
   }
 
+  /* 站长撤下的作品：名单在后端，页面只负责过滤 */
+  var removedWorks = new Set();
+
+  function loadRemoved() {
+    var auth = window.CE && window.CE.auth;
+    var base = auth ? auth.api : "";
+    return fetch(base + "/api/site-works", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && Array.isArray(data.removed)) {
+          removedWorks = new Set(data.removed);
+          return true;
+        }
+        return false;
+      })
+      .catch(function () { return false; });
+  }
+
+  /* 作品 slug：评论按它归档，issue 仓库也按它命名，所以必须稳定且只含 a-z0-9- */
+  function slugOf(w, i) {
+    if (w.slug) return w.slug;
+    if (w.upId) {
+      var tail = String(w.upId).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+      return tail.length >= 2 ? "up-" + tail : "up-" + i;
+    }
+    return "w-" + i;
+  }
+
   function cardHtml(w, i) {
     var corner = "";
     if (w.preview && w.preview.kind === "pdf" && w.preview.fallback) {
@@ -427,11 +462,13 @@
         })
         .join("");
     }
+    var slug = slugOf(w, i);
     var inner =
       cover +
       '<div class="body"><div class="foot">' + tag + "<span>" + meta + "</span></div>" +
       "<h3>" + esc(t(w.title)) + "</h3><p>" + esc(t(w.desc)) + "</p>" +
       (acts ? '<div class="acts">' + acts + "</div>" : "") +
+      '<div class="work-review" data-slug="' + esc(slug) + '" data-title="' + esc(t(w.title)) + '"></div>' +
       "</div>";
     var hit = "";
     if (w.preview) {
@@ -443,7 +480,7 @@
       hit = '<a class="card-hit" href="' + esc(w.href) + '" aria-label="' + esc(t(T.open)) + '"></a>';
     }
     var byAttr = w.by ? ' data-by="' + esc(w.by) + '"' : "";
-    return '<div class="card reveal"' + byAttr + ">" + hit + inner + "</div>";
+    return '<div class="card reveal" data-slug="' + esc(slug) + '"' + byAttr + ">" + hit + inner + "</div>";
   }
 
   function renderWorks() {
@@ -452,7 +489,10 @@
     var limit = parseInt(el.getAttribute("data-limit") || "0", 10);
 
     function paint() {
-      var list = D.works.map(function (w, i) { return { w: w, i: i }; });
+      var list = D.works
+        .map(function (w, i) { return { w: w, i: i }; })
+        // 站长撤下的内容不进页面（名单来自 /api/site-works）
+        .filter(function (o) { return !removedWorks.has(slugOf(o.w, o.i)); });
       list.sort(function (a, b) {
         var ao = typeof a.w.order === "number" ? a.w.order : 99;
         var bo = typeof b.w.order === "number" ? b.w.order : 99;
@@ -464,13 +504,13 @@
       if (el.dataset.filterKey) {
         var filterKey = el.dataset.filterKey;
         el.querySelectorAll(".card").forEach(function (c) {
-          var owner = c.getAttribute("data-by");
-          var show = !filterKey || owner === filterKey || (filterKey === NO_OWNER && !owner);
-          c.style.display = show ? "" : "none";
+          c.style.display = !filterKey || c.getAttribute("data-by") === filterKey ? "" : "none";
         });
       }
       markCardForTransition(el);
       observeReveals();
+      // 评论条要在每次重绘后重新挂载（筛选、动态上传都会重排）
+      el.dispatchEvent(new CustomEvent("ce:works-painted", { bubbles: true }));
     }
 
     paint();
@@ -596,6 +636,14 @@
     renderBike();
     renderPhases();
     renderWorks();
+  // 撤下名单异步到达后重绘一次；站长在后台页改动后也会调这个钩子
+  loadRemoved().then(function (ok) { if (ok) renderWorks(); });
+  window.CE = window.CE || {};
+  window.CE.works = {
+    reload: function () {
+      return loadRemoved().then(function () { renderWorks(); });
+    }
+  };
     renderTransport();
     renderEvidence();
     renderMissions();
@@ -606,28 +654,36 @@
 
 
 
-  /* ---------------- 空闲预取 ---------------- */
+  /* ---------------- 空闲预取（永不抛错：坏 URL/异常 API 直接跳过） ---------------- */
   function prefetchDocument(url) {
-    var absolute = new URL(url, window.location.href).href
-    var links = document.querySelectorAll('link[rel="prefetch"]')
-    for (var i = 0; i < links.length; i++) {
-      if (links[i].href === absolute) return
-    }
-    var link = document.createElement("link")
-    link.rel = "prefetch"
-    link.as = "document"
-    link.href = absolute
-    document.head.appendChild(link)
+    try {
+      var absolute = new URL(url, window.location.href).href
+      var links = document.querySelectorAll('link[rel="prefetch"]')
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].href === absolute) return
+      }
+      var link = document.createElement("link")
+      link.rel = "prefetch"
+      link.as = "document"
+      link.href = absolute
+      document.head.appendChild(link)
+    } catch (e) {}
   }
   function prefetchIdle() {
-    var pages = ["story.html", "evidence.html", "works.html", "team.html", "feedback.html"]
-    var run = function () {
-      pages.forEach(function (url) {
-        if (new URL(url, window.location.href).pathname !== window.location.pathname) prefetchDocument(url)
-      })
-    }
-    if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 2500 })
-    else setTimeout(run, 1200)
+    try {
+      var pages = ["story.html", "evidence.html", "works.html", "team.html", "feedback.html"]
+      var run = function () {
+        try {
+          pages.forEach(function (url) {
+            if (new URL(url, window.location.href).pathname !== window.location.pathname) prefetchDocument(url)
+          })
+        } catch (e) {}
+      }
+      if ("requestIdleCallback" in window && typeof window.requestIdleCallback === "function") {
+        try { window.requestIdleCallback(run, { timeout: 2500 }) } catch (e) { setTimeout(run, 1200) }
+      }
+      else setTimeout(run, 1200)
+    } catch (e) {}
   }
 
   /* ---------------- motion ---------------- */
@@ -762,10 +818,12 @@
     function prefetchTabs() {
       if (prefetched) return
       prefetched = true
-      tabs.forEach(function (tab) {
-        if (!tab.href || new URL(tab.href).pathname === window.location.pathname) return
-        prefetchDocument(tab.href)
-      })
+      try {
+        tabs.forEach(function (tab) {
+          if (!tab.href || new URL(tab.href).pathname === window.location.pathname) return
+          prefetchDocument(tab.href)
+        })
+      } catch (e) {}
     }
     function scheduleDragPaint() {
       if (!gesture || gesture.raf) return
@@ -908,6 +966,40 @@
     var trigger = submitWrap && submitWrap.querySelector(".submit-trigger")
     var menu = submitWrap && submitWrap.querySelector(".submit-menu")
     if (!trigger || !menu) return
+    function menuItems() { return Array.prototype.slice.call(menu.querySelectorAll(".submit-item")) }
+    menu.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return
+      e.preventDefault()
+      var list = menuItems()
+      if (!list.length) return
+      var index = list.indexOf(document.activeElement)
+      list[(index + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus()
+    })
+    if (Object.hasOwn(HTMLElement.prototype, "popover")) {
+      /* 原生 popover：Esc 与外部关闭由浏览器接管 */
+      menu.setAttribute("popover", "auto")
+      menu.removeAttribute("inert")
+      menu.removeAttribute("aria-hidden")
+      trigger.setAttribute("aria-expanded", "false")
+      menu.addEventListener("toggle", function (e) {
+        var open = e.newState === "open"
+        trigger.setAttribute("aria-expanded", open ? "true" : "false")
+        if (open) {
+          var r = trigger.getBoundingClientRect()
+          var w = Math.min(280, window.innerWidth - 24)
+          menu.style.width = w + "px"
+          menu.style.top = (r.bottom + 10) + "px"
+          menu.style.left = Math.max(12, r.right - w) + "px"
+          if (document.activeElement === trigger) {
+            var first = menu.querySelector(".submit-item")
+            if (first) first.focus()
+          }
+        }
+      })
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest(".submit-item") && typeof menu.hidePopover === "function") menu.hidePopover()
+      })
+    } else {
     var menuOpen = false
     function openMenu(focusFirst) {
       menuOpen = true
@@ -951,6 +1043,7 @@
     })
     menu.addEventListener("click", function (e) { if (e.target.closest(".submit-item")) closeMenu(false) })
     document.addEventListener("click", function (e) { if (menuOpen && !submitWrap.contains(e.target)) closeMenu(false) })
+    }
   }
 
   /* ---------------- boot ---------------- */

@@ -6,11 +6,14 @@
   var lang = "zh";
   try { lang = localStorage.getItem("ce-lang") || "en"; } catch (e) { lang = "en"; }
   if (lang !== "zh") lang = "en";
+  try {
+    var backLink = document.querySelector(".pv-back");
+    if (backLink) backLink.setAttribute("aria-label", lang === "zh" ? "返回成果库" : "Back to Artifacts");
+  } catch (e) {}
 
   var main = document.getElementById("pv-main");
   var titleEl = document.getElementById("pv-title");
-  var countEl = document.getElementById("pv-count");
-  var zoomBtn = document.getElementById("pv-zoom");
+  var countEl = document.getElementById("pv-count");  var zoomBtn = document.getElementById("pv-zoom");
   var fsBtn = document.getElementById("pv-fs");
   var dlEl = document.getElementById("pv-dl");
   var foot = document.getElementById("pv-foot");
@@ -36,15 +39,18 @@
     });
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  var ASSET_V = "?v=68";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
   var readerVTSeq = 0;
 
   function transitionUpdate(update) {
-    if (reduced || !document.startViewTransition) { update(); return; }
+    if (reduced || typeof document.startViewTransition !== "function") { update(); return; }
+    var vt = null;
+    try { vt = document.startViewTransition(update); } catch (e) { vt = null; }
+    if (!vt) { update(); return; }
     var seq = ++readerVTSeq;
     document.documentElement.classList.add("reader-vt");
-    var vt = document.startViewTransition(update);
     var done = function () {
       if (seq === readerVTSeq) document.documentElement.classList.remove("reader-vt");
     };
@@ -146,7 +152,7 @@
     var bhtml = "";
     for (var bi = 1; bi <= B.count; bi++) {
       bhtml += '<div class="pv-page" data-index="' + (bi - 1) + '" style="width:' + bw + 'px"><img src="' +
-        esc(B.dir + "/b" + pad2(bi)) + '.jpg" alt="" loading="lazy"></div>';
+        esc(B.dir + "/b" + pad2(bi)) + '.jpg' + ASSET_V + '" alt="" loading="lazy"></div>';
     }
     main.innerHTML = bhtml;
     countEl.hidden = false;
@@ -193,7 +199,7 @@
     var html = "";
     for (var n = 0; n < ev.count; n++) {
       html += '<div class="pv-page" data-index="' + n + '" style="width:' + evW + 'px"><img src="' +
-        esc(ev.dir + "/" + pad2(n)) + '.jpg" alt="" loading="lazy"></div>';
+        esc(ev.dir + "/" + pad2(n)) + '.jpg' + ASSET_V + '" alt="" loading="lazy"></div>';
     }
     main.innerHTML = html;
     countEl.hidden = false;
@@ -231,14 +237,39 @@
     main.innerHTML = '<div class="pv-loading">' + esc(lang === "zh" ? "没有找到这份作品" : "Work not found") + "</div>";
     return;
   }
-  var p = work.preview;
+  /* 语言分层：作品带 locales 时用 ?lang= 选版本，缺省取第一条 */
+  var localeList = (work.locales || []).filter(function (l) { return l && l.preview; });
+  var activeLocale = null;
+  if (localeList.length) {
+    var wantLang = (qs.get("lang") || "").toLowerCase();
+    for (var li = 0; li < localeList.length; li++) {
+      if (localeList[li].code === wantLang) activeLocale = localeList[li];
+    }
+    if (!activeLocale) activeLocale = localeList[0];
+  }
+  var p = activeLocale ? activeLocale.preview : work.preview;
   var zoom = 1;
 
   document.title = t(work.title) + " · CultivatED";
   titleEl.textContent = t(work.title);
   if (loading) loading.remove();
 
-  var dls = (work.downloads || []).filter(function (d) { return d.href; });
+  if (localeList.length > 1) {
+    var locHost = document.createElement("div");
+    locHost.className = "pv-loc";
+    locHost.setAttribute("role", "group");
+    locHost.setAttribute("aria-label", lang === "zh" ? "语言" : "Language");
+    localeList.forEach(function (l) {
+      var link = document.createElement("a");
+      link.href = "preview.html?w=" + idx + "&lang=" + encodeURIComponent(l.code);
+      link.textContent = l.label ? (l.label[lang] || l.label.en || l.code) : l.code;
+      if (activeLocale && l.code === activeLocale.code) link.setAttribute("aria-current", "true");
+      locHost.appendChild(link);
+    });
+    titleEl.parentNode.insertBefore(locHost, titleEl.nextSibling);
+  }
+
+  var dls = ((activeLocale && activeLocale.downloads) || work.downloads || []).filter(function (d) { return d.href; });
   if (dls.length) {
     dlEl.href = dls[0].href;
     dlEl.setAttribute("download", "");
@@ -277,6 +308,7 @@
     v.controls = true;
     v.playsInline = true;
     v.preload = "metadata";
+    if (work.cover) v.poster = work.cover;
     v.src = p.srcs[0];
     main.innerHTML = "";
     main.appendChild(v);
@@ -369,7 +401,7 @@
     var html = "";
     for (var i = 1; i <= f.count; i++) {
       html += '<div class="pv-page" data-index="' + (i - 1) + '" style="width:' + baseWidth() + 'px"><img src="' +
-        esc(f.dir + "/" + pad2(i)) + '.jpg" alt="" loading="lazy"></div>';
+        esc(f.dir + "/" + pad2(i)) + '.jpg' + ASSET_V + '" alt="" loading="lazy"></div>';
     }
     main.innerHTML = html;
     markShared(main.querySelector(".pv-page"));
@@ -382,7 +414,7 @@
   }
 
   import(new URL("assets/pdfjs/lib/pdf.min.mjs", document.baseURI).href).then(function (lib) {
-    lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+    lib.GlobalWorkerOptions.workerSrc = new URL("assets/pdfjs/lib/pdf.worker.min.mjs", document.baseURI).href;
     return lib.getDocument({ url: new URL(p.src, document.baseURI).href }).promise;
   }).then(function (d) {
     doc = d;

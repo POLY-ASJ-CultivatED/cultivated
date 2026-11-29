@@ -23,6 +23,16 @@
     }
     function updateCount() {
       if (status) status.textContent = String(message.value.length)
+      if (message.getAttribute("aria-invalid")) setInvalid(false)
+    }
+    function setInvalid(on) {
+      if (on) {
+        message.setAttribute("aria-invalid", "true")
+        message.setAttribute("aria-describedby", "feedback-count feedback-status")
+      } else {
+        message.removeAttribute("aria-invalid")
+        message.setAttribute("aria-describedby", "feedback-count")
+      }
     }
     function showResult(kind, html) {
       result.className = "form-status " + kind
@@ -48,11 +58,13 @@
       var body = String(message.value || "").trim()
       if (!body) {
         showResult("err", text("请先写下反馈内容。", "Please write your feedback first."))
+        setInvalid(true)
         message.focus()
         return
       }
       if (body.length > 3000) {
         showResult("err", text("反馈不能超过 3000 字。", "Feedback cannot exceed 3000 characters."))
+        setInvalid(true)
         message.focus()
         return
       }

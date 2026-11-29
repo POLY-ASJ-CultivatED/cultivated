@@ -92,7 +92,7 @@
   font-variant-numeric: tabular-nums;
   padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(23, 22, 26, 0.86);
+  background: rgba(23, 22, 26, 0.92);
   border: 1px solid rgba(242, 239, 232, 0.18);
   backdrop-filter: blur(8px);
   pointer-events: none;
@@ -110,7 +110,7 @@
   background: linear-gradient(to top, rgba(23, 22, 26, 0.96), rgba(23, 22, 26, 0));
   pointer-events: none;
 }
-.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; min-height: 44px; }
+.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 12px; }
 .pv-foot a:hover { opacity: 1; }
 .pv-clips { position: static; padding: 12px 0 0; background: none; pointer-events: auto; }
 .pv-clip {
@@ -123,7 +123,39 @@
 .pv-clip.on { color: #17161a; background: #f2efe8; border-color: #f2efe8; }
 .pv-clip:active { transform: scale(.97); }
 .pv-clip:focus-visible { outline: 2px solid #f2efe8; outline-offset: 3px; }
+/* 深色条上的键盘焦点：浅色描边才看得见 */
+.pv-body a:focus-visible, .pv-body button:focus-visible {
+  outline: 2px solid #f2efe8;
+  outline-offset: 2px;
+}
 @media (min-width: 900px) {
   .pv-main { padding: 22px 24px 96px; }
   .pv-title { font-size: 16px; }
+}
+/* 语言切换：分层作品在深色条上换版本 */
+.pv-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(242, 239, 232, .28);
+  border-radius: 9999px;
+}
+.pv-loc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 56px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  color: #cfc8b8;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-decoration: none;
+  transition: background-color .16s ease, color .16s ease;
+}
+.pv-loc a[aria-current="true"] { background: #f2efe8; color: #1f1e1d; }
+.pv-loc a:focus-visible { outline: 2px solid #f2efe8; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .pv-loc a { min-height: 44px; min-width: 48px; padding: 4px 10px; }
 }
