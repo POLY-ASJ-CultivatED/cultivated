@@ -480,19 +480,22 @@
       hit = '<a class="card-hit" href="' + esc(w.href) + '" aria-label="' + esc(t(T.open)) + '"></a>';
     }
     var byAttr = w.by ? ' data-by="' + esc(w.by) + '"' : "";
-    return '<div class="card reveal" data-slug="' + esc(slug) + '"' + byAttr + ">" + hit + inner + "</div>";
+    var phaseAttr = ' data-phase="' + esc(phaseOf(w)) + '"';
+    return '<div class="card reveal" data-slug="' + esc(slug) + '"' + byAttr + phaseAttr + ">" + hit + inner + "</div>";
   }
 
   function renderWorks() {
     var el = mount("works");
     if (!el || !D.works) return;
     var limit = parseInt(el.getAttribute("data-limit") || "0", 10);
+    var phaseOnly = el.getAttribute("data-phase-only") || "";
 
     function paint() {
       var list = D.works
         .map(function (w, i) { return { w: w, i: i }; })
         // 站长撤下的内容不进页面（名单来自 /api/site-works）
-        .filter(function (o) { return !removedWorks.has(slugOf(o.w, o.i)); });
+        .filter(function (o) { return !removedWorks.has(slugOf(o.w, o.i)); })
+        .filter(function (o) { return !phaseOnly || phaseOf(o.w) === phaseOnly; });
       list.sort(function (a, b) {
         var ao = typeof a.w.order === "number" ? a.w.order : 99;
         var bo = typeof b.w.order === "number" ? b.w.order : 99;
@@ -500,7 +503,9 @@
       });
       if (limit > 0) list = list.slice(0, limit);
       el.innerHTML = list.map(function (o) { return cardHtml(o.w, o.i); }).join("");
-      addFilter(el, D.works);
+      var emptyNote = el.parentNode.querySelector(".works-empty");
+      if (emptyNote) emptyNote.hidden = list.length > 0;
+      addFilter(el, phaseOnly ? list.map(function (o) { return o.w; }) : D.works);
       if (el.dataset.filterKey) {
         var filterKey = el.dataset.filterKey;
         el.querySelectorAll(".card").forEach(function (c) {
@@ -1046,11 +1051,56 @@
     }
   }
 
+  /* ---------------- badge phases ---------------- */
+  function phaseOf(w) { return (w && w.phase) || "climate"; }
+
+  function currentPhaseId() {
+    var ps = (D.badgePhases || []).filter(function (p) { return p.from; });
+    var now = new Date();
+    var stamp = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    var id = ps.length ? ps[0].id : "climate";
+    ps.forEach(function (p) {
+      if (parseInt(String(p.from).replace(/-/g, ""), 10) <= stamp) id = p.id;
+    });
+    return id;
+  }
+
+  function setupBadgePhases() {
+    var hub = document.querySelector("[data-phase-hub]");
+    if (!hub) return;
+    var cards = Array.prototype.slice.call(hub.querySelectorAll(".phase-card[data-phase-id]"));
+    if (!cards.length) return;
+    var wanted = "";
+    try { wanted = new URLSearchParams(window.location.search).get("phase") || ""; } catch (e) {}
+    if (!cards.some(function (c) { return c.getAttribute("data-phase-id") === wanted; })) wanted = currentPhaseId();
+    cards.forEach(function (c) {
+      var on = c.getAttribute("data-phase-id") === wanted;
+      c.classList.toggle("current", on);
+      if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
+    });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(function () {
+      var cur = hub.querySelector(".phase-card.current");
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    }, 80);
+    hub.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-phase-step]");
+      if (!btn) return;
+      var cur = hub.querySelector(".phase-card.current");
+      if (!cur) return;
+      var next = cards[cards.indexOf(cur) + (parseInt(btn.getAttribute("data-phase-step"), 10) || 0)];
+      if (!next || !next.getAttribute("href")) return;
+      e.preventDefault();
+      window.location.href = next.getAttribute("href");
+    });
+  }
+
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
     applyStatic();
     setupHeader();
     renderAll();
+    setupBadgePhases();
     document.addEventListener("click", function (e) {
     });
     var btn = document.querySelector("[data-lang-toggle]");

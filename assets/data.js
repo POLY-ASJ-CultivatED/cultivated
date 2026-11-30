@@ -65,6 +65,13 @@ window.CE_DATA = {
     }
   ],
 
+  /* 徽章三阶段：日期只用来决定打开成果库时默认落到哪一阶段 */
+  badgePhases: [
+    { id: "climate", from: "2026-01-01", name: { zh: "Our Climate", en: "Our Climate" } },
+    { id: "food", from: "2026-12-01", name: { zh: "Our Food", en: "Our Food" } },
+    { id: "world", from: "", name: { zh: "Our World", en: "Our World" } }
+  ],
+
   /* 作品存放地 —— 加新作品就往下复制一行 */
 
   /* 交通记录：只保留交通相关条目，每份 = 一张裁切拼接图 */
@@ -104,6 +111,7 @@ window.CE_DATA = {
       order: -1,
       title: { zh: "再生纸 · 从废纸到纸浆", en: "Recycled paper · from waste paper to pulp" },
       slug: "recycled-paper",
+      phase: "climate",
       desc: {
         zh: "Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料，不是成品。",
         en: "Leo and Andrew document collecting, soaking, blending, diluting and rinsing, sheet forming, and drying. The final paper shown is raw material, not a finished sheet."
@@ -153,6 +161,7 @@ window.CE_DATA = {
       order: 0,
       title: { zh: "主任务汇报", en: "Main mission deck" },
       slug: "mission-deck",
+      phase: "climate",
       desc: {
         zh: "一份汇报，两个语言版本。点进去后可以随时切换：英文 6 页给评审，中文 7 页给同学和中文老师。",
         en: "One deck, two languages. Open it and switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates."
@@ -201,6 +210,7 @@ window.CE_DATA = {
     {
       title: { zh: "60–90 秒竖屏视频", en: "60–90 second vertical film" },
       slug: "vertical-film",
+      phase: "climate",
       desc: {
         zh: "六段分镜已写完，素材 17 分 43 秒够剪，等粗剪。",
         en: "Six-shot storyboard is written; 17:43 of footage is enough. Waiting on a first cut."
@@ -211,6 +221,7 @@ window.CE_DATA = {
     {
       title: { zh: "出行账本 · 11 月", en: "Transport ledger · November" },
       slug: "transport-ledger",
+      phase: "climate",
       desc: {
         zh: "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
         en: "Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not public."
@@ -221,6 +232,7 @@ window.CE_DATA = {
     {
       title: { zh: "自拍素材 A / B / C", en: "Self-shot clips A / B / C" },
       slug: "self-shot-clips",
+      phase: "climate",
       desc: {
         zh: "三段共 17 分 43 秒；素材里有人脸，只公开打码后的封面。",
         en: "Three clips, 17:43 in total; the footage shows faces, so only blurred stills are published."
@@ -232,6 +244,7 @@ window.CE_DATA = {
     {
       title: { zh: "四项任务书面材料", en: "Four mission write-ups" },
       slug: "four-writeups",
+      phase: "climate",
       desc: {
         zh: "M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。",
         en: "One per mission — M9, M10, M14 and Level 3 — each with process, numbers and reflection. Due 11.29."
@@ -242,6 +255,7 @@ window.CE_DATA = {
     {
       title: { zh: "Our World 书面方案", en: "Our World written proposal" },
       slug: "ourworld-proposal",
+      phase: "climate",
       desc: {
         zh: "最终交上去的那一份，选题在 12 月锁死。",
         en: "The document we finally hand in; the topic locks in December."

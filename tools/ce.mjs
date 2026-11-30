@@ -469,8 +469,19 @@ if (verb === "build") {
   const version = readVersion();
   check(dir);
   copyTree();
-  publish(rest.join(" ") || "deploy v" + version);
+  const msg = rest.join(" ") || "deploy v" + version;
+  publish(msg);
   waitLive(version, dir);
+  // 同步到私有归档仓库（失败不影响站点发布）
+  try {
+    const r = spawnSync("node", [path.join(PROJECT, "tools", "sync-progress.mjs"), msg], {
+      cwd: PROJECT, encoding: "utf8"
+    });
+    if (r.status === 0) ok("归档仓库已同步");
+    else console.log("归档同步失败（不影响站点发布）：" + (r.stderr || r.stdout || ""));
+  } catch (e) {
+    console.log("归档同步跳过：" + e.message);
+  }
 } else if (verb === "shoot") {
   await shoot();
 } else {

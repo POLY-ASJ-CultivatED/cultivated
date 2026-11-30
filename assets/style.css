@@ -1642,6 +1642,23 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .submit-trigger .nav-icon { width: 15px; height: 15px; }
   .site-head .lang { flex: 0 0 auto; width: 44px; height: 44px; }
   .site-head .submit-menu { top: calc(100% + 8px); }
+
+/* ---------------- 徽章三阶段：阶段卡与切换 ---------------- */
+.phase-card.is-current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.phase-card.is-grey { opacity: .55; }
+.phase-card .phase-meta, .entry .phase-meta {
+  display: block; margin-top: 10px; font-family: var(--mono);
+  font-size: 11px; letter-spacing: .08em; color: var(--faint);
+}
+.phase-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.phase-switch button {
+  min-height: 44px; padding: 10px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.phase-switch button:hover { border-color: var(--ink); }
+.phase-hero .note { max-width: 62ch; }
+.phase-hero .btn { margin-top: 20px; }
   /* 登录控件：窄屏只留图标与徽标，命中区仍是 44px */
   .site-head .acct-btn { min-height: 44px; min-width: 44px; padding: 0 6px; gap: 3px; justify-content: center; }
   .site-head .acct-btn > span:not([class]) { display: none; }
