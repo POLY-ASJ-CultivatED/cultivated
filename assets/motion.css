@@ -63,7 +63,6 @@
   .ce-motion .ev-card,
   .ce-motion .bike-cell {
     transition: transform var(--d-base) var(--ease-out),
-                box-shadow var(--d-base) var(--ease-out),
                 border-color var(--d-base) var(--ease-out);
   }
   .ce-motion .card:hover {
@@ -392,8 +391,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
    卡片悬浮抬升 + 图片微缩放 + 按钮按压，全部只动 transform/opacity。 */
 [data-motion="claude"] .card,
 [data-motion="claude"] .ev-card {
-  transition: transform var(--m-move) var(--m-ease-out),
-              box-shadow var(--m-move) var(--m-ease-out);
+  transition: transform var(--m-move) var(--m-ease-out);
 }
 [data-motion="claude"] .card img,
 [data-motion="claude"] .ev-thumb img {
@@ -442,7 +440,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
 /* 全覆盖 v0.5（仅 token 模式）：所有可交互元素统一反馈时长与曲线。
    卡片、弹层、图片另有专属规则，这里用 :not 排除，避免互相覆盖。 */
 [data-motion="claude"] :is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
-  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: var(--m-feedback);
   transition-timing-function: var(--m-ease-standard);
 }
