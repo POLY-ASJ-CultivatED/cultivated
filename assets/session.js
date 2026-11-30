@@ -228,7 +228,7 @@
 
   function innerHtml() {
     if (!state.ready || state.role === "guest") {
-      return '<button class="acct-btn" type="button" data-acct="login">' + KEY_ICON + "<span>" + t("auth.login") + "</span></button>";
+      return '<button class="acct-btn" type="button" data-acct="login" aria-label="' + esc(t("auth.login")) + '">' + KEY_ICON + "<span>" + t("auth.login") + "</span></button>";
     }
     var menu = menuItems();
     return (

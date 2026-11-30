@@ -28,8 +28,8 @@
   font-size: 14px;
   opacity: 0.82;
   flex: none;
-}
-.pv-back:hover { opacity: 1; }
+} @media (hover: hover) and (pointer: fine) { .pv-back:hover { opacity: 1; } }
+
 .pv-title {
   flex: 1;
   min-width: 0;
@@ -110,8 +110,8 @@
   background: linear-gradient(to top, rgba(23, 22, 26, 0.96), rgba(23, 22, 26, 0));
   pointer-events: none;
 }
-.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 12px; }
-.pv-foot a:hover { opacity: 1; }
+.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 12px; } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
+
 .pv-clips { position: static; padding: 12px 0 0; background: none; pointer-events: auto; }
 .pv-clip {
   min-width: 44px; min-height: 44px; padding: 0 14px;
