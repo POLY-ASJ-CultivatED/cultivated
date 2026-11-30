@@ -1643,6 +1643,45 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .lang { flex: 0 0 auto; width: 44px; height: 44px; }
   .site-head .submit-menu { top: calc(100% + 8px); }
 
+
+/* ---------------- Full story：可视化章节 ---------------- */
+.hero-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:28px; }
+.hero-strip figure { margin:0; }
+.hero-strip img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius); border:1px solid var(--line); }
+.hero-strip figcaption { margin-top:6px; font-size:11px; color:var(--faint); }
+.mission-grid, .deliver-grid, .change-grid { display:grid; gap:12px; margin-top:4px; }
+.work-card { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; }
+.work-card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-bottom:1px solid var(--line); }
+.work-card .cover-icon { aspect-ratio:16/9; display:grid; place-items:center; background:var(--surface-2); border-bottom:1px solid var(--line); color:var(--faint); }
+.work-card .body { display:flex; flex-direction:column; gap:8px; padding:16px; flex:1; }
+.work-card h3, .change-card h3 { margin:0; font-family:var(--serif); font-size:18px; font-weight:500; }
+.work-card p, .change-card p, .flow-step p, .story-timeline p { margin:0; font-size:13.5px; line-height:1.6; color:var(--muted); }
+.icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.metric-row { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.metric { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px; }
+.metric b { display:block; font-family:var(--mono); font-size:clamp(24px,6vw,32px); color:var(--accent); line-height:1.1; }
+.metric span { display:block; margin-top:8px; font-size:12px; line-height:1.5; color:var(--muted); }
+.story-timeline { list-style:none; margin:0; padding:0; position:relative; }
+.story-timeline:before { content:""; position:absolute; left:17px; top:14px; bottom:14px; width:1px; background:var(--line-strong); }
+.story-timeline li { position:relative; padding:0 0 26px 54px; }
+.story-timeline li:last-child { padding-bottom:0; }
+.story-timeline .node { position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--bg); border:1px solid var(--line-strong); color:var(--accent); font-family:var(--mono); font-size:14px; }
+.story-timeline li.done .node { background:var(--accent-soft); border-color:var(--accent); }
+.story-timeline li.current .node { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.story-timeline .when { font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--faint); }
+.story-timeline h3 { margin:5px 0 7px; font-family:var(--serif); font-size:19px; font-weight:500; }
+.flow { display:grid; gap:10px; }
+.flow-step { position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px; }
+.flow-step .flow-n { display:inline-grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent-ink); font-family:var(--mono); font-size:13px; }
+.flow-step h3 { margin:10px 0 6px; font-family:var(--serif); font-size:18px; font-weight:500; }
+.change-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px; }
+.change-card .node { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--accent-soft); color:var(--accent); margin-bottom:12px; }
+@media (min-width:720px) {
+  .mission-grid, .deliver-grid { grid-template-columns:repeat(2,1fr); }
+  .change-grid { grid-template-columns:repeat(3,1fr); }
+  .metric-row { grid-template-columns:repeat(4,1fr); }
+  .flow { grid-template-columns:repeat(4,1fr); }
+}
 /* ---------------- 徽章三阶段：阶段卡与切换 ---------------- */
 .phase-card.is-current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .phase-card.is-grey { opacity: .55; }
