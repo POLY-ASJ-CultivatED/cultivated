@@ -25,7 +25,7 @@ const BUILD_FILE = path.join(HERE, ".build-number");
 const PAGES = ["index.html", "story.html", "evidence.html", "works.html", "team.html", "feedback.html", "preview.html"];
 // 只存在本机、永远不随站点上线的素材（整棵拷贝会误公开，2026-11-30 实测踩到）
 const LOCAL_ONLY = [
-  "assets/pdfjs/build",                                     // 旧版 pdf.js worker，已被 lib/ 替代
+  "assets/pdfjs/build/pdf.worker.mjs",                      // 旧版 pdf.js worker，已被 lib/ 替代
   "files/videos",                                           // 拍摄素材 mp4，不进公开仓库
   "files/OurWorld-MainMission-Progress-and-Evidence-2026.11.22.pptx",
   "files/OurWorld-主任务-进度与成果构想-2026.11.22.pdf",
