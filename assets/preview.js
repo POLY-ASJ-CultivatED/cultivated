@@ -231,8 +231,11 @@
     } catch (e) {}
   }
 
-  var idx = upId ? 0 : parseInt(qs.get("w") || "0", 10);
-  var work = (D.works || [])[idx];
+  // 优先用稳定 key 解析（新链接）；?w= 下标只作为旧链接回退
+  var key = qs.get("k");
+  var resolved = key && window.CE && window.CE.catalogue ? window.CE.catalogue.byKey(key, D.works) : null;
+  var idx = resolved ? resolved.index : (upId ? 0 : parseInt(qs.get("w") || "0", 10));
+  var work = resolved ? resolved.work : (D.works || [])[idx];
   if (!work || !work.preview) {
     main.innerHTML = '<div class="pv-loading">' + esc(lang === "zh" ? "没有找到这份作品" : "Work not found") + "</div>";
     return;

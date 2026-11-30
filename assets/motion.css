@@ -14,7 +14,6 @@
   --d-page: 300ms;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --stagger: 45ms;
   --rise: 14px;
@@ -111,7 +110,7 @@
   transform: scale(1.02);
   transition: opacity var(--d-base) var(--ease-out),
               filter var(--d-base) var(--ease-out),
-              transform var(--m-enter, 600ms) var(--ease-out);
+              transform var(--m-enter, 320ms) var(--ease-out);
 }
 .ce-motion .pv-page img.img-in {
   filter: none;
@@ -126,17 +125,9 @@
 }
 
 /* ---------------- 5. 图表生长 ---------------- */
-.ce-motion .chart .bar,
-.ce-motion .chart .col {
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform var(--m-enter, 500ms) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 30ms);
-}
-.ce-motion .chart.in .bar,
-.ce-motion .chart.in .col {
-  transform: scaleY(1);
-}
+/* 只保留横向填充一套节奏（style.css 的 scaleX + 错峰）；
+   此处曾再叠一层 scaleY 竖向生长，同一根柱子被两套时长驱动，
+   高度落定与宽度落定差了三倍以上，视觉上像卡顿。 */
 
 /* ---------------- 6. 骨架屏（等待态） ---------------- */
 .sk {
@@ -146,7 +137,7 @@
     rgba(31, 30, 29, 0.06) 63%);
   background-size: 400% 100%;
   animation: sk-shimmer 1.6s ease-in-out infinite;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 @keyframes sk-shimmer {
   0% { background-position: 100% 50%; }
@@ -168,7 +159,7 @@
   transform: translate(0, -50%);
   transition: transform var(--m-slide, 240ms) var(--ease-out),
               width var(--m-slide, 240ms) var(--ease-out),
-              opacity var(--m-surface, 160ms) var(--ease-out);
+              opacity var(--m-surface, 150ms) var(--ease-out);
   z-index: 0;
 }
 .nav-pill.on { opacity: 1; }
@@ -176,7 +167,7 @@
 /* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
 .ce-motion body.lang-in .wrap,
 .ce-motion body.lang-in .pv-main {
-  animation: ce-lang-in var(--m-surface, 160ms) var(--ease-out) both;
+  animation: ce-lang-in var(--m-surface, 150ms) var(--ease-out) both;
 }
 @keyframes ce-lang-in {
   from { opacity: 0.35; }
@@ -206,7 +197,7 @@
 }
 /* 页码数字滚动切换 */
 .pv-count {
-  transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 160ms) var(--ease-out);
+  transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
 }
 .pv-count.roll {
   opacity: 0.2;
@@ -215,9 +206,9 @@
 
 /* ---------------- 10. 返回顶部 ---------------- */
 .ce-motion .to-top {
-  transition: opacity var(--d-base) var(--ease-out),
-              transform var(--d-base) var(--ease-spring),
-              border-color var(--d-base);
+  transition: opacity var(--m-move, 200ms) var(--ease-out),
+              transform var(--m-move, 200ms) var(--ease-out),
+              border-color var(--m-quick, 160ms);
 }
 .ce-motion .to-top:not(.on) {
   opacity: 0;
@@ -269,19 +260,19 @@ html.reader-vt::view-transition-old(root),
 html.reader-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
-html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 90ms) var(--ease-out) both; }
-html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-surface, 170ms) var(--ease-out) both; }
-html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 100ms) var(--ease-out) both; }
-html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 190ms) var(--ease-out) both; }
+html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 80ms) var(--ease-out) both; }
+html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-surface, 150ms) var(--ease-out) both; }
+html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 80ms) var(--ease-out) both; }
+html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 200ms) var(--ease-out) both; }
 @keyframes ce-vt-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes ce-vt-in { from { opacity: 0; } to { opacity: 1; } }
 
 ::view-transition-group(*) {
-  animation-duration: var(--m-move, 220ms);
+  animation-duration: var(--m-move, 200ms);
   animation-timing-function: var(--ease-in-out);
 }
 ::view-transition-old(*) { animation: ce-vt-out var(--m-feedback, 120ms) var(--ease-out) both; }
-::view-transition-new(*) { animation: ce-vt-in var(--m-move, 180ms) var(--ease-out) both; }
+::view-transition-new(*) { animation: ce-vt-in var(--m-move, 200ms) var(--ease-out) both; }
 
 /* ---------------- 11. 减少动态效果：全部退化为静态 ---------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -327,7 +318,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
   .nav-pill { transition: none !important; }
   .sk { animation: none !important; }
   .ce-motion .wrap,
-  .ce-motion .pv-main { transition-duration: var(--m-stagger, 1ms) !important; }
+  .ce-motion .pv-main { transition-duration: var(--m-stagger, 70ms) !important; }
 }
 
 /* ---------------- 12. 触屏不保留 hover 位移 ---------------- */
@@ -365,11 +356,11 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
 }
 
 ::view-transition-group(detail-cover) {
-  animation-duration: var(--m-open, 260ms);
+  animation-duration: var(--m-open, 250ms);
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
-::view-transition-old(detail-cover) { animation-duration: var(--m-surface, 140ms); }
-::view-transition-new(detail-cover) { animation-duration: var(--m-move, 220ms); }
+::view-transition-old(detail-cover) { animation-duration: var(--m-surface, 150ms); }
+::view-transition-new(detail-cover) { animation-duration: var(--m-move, 200ms); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(detail-cover),

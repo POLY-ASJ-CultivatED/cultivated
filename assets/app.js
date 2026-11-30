@@ -466,16 +466,15 @@
     var inner =
       cover +
       '<div class="body"><div class="foot">' + tag + "<span>" + meta + "</span></div>" +
-      "<h3>" + esc(t(w.title)) + "</h3><p>" + esc(t(w.desc)) + "</p>" +
+      '<h3 title="' + esc(t(w.title)) + '">' + esc(t(w.title)) + "</h3><p>" + esc(t(w.desc)) + "</p>" +
       (acts ? '<div class="acts">' + acts + "</div>" : "") +
       '<div class="work-review" data-slug="' + esc(slug) + '" data-title="' + esc(t(w.title)) + '"></div>' +
       "</div>";
     var hit = "";
     if (w.preview) {
-      var target = w.upId
-        ? "preview.html?up=" + encodeURIComponent(w.upId)
-        : "preview.html?w=" + i;
-      hit = '<a class="card-hit" href="' + target + '" aria-label="' + esc(t(T.preview)) + '"></a>';
+      // 用稳定 key 寻址；?w=<下标> 会在合并上传作品后整体漂移（见 catalogue.js）
+      var target = window.CE && window.CE.catalogue ? window.CE.catalogue.resolveUrl(w, i) : "preview.html?w=" + i;
+      hit = '<a class="card-hit" href="' + esc(target) + '" aria-label="' + esc(t(T.preview)) + '"></a>';
     } else if (w.href) {
       hit = '<a class="card-hit" href="' + esc(w.href) + '" aria-label="' + esc(t(T.open)) + '"></a>';
     }
@@ -641,6 +640,9 @@
     renderBike();
     renderPhases();
     renderWorks();
+  // 切语言后按新语言重绘卡片：此前只在首屏渲染时读文案，
+  // 停在页面切中文时评论条会变而卡片标题仍是英文（混合语言）
+  document.addEventListener("ce:langchange", function () { renderWorks(); });
   // 撤下名单异步到达后重绘一次；站长在后台页改动后也会调这个钩子
   loadRemoved().then(function (ok) { if (ok) renderWorks(); });
   window.CE = window.CE || {};
