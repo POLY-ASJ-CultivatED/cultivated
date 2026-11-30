@@ -1644,6 +1644,12 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .submit-menu { top: calc(100% + 8px); }
 
 
+
+/* ---------------- 三阶段故事互链 ---------------- */
+.story-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+.story-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:13px; }
+.story-nav a:hover { border-color:var(--ink); }
+.story-nav a.on { color:var(--bg); background:var(--ink); border-color:var(--ink); }
 /* ---------------- Full story：可视化章节 ---------------- */
 .hero-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:28px; }
 .hero-strip figure { margin:0; }
