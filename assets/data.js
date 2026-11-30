@@ -109,18 +109,45 @@ window.CE_DATA = {
         en: "Leo and Andrew document collecting, soaking, blending, diluting and rinsing, sheet forming, and drying. The final paper shown is raw material, not a finished sheet."
       },
       status: "done", badge: "PPTX", date: "2026.11.29", by: "Leo + Andrew", corner: "双语 · 8p",
-      href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx?v=68",
+      href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68",
       preview: {
         kind: "pdf",
-        src: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf?v=68",
-        fallback: { dir: "files/preview/leo-andrew-paper", count: 8 }
+        src: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68",
+        fallback: { dir: "files/preview/leo-andrew-paper-en", count: 8 }
       },
       downloads: [
-        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pptx?v=68" },
-        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-M9-Recycled-Paper-Leo-Andrew-2026.11.29.pdf?v=68" }
+        { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
+        { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
       ],
-      by: "Leo + Andrew",
-      cover: "assets/img/paper-leo-andrew.jpg"
+      cover: "assets/img/paper-leo-andrew-en.jpg",
+      locales: [
+        {
+          code: "en", label: { zh: "English", en: "English" }, slides: 8,
+          preview: {
+            kind: "pdf",
+            src: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68",
+            fallback: { dir: "files/preview/leo-andrew-paper-en", count: 8 }
+          },
+          downloads: [
+            { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
+            { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
+          ],
+          cover: "assets/img/paper-leo-andrew-en.jpg"
+        },
+        {
+          code: "zh", label: { zh: "中文", en: "Chinese" }, slides: 8,
+          preview: {
+            kind: "pdf",
+            src: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pdf?v=68",
+            fallback: { dir: "files/preview/leo-andrew-paper-zh", count: 8 }
+          },
+          downloads: [
+            { label: { zh: "PPTX 原文件", en: "PPTX" }, href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx?v=68" },
+            { label: { zh: "PDF（可搜索）", en: "PDF (searchable)" }, href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pdf?v=68" }
+          ],
+          cover: "assets/img/paper-leo-andrew-zh.jpg"
+        }
+      ]
     },
     {
       order: 0,
