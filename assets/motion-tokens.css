@@ -38,8 +38,8 @@
 @media (prefers-reduced-motion: reduce) {
   [data-motion="claude"] {
     --m-instant: .01ms;
-    --m-feedback: .01ms;
-    --m-surface: .01ms;
+    --m-feedback: 120ms;
+    --m-surface: 150ms;
     --m-exit: .01ms;
     --m-move: .01ms;
     --m-slide: .01ms;

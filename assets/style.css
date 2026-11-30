@@ -30,6 +30,7 @@
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -1401,8 +1402,7 @@ body.lb-lock { overflow: hidden; }
 /* ================= motion pass ================= */
 :root { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
 
-body { animation: pageIn var(--m-enter, 0.45s) var(--ease) both; }
-@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+/* 高频导航不做整页入场淡入；语言与共享封面转场各自处理。 */
 
 .scroll-progress {
   position: fixed; top: 0; left: 0; height: 2px; width: 100%;
@@ -1642,22 +1642,25 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .submit-trigger .nav-icon { width: 15px; height: 15px; }
   .site-head .lang { flex: 0 0 auto; width: 44px; height: 44px; }
   .site-head .submit-menu { top: calc(100% + 8px); }
-
-
-
+}
 
 /* ---------------- 故事阅读进度：粘性事件链 ---------------- */
-.story-rail { position:sticky; top:56px; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0 8px; margin-bottom:8px; }
+.story-rail { position:sticky; top:var(--head-h, 60px); z-index:20; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0 8px; margin-bottom:8px; }
 .rail-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--faint); margin-bottom:6px; }
 .rail-track { height:3px; background:var(--line); border-radius:999px; overflow:hidden; }
-.rail-fill { height:100%; width:0; background:var(--accent); transition:width .12s linear; }
-.rail-list { display:flex; gap:6px; overflow-x:auto; list-style:none; margin:8px 0 0; padding:0 0 2px; scrollbar-width:none; }
+.rail-fill { height:100%; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:left center; }
+.ce-motion .rail-fill { animation:rail-progress linear both; animation-timeline:scroll(root); }
+@supports not (animation-timeline: scroll()) {
+  .ce-motion .rail-fill { animation:none; transform:scaleX(0); transition:transform 120ms linear; }
+}
+@keyframes rail-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.rail-list { position:relative; display:flex; gap:6px; overflow-x:auto; list-style:none; margin:8px 0 0; padding:0 0 2px; scrollbar-width:none; }
 .rail-list::-webkit-scrollbar { display:none; }
-.rail-list a { display:flex; align-items:center; gap:6px; white-space:nowrap; min-height:32px; padding:6px 10px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--muted); font-size:11.5px; }
+.rail-list a { display:flex; align-items:center; gap:6px; white-space:nowrap; min-height:44px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; text-decoration:none; color:var(--muted); font-size:11.5px; }
 .rail-list li.active a { color:var(--ink); border-color:var(--accent); background:var(--accent-soft); }
 .rail-n { font-family:var(--mono); color:var(--faint); }
 .rail-when { font-family:var(--mono); font-size:10px; color:var(--faint); }
-@media (min-width:720px) { .story-rail { top:64px; } .rail-list { gap:8px; } }
+@media (min-width:720px) { .rail-list { gap:8px; } }
 /* ---------------- 三阶段故事互链 ---------------- */
 .story-nav { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
 .story-nav a { display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size:13px; }
@@ -1702,8 +1705,11 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .flow { grid-template-columns:repeat(4,1fr); }
 }
 /* ---------------- 徽章三阶段：阶段卡与切换 ---------------- */
-.phase-card.is-current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.phase-card.is-grey { opacity: .55; }
+.phase-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.phase-card.is-grey { opacity:1; background:var(--surface-2); border-style:dashed; border-color:var(--line); cursor:default; }
+.phase-card.is-grey:hover { transform:none; border-color:var(--line); }
+.phase-card.is-grey h3 { color:var(--ink-soft); }
+.phase-card.is-grey p, .phase-card.is-grey .phase-meta { color:var(--muted); }
 .phase-card .phase-meta, .entry .phase-meta {
   display: block; margin-top: 10px; font-family: var(--mono);
   font-size: 11px; letter-spacing: .08em; color: var(--faint);
@@ -1717,6 +1723,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .phase-switch button:hover { border-color: var(--ink); }
 .phase-hero .note { max-width: 62ch; }
 .phase-hero .btn { margin-top: 20px; }
+@media (max-width: 560px) {
   /* 登录控件：窄屏只留图标与徽标，命中区仍是 44px */
   .site-head .acct-btn { min-height: 44px; min-width: 44px; padding: 0 6px; gap: 3px; justify-content: center; }
   .site-head .acct-btn > span:not([class]) { display: none; }
@@ -1731,7 +1738,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 @media (max-width: 389px) {
   .site-head .wrap { padding: 0 6px; gap: 3px; }
   .site-head .brand { gap: 4px; }
-  .site-head .brand-name { font-size: 14px; }
+  .site-head .brand-name { display: none; }
   .site-head .brand .dot { width: 6px; height: 6px; }
   .site-head .nav { margin-left: 3px; }
   .site-head .nav-tab { width: 44px; }

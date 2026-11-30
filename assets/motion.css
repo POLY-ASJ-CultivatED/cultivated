@@ -145,7 +145,7 @@
     rgba(31, 30, 29, 0.11) 37%,
     rgba(31, 30, 29, 0.06) 63%);
   background-size: 400% 100%;
-  animation: sk-shimmer var(--m-enter, 1.6s) ease-in-out infinite;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
   border-radius: 6px;
 }
 @keyframes sk-shimmer {
@@ -228,7 +228,7 @@
 /* ---------------- 10b. 交互闭环：滚动 / 筛选 / 语言 / 阅读器 ---------------- */
 html.ce-motion {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--head-h, 72px) + 16px);
+  scroll-padding-top: calc(var(--head-h, 60px) + var(--rail-h, 0px) + 16px);
 }
 
 @keyframes ce-scroll-progress {
@@ -306,12 +306,17 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
   html.ce-motion { scroll-behavior: auto; }
   .ce-motion .toc-list a,
   .ce-motion .pv-clip { transition: none !important; }
+  .ce-motion .rail-fill { transition: none !important; }
   .ce-motion a:active,
   .ce-motion button:active,
-  .ce-motion .card:active {
+  .ce-motion .card:active,
+  [data-motion="claude"] :is(button, .chip, [role="tab"], .btn, .card-hit):not(:disabled):active {
     transform: none !important;
   }
-  .ce-motion .card:hover {
+  .ce-motion .card:hover,
+  .ce-motion .ev-card:hover,
+  .ce-motion .bike-cell:hover,
+  [data-motion="claude"] .chip:hover {
     transform: none !important;
   }
   .ce-motion .card:hover .cover img,
@@ -369,8 +374,12 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(detail-cover),
   ::view-transition-old(detail-cover),
-  ::view-transition-new(detail-cover) {
-    animation: none;
+  ::view-transition-new(detail-cover),
+  html.lang-vt::view-transition-old(root),
+  html.lang-vt::view-transition-new(root),
+  html.reader-vt::view-transition-old(root),
+  html.reader-vt::view-transition-new(root) {
+    animation: none !important;
   }
 }
 
@@ -428,6 +437,11 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
   animation-duration: var(--m-page);
   animation-timing-function: var(--m-ease-settle);
 }
+/* root 不参与通用转场；语言/阅读器/共享封面仍各自保留 */
+[data-motion="claude"]:not(.lang-vt):not(.reader-vt)::view-transition-old(root),
+[data-motion="claude"]:not(.lang-vt):not(.reader-vt)::view-transition-new(root) {
+  animation: none;
+}
 [data-motion="claude"] .submit-menu[popover] {
   transition-duration: var(--m-surface);
   transition-timing-function: var(--m-ease-settle);
@@ -442,7 +456,9 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 19
 [data-motion="claude"] :is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
   transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: var(--m-feedback);
-  transition-timing-function: var(--m-ease-standard);
+  transition-timing-function: var(--m-ease-standard), var(--m-ease-standard),
+                              var(--m-ease-standard), var(--m-ease-standard),
+                              var(--m-ease-settle);
 }
 [data-motion="claude"] :is(button, .chip, [role="tab"]):not(:disabled):active {
   transform: scale(.97);

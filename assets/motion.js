@@ -206,6 +206,17 @@
     mo.observe(document.body, { childList: true, subtree: true });
   }
 
+  function setupHead() {
+    var head = document.querySelector(".site-head");
+    if (!head) return;
+    var measureHead = function () {
+      document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
+    };
+    measureHead();
+    if (window.ResizeObserver) new ResizeObserver(measureHead).observe(head);
+    else window.addEventListener("resize", measureHead, { passive: true });
+  }
+
   function setupToc() {
     var toc = document.querySelector(".toc-list");
     if (!toc || !("IntersectionObserver" in window)) return;
@@ -217,13 +228,6 @@
     if (!targets.length) return;
 
     var head = document.querySelector(".site-head");
-    var measureHead = function () {
-      if (head) document.documentElement.style.setProperty("--head-h", head.offsetHeight + "px");
-    };
-    measureHead();
-    if (window.ResizeObserver && head) new ResizeObserver(measureHead).observe(head);
-    else window.addEventListener("resize", measureHead, { passive: true });
-
     var activate = function (id) {
       links.forEach(function (a) {
         var on = a.getAttribute("href") === "#" + id;
@@ -246,6 +250,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    setupHead();
     setupNavPill();
     setupSkeletons();
     setupToc();

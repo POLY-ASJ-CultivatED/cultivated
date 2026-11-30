@@ -662,7 +662,7 @@
   /* ---------------- 空闲预取（永不抛错：坏 URL/异常 API 直接跳过） ---------------- */
   function prefetchDocument(url) {
     try {
-      var absolute = new URL(url, window.location.href).href
+      var absolute = new URL(url, document.baseURI).href
       var links = document.querySelectorAll('link[rel="prefetch"]')
       for (var i = 0; i < links.length; i++) {
         if (links[i].href === absolute) return
@@ -680,7 +680,7 @@
       var run = function () {
         try {
           pages.forEach(function (url) {
-            if (new URL(url, window.location.href).pathname !== window.location.pathname) prefetchDocument(url)
+            if (new URL(url, document.baseURI).pathname !== window.location.pathname) prefetchDocument(url)
           })
         } catch (e) {}
       }
@@ -1072,7 +1072,7 @@
     if (!cards.length) return;
     var wanted = "";
     try { wanted = new URLSearchParams(window.location.search).get("phase") || ""; } catch (e) {}
-    if (!cards.some(function (c) { return c.getAttribute("data-phase-id") === wanted; })) wanted = currentPhaseId();
+    if (!cards.some(function (c) { return c.getAttribute("data-phase-id") === wanted && c.getAttribute("href"); })) wanted = currentPhaseId();
     cards.forEach(function (c) {
       var on = c.getAttribute("data-phase-id") === wanted;
       c.classList.toggle("current", on);
@@ -1083,7 +1083,7 @@
       var cur = hub.querySelector(".phase-card.current");
       if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
     }, 80);
-    hub.addEventListener("click", function (e) {
+    function onPhaseControl(e) {
       var btn = e.target.closest && e.target.closest("[data-phase-step]");
       if (!btn) return;
       var cur = hub.querySelector(".phase-card.current");
@@ -1092,7 +1092,10 @@
       if (!next || !next.getAttribute("href")) return;
       e.preventDefault();
       window.location.href = next.getAttribute("href");
-    });
+    }
+    hub.addEventListener("click", onPhaseControl);
+    var phaseControls = document.querySelector(".phase-switch");
+    if (phaseControls) phaseControls.addEventListener("click", onPhaseControl);
   }
 
   /* ---------------- boot ---------------- */
