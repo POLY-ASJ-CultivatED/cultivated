@@ -72,7 +72,7 @@
   }
   .ce-motion .card .cover img,
   .ce-motion .card img.thumb {
-    transition: transform 200ms var(--ease-out);
+    transition: transform var(--m-move, 200ms) var(--ease-out);
   }
   .ce-motion .card:hover .cover img,
   .ce-motion .card:hover img.thumb {
@@ -112,7 +112,7 @@
   transform: scale(1.02);
   transition: opacity var(--d-base) var(--ease-out),
               filter var(--d-base) var(--ease-out),
-              transform 600ms var(--ease-out);
+              transform var(--m-enter, 600ms) var(--ease-out);
 }
 .ce-motion .pv-page img.img-in {
   filter: none;
@@ -131,7 +131,7 @@
 .ce-motion .chart .col {
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 500ms var(--ease-out);
+  transition: transform var(--m-enter, 500ms) var(--ease-out);
   transition-delay: calc(var(--i, 0) * 30ms);
 }
 .ce-motion .chart.in .bar,
@@ -146,7 +146,7 @@
     rgba(31, 30, 29, 0.11) 37%,
     rgba(31, 30, 29, 0.06) 63%);
   background-size: 400% 100%;
-  animation: sk-shimmer 1.6s ease-in-out infinite;
+  animation: sk-shimmer var(--m-enter, 1.6s) ease-in-out infinite;
   border-radius: 6px;
 }
 @keyframes sk-shimmer {
@@ -167,9 +167,9 @@
   pointer-events: none;
   opacity: 0;
   transform: translate(0, -50%);
-  transition: transform 240ms var(--ease-out),
-              width 240ms var(--ease-out),
-              opacity 160ms var(--ease-out);
+  transition: transform var(--m-slide, 240ms) var(--ease-out),
+              width var(--m-slide, 240ms) var(--ease-out),
+              opacity var(--m-surface, 160ms) var(--ease-out);
   z-index: 0;
 }
 .nav-pill.on { opacity: 1; }
@@ -177,7 +177,7 @@
 /* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
 .ce-motion body.lang-in .wrap,
 .ce-motion body.lang-in .pv-main {
-  animation: ce-lang-in 160ms var(--ease-out) both;
+  animation: ce-lang-in var(--m-surface, 160ms) var(--ease-out) both;
 }
 @keyframes ce-lang-in {
   from { opacity: 0.35; }
@@ -193,8 +193,7 @@
   to { opacity: 1; transform: none; }
 }
 .ce-motion .pv-bar {
-  transition: box-shadow var(--d-base) var(--ease-out),
-              background-color var(--d-base) var(--ease-out);
+  transition: background-color var(--d-base) var(--ease-out);
 }
 .ce-motion .pv-bar.stuck {
   box-shadow: 0 6px 22px rgba(31, 30, 29, 0.10);
@@ -208,7 +207,7 @@
 }
 /* 页码数字滚动切换 */
 .pv-count {
-  transition: opacity 120ms var(--ease-out), transform 160ms var(--ease-out);
+  transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 160ms) var(--ease-out);
 }
 .pv-count.roll {
   opacity: 0.2;
@@ -271,19 +270,19 @@ html.reader-vt::view-transition-old(root),
 html.reader-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
-html.lang-vt::view-transition-old(root) { animation: ce-vt-out 90ms var(--ease-out) both; }
-html.lang-vt::view-transition-new(root) { animation: ce-vt-in 170ms var(--ease-out) both; }
-html.reader-vt::view-transition-old(root) { animation: ce-vt-out 100ms var(--ease-out) both; }
-html.reader-vt::view-transition-new(root) { animation: ce-vt-in 190ms var(--ease-out) both; }
+html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 90ms) var(--ease-out) both; }
+html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-surface, 170ms) var(--ease-out) both; }
+html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 100ms) var(--ease-out) both; }
+html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 190ms) var(--ease-out) both; }
 @keyframes ce-vt-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes ce-vt-in { from { opacity: 0; } to { opacity: 1; } }
 
 ::view-transition-group(*) {
-  animation-duration: 220ms;
+  animation-duration: var(--m-move, 220ms);
   animation-timing-function: var(--ease-in-out);
 }
-::view-transition-old(*) { animation: ce-vt-out 120ms var(--ease-out) both; }
-::view-transition-new(*) { animation: ce-vt-in 180ms var(--ease-out) both; }
+::view-transition-old(*) { animation: ce-vt-out var(--m-feedback, 120ms) var(--ease-out) both; }
+::view-transition-new(*) { animation: ce-vt-in var(--m-move, 180ms) var(--ease-out) both; }
 
 /* ---------------- 11. 减少动态效果：全部退化为静态 ---------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -324,7 +323,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in 190ms var(--ease
   .nav-pill { transition: none !important; }
   .sk { animation: none !important; }
   .ce-motion .wrap,
-  .ce-motion .pv-main { transition-duration: 1ms !important; }
+  .ce-motion .pv-main { transition-duration: var(--m-stagger, 1ms) !important; }
 }
 
 /* ---------------- 12. 触屏不保留 hover 位移 ---------------- */
@@ -362,11 +361,11 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in 190ms var(--ease
 }
 
 ::view-transition-group(detail-cover) {
-  animation-duration: 260ms;
+  animation-duration: var(--m-open, 260ms);
   animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
-::view-transition-old(detail-cover) { animation-duration: 140ms; }
-::view-transition-new(detail-cover) { animation-duration: 220ms; }
+::view-transition-old(detail-cover) { animation-duration: var(--m-surface, 140ms); }
+::view-transition-new(detail-cover) { animation-duration: var(--m-move, 220ms); }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(detail-cover),
@@ -460,5 +459,5 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in 190ms var(--ease
   transform: translateY(-1px);
 }
 [data-motion="claude"] :is(input, select, textarea):focus-visible {
-  transition: box-shadow var(--m-feedback) var(--m-ease-standard);
+  /* 阴影不参与过渡（票 08）：避免每次变化都重绘整层 */
 }

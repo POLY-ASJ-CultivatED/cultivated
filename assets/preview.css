@@ -118,7 +118,7 @@
   border: 1px solid rgba(242,239,232,.24); border-radius: 999px;
   background: rgba(242,239,232,.06); color: #f2efe8;
   font: inherit; font-size: 13px; cursor: pointer;
-  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  transition: color var(--m-surface, 160ms) var(--ease-out), background-color var(--m-surface, 160ms) var(--ease-out), border-color var(--m-surface, 160ms) var(--ease-out), transform var(--m-surface, 140ms) var(--ease-out);
 }
 .pv-clip.on { color: #17161a; background: #f2efe8; border-color: #f2efe8; }
 .pv-clip:active { transform: scale(.97); }
@@ -152,10 +152,20 @@
   color: #cfc8b8;
   font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
   text-decoration: none;
-  transition: background-color .16s ease, color .16s ease;
+  transition: background-color var(--m-surface, .16s) ease, color var(--m-surface, .16s) ease;
 }
 .pv-loc a[aria-current="true"] { background: #f2efe8; color: #1f1e1d; }
 .pv-loc a:focus-visible { outline: 2px solid #f2efe8; outline-offset: 2px; }
 @media (max-width: 560px) {
   .pv-loc a { min-height: 44px; min-width: 48px; padding: 4px 10px; }
+}
+
+/* 减少动态：预览页此前完全没有覆盖（票 06） */
+@media (prefers-reduced-motion: reduce) {
+  .pv-body, .pv-body *, .pv-bar, .pv-bar * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }

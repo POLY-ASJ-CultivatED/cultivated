@@ -6,7 +6,7 @@
   --ce-paper: #faf9f5;
   --ce-line: rgba(23, 23, 15, 0.14);
   --ce-lime: #c9f531;
-  --ce-clay: #c2603c;
+  --ce-clay: #ab5230;
   --ce-mute: #6d6a5e;
 }
 
@@ -28,7 +28,7 @@ body.ce-locked { overflow: hidden; }
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: background var(--m-move, 0.18s) ease, border-color var(--m-move, 0.18s) ease, transform var(--m-move, 0.18s) ease;
 } @media (hover: hover) and (pointer: fine) { .acct-btn:hover { background: rgba(23, 23, 15, 0.05); border-color: rgba(23, 23, 15, 0.28); } }
 
 .acct-btn:active { transform: scale(0.98); }
@@ -101,7 +101,7 @@ body.ce-locked { overflow: hidden; }
   padding: 20px;
   background: rgba(23, 23, 15, 0.42);
   backdrop-filter: blur(3px);
-  animation: ce-fade 0.18s ease;
+  animation: ce-fade var(--m-move, 0.18s) ease;
 }
 .ce-modal-card {
   position: relative;
@@ -162,7 +162,7 @@ body.ce-locked { overflow: hidden; }
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--m-move, 0.2s) ease, transform var(--m-move, 0.2s) ease;
 }
 .ce-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
@@ -190,7 +190,7 @@ body.ce-locked { overflow: hidden; }
   background: rgba(255, 255, 255, 0.6);
   font-size: 11.5px;
   color: var(--ce-mute);
-  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+  transition: border-color var(--m-surface, 0.16s) ease, color var(--m-surface, 0.16s) ease, background var(--m-surface, 0.16s) ease;
 }
 .ce-chip b { color: var(--ce-ink); font-weight: 700; }
 .ce-chip.is-issue { border-color: rgba(194, 96, 60, 0.4); color: var(--ce-clay); }
@@ -209,7 +209,7 @@ body.ce-locked { overflow: hidden; }
 /* ---------- 抽屉 ---------- */
 .ce-drawer { position: fixed; inset: 0; z-index: 280; display: flex; justify-content: flex-end; }
 .ce-drawer[hidden] { display: none; }
-.ce-drawer-scrim { position: absolute; inset: 0; background: rgba(23, 23, 15, 0.34); backdrop-filter: blur(2px); animation: ce-fade 0.18s ease; }
+.ce-drawer-scrim { position: absolute; inset: 0; background: rgba(23, 23, 15, 0.34); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 0.18s) ease; }
 .ce-drawer-panel {
   position: relative;
   width: min(460px, 100%);
@@ -218,7 +218,7 @@ body.ce-locked { overflow: hidden; }
   flex-direction: column;
   background: var(--ce-paper);
   box-shadow: -24px 0 60px rgba(23, 23, 15, 0.2);
-  animation: ce-slide 0.22s cubic-bezier(0.22, 0.8, 0.3, 1);
+  animation: ce-slide var(--m-move, 0.22s) cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 .ce-drawer-head {
   display: flex;
