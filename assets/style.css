@@ -222,8 +222,8 @@ a:focus-visible, button:focus-visible {
   pointer-events: auto;
   transform: none;
 }
-.submit-menu:popover-open {
-  @starting-style {
+@starting-style {
+  .submit-menu:popover-open {
     opacity: 0;
     transform: translateY(-4px) scale(0.95);
   }
@@ -1652,6 +1652,12 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .acct-btn { min-height: 44px; min-width: 44px; padding: 0 6px; gap: 3px; justify-content: center; }
   .site-head .acct-btn > span:not([class]) { display: none; }
   .site-head .acct-name { display: none; }
+  /* 已登录态：徽章缩一号、隐藏箭头，保证整行不溢出 */
+  .site-head .acct-caret { display: none; }
+  .site-head .acct-badge { font-size: 10px; padding: 3px 5px; }
+  .site-head .brand-name { font-size: 14px; }
+  .site-head .submit-trigger { padding: 0 7px; }
+  .site-head .nav { margin-left: 2px; }
 }
 @media (max-width: 389px) {
   .site-head .wrap { padding: 0 6px; gap: 3px; }
