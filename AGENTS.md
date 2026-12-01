@@ -10,7 +10,7 @@
    中文 `/root/workspace/asj/deck.py → render.py → build_pptx.py`；英文 `/sdcard/CultivatED/deck_en.py → build_en.py`。
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；
-证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://shawnsun-debug.github.io/cultivated/`）。
+证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://poly-asj-cultivated.github.io/cultivated/`）。
 
 ## 每次被触发先做这件事（开机检查）
 

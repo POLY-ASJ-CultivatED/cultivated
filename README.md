@@ -1,7 +1,7 @@
 # CultivatED 网站
 
-> **线上地址**：https://shawnsun-debug.github.io/cultivated/
-> 托管在 GitHub Pages（国内直连可开）。源码仓库：https://github.com/ShawnSun-debug/cultivated
+> **线上地址**：https://poly-asj-cultivated.github.io/cultivated/
+> 托管在 GitHub Pages（国内直连可开）。源码仓库：https://github.com/POLY-ASJ-CultivatED/cultivated
 
 
 纯 HTML + CSS + 一点原生 JS，没有框架、没有构建步骤。改完刷新浏览器就生效。
@@ -88,7 +88,7 @@ HTML 里直接写两个属性，`data.js` 里用 `{ zh: ..., en: ... }`。新增
 
 ## 之后部署
 
-整站（`site/` 目录）现在部署在 GitHub Pages：https://shawnsun-debug.github.io/cultivated/
+整站（`site/` 目录）现在部署在 GitHub Pages：https://poly-asj-cultivated.github.io/cultivated/
 `files/` 里的视频最大 9.6 MB，低于 Pages 单文件 25 MB 的限制。
 
 ## 站内预览
