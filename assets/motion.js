@@ -298,12 +298,26 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add("in"); choreIO.unobserve(en.target); }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+      }, { rootMargin: "0px 0px -20% 0px", threshold: 0 });
     }
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { choreIO.observe(n); });
   }
+  var STORY_INTRO_KEY = "ce-story-intro-seen";
   function choreograph(force) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    /* 完整故事：只有第一次进入时整页做一次入场，之后不再逐元素淡入 */
+    if (/\/story\.html$/.test(location.pathname)) {
+      var seen = false;
+      try { seen = localStorage.getItem(STORY_INTRO_KEY) === "1"; } catch (e) { seen = true; }
+      if (!seen) {
+        document.body.classList.add("story-intro");
+        try { localStorage.setItem(STORY_INTRO_KEY, "1"); } catch (e) { /* 隐私模式忽略 */ }
+        setTimeout(function () { document.body.classList.remove("story-intro"); }, 1400);
+        return;
+      }
+      return;
+    }
     function eligible(k) {
       if (!k.tagName || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|SECTION)$/.test(k.tagName)) return false;
       if (k.classList.contains("reveal")) return false;
@@ -349,6 +363,11 @@
     });
     observeChore();
     /* 安全网：2.5 秒后把已在视口内却还没进场的强制显示，绝不留白 */
+    /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场 */
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      var box = n.getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.8) n.classList.add("instant");
+    });
     setTimeout(function () {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
         var r = n.getBoundingClientRect();

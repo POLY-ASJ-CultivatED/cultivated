@@ -508,3 +508,19 @@ a:not(.card):not(.ev-card):active {
     --m-stagger: 0ms;
   }
 }
+
+
+/* 预加载：已在视口里的内容不再走入场过渡 */
+.ce-motion .reveal.instant { transition: none !important; opacity: 1 !important; transform: none !important; }
+
+/* 完整故事首次进入：整页一次入场 */
+@keyframes ce-story-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+body.story-intro main,
+body.story-intro .hero,
+body.story-intro > section:first-of-type,
+body.story-intro .wrap {
+  animation: ce-story-in .8s cubic-bezier(.2, .7, .2, 1) both;
+}
