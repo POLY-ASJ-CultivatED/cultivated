@@ -406,15 +406,18 @@ function waitLive(version, dir) {
     : "";
   const needle = version ? "?v=" + version : (page.match(/motion\.js[^"]*/) || [""])[0];
   for (let i = 1; i <= 12; i++) {
-    const r = spawnSync("curl", ["-4", "-sS", LIVE + "/index.html", "--max-time", "20"], { encoding: "utf8" });
+    // 带上 no-cache 和一次性查询串，免得 CDN 把旧页面喂回来
+    const url = LIVE + "/index.html?nocache=" + Date.now();
+    const r = spawnSync("curl", ["-4", "-sS", "-H", "Cache-Control: no-cache", url, "--max-time", "20"], { encoding: "utf8" });
     if (r.status === 0 && r.stdout.includes(needle)) {
       ok("线上已生效：" + LIVE + "/?v=" + version);
-      return;
+      return true;
     }
     console.log("… 等 CDN（" + i + "/12）");
     execFileSync("sleep", ["10"]);
   }
-  fail("线上 12 次轮询仍未看到版本 " + version);
+  console.error("✗ 线上 12 次轮询仍未看到版本 " + version);
+  return false;
 }
 
 /* ------------------------------------------------------------------ */
@@ -478,12 +481,18 @@ if (verb === "build") {
   check(tree());
 } else if (verb === "deploy") {
   const dir = tree();
-  const version = readVersion();
+  // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
+  // 也让下面「线上到底生效没」有一个唯一可比对的标记。
+  // （以前只有 build 会盖章，deploy 只读计数器，两边一不同步就永远等不到。）
+  const version = Math.max(readVersion(), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
+  writeVersion(version);
+  const touched = stampVersion(dir, version);
+  ok("版本 → v" + version + "（盖章 " + touched + " 个页面）");
   check(dir);
   copyTree();
   const msg = rest.join(" ") || "deploy v" + version;
   publish(msg);
-  waitLive(version, dir);
+  const live = waitLive(version, dir);
   // 同步到私有归档仓库（失败不影响站点发布）
   try {
     const r = spawnSync("node", [path.join(PROJECT, "tools", "sync-progress.mjs"), msg], {
@@ -494,6 +503,8 @@ if (verb === "build") {
   } catch (e) {
     console.log("归档同步跳过：" + e.message);
   }
+  // 归档先写完，再退出失败码：进度不能因为线上还没刷出来就丢
+  if (!live) fail("线上还没确认 v" + version + "，稍后手动核对，别当成功");
 } else if (verb === "shoot") {
   await shoot();
 } else {
