@@ -41,7 +41,7 @@
 html {
   scroll-padding-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
 }
-section[id], .grp {
+[id] {
   scroll-margin-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
 }
 
@@ -1737,14 +1737,16 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .works-filter .chip.on { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 
 /* 证据页：三组分组标题 + 吸顶目录条（顶栏下面的次顶栏，横向滑动定位） */
+/* 次顶栏已取消：容器透明，只做吸顶定位，胶囊自己悬浮 */
 .toc-rail {
   position: sticky; top: var(--head-h); z-index: 18;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(140%) blur(16px);
-  -webkit-backdrop-filter: saturate(140%) blur(16px);
-  border-bottom: 1px solid var(--line);
-  padding: var(--sp-2, 8px) 0 var(--sp-2, 8px);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  pointer-events: none;
 }
+.toc-rail .toc-k { display: none; }
+.toc-rail .wrap, .toc-list, .toc-list a { pointer-events: auto; }
 .toc-rail .wrap { display: block; }
 .toc-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 var(--sp-1, 4px); }
 .toc-list {
@@ -1755,11 +1757,11 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 .toc-list::-webkit-scrollbar { display: none; }
 .toc-list li { display: flex; flex: 0 0 auto; scroll-snap-align: center; }
-.toc-list a { display: inline-flex; align-items: center; white-space: nowrap; min-height: 44px; padding: var(--sp-2, 8px) var(--sp-4, 16px); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-body, 15px); transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out); }
+.toc-list a { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.28); display: inline-flex; align-items: center; white-space: nowrap; min-height: 44px; padding: var(--sp-2, 8px) var(--sp-4, 16px); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-body, 15px); transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .toc-list a:hover { border-color: var(--ink); } }
 
 .toc-list a.on,
-.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 10px 24px -12px rgba(0,0,0,.45); }
 @media (max-width: 560px) {
   .toc-rail { padding: var(--sp-2, 8px) 0; }
   .toc-k { font-size: 11px; letter-spacing: .12em; margin-bottom: 2px; }
@@ -1807,7 +1809,8 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 
 /* ---------------- 故事阅读进度：粘性事件链 ---------------- */
-.story-rail { position:sticky; top:var(--head-h); z-index:20; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(140%) blur(16px); -webkit-backdrop-filter:saturate(140%) blur(16px); border-bottom:1px solid var(--line); padding: var(--sp-3) 0 var(--sp-2); margin-bottom:var(--sp-2, 8px); }
+.story-rail { position:sticky; top:var(--head-h); z-index:20; background:transparent; border:0; padding: 0; margin-bottom:0; pointer-events:none; }
+.story-rail .rail-list, .story-rail .rail-list a, .story-rail .rail-progress { pointer-events:auto; }
 .rail-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size: var(--fs-caption, 12px); letter-spacing:.06em; color:var(--faint); margin-bottom: var(--sp-2); }
 .rail-track { height:3px; background:var(--line); border-radius:999px; overflow:hidden; }
 .rail-fill { height:100%; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:left center; }
@@ -1930,28 +1933,18 @@ a[href*=".pptx"], a[href*=".pdf"] {
   min-width: 44px;
 }
 
-/* 吸顶栏下缘：内容滚到栏底时渐隐 + 轻微模糊，不要硬切一刀 */
-.toc-rail::after,
-.story-rail::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 100%;
-  height: 20px;
-  pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 85%, transparent), transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-}
-
+.rail-list a { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.28); }
 /* 不支持 backdrop-filter 的浏览器：退回不透明底色，别糊成一片 */
 @supports not (backdrop-filter: blur(1px)) {
-  .toc-rail, .story-rail { background: var(--bg); }
-  .toc-rail::after, .story-rail::after { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(to bottom, var(--bg), transparent); }
+  .toc-rail, .story-rail { background: transparent; }
 }
 
-/* 小屏页头：brand + 导航 + 提交 + 语言 + 登录在 390 下总宽超 4px，正好是 nav 的左外边距，去掉即可 */
-@media (max-width: 430px) {
-  .site-head .nav { margin-left: 0; }
+
+/* 吸顶胶囊行：无托盘、无背景，胶囊各自浮空 */
+.toc-list a,
+.story-rail .rail-list a {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 18px -12px rgba(0,0,0,.28);
 }
