@@ -18,6 +18,11 @@
   --accent: #a94e2c;
   --accent-ink: #8f4425;
   --accent-soft: #f2e6dd;
+  /* 数据色：绿=省钱/进步，红=花多了。三档深浅按幅度，正文级别均 ≥4.5:1 */
+  --data-green-1: #47765a;
+  --data-green-2: #2f6348;
+  --data-green-3: #1d4a34;
+  --data-red: #a4402f;
   --radius: 12px;
   --radius-lg: 18px;
   --max: 1120px;
@@ -756,6 +761,44 @@ section { padding: var(--sp-56) 0; }
   color: var(--ink);
   white-space: nowrap;
 }
+/* 增减额：花多了红、花少了绿，数字自己说明幅度 */
+.row .delta {
+  font-family: var(--mono);
+  font-size: var(--fs-caption, 12px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--faint);
+}
+.delta.is-up { color: var(--data-red); }
+.delta.is-down { color: var(--data-green-2); }
+
+/* 交通总支出：一行收口 */
+.transport-sum {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-4);
+  padding-top: var(--sp-3); border-top: 1px solid var(--line-strong);
+}
+.transport-sum .sum-k {
+  font-family: var(--mono); font-size: var(--fs-caption, 12px);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint);
+}
+.transport-sum .amt {
+  font-family: var(--serif); font-size: var(--fs-lead, 17px);
+  font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.transport-sum .delta { font-family: var(--mono); font-size: var(--fs-meta, 13px); }
+
+/* 窄屏：名称一行、金额与增减在右上、笔数日期独占一行，别把中文挤成竖排 */
+@media (max-width: 560px) {
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-3); row-gap: 2px; align-items: baseline;
+  }
+  .row .name { grid-column: 1; grid-row: 1; }
+  .row .amt { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
+  .row .delta { grid-column: 2; grid-row: 2; justify-self: end; }
+  .row .meta { grid-column: 1 / -1; grid-row: 3; }
+}
 
 /* total is the focal point of this page */
 #transport-total {
@@ -1435,6 +1478,11 @@ body.lb-lock { overflow: hidden; }
 .shift-num { display: flex; flex-direction: column; gap: var(--sp-1, 4px); }
 .shift-num b { font-family: var(--serif, Georgia, serif); font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; }
 .shift-num span { font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color: var(--muted); }
+/* 数字上色：g1 浅 → g3 深，幅度越大越深；r1 是花多了 */
+.shift-num b.g1, .stat b.g1 { color: var(--data-green-1); }
+.shift-num b.g2, .stat b.g2 { color: var(--data-green-2); }
+.shift-num b.g3, .stat b.g3 { color: var(--data-green-3); }
+.stat b.r1 { color: var(--data-red); }
 .shift-note { margin: var(--sp-20) 0 0; font-size: var(--fs-caption, 12px); line-height: var(--lh-loose); color: var(--muted); }
 
 /* 步数证据 */
@@ -1646,11 +1694,19 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 .bike-grid.is-collapsed .bike-cell:nth-child(n+13) { display: none; }
 .bike-more {
-  margin: var(--sp-4) 0 0; min-height: 44px; padding: 0 var(--sp-20);
+  margin: var(--sp-4) 0 0; width: 44px; height: 44px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
   border: 1px solid var(--line); border-radius: 999px;
   background: transparent; color: var(--ink);
-  font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
+  font: inherit; cursor: pointer;
 } @media (hover: hover) and (pointer: fine) { .bike-more:hover { background: var(--surface-2); } }
+
+.bike-more-icon {
+  width: 18px; height: 18px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--m-surface, 200ms) var(--ease-out, ease-out);
+}
+.bike-more.is-open .bike-more-icon { transform: rotate(180deg); }
 
 .bike-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 

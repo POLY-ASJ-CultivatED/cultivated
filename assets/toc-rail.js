@@ -51,15 +51,17 @@
   }
 
   function activate(link) {
-    if (!link || link === active) return;
+    if (!link) return;
+    var moved = link !== active;
     active = link;
+    /* 每次都重设一遍：别的脚本可能写进过高亮，这里负责清掉 */
     for (var i = 0; i < links.length; i++) {
       var on = links[i] === link;
       links[i].classList.toggle("on", on);
       if (on) links[i].setAttribute("aria-current", "location");
       else links[i].removeAttribute("aria-current");
     }
-    center(link);
+    if (moved) center(link);
   }
 
   function progress() {

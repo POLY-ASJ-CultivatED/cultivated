@@ -173,7 +173,11 @@
           ? (lang === "zh" ? "收起" : "Collapse")
           : (lang === "zh" ? "展开全部 " + B.count + " 次" : "Show all " + B.count + " rides");
       };
-      more.textContent = label();
+      var ICON = '<svg class="bike-more-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+      more.innerHTML = ICON;
+      more.classList.toggle("is-open", open);
+      more.setAttribute("aria-label", label());
+      more.title = label();
       more.addEventListener("click", function () {
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (el._heightAnim) {
@@ -185,7 +189,9 @@
         el.dataset.expanded = open ? "1" : "0";
         el.classList.toggle("is-collapsed", !open);
         more.setAttribute("aria-expanded", open ? "true" : "false");
-        more.textContent = label();
+        more.classList.toggle("is-open", open);
+        more.setAttribute("aria-label", label());
+        more.title = label();
         if (reduce || !el.animate) {
           if (open && window.CE_MOTION && window.CE_MOTION.rescan) window.CE_MOTION.rescan();
           el.style.contentVisibility = "";
@@ -551,31 +557,32 @@
     });
   }
 
+  function transportRow(r) {
+    return (
+      '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
+      '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + " · " + esc(r.date) + "</span>" +
+      '<span class="amt">' + esc(r.amount) + "</span>" +
+      (r.delta ? '<span class="delta ' + (r.dir === "up" ? "is-up" : "is-down") + '">' + esc(r.delta) + "</span>" : "") +
+      "</div>"
+    );
+  }
+
   function renderTransport() {
     var rows = mount("transport-rows");
     if (rows && D.transport) {
-      rows.innerHTML = D.transport.rows
-        .map(function (r) {
-          return (
-            '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
-            '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + "</span>" +
-            '<span class="meta">' + esc(r.date) + "</span>" +
-            '<span class="amt">' + esc(r.amount) + "</span></div>"
-          );
-        })
-        .join("");
+      rows.innerHTML = D.transport.rows.map(transportRow).join("");
       var aside = mount("transport-aside");
       if (aside) {
-        aside.innerHTML = D.transport.aside
-          .map(function (r) {
-            return (
-              '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
-              '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + "</span>" +
-              '<span class="meta">' + esc(r.date) + "</span>" +
-              '<span class="amt">' + esc(r.amount) + "</span></div>"
-            );
-          })
-          .join("");
+        aside.innerHTML = D.transport.aside.map(transportRow).join("");
+      }
+      var sum = mount("transport-sum");
+      if (sum && D.transport.sum) {
+        var S = D.transport.sum;
+        sum.className = "transport-sum";
+        sum.innerHTML =
+          '<span class="sum-k">' + esc(t(S.label)) + "</span>" +
+          '<span class="amt">' + esc(S.amount) + "</span>" +
+          '<span class="delta ' + (S.dir === "up" ? "is-up" : "is-down") + '">' + esc(S.delta) + "</span>";
       }
       var total = mount("transport-total");
       if (total) {
@@ -587,7 +594,7 @@
         cmp.innerHTML = D.transport.compare
           .map(function (c) {
             return (
-              '<div class="stat"><b>' + esc(c.value) + "</b><span>" + esc(t(c.label)) + "</span></div>"
+              '<div class="stat"><b' + (c.tone ? ' class="' + esc(c.tone) + '"' : "") + ">" + esc(c.value) + "</b><span>" + esc(t(c.label)) + "</span></div>"
             );
           })
           .join("");

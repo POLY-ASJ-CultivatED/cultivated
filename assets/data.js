@@ -291,22 +291,23 @@ window.CE_DATA = {
     totalNote: { zh: "11 月日常打车；9 月是 ¥492，10 月 ¥503", en: "daily taxi in Nov; Sep was ¥492, Oct ¥503" },
     rows: [
       { name: { zh: "日常打车（10–100 元）", en: "Daily taxi (¥10–100)" },
-        count: "18 → 21 → 6", date: "9 → 11 月", amount: "¥492 → ¥151" },
+        count: "18 → 21 → 6", date: "9 → 11 月", amount: "¥492 → ¥151", delta: "-¥341", dir: "down" },
       { name: { zh: "地铁 · 城市通", en: "Metro · city pass" },
-        count: "10 → 11 → 33", date: "9 → 11 月", amount: "¥35 → ¥127" },
+        count: "10 → 11 → 33", date: "9 → 11 月", amount: "¥35 → ¥127", delta: "+¥92", dir: "up" },
       { name: { zh: "骑行（美团 / 哈啰 / 骑安）", en: "Bikes (Meituan / Hello / Qianan)" },
-        count: "15 → 6 → 24", date: "9 → 11 月", amount: "¥41 → ¥73" }
+        count: "15 → 6 → 24", date: "9 → 11 月", amount: "¥41 → ¥73", delta: "+¥32", dir: "up" }
     ],
     aside: [
       { name: { zh: "长途打车（≥100 元，回老家与出游，不计入通勤对比）", en: "Long trips (≥¥100, trips home and outings; not in the commute comparison)" },
-        count: "3 → 1 → 0", date: "9 → 11 月", amount: "¥830 → ¥0" }
+        count: "3 → 1 → 0", date: "9 → 11 月", amount: "¥830 → ¥0", delta: "-¥830", dir: "down" }
     ],
     monthTotal: "¥1,397 → ¥909 → ¥352",
+    sum: { label: { zh: "交通总支出 9 → 11 月", en: "total transport, Sep → Nov" }, amount: "¥1,397 → ¥909 → ¥352", delta: "-¥1,045", dir: "down" },
     compare: [
-      { label: { zh: "日常打车笔数 9→11 月", en: "daily taxi trips, Sep→Nov" }, value: "18 → 6" },
-      { label: { zh: "地铁公交笔数 9→11 月", en: "metro trips, Sep→Nov" }, value: "10 → 33" },
-      { label: { zh: "骑行笔数 9→11 月", en: "bike trips, Sep→Nov" }, value: "15 → 24" },
-      { label: { zh: "交通总支出 9→11 月", en: "total transport, Sep→Nov" }, value: "¥1,397 → ¥352" }
+      { label: { zh: "日常打车笔数 9→11 月", en: "daily taxi trips, Sep→Nov" }, value: "18 → 6", tone: "g2" },
+      { label: { zh: "地铁公交笔数 9→11 月", en: "metro trips, Sep→Nov" }, value: "10 → 33", tone: "g3" },
+      { label: { zh: "骑行笔数 9→11 月", en: "bike trips, Sep→Nov" }, value: "15 → 24", tone: "g2" },
+      { label: { zh: "交通总支出 9→11 月", en: "total transport, Sep→Nov" }, value: "¥1,397 → ¥352", tone: "g3" }
     ]
   },
 

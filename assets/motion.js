@@ -218,6 +218,8 @@
   }
 
   function setupToc() {
+    /* 有 toc-rail 的页面由 toc-rail.js 独占高亮，避免两套逻辑互相覆盖 */
+    if (document.querySelector("[data-toc-rail]")) return;
     var toc = document.querySelector(".toc-list");
     if (!toc || !("IntersectionObserver" in window)) return;
     var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
