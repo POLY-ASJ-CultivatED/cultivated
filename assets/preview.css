@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3, 12px);
-  padding: 0 14px;
+  padding: 0 var(--sp-4);
   background: rgba(23, 22, 26, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(242, 239, 232, 0.12);
@@ -22,7 +22,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: 6px;
+  gap: var(--sp-2);
   color: #f2efe8;
   text-decoration: none;
   font-size: var(--fs-body, 15px);
@@ -44,7 +44,7 @@
 .pv-btn {
   font: inherit;
   font-size: var(--fs-meta, 13px);
-  line-height: 1;
+  line-height: var(--lh-tight);
   color: #f2efe8;
   background: rgba(242, 239, 232, 0.07);
   border: 1px solid rgba(242, 239, 232, 0.2);
@@ -60,7 +60,7 @@
 }
 .pv-btn:active { background: rgba(242, 239, 232, 0.16); }
 .pv-main {
-  padding: 14px 10px 90px;
+  padding: var(--sp-4) var(--sp-3) 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,7 +90,7 @@
   z-index: 20;
   font-size: var(--fs-meta, 13px);
   font-variant-numeric: tabular-nums;
-  padding: 7px 12px;
+  padding: var(--sp-2) var(--sp-3);
   border-radius: 999px;
   background: rgba(23, 22, 26, 0.92);
   border: 1px solid rgba(242, 239, 232, 0.18);
@@ -103,18 +103,18 @@
   right: 0;
   bottom: 0;
   display: flex;
-  gap: 18px;
+  gap: var(--sp-20);
   justify-content: center;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
   font-size: var(--fs-meta, 13px);
   background: linear-gradient(to top, rgba(23, 22, 26, 0.96), rgba(23, 22, 26, 0));
   pointer-events: none;
 }
-.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 12px; } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
+.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: var(--sp-3); } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
 
-.pv-clips { position: static; padding: 12px 0 0; background: none; pointer-events: auto; }
+.pv-clips { position: static; padding: var(--sp-3) 0 0; background: none; pointer-events: auto; }
 .pv-clip {
-  min-width: 44px; min-height: 44px; padding: 0 14px;
+  min-width: 44px; min-height: 44px; padding: 0 var(--sp-4);
   border: 1px solid rgba(242,239,232,.24); border-radius: 999px;
   background: rgba(242,239,232,.06); color: #f2efe8;
   font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
@@ -129,15 +129,15 @@
   outline-offset: 2px;
 }
 @media (min-width: 900px) {
-  .pv-main { padding: 22px 24px 96px; }
+  .pv-main { padding: var(--sp-5) var(--sp-5) 96px; }
   .pv-title { font-size: var(--fs-body, 15px); }
 }
 /* 语言切换：分层作品在深色条上换版本 */
 .pv-loc {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
+  gap: var(--sp-1);
+  padding: var(--sp-1);
   border: 1px solid rgba(242, 239, 232, .28);
   border-radius: 9999px;
 }
@@ -157,7 +157,7 @@
 .pv-loc a[aria-current="true"] { background: #f2efe8; color: #1f1e1d; }
 .pv-loc a:focus-visible { outline: 2px solid #f2efe8; outline-offset: 2px; }
 @media (max-width: 560px) {
-  .pv-loc a { min-height: 44px; min-width: 48px; padding: 4px 10px; }
+  .pv-loc a { min-height: 44px; min-width: 48px; padding: var(--sp-1) var(--sp-3); }
 }
 
 /* 减少动态：预览页此前完全没有覆盖（票 06） */
