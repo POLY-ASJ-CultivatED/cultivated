@@ -1954,4 +1954,8 @@ a[href*=".pptx"], a[href*=".pdf"] {
 
 
 /* 吸顶胶囊行：无托盘、无背景，胶囊各自浮空 */
-.toc-list a,
+
+/* ce:header-brand-430 — 原断点是 389，390 恰好漏掉，登录后徽标把语言按钮顶出屏幕 */
+@media (max-width: 430px) {
+  .site-head .brand .brand-name { display: none; }
+}
