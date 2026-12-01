@@ -52,7 +52,7 @@
     var st = document.querySelector("#m-status");
     if (st) {
       st.textContent = m.status === "done" ? (l === "zh" ? "已完成" : "Done") : (l === "zh" ? "进行中" : "In progress");
-      st.className = "mx-status " + (m.status === "done" ? "is-done" : "is-wip");
+      st.className = "status " + (m.status === "done" ? "is-done" : "is-wip");
     }
 
     // 正文小节

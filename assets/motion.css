@@ -26,6 +26,7 @@
   --m-slide: 240ms;
   --m-open: 250ms;
   --m-enter: 320ms;
+  --m-reveal: 280ms;
   --m-page: 300ms;
   --m-swap: 150ms;
   --m-swap-gap: 50ms;
@@ -107,13 +108,12 @@
   }
 }
 
-/* ---------------- 3. 区块入场（统一后覆盖旧的） ---------------- */
+/* ---------------- 3. 区块入场 ----------------
+   起止状态在这里定义；过渡时长/曲线统一由文件末尾「逐页改造 v0.4」的
+   .ce-motion .reveal 覆盖（此前的 --d-slow/--ease-out 版本已删除，是死代码）。 */
 .ce-motion .reveal {
   opacity: 0;
   transform: translateY(var(--rise));
-  transition: opacity var(--d-slow) var(--ease-out),
-              transform var(--d-slow) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * var(--stagger));
 }
 .ce-motion .reveal.in {
   opacity: 1;
@@ -244,7 +244,9 @@
 /* ---------------- 10b. 交互闭环：滚动 / 筛选 / 语言 / 阅读器 ---------------- */
 html.ce-motion {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
+  /* 2026-12：与 [id] 的 scroll-margin-top 是同一个 calc，两者相乘导致
+     故事页点 tab 落点翻倍（实测差 153px）。滚动偏移只留 scroll-margin-top。 */
+  scroll-padding-top: 0;
 }
 
 @keyframes ce-scroll-progress {
@@ -439,8 +441,10 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
 }
 /* 逐页改造 v0.4：进入曲线 / 页面转场 / 提交菜单开合，全部走 --m-* 令牌 */
 .ce-motion .reveal {
-  transition: opacity var(--m-enter) var(--m-ease-out),
-              transform var(--m-enter) var(--m-ease-enter);
+  /* 2026-12：入场只做淡入 + 上移，不做回弹过冲；--m-ease-enter 的 1.3 过冲
+     会让整块内容「弹一下」，改走 settle 曲线（.22,1,.36,1）。时长收到 280ms。 */
+  transition: opacity var(--m-reveal, 280ms) var(--m-ease-out),
+              transform var(--m-reveal, 280ms) var(--m-ease-settle);
   /* 组内最多错 4 步（280ms），避免长列表末位等半秒 */
   transition-delay: calc(min(var(--i, 0), 4) * var(--m-stagger));
 }

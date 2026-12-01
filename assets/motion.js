@@ -287,27 +287,42 @@
 /* ---------------- 6. 静态内容编排（自动挂进场，不改 HTML） ----------------
      只处理「这一屏里没有卡片级 reveal」的直接子元素，避免和卡片自己的错峰打架。
      减少动态 / 无 IO 时整段跳过，内容保持直接可见。 */
-  var choreIO = null;
-  function observeChore() {
+  /* 全场只留一套 observer：先前这里是第二套（rootMargin 0 0 -20% 0 / threshold 0），
+     与 app.js:772 的（0 0 -8% 0 / threshold 0.06）并存，同一元素被 observe 两次，
+     先触发的 -8% 那套永远赢，-20% 从未生效。现在统一走 app.js，晚挂的 .reveal 由它补登记。
+     preview.html 不加载 app.js，只有这一页需要自备兜底。 */
+  var fallbackIO = null;
+  var fallbackSeen = null;
+  function observeReveals() {
+    if (window.CE && typeof window.CE.observeReveals === "function") { window.CE.observeReveals(); return; }
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { n.classList.add("in"); });
       return;
     }
-    if (!choreIO) {
-      choreIO = new IntersectionObserver(function (entries) {
+    if (!fallbackIO) {
+      fallbackIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
-          if (en.isIntersecting) { en.target.classList.add("in"); choreIO.unobserve(en.target); }
+          if (en.isIntersecting) { en.target.classList.add("in"); fallbackIO.unobserve(en.target); }
         });
-      }, { rootMargin: "0px 0px -20% 0px", threshold: 0 });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      fallbackSeen = new WeakSet();
     }
-    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { choreIO.observe(n); });
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      /* 每个元素只 observe 一次，重复登记会让探针计数对不上 */
+      if (fallbackSeen.has(n)) return;
+      fallbackSeen.add(n);
+      fallbackIO.observe(n);
+    });
   }
   var STORY_INTRO_KEY = "ce-story-intro-seen";
-  function choreograph(force) {
+  function choreograph(force, lazy) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     /* 完整故事：只有第一次进入时整页做一次入场，之后不再逐元素淡入 */
-    if (/\/story\.html$/.test(location.pathname)) {
+    /* 页面已改名，旧判定 /\/story\.html$/ 一年多没命中过：根目录 story-our-climate.html，
+       artifacts/ 下 story-food.html / story-world.html。三个页面的 body 都没有可用标记
+       （<body> 裸标签），所以只能按路径匹配。 */
+    if (/\/story(?:-(?:our-)?(?:climate|food|world))?\.html$/.test(location.pathname)) {
       var seen = false;
       try { seen = localStorage.getItem(STORY_INTRO_KEY) === "1"; } catch (e) { seen = true; }
       if (!seen) {
@@ -351,17 +366,38 @@
       }
       return flat.slice(0, 8);
     }
+    /* 每节只挂首块：优先 .wrap 的第一个可进场子元素，退化为 h2 之后的第一块。
+       正文段落不再逐个进场——story 首屏曾同时有 39 个透明元素。 */
+    function headBlock(g) {
+      var kids = Array.prototype.filter.call((g.querySelector(".wrap") || g).children, eligible);
+      if (kids.length) return [kids[0]];
+      var h2 = g.querySelector("h2");
+      if (h2) {
+        var n = h2.nextElementSibling;
+        while (n && !eligible(n)) n = n.nextElementSibling;
+        if (n) return [n];
+      }
+      return [];
+    }
     var scope = force ? document.querySelectorAll(".hero") : document.querySelectorAll("section, .hero");
     Array.prototype.forEach.call(scope, function (g) {
       if (g.closest("header, footer, nav, .no-reveal")) return;
+      /* 懒挂载：只给「即将进入视口」的 section 挂首块。一次性给全页 12 个节都挂上，
+         整页会有二十多个元素同时变透明（审计基线 story 39 个），改成滚到附近再挂。 */
+      if (!force) {
+        var gr = g.getBoundingClientRect();
+        if (gr.top > window.innerHeight * 1.6 || gr.bottom < -window.innerHeight * 0.5) return;
+      }
       /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁 */
-      var list = force ? targets(g) : targets(g).filter(function (k) {
+      var list = force ? targets(g) : headBlock(g).filter(function (k) {
         var r = k.getBoundingClientRect();
         return r.top > window.innerHeight * 0.9 || r.bottom < 0;
       });
       list.forEach(function (k, i) { k.classList.add("reveal"); k.style.setProperty("--i", String(i)); });
     });
-    observeChore();
+    observeReveals();
+    /* 滚动补挂只登记 observer，不重复跑安全网（否则每次滚动都会叠一个 2.5s 定时器） */
+    if (lazy) return;
     /* 安全网：2.5 秒后把已在视口内却还没进场的强制显示，绝不留白 */
     /* 首屏已经在视口里的内容视为预加载：直接可见，不做入场 */
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
@@ -382,4 +418,20 @@
   else { window.addEventListener("load", function () { setTimeout(choreHero, 40); }); }
   setTimeout(function () { choreograph(false); }, 900);
   setTimeout(function () { choreograph(false); }, 2200);
+  /* 懒挂载补挂：滚动 / 改变宽度时最多每 150ms 补一次，给刚靠近视口的 section 挂首块。
+     rAF 批处理 + 时间闸，避免每帧读一次布局。 */
+  var choreLast = 0;
+  var choreTick = 0;
+  function choreOnScroll() {
+    if (choreTick) return;
+    choreTick = window.requestAnimationFrame(function () {
+      choreTick = 0;
+      var now = Date.now();
+      if (now - choreLast < 150) return;
+      choreLast = now;
+      choreograph(false, true);
+    });
+  }
+  window.addEventListener("scroll", choreOnScroll, { passive: true });
+  window.addEventListener("resize", choreOnScroll, { passive: true });
 })();

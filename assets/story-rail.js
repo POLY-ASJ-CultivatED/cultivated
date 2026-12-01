@@ -14,6 +14,9 @@
   var activationLine = 0;
   var frame = 0;
   var holdActive = false;
+  /* 点过 tab 后的一段时间内锁住高亮，别让平滑滚动途中的 scroll 事件把高亮抢回去 */
+  var lockUntil = 0;
+  var lockMax = 0;
   var reduceMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduce = !!(reduceMQ && reduceMQ.matches);
   var canScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
@@ -32,7 +35,31 @@
   function wireActive() {
     items.forEach(function (li, i) {
       var a = li.querySelector("a");
-      a.addEventListener("click", function () { activate(steps[i]); });
+      a.addEventListener("click", function (e) {
+        /* 平滑滚动途中会依次经过中间的节，高亮倒退成 03→01→02（实测）。
+           抄 toc-rail.js 的 lockUntil 做法：点击后先锁住目标高亮，滚动途中不响应 scroll */
+        lockUntil = Date.now() + 900;
+        lockMax = Date.now() + 2000;
+        activate(steps[i], true);
+        var sec = steps[i];
+        if (!sec || !sec.id) return;
+        /* 落点自己算：motion.css:247 的 scroll-padding-top 与 [id] 的 scroll-margin-top
+           是同一个 calc，且 motion.css 在 style.css 之后加载 → 原生锚点落点 = 2×偏移
+           （实测 sec3Top=290，应为 145）。CSS 归另一个 agent；scrollTo 不受
+           scroll-padding-top 影响，按目标元素自己的 scroll-margin-top 滚即可落到位。 */
+        e.preventDefault();
+        var off = parseFloat(getComputedStyle(sec).scrollMarginTop) || 0;
+        if (!(off > 0)) {
+          var cs = getComputedStyle(document.documentElement);
+          off = (parseFloat(cs.getPropertyValue("--head-h")) || 60) +
+                (parseFloat(cs.getPropertyValue("--rail-h")) || 0) +
+                (parseFloat(cs.getPropertyValue("--fade-h")) || 20) + 16;
+        }
+        var top = sec.getBoundingClientRect().top +
+          (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+        try { history.pushState(null, "", "#" + sec.id); } catch (err) { /* 不支持时忽略 */ }
+      });
     });
   }
 
@@ -40,15 +67,18 @@
     var li = items.filter(function (item) { return item.classList.contains("active"); })[0];
     var list = rail.querySelector(".rail-list");
     if (!li || !list) return;
-    var listRect = list.getBoundingClientRect();
+    /* 窄屏（390）下 11 个章节只有 1 个在视口内，让当前项在横向列表里居中。
+       这里不能改用 el.scrollIntoView({inline:"center", block:"nearest"})：
+       它会把纵向滚动一并纳入计算，在 tab 跳转的平滑滚动途中取消整页滚动
+       （实测落点从 2613 被截断到 2076）。只动横向容器的 scrollLeft，
+       目标位置与 scrollIntoView({inline:"center"}) 等价。 */
     var itemRect = li.getBoundingClientRect();
-    var left = itemRect.left - listRect.left + list.scrollLeft;
-    var right = left + li.offsetWidth;
-    if (left < list.scrollLeft || right > list.scrollLeft + list.clientWidth) {
-      var target = Math.max(0, left - (list.clientWidth - li.offsetWidth) / 2);
-      if (list.scrollTo) list.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
-      else list.scrollLeft = target;
-    }
+    var listRect = list.getBoundingClientRect();
+    var centered = itemRect.left - listRect.left + list.scrollLeft - (list.clientWidth - li.offsetWidth) / 2;
+    var target = Math.max(0, Math.min(centered, list.scrollWidth - list.clientWidth));
+    if (Math.abs(target - list.scrollLeft) < 1) return;
+    if (list.scrollTo) list.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
+    else list.scrollLeft = target;
   }
 
   function activate(el, force) {
@@ -76,6 +106,12 @@
 
   function updateActive() {
     if (holdActive || !stepTops.length) return;
+    /* 刚点过 tab：平滑滚动落定前不要抢高亮。滚动还在继续（scroll 事件仍来）就续期，
+       最多续到 lockMax；滚动一停 240ms 后恢复正常判定。 */
+    if (Date.now() < lockUntil) {
+      if (Date.now() < lockMax) lockUntil = Date.now() + 240;
+      return;
+    }
     var y = window.scrollY + activationLine;
     var current = steps[0];
     for (var i = 0; i < steps.length; i++) {

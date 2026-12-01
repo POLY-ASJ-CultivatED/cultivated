@@ -760,7 +760,10 @@
   }
 
   /* ---------------- reveal on scroll ---------------- */
+  /* 全站唯一一套 .reveal observer。motion.js 的 choreograph 会晚挂 .reveal，
+     它通过 window.CE.observeReveals 回到这里登记，保证一个元素只 observe 一次。 */
   var io = null;
+  var seen = null;
   function observeReveals() {
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll(".reveal").forEach(function (n) {
@@ -780,8 +783,12 @@
         },
         { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
       );
+      seen = new WeakSet();
     }
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      /* 重复调用（重绘 / 语言切换 / choreograph 二轮）不再重复 observe */
+      if (seen.has(n)) return;
+      seen.add(n);
       io.observe(n);
     });
   }
@@ -1088,10 +1095,33 @@
       if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
     });
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(function () {
-      var cur = hub.querySelector(".phase-card.current");
-      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-    }, 80);
+    /* 首访不自动滚：先前加载后 80ms 无条件把当前阶段卡居中，把首屏 h1 顶到吸顶栏底下
+       （实测 1440 下 h1 只剩 3px 可见、390 下已在视口上方 236px）。现在只在 URL 明确要求定位时才滚。 */
+    function scrollToCurrentCard() {
+      var cur = hub.querySelector(".phase-card.current") ||
+                hub.querySelector(".phase-card.is-current") ||
+                hub.querySelector(".phase-card[data-phase-id]");
+      if (!cur) return;
+      /* 落点不依赖 CSS 侧 scroll-margin（那段归另一个 agent），直接按吸顶栏实测高度算 */
+      var head = document.querySelector(".site-head");
+      var headH = head ? head.offsetHeight : 0;
+      var y = cur.getBoundingClientRect().top +
+        (window.pageYOffset || document.documentElement.scrollTop || 0) - headH - 16;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+    }
+    var wantsJump = false;
+    try {
+      wantsJump = window.location.hash === "#phase-hub" ||
+        !!new URLSearchParams(window.location.search).get("phase");
+    } catch (e) { wantsJump = false; }
+    if (wantsJump) window.setTimeout(scrollToCurrentCard, 80);
+    /* 页头「跳到当前阶段」按钮由 HTML 侧加 data-jump-phase；用委托，按钮晚到也能绑上 */
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-jump-phase]");
+      if (!btn) return;
+      e.preventDefault();
+      scrollToCurrentCard();
+    });
     function onPhaseControl(e) {
       var btn = e.target.closest && e.target.closest("[data-phase-step]");
       if (!btn) return;
@@ -1109,6 +1139,9 @@
 
   /* ---------------- boot ---------------- */
   document.addEventListener("DOMContentLoaded", function () {
+    /* 对外暴露唯一那套进场 observer，供 motion.js 的 choreograph 补登记晚挂的 .reveal */
+    window.CE = window.CE || {};
+    window.CE.observeReveals = observeReveals;
     applyStatic();
     setupHeader();
     renderAll();
