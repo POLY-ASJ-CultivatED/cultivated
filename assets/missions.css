@@ -221,3 +221,5 @@
   .story-banner { padding: var(--sp-3); }
   .sb-title { font-size: var(--fs-body); }
 }
+
+.mx-outnote { margin: 0 0 var(--sp-3); font-size: var(--fs-caption); line-height: 1.6; color: var(--muted); max-width: 70ch; }

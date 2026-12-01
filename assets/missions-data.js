@@ -41,7 +41,7 @@ window.CE.missionDetail = {
     outputs: [
       {
         img: "files/preview/ledger.png",
-        caption: { zh: "逐日账本（脱敏后）", en: "The daily ledger, redacted" }
+        caption: { zh: "幻灯片配图 · 01 原料", en: "Deck image · 01 raw material" }
       }
     ],
     links: [
@@ -85,13 +85,17 @@ window.CE.missionDetail = {
         }
       }
     ],
+    outputNote: {
+      zh: "以下是 M9 幻灯片里的图，其中几张是示意配图而非现场实拍；补齐实拍后会逐张替换，替换掉一张就删一条说明。",
+      en: "The images below come from the M9 deck; several are illustrative rather than on-site photographs. They will be replaced with real shots one by one, and this note removed as that happens."
+    },
     outputs: [
-      { img: "assets/img/missions/m9-01.jpg", caption: { zh: "01 原料：收来的废纸", en: "01 Raw material: collected waste paper" } },
-      { img: "assets/img/missions/m9-02.jpg", caption: { zh: "02 浸泡：让纤维分开", en: "02 Soak: let the fibres separate" } },
-      { img: "assets/img/missions/m9-05.jpg", caption: { zh: "03 打浆：回到纤维状态", en: "03 Blend: back to fibres" } },
-      { img: "assets/img/missions/m9-06.jpg", caption: { zh: "04 稀释：太稀就抄不起来", en: "04 Dilute: too thin and it will not hold" } },
-      { img: "assets/img/missions/m9-07.jpg", caption: { zh: "04 冲洗：冲掉没散开的杂质", en: "04 Rinse: wash out what has not opened" } },
-      { img: "assets/img/missions/m9-03.jpg", caption: { zh: "封面：废纸本来是什么", en: "Cover: what the waste paper was" } },
+      { img: "assets/img/missions/m9-01.jpg", caption: { zh: "幻灯片配图 · 02 浸泡", en: "Deck image · 02 soak" } },
+      { img: "assets/img/missions/m9-02.jpg", caption: { zh: "幻灯片配图 · 03 打浆", en: "Deck image · 03 blend" } },
+      { img: "assets/img/missions/m9-05.jpg", caption: { zh: "幻灯片配图 · 04 稀释", en: "Deck image · 04 dilute" } },
+      { img: "assets/img/missions/m9-06.jpg", caption: { zh: "幻灯片配图 · 04 冲洗", en: "Deck image · 04 rinse" } },
+      { img: "assets/img/missions/m9-07.jpg", caption: { zh: "幻灯片封面图", en: "Deck cover image" } },
+      { img: "assets/img/missions/m9-03.jpg", caption: { zh: "幻灯片配图 · 07 总结", en: "Deck image · 07 closing" } },
       { img: "assets/img/missions/m9-04.jpg", caption: { zh: "07 总结：材料只是放错了地方", en: "07 Closing: material in the wrong place" } }
     ],
     links: [

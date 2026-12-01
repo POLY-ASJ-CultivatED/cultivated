@@ -75,6 +75,10 @@
       var outs = m.outputs || [];
       if (outs.length) {
         outWrap.hidden = false;
+        if (m.outputNote) {
+          var note = el("p", "mx-outnote", pick(m.outputNote, l));
+          outWrap.insertBefore(note, grid);
+        }
         outs.forEach(function (o) {
           var fig = el("figure", "mx-fig");
           var img = el("img");
