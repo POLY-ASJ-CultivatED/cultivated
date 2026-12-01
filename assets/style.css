@@ -32,6 +32,19 @@
     "Noto Sans CJK SC", "HarmonyOS Sans SC", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
+  /* ---- 吸顶栏留空（改高度只需改这三行）---- */
+  --head-h: 60px;   /* 顶栏高度 */
+  --rail-h: 0px;    /* 次顶栏高度，由 JS 实测写入 */
+  --fade-h: 20px;   /* 栏底渐隐带的厚度 */
+
+/* 锚点：跳转回落时把顶栏 + 次顶栏 + 渐隐带的厚度一起让开（不依赖 JS）*/
+html {
+  scroll-padding-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
+}
+section[id], .grp {
+  scroll-margin-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
+}
+
   /* ---- 尺度 token（2026-12 补齐：此前全站只写 var() 兜底，从未定义）---- */
   /* 字号：六档，数值即原有兜底值，声明后视觉零变化 */
   --fs-caption: 12px;
@@ -131,9 +144,7 @@ a:focus-visible, button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: saturate(150%) blur(18px);
-  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .site-head .wrap {
@@ -1654,7 +1665,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 .lang svg {
   width: 20px;
-  height: 20px;
+  height: var(--fade-h);
   stroke: currentColor;
   fill: none;
   stroke-width: 1.7;
@@ -1727,7 +1738,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 
 /* 证据页：三组分组标题 + 吸顶目录条（顶栏下面的次顶栏，横向滑动定位） */
 .toc-rail {
-  position: sticky; top: var(--head-h, 60px); z-index: 18;
+  position: sticky; top: var(--head-h); z-index: 18;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(140%) blur(16px);
   -webkit-backdrop-filter: saturate(140%) blur(16px);
@@ -1796,7 +1807,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 
 /* ---------------- 故事阅读进度：粘性事件链 ---------------- */
-.story-rail { position:sticky; top:var(--head-h, 60px); z-index:20; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(140%) blur(16px); -webkit-backdrop-filter:saturate(140%) blur(16px); border-bottom:1px solid var(--line); padding: var(--sp-3) 0 var(--sp-2); margin-bottom:var(--sp-2, 8px); }
+.story-rail { position:sticky; top:var(--head-h); z-index:20; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(140%) blur(16px); -webkit-backdrop-filter:saturate(140%) blur(16px); border-bottom:1px solid var(--line); padding: var(--sp-3) 0 var(--sp-2); margin-bottom:var(--sp-2, 8px); }
 .rail-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size: var(--fs-caption, 12px); letter-spacing:.06em; color:var(--faint); margin-bottom: var(--sp-2); }
 .rail-track { height:3px; background:var(--line); border-radius:999px; overflow:hidden; }
 .rail-fill { height:100%; width:100%; background:var(--accent); transform:scaleX(0); transform-origin:left center; }
@@ -1920,7 +1931,6 @@ a[href*=".pptx"], a[href*=".pdf"] {
 }
 
 /* 吸顶栏下缘：内容滚到栏底时渐隐 + 轻微模糊，不要硬切一刀 */
-.site-head::after,
 .toc-rail::after,
 .story-rail::after {
   content: "";
@@ -1937,6 +1947,6 @@ a[href*=".pptx"], a[href*=".pdf"] {
 
 /* 不支持 backdrop-filter 的浏览器：退回不透明底色，别糊成一片 */
 @supports not (backdrop-filter: blur(1px)) {
-  .site-head, .toc-rail, .story-rail { background: var(--bg); }
-  .site-head::after, .toc-rail::after, .story-rail::after { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(to bottom, var(--bg), transparent); }
+  .toc-rail, .story-rail { background: var(--bg); }
+  .toc-rail::after, .story-rail::after { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(to bottom, var(--bg), transparent); }
 }

@@ -244,7 +244,7 @@
 /* ---------------- 10b. 交互闭环：滚动 / 筛选 / 语言 / 阅读器 ---------------- */
 html.ce-motion {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--head-h, 60px) + var(--rail-h, 0px) + 16px);
+  scroll-padding-top: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
 }
 
 @keyframes ce-scroll-progress {
