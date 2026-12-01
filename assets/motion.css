@@ -326,13 +326,13 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
   .ce-motion a:active,
   .ce-motion button:active,
   .ce-motion .card:active,
-  [data-motion="claude"] :is(button, .chip, [role="tab"], .btn, .card-hit):not(:disabled):active {
+  :is(button, .chip, [role="tab"], .btn, .card-hit):not(:disabled):active {
     transform: none !important;
   }
   .ce-motion .card:hover,
   .ce-motion .ev-card:hover,
   .ce-motion .bike-cell:hover,
-  [data-motion="claude"] .chip:hover {
+  .chip:hover {
     transform: none !important;
   }
   .ce-motion .card:hover .cover img,
@@ -399,9 +399,9 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
   }
 }
 
-/* 兼容层 v0.2：<html data-motion="claude"> 时把现有 --d-* 接到 --m-* 语义令牌。
-   放在文件末尾以确保胜出；移除该属性即完整恢复原时长与曲线。 */
-[data-motion="claude"] {
+/* 兼容层 v0.2：把现有 --d-* 接到 --m-* 语义令牌。
+   放在文件末尾以确保胜出；全站默认生效，无需任何开关。 */
+:root {
   --d-fast: var(--m-feedback);
   --d-base: var(--m-move);
   --d-slow: var(--m-enter);
@@ -412,83 +412,82 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
   --ease-in-out: var(--m-ease-glide);
   --ease-spring: var(--m-ease-enter);
 }
-/* 可见升级 v0.3（仅在 data-motion="claude" 下生效）：
+/* 可见升级 v0.3（全站默认生效）：
    卡片悬浮抬升 + 图片微缩放 + 按钮按压，全部只动 transform/opacity。 */
-[data-motion="claude"] .card,
-[data-motion="claude"] .ev-card {
+.card,
+.ev-card {
   transition: transform var(--m-move) var(--m-ease-out);
 }
-[data-motion="claude"] .card img,
-[data-motion="claude"] .ev-thumb img {
+.card img,
+.ev-thumb img {
   transition: transform var(--m-move) var(--m-ease-out);
 }
-[data-motion="claude"] .btn:active,
-[data-motion="claude"] .card-hit:active {
+.btn:active,
+.card-hit:active {
   transform: scale(.975);
 }
 @media (hover: hover) and (pointer: fine) {
-  [data-motion="claude"] .card:hover,
-  [data-motion="claude"] .ev-card:hover {
+  .card:hover,
+  .ev-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 14px 34px rgba(31, 30, 29, .10);
   }
-  [data-motion="claude"] .card:hover img,
-  [data-motion="claude"] .ev-card:hover img {
+  .card:hover img,
+  .ev-card:hover img {
     transform: scale(1.015);
   }
 }
 /* 逐页改造 v0.4：进入曲线 / 页面转场 / 提交菜单开合，全部走 --m-* 令牌 */
-[data-motion="claude"] .ce-motion .reveal,
-[data-motion="claude"].ce-motion .reveal {
+.ce-motion .reveal {
   transition: opacity var(--m-enter) var(--m-ease-out),
               transform var(--m-enter) var(--m-ease-enter);
   /* 组内最多错 4 步（280ms），避免长列表末位等半秒 */
   transition-delay: calc(min(var(--i, 0), 4) * var(--m-stagger));
 }
-[data-motion="claude"] ::view-transition-old(*) {
+::view-transition-old(*) {
   animation-duration: var(--m-page);
   animation-timing-function: var(--m-ease-standard);
 }
-[data-motion="claude"] ::view-transition-new(*) {
+::view-transition-new(*) {
   animation-duration: var(--m-page);
   animation-timing-function: var(--m-ease-settle);
 }
 /* root 不参与通用转场；语言/阅读器/共享封面仍各自保留 */
-[data-motion="claude"]:not(.lang-vt):not(.reader-vt)::view-transition-old(root),
-[data-motion="claude"]:not(.lang-vt):not(.reader-vt)::view-transition-new(root) {
+:root:not(.lang-vt):not(.reader-vt)::view-transition-old(root),
+:root:not(.lang-vt):not(.reader-vt)::view-transition-new(root) {
   animation: none;
 }
-[data-motion="claude"] .submit-menu[popover] {
+.submit-menu[popover] {
   transition-duration: var(--m-surface);
   transition-timing-function: var(--m-ease-settle);
 }
-[data-motion="claude"] .submit-menu[popover]:not(:popover-open) {
+.submit-menu[popover]:not(:popover-open) {
   transition-duration: var(--m-exit);
   transition-timing-function: var(--m-ease-standard);
 }
-[data-motion="claude"] .submit-menu[popover] { --m-nudge: 4px; }
+.submit-menu[popover] { --m-nudge: 4px; }
 /* 全覆盖 v0.5（仅 token 模式）：所有可交互元素统一反馈时长与曲线。
    卡片、弹层、图片另有专属规则，这里用 :not 排除，避免互相覆盖。 */
-[data-motion="claude"] :is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
+:is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
   transition-property: color, background-color, border-color, opacity, transform;
   transition-duration: var(--m-feedback);
   transition-timing-function: var(--m-ease-standard), var(--m-ease-standard),
                               var(--m-ease-standard), var(--m-ease-standard),
                               var(--m-ease-settle);
 }
-[data-motion="claude"] :is(button, .chip, [role="tab"]):not(:disabled):active {
+:is(button, .chip, [role="tab"]):not(:disabled):active {
   transform: scale(.97);
 }
-[data-motion="claude"] a:not(.card):not(.ev-card):active {
+a:not(.card):not(.ev-card):active {
   opacity: .82;
 }
-[data-motion="claude"] .chip[aria-pressed="true"] {
+.chip[aria-pressed="true"] {
   transition-duration: var(--m-surface), var(--m-feedback);
 }
-[data-motion="claude"] .chip:hover {
+.chip:hover {
   transform: translateY(-1px);
 }
-[data-motion="claude"] :is(input, select, textarea):focus-visible {
+:is(input, select, textarea):focus-visible {
   /* 阴影不参与过渡（票 08）：避免每次变化都重绘整层 */
 }
 
