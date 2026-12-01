@@ -330,19 +330,19 @@ window.CE_DATA = {
   missions: [
     {
       code: "M9", title: { zh: "手工再生纸", en: "Handmade recycled paper" },
-      who: "Leo · Andrew", status: "wip",
+      who: "Leo · Andrew", status: "done",
       what: { zh: "把废纸打成浆、抄成纸，做成能用的纸品", en: "Pulp waste paper, pull sheets, make usable paper" },
-      gap: { zh: "还缺：成品照片、遇到的问题与改进反思", en: "Missing: photos of the finished sheets and a reflection" }
+      gap: { zh: "成品已出（幻灯片六步流程）；还缺：现场实拍，页面暂用幻灯片配图并已标明", en: "Deck shipped with the six-step cycle; still missing on-site photographs, so the page uses deck images and says so" }
     },
     {
       code: "M10", title: { zh: "校园纸张调查", en: "Campus paper survey" },
-      who: "Nathalie · Sunny", status: "todo",
+      who: "Nathalie · Sunny", status: "done",
       what: { zh: "数清校园一周用纸量，找出可减的环节", en: "Count a week of campus paper use and find what can be cut" },
-      gap: { zh: "还缺：调查范围、基线日均与行动后日均", en: "Missing: scope, the baseline daily average and the after" }
+      gap: { zh: "调查已完成；还缺：分地点明细与复测数据，补到时再填进页面", en: "Survey done; still missing the per-location breakdown and the re-measurement, to be filled in when they arrive" }
     },
     {
       code: "M14", title: { zh: "社区回收物", en: "Community recycling" },
-      who: "Dora · Ann", status: "todo",
+      who: "Dora · Ann", status: "wip",
       what: { zh: "查社区回收站收哪些、怎么投、最后去哪", en: "Find what the local recycling point takes, how it is sorted and where it goes" },
       gap: { zh: "还缺：本地实际接收类别、投放规则与来源", en: "Missing: accepted categories, drop-off rules and provenance" }
     },

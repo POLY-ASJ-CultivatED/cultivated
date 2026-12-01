@@ -52,7 +52,7 @@
 
 .cl-list li {
   display: grid;
-  grid-template-columns: 7.5em 1fr;
+  grid-template-columns: 9.5em 1fr;
   gap: var(--sp-3);
   padding: var(--sp-3) 0;
   border-bottom: 1px solid var(--line);
@@ -130,5 +130,5 @@
 }
 
 /* 标题区与第一个阶段之间的留白：两段 section padding 叠加，收一档 */
-.cl-hero { padding-bottom: var(--sp-4); }
+.cl-hero { padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
 .cl .cl-phase:first-child { margin-top: var(--sp-5); }
