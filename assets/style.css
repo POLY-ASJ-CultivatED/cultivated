@@ -6,36 +6,36 @@
 /* ---- 自托管字体：Claude Serif / Sans / Mono（西文 Anthropic，中文思源）----
    子集按站点实际用字生成，只有 6KB–160KB；缺字符自动回退到系统字体 */
 @font-face {
-  font-family: "Claude Serif";
-  src: url("fonts/claude-serif-400.woff2") format("woff2");
+  font-family: "Cultivated Serif";
+  src: url("fonts/cultivated-serif-400.woff2") format("woff2");
   font-weight: 300 599;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Claude Serif";
-  src: url("fonts/claude-serif-700.woff2") format("woff2");
+  font-family: "Cultivated Serif";
+  src: url("fonts/cultivated-serif-700.woff2") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Claude Sans";
-  src: url("fonts/claude-sans-400.woff2") format("woff2");
+  font-family: "Cultivated Sans";
+  src: url("fonts/cultivated-sans-400.woff2") format("woff2");
   font-weight: 300 599;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Claude Sans";
-  src: url("fonts/claude-sans-700.woff2") format("woff2");
+  font-family: "Cultivated Sans";
+  src: url("fonts/cultivated-sans-700.woff2") format("woff2");
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Claude Mono";
-  src: url("fonts/claude-mono-400.woff2") format("woff2");
+  font-family: "Cultivated Mono";
+  src: url("fonts/cultivated-mono-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -64,11 +64,11 @@
   --radius: 12px;
   --radius-lg: 18px;
   --max: 1120px;
-  --serif: "Claude Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+  --serif: "Cultivated Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
     "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
-  --sans: "Claude Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+  --sans: "Cultivated Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Noto Sans CJK SC", "HarmonyOS Sans SC", Roboto, sans-serif;
-  --mono: "Claude Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --mono: "Cultivated Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* ---- 吸顶栏留空（改高度只需改这三行）---- */
   --head-h: 60px;   /* 顶栏高度 */
