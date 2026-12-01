@@ -41,7 +41,7 @@ window.CE.missionDetail = {
     outputs: [
       {
         img: "files/preview/ledger.png",
-        caption: { zh: "幻灯片配图 · 01 原料", en: "Deck image · 01 raw material" }
+        caption: { zh: "逐日账本（脱敏后）", en: "The daily ledger, redacted" }
       }
     ],
     links: [
@@ -90,13 +90,13 @@ window.CE.missionDetail = {
       en: "The images below come from the M9 deck; several are illustrative rather than on-site photographs. They will be replaced with real shots one by one, and this note removed as that happens."
     },
     outputs: [
-      { img: "assets/img/missions/m9-01.jpg", caption: { zh: "幻灯片配图 · 02 浸泡", en: "Deck image · 02 soak" } },
-      { img: "assets/img/missions/m9-02.jpg", caption: { zh: "幻灯片配图 · 03 打浆", en: "Deck image · 03 blend" } },
-      { img: "assets/img/missions/m9-05.jpg", caption: { zh: "幻灯片配图 · 04 稀释", en: "Deck image · 04 dilute" } },
-      { img: "assets/img/missions/m9-06.jpg", caption: { zh: "幻灯片配图 · 04 冲洗", en: "Deck image · 04 rinse" } },
-      { img: "assets/img/missions/m9-07.jpg", caption: { zh: "幻灯片封面图", en: "Deck cover image" } },
-      { img: "assets/img/missions/m9-03.jpg", caption: { zh: "幻灯片配图 · 07 总结", en: "Deck image · 07 closing" } },
-      { img: "assets/img/missions/m9-04.jpg", caption: { zh: "07 总结：材料只是放错了地方", en: "07 Closing: material in the wrong place" } }
+      { img: "assets/img/missions/m9-01.jpg", caption: { zh: "幻灯片配图 01", en: "Deck image 01" } },
+      { img: "assets/img/missions/m9-02.jpg", caption: { zh: "幻灯片配图 02", en: "Deck image 02" } },
+      { img: "assets/img/missions/m9-05.jpg", caption: { zh: "幻灯片配图 03", en: "Deck image 03" } },
+      { img: "assets/img/missions/m9-06.jpg", caption: { zh: "幻灯片配图 04", en: "Deck image 04" } },
+      { img: "assets/img/missions/m9-07.jpg", caption: { zh: "幻灯片配图 05", en: "Deck image 05" } },
+      { img: "assets/img/missions/m9-03.jpg", caption: { zh: "幻灯片配图 06", en: "Deck image 06" } },
+      { img: "assets/img/missions/m9-04.jpg", caption: { zh: "幻灯片配图 07", en: "Deck image 07" } }
     ],
     links: [
       { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: { zh: "下载完整幻灯片（EN）", en: "Download the full deck (EN)" } },
