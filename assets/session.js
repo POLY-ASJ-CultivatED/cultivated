@@ -495,4 +495,15 @@
     mount();
     refresh();
   }
+
+  /* 首屏可能早于站点语言初始化：加载完成后再对一次账户控件文案，
+     避免英文页面上出现中文「登录」。 */
+  window.addEventListener("load", function () {
+    try {
+      var stored = localStorage.getItem("ce-lang");
+      var docLang = (document.documentElement.lang || "").toLowerCase();
+      var next = stored === "zh" ? "zh" : (stored === "en" ? "en" : (docLang.indexOf("zh") === 0 ? "zh" : "en"));
+      if (next !== lang) { lang = next; paint(); }
+    } catch (e) { /* 隐私模式忽略 */ }
+  });
 })();
