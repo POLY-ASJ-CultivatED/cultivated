@@ -1761,7 +1761,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 @media (hover: hover) and (pointer: fine) { .toc-list a:hover { border-color: var(--ink); } }
 
 .toc-list a.on,
-.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 10px 24px -12px rgba(0,0,0,.45); }
+.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
 @media (max-width: 560px) {
   .toc-rail { padding: var(--sp-2, 8px) 0; }
   .toc-k { font-size: 11px; letter-spacing: .12em; margin-bottom: 2px; }

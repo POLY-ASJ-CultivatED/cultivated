@@ -24,11 +24,14 @@
   var tops = [];
   var active = null;
   var frame = 0;
+  var lockUntil = 0;
+  var lastH = 0;
 
   function measure() {
     tops = stops.map(function (s) {
       return s.el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
     });
+    lastH = document.documentElement.scrollHeight;
     document.documentElement.style.setProperty("--rail-h", rail.offsetHeight + "px");
     schedule();
   }
@@ -67,6 +70,10 @@
   function progress() {
     frame = 0;
     if (!tops.length) return;
+    /* 图片懒加载撑高页面后，旧的位置全部作废，重量一遍 */
+    if (document.documentElement.scrollHeight !== lastH) { measure(); return; }
+    /* 刚点过胶囊：别让滚动监听把高亮抢回上一节 */
+    if (Date.now() < lockUntil) return;
     var y = (window.pageYOffset || document.documentElement.scrollTop || 0) + line();
     var pick = stops[0];
     for (var i = 0; i < stops.length; i++) if (tops[i] <= y) pick = stops[i];
@@ -79,7 +86,10 @@
   }
 
   stops.forEach(function (s) {
-    s.link.addEventListener("click", function () { activate(s.link); });
+    s.link.addEventListener("click", function () {
+      lockUntil = Date.now() + 1000;
+      activate(s.link);
+    });
   });
 
   window.addEventListener("scroll", schedule, { passive: true });
