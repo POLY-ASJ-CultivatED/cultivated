@@ -1933,8 +1933,6 @@ a[href*=".pptx"], a[href*=".pdf"] {
   min-width: 44px;
 }
 
-/* 吸顶栏下缘：内容滚到栏底时渐隐 + 轻微模糊，不要硬切一刀 */
-.story-rail::after { /* 已取消 */ }
 .rail-list a { background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 20px -12px rgba(0,0,0,.28); }
 /* 不支持 backdrop-filter 的浏览器：退回不透明底色，别糊成一片 */
 @supports not (backdrop-filter: blur(1px)) {
