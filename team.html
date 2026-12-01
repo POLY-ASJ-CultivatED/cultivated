@@ -10,8 +10,8 @@
 <meta name="description" content="CultivatED 关于我们：八个人、四项任务与四个阶段。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=118">
-  <link rel="stylesheet" href="assets/motion.css?v=118">
+<link rel="stylesheet" href="assets/style.css?v=123">
+  <link rel="stylesheet" href="assets/motion.css?v=123">
 </head>
 <body>
 
@@ -97,6 +97,70 @@
   </div>
 </section>
 
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04 — THE SITE</span>
+      <h2 data-zh="这个站点是谁在维护" data-en="Who keeps this site">这个站点是谁在维护</h2>
+      <p data-zh="一个人从头维护到尾，版本号从 v1 走到 v118。"
+         data-en="One person kept it from the first commit to v118.">
+        一个人从头维护到尾，版本号从 v1 走到 v118。
+      </p>
+    </div>
+
+    <div class="who-site">
+      <h3>Shawn</h3>
+      <p data-zh="主任务组里负责汇报、素材、账本与证据，也负责这个站点的制作与托管。站点是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，做了作品库与阶段筛选、评论与 issue、站长后台，以及故事页那条作品时间线；域名、部署与后台服务也由他维护。"
+         data-en="On the Main Mission team he owns the deck, clips, ledger and evidence — and he builds and hosts this site. Every version is his: the ledger turned into a checkable evidence library, three climate narratives written as full stories, plus the artifact library with phase filters, comments and issues, the admin console, and the artifact timeline. The domain, deployment pipeline and backend are his too.">
+        主任务组里负责汇报、素材、账本与证据，也负责这个站点的制作与托管。站点是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，做了作品库与阶段筛选、评论与 issue、站长后台，以及故事页那条作品时间线；域名、部署与后台服务也由他维护。
+      </p>
+      <p data-zh="他关心的是同一件事：页面上每句话，都要能被点开核对。"
+         data-en="The throughline is simple: every claim on a page should be one click away from what backs it.">
+        他关心的是同一件事：页面上每句话，都要能被点开核对。
+      </p>
+      <p class="who-links">
+        <a class="act" href="changelog.html" data-zh="看这 118 版改了什么 →" data-en="See what changed across 118 versions →">看这 118 版改了什么 →</a>
+      </p>
+    </div>
+
+    <div class="repo">
+      <h3 data-zh="代码在 GitHub 上" data-en="The code is on GitHub">代码在 GitHub 上</h3>
+      <p data-zh="仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。"
+         data-en="The repository is public — pages, styles, scripts, data and the checks are all there, so any number can be traced in the source.">
+        仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。
+      </p>
+      <p><a class="act" href="https://github.com/POLY-ASJ-CultivatED/cultivated" target="_blank" rel="noopener">github.com/POLY-ASJ-CultivatED/cultivated ↗</a></p>
+
+      <h4 data-zh="仓库结构" data-en="Repository layout">仓库结构</h4>
+      <pre class="repo-tree">cultivated/              仓库根目录就是站点本身
+├── index.html           首页：数字、作品卡、入口
+├── evidence.html        证据库：账目、截图、原始记录
+├── works.html           成果库：按三个阶段分组
+├── story.html           完整故事：图文与图表
+├── team.html            关于我们（本页）
+├── changelog.html       更新日志：v1 → v118
+├── admin.html           站长后台：审核与撤下作品
+├── artifacts/           各阶段作品页
+├── assets/              样式、脚本、数据、字体与图片
+│   ├── data.js          全站数据（作品、团队、阶段）
+│   ├── style.css        设计令牌与页面样式
+│   └── catalogue.js     作品寻址（slug 稳定链接）
+├── files/               原始证据与预览件
+├── uploads/             访客提交的作品
+├── tools/               构建、校验、发布脚本
+└── worker/              边缘函数入口</pre>
+      <p class="repo-note" data-zh="后端（登录、评论、issue）跑在 Netlify，不在这个仓库里；页面上看不到的密钥也不会出现在这里。"
+         data-en="The backend — sign-in, comments, issues — runs on Netlify and is not in this repository; secrets never appear here either.">
+        后端（登录、评论、issue）跑在 Netlify，不在这个仓库里；页面上看不到的密钥也不会出现在这里。
+      </p>
+      <p class="fineprint" data-zh="注：GitHub 是海外网站，国内直连大概率打不开；要看代码请自备代理。"
+         data-en="Note: GitHub is hosted overseas, so direct access from mainland China usually fails — you will need a proxy to read the code.">
+        注：GitHub 是海外网站，国内直连大概率打不开；要看代码请自备代理。
+      </p>
+    </div>
+  </div>
+</section>
+
 <footer class="site-foot">
   <div class="wrap">
     <h3 data-zh="分工写清楚，才轮得到证据说话。" data-en="Clear roles are what let the evidence speak.">
@@ -109,10 +173,10 @@
   </div>
 </footer>
 
-<script src="assets/data.js?v=118"></script>
-  <script src="assets/catalogue.js?v=118"></script>
-<script src="assets/app.js?v=118"></script>
-<script src="assets/session.js?v=118"></script>
-  <script src="assets/motion.js?v=118" defer></script>
+<script src="assets/data.js?v=123"></script>
+  <script src="assets/catalogue.js?v=123"></script>
+<script src="assets/app.js?v=123"></script>
+<script src="assets/session.js?v=123"></script>
+  <script src="assets/motion.js?v=123" defer></script>
 </body>
 </html>

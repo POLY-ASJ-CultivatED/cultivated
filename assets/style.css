@@ -1997,3 +1997,35 @@ a[href*=".pptx"], a[href*=".pdf"] {
 @media (max-width: 430px) {
   .site-head .brand .brand-name { display: none; }
 }
+
+/* 关于页：站点负责人、仓库结构与访问提示 */
+.who-site, .repo { max-width: 74ch; margin-top: var(--sp-5); }
+.who-site h3, .repo h3 {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--serif, Georgia, serif);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+.who-site p, .repo p { margin: 0 0 var(--sp-3); font-size: var(--fs-body); line-height: 1.7; color: var(--ink); }
+.who-links { margin-top: var(--sp-2) !important; }
+.repo h4 { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--fs-meta); letter-spacing: .04em; color: var(--muted); }
+.repo-tree {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-3);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface, transparent);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--fs-caption);
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre;
+}
+.repo-note { font-size: var(--fs-meta) !important; color: var(--muted) !important; }
+.fineprint {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-caption) !important;
+  line-height: 1.6 !important;
+  color: var(--muted) !important;
+}

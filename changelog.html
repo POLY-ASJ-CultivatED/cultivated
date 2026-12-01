@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+<title data-zh-title="更新日志 · CultivatED" data-en-title="Changelog · CultivatED">更新日志 · CultivatED</title>
+<meta name="description" content="CultivatED 站点更新日志：从 v1 到 v118，每一版改了什么，用看得懂的话写清楚。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf9f5">
+<link rel="stylesheet" href="assets/style.css?v=118">
+  <link rel="stylesheet" href="assets/motion.css?v=118">
+  <link rel="stylesheet" href="assets/changelog.css?v=118">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="brand-name">CultivatED</span></a>
+    <nav class="nav" data-tip-zh="主导航" data-tip-en="Main navigation">
+      <div class="nav-tabs" data-nav-tabs>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      <a class="nav-tab" href="index.html" data-tip-zh="首页" data-tip-en="Home" title="首页"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label" data-zh="首页" data-en="Home">首页</span></a>
+      <a class="nav-tab" href="evidence.html" data-tip-zh="证据库" data-tip-en="Evidence" title="证据库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12h6M9 16h6"/></svg><span class="nav-label" data-zh="证据库" data-en="Evidence">证据库</span></a>
+      <a class="nav-tab" href="works.html" data-tip-zh="成果库" data-tip-en="Artifacts" title="成果库"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nav-label" data-zh="成果库" data-en="Artifacts">成果库</span></a>
+      <a class="nav-tab" href="story.html" data-tip-zh="完整故事" data-tip-en="Full story" title="完整故事"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h7v15H4z"/><path d="M13 5h7v15h-7z"/></svg><span class="nav-label" data-zh="完整故事" data-en="Full story">完整故事</span></a>
+      </div>
+    </nav>
+    <button class="lang" data-lang-toggle type="button" aria-label="切换语言 / Switch language" title="切换语言 / Switch language"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S10.4 5.7 12 3z"/></svg></button>
+  </div>
+</header>
+
+<section class="cl-hero">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">CHANGELOG</span>
+      <h1><span data-zh="118 个版本，改了什么" data-en="118 versions, and what changed">118 个版本，改了什么</span></h1>
+      <p class="lede" data-zh="这个站点是一版一版改出来的。下面按阶段列出每次改动，写的是「对看的人有什么变化」，不是提交日志。早期版本没有逐条记录，只有阶段归纳，我没有替它们编内容。" data-en="This site was built version by version. Below is what changed at each stage, written as what a visitor would notice rather than as commit logs. Early versions had no per-release record, so they are summarised as phases — not invented line by line.">这个站点是一版一版改出来的。下面按阶段列出每次改动，写的是「对看的人有什么变化」，不是提交日志。早期版本没有逐条记录，只有阶段归纳，我没有替它们编内容。</p>
+    </div>
+  </div>
+</section>
+
+<section class="cl">
+  <div class="wrap">
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v1 – v68</span>
+        <h2 data-zh="起步：先把站搭起来" data-en="Starting out: get a site standing">起步：先把站搭起来</h2>
+      </div>
+      <p class="cl-note" data-zh="这一段没有逐条记录（仓库历史被压缩过一次），按当时做的事归纳，不逐版编造。" data-en="No per-release record survives here (the history was squashed once), so this is grouped by what was built, not invented version by version.">这一段没有逐条记录（仓库历史被压缩过一次），按当时做的事归纳，不逐版编造。</p>
+      <ul class="cl-list">
+        <li><b data-zh="站点骨架" data-en="Site skeleton">站点骨架</b><span data-zh="首页、证据库、成果库三个入口定下来，页面用同一套页头页脚，读起来是同一个站。" data-en="Three entry points — home, evidence, artifacts — with one shared header and footer, so it reads as a single publication.">首页、证据库、成果库三个入口定下来，页面用同一套页头页脚，读起来是同一个站。</span></li>
+        <li><b data-zh="作品能上传了" data-en="Works can be uploaded">作品能上传了</b><span data-zh="接了后端：访客能提交作品，管理员能在后台看到并决定是否公开。" data-en="A backend was wired in: visitors can submit work, and the admin can review it before it goes public.">接了后端：访客能提交作品，管理员能在后台看到并决定是否公开。</span></li>
+        <li><b data-zh="评论与 issue" data-en="Comments and issues">评论与 issue</b><span data-zh="每份作品下面能留言，也能以读者身份提「这份东西哪里不对」。" data-en="Each artifact accepts comments, and readers can file an issue about what looks wrong.">每份作品下面能留言，也能以读者身份提「这份东西哪里不对」。</span></li>
+        <li><b data-zh="证据库初版" data-en="First evidence page">证据库初版</b><span data-zh="把账本、截图、原始记录摆出来，让人能核对数字，而不是只信结论。" data-en="Ledgers, screenshots and raw records laid out so numbers can be checked instead of trusted.">把账本、截图、原始记录摆出来，让人能核对数字，而不是只信结论。</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v69 – v90</span>
+        <h2 data-zh="成型：内容自己会说话" data-en="Taking shape: the content starts carrying itself">成型：内容自己会说话</h2>
+      </div>
+      <ul class="cl-list">
+        <li><b>v69</b><span data-zh="交通账本单独成一页，只放证据不掺解读。" data-en="The transport ledger became its own evidence-only page.">交通账本单独成一页，只放证据不掺解读。</span></li>
+        <li><b>v70 · v71</b><span data-zh="成果库筛选修好：没标作者的作品不再被筛掉，而是归到「未标注」。" data-en="The artifact filter stopped swallowing works with no author tag — they now fall into an “unlabelled” bucket.">成果库筛选修好：没标作者的作品不再被筛掉，而是归到「未标注」。</span></li>
+        <li><b>v83 – v84</b><span data-zh="成果库按三个阶段重组，Our Food 单开一页；旧链接统一重定向，避免房间里还在传老地址。" data-en="Artifacts were regrouped by the three phases, Our Food got its own page, and old links were redirected so nobody circulates dead URLs.">成果库按三个阶段重组，Our Food 单开一页；旧链接统一重定向，避免房间里还在传老地址。</span></li>
+        <li><b>v85 – v87</b><span data-zh="三份「完整故事」写完：Climate、Food、World 各一份，互链但不重复讲同一件事。" data-en="Three full stories — Climate, Food, World — written to link to each other without repeating the same argument.">三份「完整故事」写完：Climate、Food、World 各一份，互链但不重复讲同一件事。</span></li>
+        <li><b>v88</b><span data-zh="一轮设计动效审计：导航转场、阶段高亮、阅读进度、窄屏布局、以及「减少动态」的降级。" data-en="A design and motion audit: nav transitions, phase highlighting, reading progress, narrow screens, and reduced-motion fallbacks.">一轮设计动效审计：导航转场、阶段高亮、阅读进度、窄屏布局、以及「减少动态」的降级。</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v93 – v100</span>
+        <h2 data-zh="系统化：把「凭感觉」换成「有规矩」" data-en="Getting systematic">系统化：把「凭感觉」换成「有规矩」</h2>
+      </div>
+      <ul class="cl-list">
+        <li><b>v93</b><span data-zh="字号、间距、行高、动效四层参数落地，间距吸附 4px 网格——以后改版不会每页都不一样。" data-en="Type, spacing, line-height and motion became four token layers on a 4px grid, so pages stop drifting apart.">字号、间距、行高、动效四层参数落地，间距吸附 4px 网格——以后改版不会每页都不一样。</span></li>
+        <li><b>v95</b><span data-zh="静态内容自动分层进场，不动 HTML 也能有节奏。" data-en="Static content animates in on its own, with no per-page markup.">静态内容自动分层进场，不动 HTML 也能有节奏。</span></li>
+        <li><b>v96 – v97</b><span data-zh="证据页加了吸顶次顶栏，横向滑动定位章节；窄屏上账目不再被挤成一字一行。" data-en="The evidence page gained a sticky sub-header that tracks the chapter, and narrow screens stopped squeezing ledger cells into one character per line.">证据页加了吸顶次顶栏，横向滑动定位章节；窄屏上账目不再被挤成一字一行。</span></li>
+        <li><b>v99 – v100</b><span data-zh="修掉双高亮（两个高亮逻辑同时在跑），数字配色与总计口径对齐。" data-en="Killed the double highlight where two observers fought over the same pill, and aligned number colours with the totals.">修掉双高亮（两个高亮逻辑同时在跑），数字配色与总计口径对齐。</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v101 – v117</span>
+        <h2 data-zh="顶栏那一段：修了十几次，其实只有五步" data-en="The header stretch: a dozen attempts, five real steps">顶栏那一段：修了十几次，其实只有五步</h2>
+      </div>
+      <p class="cl-note" data-zh="这一段版本号涨得最快，原因是「顶栏 + 胶囊行」在反复试方案：先加磨砂，再去掉；先做托盘，再撤掉。下面把重复的合并了，只留真正改变了观感的几步。" data-en="This is where version numbers moved fastest: the header plus its pill row was tried several ways — frosting added then removed, a tray built then taken out. Duplicates are merged below, keeping only the steps that changed what you actually see.">这一段版本号涨得最快，原因是「顶栏 + 胶囊行」在反复试方案：先加磨砂，再去掉；先做托盘，再撤掉。下面把重复的合并了，只留真正改变了观感的几步。</p>
+      <ul class="cl-list">
+        <li><b>v101</b><span data-zh="顶栏与胶囊行改真磨砂，下缘加渐隐模糊带，手机顶栏从 60px 收到 52px。" data-en="Header and pill row got real frosted glass, a fading blur under the edge, and the mobile header dropped from 60px to 52px.">顶栏与胶囊行改真磨砂，下缘加渐隐模糊带，手机顶栏从 60px 收到 52px。</span></li>
+        <li><b>v104 · v108</b><span data-zh="统一吸顶留空（三个高度变量算锚点位置）；因为磨砂和实色打架，顶栏回到实色，渐隐带先留后删——两次提交是同一件事的反复，算一次。" data-en="Sticky offsets were unified behind three height variables; frosting fought with the solid colour, so the header went solid and the fade band was added then removed — two commits on one idea, counted once.">统一吸顶留空（三个高度变量算锚点位置）；因为磨砂和实色打架，顶栏回到实色，渐隐带先留后删——两次提交是同一件事的反复，算一次。</span></li>
+        <li><b>v107</b><span data-zh="取消「次顶栏」，胶囊改成悬浮玻璃片：不再占一行高度，页面少一条横线。" data-en="The sub-header was dropped; pills became floating glass, freeing a whole horizontal band.">取消「次顶栏」，胶囊改成悬浮玻璃片：不再占一行高度，页面少一条横线。</span></li>
+        <li><b>v109 → v111</b><span data-zh="胶囊加过磨砂托盘，几天后又撤掉——这段属于方案回退，最终形态是不带托盘的紧凑胶囊，贴着顶栏。" data-en="Pills briefly sat in a frosted tray, then the tray was removed; the final form is a compact pill row flush with the header.">胶囊加过磨砂托盘，几天后又撤掉——这段属于方案回退，最终形态是不带托盘的紧凑胶囊，贴着顶栏。</span></li>
+        <li><b>v114 – v117</b><span data-zh="收尾：控件随 52px 顶栏缩到 40px，磨砂圆角 18→10px；未选中胶囊加不透明底；去黑影、修「点了不跟手」的高亮。" data-en="Finishing: controls scaled to 40px for the 52px header, blur radius 18→10px, unselected pills got an opaque base, the shadow went, and highlighting stopped lagging behind clicks.">收尾：控件随 52px 顶栏缩到 40px，磨砂圆角 18→10px；未选中胶囊加不透明底；去黑影、修「点了不跟手」的高亮。</span></li>
+      </ul>
+      <div class="cl-merged">
+        <h3 data-zh="哪些版本被合并了" data-en="Which versions were merged">哪些版本被合并了</h3>
+        <table>
+          <thead>
+            <tr><th data-zh="版本" data-en="Versions">版本</th><th data-zh="为什么算重复" data-en="Why merged">为什么算重复</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>v104 · v108</td><td data-zh="同一件事的加与删（渐隐带）：先加上，后发现与实色顶栏冲突，再删掉。" data-en="Add then remove of the same fade band, after it clashed with the solid header.">同一件事的加与删（渐隐带）：先加上，后发现与实色顶栏冲突，再删掉。</td></tr>
+            <tr><td>v109 · v111</td><td data-zh="胶囊托盘的加与撤，最终没有托盘。" data-en="A tray was added for the pills, then removed; the final design has none.">胶囊托盘的加与撤，最终没有托盘。</td></tr>
+            <tr><td>v111 · v115</td><td data-zh="两次「以源目录为准重建」，内容不重复计，避免看起来像改了两遍。" data-en="Two source-of-truth rebuilds that produced no user-visible difference twice over.">两次「以源目录为准重建」，内容不重复计，避免看起来像改了两遍。</td></tr>
+            <tr><td>v115 · v117</td><td data-zh="纯工程提交（版本号对齐、断点补齐），浏览器里看不出区别，不单列。" data-en="Engineering-only commits such as version alignment and breakpoint fixes, invisible in the browser.">纯工程提交（版本号对齐、断点补齐），浏览器里看不出区别，不单列。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v117 – v118</span>
+        <h2 data-zh="搬家与收口" data-en="Moving house and closing the loop">搬家与收口</h2>
+      </div>
+      <ul class="cl-list">
+        <li><b>v117</b><span data-zh="站点仓库迁到组织账号下，全站地址指向新域名；字体改为自托管，不再依赖外部 CDN。" data-en="The repository moved under the organisation, every address points at the new domain, and fonts are now self-hosted instead of pulled from a CDN.">站点仓库迁到组织账号下，全站地址指向新域名；字体改为自托管，不再依赖外部 CDN。</span></li>
+        <li><b>v118</b><span data-zh="故事页的作品时间线稳定下来：七件作品按日期落轴，漏日期的也不会消失。" data-en="The artifact timeline on the story page settled: seven artifacts placed by date, and one without a date no longer disappears.">故事页的作品时间线稳定下来：七件作品按日期落轴，漏日期的也不会消失。</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-phase">
+      <div class="cl-phase-head">
+        <span class="cl-range">v119 – v123</span>
+        <h2 data-zh="任务页、更新日志、字体" data-en="Missions, a changelog, and the typeface">任务页、更新日志、字体</h2>
+      </div>
+      <ul class="cl-list">
+        <li><b>v119</b><span data-zh="新增更新日志页（就是这一页）；关于我们补了「谁在维护站点」、GitHub 仓库地址、按真实目录整理的代码结构，以及 GitHub 在国内直连不通的提示。" data-en="This changelog page was added; the About page gained a “who keeps the site” section, the GitHub address, a real directory layout, and a note that GitHub is usually unreachable from mainland China without a proxy.">新增更新日志页（就是这一页）；关于我们补了「谁在维护站点」、GitHub 仓库地址、按真实目录整理的代码结构，以及 GitHub 在国内直连不通的提示。</span></li>
+        <li><b>v120</b><span data-zh="任务结构落地：一个任务列表页，加上四个任务的详情页。M9 再生纸用了幻灯片里的七张实拍，按 01–04 步重新对位，图和步骤一一对应。" data-en="The mission structure landed: a mission index plus four detail pages. Recycled paper uses seven photographs from the deck, remapped to steps 01–04 so each picture matches the step it documents.">任务结构落地：一个任务列表页，加上四个任务的详情页。M9 再生纸用了幻灯片里的七张实拍，按 01–04 步重新对位，图和步骤一一对应。</span></li>
+        <li><b>v121 – v122</b><span data-zh="阶段页上半屏接上任务块，读完整故事的入口留在原位；修掉重复横幅、状态文字不随语言切换、以及任务块上方多余的留白。" data-en="Phase pages got their mission block while the “read the full story” entry stayed where it was; a duplicated banner, status text that ignored the language switch, and surplus whitespace above the block were all fixed.">阶段页上半屏接上任务块，读完整故事的入口留在原位；修掉重复横幅、状态文字不随语言切换、以及任务块上方多余的留白。</span></li>
+        <li><b>v123</b><span data-zh="全站换成 Claude 三套字体（标题 serif、正文 sans、代码 mono），自托管，不再依赖外部 CDN。" data-en="The whole site moved to the three Claude faces — serif for headings, sans for text, mono for code — self-hosted rather than pulled from a CDN.">全站换成 Claude 三套字体（标题 serif、正文 sans、代码 mono），自托管，不再依赖外部 CDN。</span></li>
+      </ul>
+    </div>
+
+    <div class="cl-tail">
+      <h2 data-zh="这一页怎么来的" data-en="How this page was made">这一页怎么来的</h2>
+      <p data-zh="版本号来自仓库的构建计数，说明文字来自逐条提交信息重新写成的人话。v69 以前的历史被压缩过，只保留阶段归纳；凡是我拿不到证据的地方，都写「没有记录」，没有补细节。" data-en="Version numbers come from the build counter in the repository; the prose is the commit history rewritten for readers. History before v69 was squashed, so it stays at phase level; wherever evidence was missing, this page says so instead of filling the gap.">版本号来自仓库的构建计数，说明文字来自逐条提交信息重新写成的人话。v69 以前的历史被压缩过，只保留阶段归纳；凡是我拿不到证据的地方，都写「没有记录」，没有补细节。</p>
+      <p><a class="act" href="team.html" data-zh="关于我们与代码结构 →" data-en="About us and the code layout →">关于我们与代码结构 →</a></p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <h3 data-zh="每一版都留在版本里，不是为了好看。" data-en="Every version stays in the record, not for decoration.">每一版都留在版本里，不是为了好看。</h3>
+    <p data-zh="CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026" data-en="CultivatED · Our World Main Mission · ASJ Panyu campus · 2026">CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026</p>
+    <a class="about-link" href="team.html" data-zh="关于我们 →" data-en="About us →">关于我们 →</a>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=118"></script>
+<script src="assets/app.js?v=118"></script>
+<script src="assets/session.js?v=118"></script>
+<script src="assets/motion.js?v=118" defer></script>
+</body>
+</html>

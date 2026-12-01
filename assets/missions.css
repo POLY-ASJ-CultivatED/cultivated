@@ -1,0 +1,221 @@
+/* ===== Mission 列表页与详情页 ===== */
+
+.mx { padding-top: 0; }
+
+.mx-group { margin-top: var(--sp-6); }
+.mx-group:first-child { margin-top: var(--sp-5); }
+
+.mx-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.mx-group-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-title);
+  font-weight: 500;
+}
+
+.mx-phase {
+  font-size: var(--fs-caption);
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.mx-cards { display: grid; gap: var(--sp-3); }
+
+.mx-card {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.mx-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.mx-card-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.mx-code {
+  font-family: var(--mono);
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.mx-main .mx-code { background: var(--accent); color: #fff; border-color: transparent; }
+
+.mx-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+
+.mx-card p { margin: 0; font-size: var(--fs-meta); line-height: 1.65; color: var(--muted); }
+
+.mx-status { font-size: var(--fs-caption); }
+.mx-status.is-done { color: var(--accent); }
+.mx-status.is-wip { color: var(--muted); }
+
+.mx-hero { padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
+.mx-detail .mx-sub { font-size: var(--fs-lead); color: var(--muted); max-width: 60ch; margin: var(--sp-2) 0 0; }
+.mx-detail .mx-lede { font-size: var(--fs-body); line-height: 1.75; max-width: 68ch; margin: var(--sp-4) 0 0; }
+
+.mx-sec { max-width: 68ch; margin-top: var(--sp-5); }
+.mx-sec h2 {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+.mx-sec p { margin: 0; font-size: var(--fs-body); line-height: 1.8; }
+
+.mx-outputs { margin-top: var(--sp-6); }
+.mx-outputs h2 {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+.mx-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-3);
+}
+.mx-fig { margin: 0; }
+.mx-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface, transparent);
+}
+.mx-fig figcaption { margin-top: var(--sp-1); font-size: var(--fs-caption); color: var(--muted); }
+
+.mx-empty {
+  padding: var(--sp-4);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.mx-links { margin-top: var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.mx-back { margin-top: var(--sp-6); font-size: var(--fs-meta); }
+
+/* ===== 阶段页上半屏：完整故事横幅 + 本阶段任务卡 ===== */
+
+.phase-top { padding-top: 0; margin-top: calc(-1 * var(--sp-5)); padding-bottom: var(--sp-4); }
+.phase-missions { max-width: 620px; }
+
+.story-banner {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.story-banner:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.sb-label {
+  font-size: var(--fs-caption);
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.sb-title {
+  font-family: var(--serif);
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.sb-go { font-size: var(--fs-meta); color: var(--accent); }
+
+.phase-missions { margin-top: var(--sp-5); }
+
+.phase-missions h2 {
+  margin: 0 0 var(--sp-3);
+  font-family: var(--serif);
+  font-size: var(--fs-title);
+  font-weight: 500;
+}
+
+.pm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--sp-3);
+}
+
+.pm-card {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.pm-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.pm-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.pm-code {
+  font-family: var(--mono);
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.pm-card strong {
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pm-go { font-size: var(--fs-caption); color: var(--accent); }
+
+@media (max-width: 560px) {
+  .mx-card { padding: var(--sp-3); }
+  .mx-grid { grid-template-columns: 1fr; }
+  .story-banner { padding: var(--sp-3); }
+  .sb-title { font-size: var(--fs-body); }
+}
