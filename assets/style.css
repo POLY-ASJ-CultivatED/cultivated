@@ -1898,8 +1898,21 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .acct-caret { display: none; }
   .site-head .acct-badge { font-size: var(--fs-caption, 12px); padding: var(--sp-1) var(--sp-1); }
   .site-head .brand-name { font-size: var(--fs-body, 15px); }
-  .site-head .submit-trigger { padding: 0 var(--sp-2); }
+  .site-head .submit-trigger { padding: 0 var(--sp-3); }
   .site-head .nav { margin-left: var(--sp-1); }
+
+  /* 顶栏收到 52px：内部控件、磨砂半径一起缩，别用 60px 时代的老尺寸 */
+  .site-head .nav-tab,
+  .site-head .nav-indicator { width: 40px; min-height: 40px; }
+  .site-head .nav-tabs {
+    padding: 2px;
+    backdrop-filter: saturate(150%) blur(10px);
+    -webkit-backdrop-filter: saturate(150%) blur(10px);
+  }
+  .site-head .nav-indicator { top: 2px; bottom: 2px; left: 2px; }
+  .site-head .submit-trigger { min-height: 40px; }
+  .site-head .lang { min-height: 40px; padding: var(--sp-1) var(--sp-2); }
+  .site-head .acct-btn { min-height: 40px; min-width: 40px; }
 }
 @media (max-width: 389px) {
   .site-head .wrap { padding: 0 var(--sp-2); gap: var(--sp-1); }
@@ -1907,10 +1920,10 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .brand-name { display: none; }
   .site-head .brand .dot { width: 6px; height: 6px; }
   .site-head .nav { margin-left: var(--sp-1); }
-  .site-head .nav-tab { width: 44px; }
-  .site-head .nav-indicator { width: 44px; }
+  .site-head .nav-tab { width: 40px; }
+  .site-head .nav-indicator { width: 40px; }
   .site-head .submit-trigger { padding: 0 var(--sp-2); font-size: var(--fs-caption, 12px); }
-  .site-head .lang { width: 44px; }
+  .site-head .lang { width: 40px; }
 }
 @media (max-width: 340px) {
   .site-head .wrap { padding: 0 var(--sp-1); gap: var(--sp-1); }
@@ -1918,10 +1931,10 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .brand-name { font-size: var(--fs-meta, 13px); }
   .site-head .brand .dot { width: 6px; height: 6px; }
   .site-head .nav { margin-left: 0; }
-  .site-head .nav-tab { width: 44px; }
-  .site-head .nav-indicator { width: 44px; }
+  .site-head .nav-tab { width: 40px; }
+  .site-head .nav-indicator { width: 40px; }
   .site-head .submit-trigger { padding: 0 var(--sp-2); font-size: var(--fs-caption, 12px); }
-  .site-head .lang { width: 44px; }
+  .site-head .lang { width: 40px; }
 }
 
 /* 审计修复 2026-11-30：表单控件与文件链接的触控目标 */
