@@ -215,11 +215,11 @@
     var items = [];
     if (state.can.admin) {
       items.push({ href: ADMIN, title: t("auth.admin"), note: t("auth.admin.note"), ext: false });
-      items.push({ href: "works.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
+      items.push({ href: "artifacts.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
       items.push({ href: UPLOAD, title: t("auth.upload"), note: t("auth.upload.note"), ext: true });
       items.push({ action: "health", title: t("auth.health"), note: t("auth.health.note") });
     } else if (state.role === "teacher") {
-      items.push({ href: "works.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
+      items.push({ href: "artifacts.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
     } else if (state.role === "member") {
       items.push({ href: UPLOAD, title: t("auth.upload"), note: t("auth.upload.note"), ext: true });
     }

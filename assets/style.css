@@ -1848,7 +1848,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 }
 
 /* ---------------- 故事阅读进度：粘性事件链 ---------------- */
-.story-rail { position:sticky; top:var(--head-h); z-index:20; background:transparent; border:0; padding: 0; margin-bottom:0; pointer-events:none; }
+.story-rail { position:sticky; top:calc(var(--head-h) + 10px); z-index:20; background:transparent; border:0; padding: 0; margin-bottom:0; pointer-events:none; }
 .story-rail .rail-list, .story-rail .rail-list a, .story-rail .rail-progress { pointer-events:auto; }
 .rail-top { display:flex; justify-content:space-between; font-family:var(--mono); font-size: var(--fs-caption, 12px); letter-spacing:.06em; color:var(--faint); margin-bottom: var(--sp-2); }
 .rail-track { height:3px; background:var(--line); border-radius:999px; overflow:hidden; }

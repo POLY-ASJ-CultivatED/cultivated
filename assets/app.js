@@ -685,7 +685,7 @@
   }
   function prefetchIdle() {
     try {
-      var pages = ["story.html", "evidence.html", "works.html", "team.html", "feedback.html"]
+      var pages = ["story-our-climate.html", "evidence.html", "artifacts.html", "team.html", "feedback.html"]
       var run = function () {
         try {
           pages.forEach(function (url) {
