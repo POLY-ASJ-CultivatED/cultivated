@@ -1,0 +1,62 @@
+/* 故事页：作品时间线 + 「怎么算的」折叠块。
+   颜色全部取站内令牌，字号走 --fs-* 阶梯，间距走 --sp-*。 */
+
+.viz {
+  margin: var(--sp-6) 0;
+  padding: var(--sp-4) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.viz-lede {
+  margin: 0 0 var(--sp-3);
+  max-width: 62ch;
+  font-family: var(--serif, Georgia, serif);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.viz-canvas { margin: 0; }
+.viz-canvas svg { display: block; width: 100%; height: auto; overflow: hidden; }
+
+.tl-axis { stroke: var(--line); stroke-width: 1.5; }
+.tl-tick { stroke: var(--line); stroke-width: 1.5; }
+.tl-ticktext {
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: var(--fs-caption);
+  fill: var(--muted);
+  letter-spacing: .04em;
+}
+.tl-rowline { stroke: var(--line); stroke-width: 1; opacity: .45; }
+.tl-label {
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: var(--fs-meta);
+  fill: var(--ink);
+}
+.tl-date {
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: var(--fs-caption);
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-stem { stroke: var(--line); stroke-width: 1.5; }
+.tl-dot { stroke: var(--paper, #fff); stroke-width: 2; fill: var(--muted); }
+.tl-dot.is-done { fill: var(--accent); }
+.tl-dot.is-wip { fill: var(--ink); }
+.tl-dot.is-todo { fill: transparent; stroke: var(--muted); stroke-width: 1.5; }
+
+.viz-sec {
+  margin-top: var(--sp-3);
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+.viz-sec summary { cursor: pointer; color: var(--accent); }
+.viz-sec summary::marker { content: "+ "; }
+.viz-sec[open] summary::marker { content: "− "; }
+.viz-sec p { margin: var(--sp-2) 0 0; max-width: 72ch; line-height: 1.6; }
+
+@media (max-width: 560px) {
+  .viz-lede { font-size: var(--fs-body); }
+  .tl-label { font-size: var(--fs-caption); }
+}

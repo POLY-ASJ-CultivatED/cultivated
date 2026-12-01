@@ -62,13 +62,15 @@
   function renderRail(lang) {
     currentLang = lang === "zh" ? "zh" : "en";
     rail.innerHTML =
+      '<div class="rail-top"><span>' + (currentLang === "zh" ? "阅读进度" : "Reading progress") + '</span><span class="rail-pct">0%</span></div>' +
+      '<div class="rail-track"><div class="rail-fill"></div></div>' +
       '<ol class="rail-list">' + steps.map(function (s, i) {
         return '<li><a href="' + esc(pageHref + "#" + s.id) + '" data-step-id="' + esc(s.id) + '"><span class="rail-n">' + esc(s.getAttribute("data-story-step") || (i + 1)) + '</span>' +
           '<span class="rail-label">' + esc(labelOf(s, currentLang)) + '</span>' +
           (currentLang === "zh" && s.getAttribute("data-step-when") ? '<span class="rail-when">' + esc(s.getAttribute("data-step-when")) + '</span>' : '') + '</a></li>';
       }).join("") + '</ol>';
     items = Array.prototype.slice.call(rail.querySelectorAll(".rail-list li"));
-    fill = rail.querySelector(".rail-fill"); /* 已移除，保留空值 */
+    fill = rail.querySelector(".rail-fill");
     pct = rail.querySelector(".rail-pct");
     wireActive();
     activate(currentStep || steps[0], true);
