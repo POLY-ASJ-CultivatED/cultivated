@@ -282,5 +282,83 @@
     setTimeout(clearNavFocus, 120);
   });
 
-  window.CE_MOTION = { rescan: runAll };
+/* ---------------- 6. 静态内容编排（自动挂进场，不改 HTML） ----------------
+     只处理「这一屏里没有卡片级 reveal」的直接子元素，避免和卡片自己的错峰打架。
+     减少动态 / 无 IO 时整段跳过，内容保持直接可见。 */
+  var choreIO = null;
+  function observeChore() {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { n.classList.add("in"); });
+      return;
+    }
+    if (!choreIO) {
+      choreIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); choreIO.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    }
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { choreIO.observe(n); });
+  }
+  function choreograph(force) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function eligible(k) {
+      if (!k.tagName || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|SECTION)$/.test(k.tagName)) return false;
+      if (k.classList.contains("reveal")) return false;
+      if (k.querySelector(".reveal")) return false;
+      if (k.querySelector("table")) return false;
+      if (k.hasAttribute("data-noreveal")) return false;
+      return true;
+    }
+    /* 单层包裹（.wrap / .hero-grid …）逐层钻进去，最多 3 层，让屏内元素分层而不是整屏一起淡入 */
+    function targets(g) {
+      var kids = Array.prototype.filter.call(g.children, eligible);
+      var guard = 0;
+      while (kids.length === 1 && guard++ < 3 &&
+             /(^|\s)(wrap|hero-grid|hero-copy|sec-head)(\s|$)/.test(kids[0].className || "")) {
+        var inner = Array.prototype.filter.call(kids[0].children, eligible);
+        if (!inner.length) break;
+        kids = inner;
+      }
+      /* 首屏布局壳（hero-grid / hero-copy）继续摊平，让标题、正文、按钮各自出场 */
+      var flat = kids;
+      for (var pass = 0; pass < 2; pass++) {
+      var next = [];
+      flat.forEach(function (k) {
+        if (/^(\s)*(hero-grid|hero-copy)(\s)*$/.test(k.className || "")) {
+          var inner = Array.prototype.filter.call(k.children, eligible);
+          if (inner.length) { next = next.concat(inner); return; }
+        }
+        next.push(k);
+      });
+      flat = next;
+      }
+      return flat.slice(0, 8);
+    }
+    var scope = force ? document.querySelectorAll(".hero") : document.querySelectorAll("section, .hero");
+    Array.prototype.forEach.call(scope, function (g) {
+      if (g.closest("header, footer, nav, .no-reveal")) return;
+      /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁 */
+      var list = force ? targets(g) : targets(g).filter(function (k) {
+        var r = k.getBoundingClientRect();
+        return r.top > window.innerHeight * 0.9 || r.bottom < 0;
+      });
+      list.forEach(function (k, i) { k.classList.add("reveal"); k.style.setProperty("--i", String(i)); });
+    });
+    observeChore();
+    /* 安全网：2.5 秒后把已在视口内却还没进场的强制显示，绝不留白 */
+    setTimeout(function () {
+      document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.2 && r.bottom > -window.innerHeight * 0.2) n.classList.add("in");
+      });
+    }, 2500);
+  }
+
+  window.CE_MOTION = { rescan: runAll, choreograph: choreograph };
+  function choreHero() { choreograph(true); }
+  if (document.readyState === "complete") { setTimeout(choreHero, 40); }
+  else { window.addEventListener("load", function () { setTimeout(choreHero, 40); }); }
+  setTimeout(function () { choreograph(false); }, 900);
+  setTimeout(function () { choreograph(false); }, 2200);
 })();

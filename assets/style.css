@@ -1662,14 +1662,33 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 
 .works-filter .chip.on { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 
-/* 证据页：三组分组标题 + 顶部目录 */
-.toc { padding-top: var(--sp-28); }
-.toc-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 var(--sp-3); }
-.toc-list { display: flex; flex-wrap: wrap; gap: var(--sp-3); list-style: none; margin: 0; padding: 0; counter-reset: toc; }
-.toc-list li { display: flex; }
-.toc-list a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--sp-2, 8px) var(--sp-4, 16px); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-body, 15px); transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out); } @media (hover: hover) and (pointer: fine) { .toc-list a:hover { border-color: var(--ink); } }
+/* 证据页：三组分组标题 + 吸顶目录条（顶栏下面的次顶栏，横向滑动定位） */
+.toc-rail {
+  position: sticky; top: var(--head-h, 60px); z-index: 18;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  padding: var(--sp-2, 8px) 0 var(--sp-1, 4px);
+}
+.toc-rail .wrap { display: block; }
+.toc-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 var(--sp-1, 4px); }
+.toc-list {
+  display: flex; flex-wrap: nowrap; gap: var(--sp-2, 8px); list-style: none;
+  margin: 0; padding: 0 0 var(--sp-1, 4px);
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.toc-list::-webkit-scrollbar { display: none; }
+.toc-list li { display: flex; flex: 0 0 auto; scroll-snap-align: center; }
+.toc-list a { display: inline-flex; align-items: center; white-space: nowrap; min-height: 44px; padding: var(--sp-2, 8px) var(--sp-4, 16px); border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: var(--fs-body, 15px); transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .toc-list a:hover { border-color: var(--ink); } }
 
+.toc-list a.on,
 .toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+@media (max-width: 560px) {
+  .toc-rail { padding: var(--sp-1, 4px) 0; }
+  .toc-k { font-size: 11px; letter-spacing: .12em; margin-bottom: 2px; }
+  .toc-list a { font-size: var(--fs-meta, 13px); padding: var(--sp-2, 8px) var(--sp-3, 12px); min-height: 40px; }
+}
+
 .grp { padding-top: var(--sp-56); }
 .grp-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .16em; color: var(--accent); margin: 0 0 var(--sp-3); }
 .grp-h { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 3.4vw, 30px); line-height: var(--lh-snug); margin: 0; max-width: 22ch; text-wrap: pretty; }
