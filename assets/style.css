@@ -1938,3 +1938,31 @@ a[href*=".pptx"], a[href*=".pdf"] {
 @supports not (backdrop-filter: blur(1px)) {
   .toc-rail, .story-rail { background: transparent; }
 }
+
+
+/* 吸顶胶囊行：紧凑磨砂托盘（取代原来的整条次顶栏）
+   宽高只包住胶囊，两侧留边，内容在托盘外照常流过去 */
+.toc-list,
+.story-rail .rail-list {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-radius: 999px;
+  padding: var(--sp-1);
+  box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 14px 30px -18px rgba(0,0,0,.35);
+}
+
+/* 托盘内胶囊不再各自加玻璃，避免双层模糊发灰 */
+.toc-list a,
+.story-rail .rail-list a {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+}
+.toc-list a.on,
+.toc-list a[aria-current="location"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
