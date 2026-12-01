@@ -16,7 +16,7 @@ recent = sh("git", "log", "--pretty=format:| %ad %s", "--date=short", "-12")
 
 (root / "progress.md").write_text(
     "# 项目总进度（自动生成）\n\n"
-    f"> 由 GitHub Actions 定时生成 · 最近生成：{now} CST · 最新提交：{head}\n"
+    f"> 由 GitHub Actions 定时生成 · 最近生成：{now} CST · 基线提交（不含本次）：{head}\n"
     "> 要改内容请编辑 `reports/02-PROGRESS.md`，这里会被覆盖。\n\n"
     + base
     + "\n\n---\n\n## 最近提交\n\n" + recent + "\n",

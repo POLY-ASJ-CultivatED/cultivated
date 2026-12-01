@@ -11,3 +11,22 @@
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；
 证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://shawnsun-debug.github.io/cultivated/`）。
+
+## 每次被触发先做这件事（开机检查）
+
+**每个新对话、每次接手任务的第一步**，先跑：
+
+```
+node tools/progress-read.mjs
+```
+
+- 输出 `UNCHANGED` → 归档没变化，直接干活，不要复述它的内容。
+- 输出 `CHANGED` → 私有归档仓库的 `progress.md` 变了，**先把打印出来的内容读完**再动手；需要全文时读
+  `/sdcard/CultivatED/progress-repo/progress.md`。
+- 退出码 `2` → 网络或凭据问题，不代表「没变化」；一句话说明即可，不要吞掉。
+
+**每次 `deploy` 必须把进度写进私有仓库**：`node tools/ce.mjs deploy "..."` 已内置归档同步
+（`tools/sync-progress.mjs` → `tools/gen_progress.py` 生成 `progress.md`，推到
+`ShawnSun-debug/cultivated-progress`）。归档推送失败会打印原因，**不要当没发生**；
+同步脚本会先 `fetch + reset --hard origin/main` 与远端对齐（远端有 Actions 定时自动提交，
+不对齐必然 push 被拒）。

@@ -733,7 +733,13 @@ section { padding: var(--sp-56) 0; }
   padding: var(--sp-3) var(--sp-1);
   border-bottom: 1px solid var(--line);
 }
-.row .name { flex: 1; min-width: 0; font-size: var(--fs-body, 15px); color: var(--ink); }
+.row .name { flex: 1 1 14ch; min-width: 14ch; font-size: var(--fs-body, 15px); color: var(--ink); }
+/* 名字栏最小 14ch：宽度不够时让整行换行，而不是把它挤成一字一行 */
+
+/* 窄屏：名字单独占一行，笔数/日期/金额跟在下一行，别在手机上一字一行 */
+@media (max-width: 640px) {
+  .row .name { flex: 1 1 100%; min-width: 0; }
+}
 .row .meta {
   font-family: var(--mono);
   font-size: var(--fs-caption, 12px);

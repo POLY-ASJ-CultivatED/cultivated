@@ -33,6 +33,16 @@ function walk(src, dst, prefix) {
 }
 
 fs.mkdirSync(DEST, { recursive: true });
+
+// 与远端对齐：私有仓库的 progress.yml 会定时自动提交，本地不先重置就永远推不上去
+function rawGit(args){ return spawnSync("git", args, { cwd: DEST, encoding: "utf8" }); }
+if (fs.existsSync(path.join(DEST, ".git"))) {
+  rawGit(["fetch", "origin", "--prune"]);
+  if (rawGit(["rev-parse", "--verify", "origin/main"]).status === 0) {
+    const rs = rawGit(["reset", "--hard", "origin/main"]);
+    console.log(rs.status === 0 ? "… 已与远端对齐" : "… 对齐失败：" + (rs.stderr || ""));
+  }
+}
 for (const e of fs.readdirSync(DEST)) {
   if ([".git", "reports", ".github"].includes(e)) continue;
   fs.rmSync(path.join(DEST, e), { recursive: true, force: true });
@@ -99,10 +109,20 @@ const st = git(["status", "--porcelain"]).stdout.trim();
 if (!st) { console.log("归档无改动"); process.exit(0); }
 const c = git(["commit", "-q", "-m", MSG]);
 if (c.status !== 0) { console.log("归档提交失败：" + (c.stderr || "")); process.exit(1); }
+
+// 提交后再生成一次并 amend：让 progress.md 里记的「最新提交」就是这次提交本身，而不是慢一拍
+{
+  const regen = spawnSync("python3", [path.join(DEST, "tools", "gen_progress.py")], { cwd: DEST, encoding: "utf8" });
+  if (regen.status === 0 && git(["status", "--porcelain"]).stdout.trim()) {
+    git(["add", "-A"]);
+    git(["commit", "--amend", "--no-edit", "-q"]);
+  }
+}
 for (let i = 1; i <= 4; i++) {
   const r = git(["push", "origin", "main"]);
   if (r.status === 0) { console.log("归档已推送：" + MSG); process.exit(0); }
-  console.log("… 归档推送第 " + i + " 次失败，8 秒后重试");
+  console.log("… 归档推送第 " + i + " 次失败：" + (r.stderr || r.stdout || "").split("\n").filter(Boolean).slice(0,3).join(" / "));
+  git(["pull", "--rebase", "-X", "ours", "origin", "main"]);
   spawnSync("sleep", ["8"]);
 }
 console.log("归档推送失败（重试 4 次）");
