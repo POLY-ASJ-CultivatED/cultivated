@@ -1666,7 +1666,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .toc-rail {
   position: sticky; top: var(--head-h, 60px); z-index: 18;
   background: var(--bg); border-bottom: 1px solid var(--line);
-  padding: var(--sp-2, 8px) 0 var(--sp-1, 4px);
+  padding: var(--sp-2, 8px) 0 var(--sp-2, 8px);
 }
 .toc-rail .wrap { display: block; }
 .toc-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 var(--sp-1, 4px); }
@@ -1684,7 +1684,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .toc-list a.on,
 .toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 @media (max-width: 560px) {
-  .toc-rail { padding: var(--sp-1, 4px) 0; }
+  .toc-rail { padding: var(--sp-2, 8px) 0; }
   .toc-k { font-size: 11px; letter-spacing: .12em; margin-bottom: 2px; }
   .toc-list a { font-size: var(--fs-meta, 13px); padding: var(--sp-2, 8px) var(--sp-3, 12px); min-height: 40px; }
 }
