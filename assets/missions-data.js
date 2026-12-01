@@ -59,8 +59,8 @@ window.CE.missionDetail = {
     subtitle: { zh: "废纸 → 纸浆 → 新纸：一个能亲手走完的循环", en: "Waste paper → pulp → new paper: a loop you can do by hand" },
     who: "Leo · Andrew",
     lede: {
-      zh: "把用过的纸重新变成纸。六张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。没有神秘配方，只有耐心。",
-      en: "Turning used paper back into paper. Six photographs, one cycle: collect, soak, blend, form, press, dry. No secret recipe — just patience."
+      zh: "把用过的纸重新变成纸。几张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。没有神秘配方，只有耐心。",
+      en: "Turning used paper back into paper. A few photographs, one cycle: collect, soak, blend, form, press, dry. No secret recipe — just patience."
     },
     sections: [
       {
