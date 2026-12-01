@@ -1797,7 +1797,8 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   .site-head .brand-name { display: inline; font-size: var(--fs-body, 15px); }
   .site-head .brand .dot { width: 7px; height: 7px; }
   .site-head .nav { flex: 0 0 auto; margin-left: var(--sp-1, 4px); }
-  .site-head .nav-tabs { padding: var(--sp-1); }
+  .site-head .nav-tabs { padding: 2px; }
+  .site-head .nav-indicator { top: 2px; bottom: 2px; left: 2px; }
   .site-head .nav-tab { width: 48px; min-height: 44px; }
   .site-head .nav-indicator { top: 3px; bottom: 3px; left: 3px; width: 48px; }
   .site-head .submit-wrap { margin-left: auto; }

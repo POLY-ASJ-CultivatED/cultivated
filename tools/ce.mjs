@@ -365,10 +365,22 @@ function publish(message) {
       pushed = true;
       break;
     }
+    // 被远端拒绝（另一个会话/电脑端推过）时先对齐再推，别当成网络问题死等
+    const msg = ((r.stderr || "") + (r.stdout || "")).toString();
+    if (/non-fast-forward|rejected|fetch first|behind/i.test(msg)) {
+      console.log("… 远端有新提交，先对齐再推（第 " + i + " 次）");
+      spawnSync("git", ["fetch", "origin"], { cwd: PUBLISH, timeout: 300000 });
+      const rb = spawnSync("git", ["rebase", "origin/main"], { cwd: PUBLISH, timeout: 300000 });
+      if (rb.status !== 0) {
+        spawnSync("git", ["rebase", "--abort"], { cwd: PUBLISH });
+        fail("远端与本地冲突，无法自动合并：请先到部署仓库手动处理，再重新 deploy");
+      }
+      continue;
+    }
     console.log("… 推送第 " + i + " 次失败，8 秒后重试");
     execFileSync("sleep", ["8"]);
   }
-  if (!pushed) fail("推送失败（网络抖动，重试 4 次仍不行）");
+  if (!pushed) fail("推送失败：4 次都没成功（若提示 conflict，说明远端有冲突提交）");
   // 退出码 0 不等于真的上去了：再问一次远端到底有没有这个提交
   const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: PUBLISH, encoding: "utf8" }).stdout.trim();
   for (let i = 1; i <= 3; i++) {
