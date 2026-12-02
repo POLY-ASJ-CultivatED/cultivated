@@ -30,7 +30,6 @@
 | 文件 | 标题 | 用来做什么 |
 | --- | --- | --- |
 | [index.html](index.html) | 把减碳做成看得见的证据 | 首页，从目标讲到证据 |
-| [works.html](works.html) | Artifacts | 作品清单，按状态分 |
 | [missions.html](missions.html) | 任务 | 四项任务的进度 |
 | [mission.html](mission.html) | 任务 | 单个任务详情 |
 | [evidence.html](evidence.html) | 纸迹 | 证据条目与文件 |
@@ -62,7 +61,7 @@
 python3 -m http.server 8917
 ```
 
-打开 <http://127.0.0.1:8917/>，`index.html` 和 `works.html` 都能直接访问，用的是相对路径，不需要改 base。
+打开 <http://127.0.0.1:8917/>，`index.html` 和 `artifacts.html` 都能直接访问，用的是相对路径，不需要改 base。
 端口别挑 8765 和 8899，这两个实测被占过，服务起不来只报一行 `OSError`。
 关服务别用 `pkill -f "http.server 8765"`，它会匹配到执行它的那条命令，实测连自己的 shell 一起杀掉；按 PID 关，或者写成 `pkill -f "[h]ttp.server 8917"`。
 

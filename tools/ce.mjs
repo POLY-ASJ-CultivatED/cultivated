@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * CultivatED site tool — one entry, four verbs.
+ * CultivatED site tool — one entry, one verb at a time.
  *
  *   node tools/ce.mjs build          版本号 +1，写进所有 HTML 的资源引用
- *   node tools/ce.mjs check          版本一致 / 链接存在 / JS 语法 / CSS 配平 / 违禁文案
+ *   node tools/ce.mjs check          版本一致 / 链接存在 / JS 语法 / CSS 配平 / 违禁文案 / 顶栏高亮 / 旧标签
  *   node tools/ce.mjs deploy [msg]   build → check → 拷贝到部署树 → 提交 → 推送（带重试）→ 线上验证
  *   node tools/ce.mjs shoot          出 390 / 1440 截图（需要 playwright，没有就提示）
+ *   node tools/ce.mjs pending        看本地和部署树的真差异
+ *   node tools/ce.mjs changelog      --next 看下一版本 / --renumber 改号并修正顺序
+ *   node tools/ce.mjs status         看版本、锁、并行会话、发布副本状态
+ *   node tools/ce.mjs probe <页面>   看真实渲染：标题 / 当前 tab / 高亮位置 / 眉标 [--nojs]
  *
- * 接口只有这四个动词和退出码（0 通过，非 0 失败）。
+ * 接口就是这些动词和退出码（0 通过，非 0 失败）。
  * 内部实现：版本盖章、若干校验器、发布器、截图器，都可以随便换，调用方不需要知道。
  */
 import fs from "node:fs";
@@ -20,6 +24,8 @@ import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphan
 import { messageProblem, changelogProblem, duplicateVersionProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
 import { validate } from "./lib/validators.mjs";
 import { diffTrees, summarize, toRel, collectFiles } from "./lib/pending.mjs";
+import { acquireLock as lockAcquire, releaseLock as lockRelease, lockStatus } from "./lib/lock.mjs";
+import { renumber as renumberChangelog } from "./lib/changelog.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
@@ -35,41 +41,17 @@ const BUILD_FILE = path.join(HERE, ".build-number");
 /* ------------------------------------------------------------------ */
 /* 并发锁与运行日志                                                     */
 /* ------------------------------------------------------------------ */
-const LOCK_FILE = path.join(HERE, ".deploy.lock");
 const LOG_FILE = path.join(HERE, ".deploy.log");
 
-// 两个会话同时 deploy 会互相踩（往同一棵部署树写文件、抢 git 索引），2026-11 真实踩到过
+// 并发锁见 tools/lib/lock.mjs：deploy、changelog --renumber、sync-fallback --write 共用一把，
+// 两个会话同时「读-改-写」仓库级文件时，后来者会拿到明确提示而不是互相覆盖。
 function acquireLock() {
-  if (fs.existsSync(LOCK_FILE)) {
-    const raw = fs.readFileSync(LOCK_FILE, "utf8").trim();
-    const [pidRaw, atRaw] = raw.split(/\s+/);
-    const pid = Number(pidRaw);
-    const age = Date.now() - Number(atRaw || 0);
-    let alive = false;
-    try {
-      if (pid > 0 && pid !== process.pid) {
-        process.kill(pid, 0);
-        alive = true;
-      }
-    } catch {
-      alive = false;
-    }
-    if (alive && age < 2 * 60 * 60 * 1000) {
-      fail("另一个部署正在跑（PID " + pid + "）：等它结束，或确认它已经没了再删掉 " + LOCK_FILE);
-    }
-    console.log("… 接管过期锁（PID " + pid + " 已不在）");
-  }
-  fs.writeFileSync(LOCK_FILE, process.pid + " " + Date.now());
+  const r = lockAcquire(HERE, "部署");
+  if (!r.ok) fail(r.message);
 }
 
 function releaseLock() {
-  try {
-    if (!fs.existsSync(LOCK_FILE)) return;
-    const pid = Number(fs.readFileSync(LOCK_FILE, "utf8").trim().split(/\s+/)[0]);
-    if (pid === process.pid) fs.rmSync(LOCK_FILE, { force: true });
-  } catch {
-    /* 锁清不掉不影响结果 */
-  }
+  lockRelease(HERE);
 }
 process.on("exit", releaseLock);
 
@@ -548,7 +530,7 @@ async function shoot(args = []) {
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const p of ["index.html", "works.html", "evidence.html", "team.html"]) {
+    for (const p of ["index.html", "artifacts.html", "evidence.html", "team.html"]) {
       await page.goto(LOCAL + "/" + p + "?v=" + version, { waitUntil: "networkidle" });
       await page.waitForTimeout(600);
       const file = out + "/" + label + "-" + p.replace(".html", "") + ".png";
@@ -589,6 +571,97 @@ async function shoot(args = []) {
     process.exit(1);
   }
   ok("视觉无变化：" + files.length + " 张与基线一致");
+}
+
+// 一条命令看清「现在是谁在动这个仓库」：版本、锁、并行会话、发布副本状态。
+// 跨会话协作时开场先跑一次，省得 curl 线上 + 翻 tag + ps 三件事各查一遍。
+async function status() {
+  const buildNo = readVersion(BUILD_FILE);
+  const changelog = path.join(PROJECT, "CHANGELOG.md");
+  const text = fs.existsSync(changelog) ? fs.readFileSync(changelog, "utf8") : "";
+  const top = (text.match(/^## v(\d+)/m) || [])[1] || "?";
+  const lock = lockStatus(HERE);
+  const git = (args) => {
+    try {
+      return spawnSync("git", ["-C", PUBLISH, ...args], { encoding: "utf8" }).stdout.trim();
+    } catch {
+      return "";
+    }
+  };
+  const head = git(["log", "--oneline", "-1"]) || "（发布副本不可用）";
+  const tags = git(["tag", "-l"]).split("\n").filter(Boolean);
+  const latestTag = tags.sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))[0] || "（无）";
+  let procs = [];
+  try {
+    const ps = spawnSync("ps", ["-eo", "pid=,etime=,args="], { encoding: "utf8" }).stdout || "";
+    procs = ps
+      .split("\n")
+      .filter((l) => /ce\.mjs|sync-fallback|i18n-set|apply-manifest/.test(l))
+      .map((l) => l.trim())
+      .slice(0, 5);
+  } catch {
+    /* 没有 ps 就算了 */
+  }
+  console.log("构建号        v" + buildNo);
+  console.log("CHANGELOG 顶  v" + top);
+  console.log("已发布 tag    " + latestTag);
+  console.log("发布副本 HEAD " + head);
+  console.log(
+    "并发锁        " + (lock ? "被 PID " + lock.pid + " 占着（" + (lock.alive ? "活着" : "已死") + "，" + Math.round(lock.ageMs / 60000) + " 分钟）" : "空闲")
+  );
+  if (procs.length) console.log("在跑的相关进程：\n" + procs.map((p) => "  " + p).join("\n"));
+  console.log("\n有锁或别的会话在跑时，不要同时改同一个仓库。");
+}
+
+// 看一个页面的真实渲染状态：标题、当前 tab、高亮块位置、眉标文本。
+// 无 JS 时的顶栏高亮就是靠这个验证的（--nojs 关脚本）。
+async function probe(args) {
+  const flags = args.filter((a) => a.startsWith("--"));
+  const target = args.find((a) => !a.startsWith("--"));
+  if (!target) fail("用法：node tools/ce.mjs probe <页面路径或网址> [--nojs]");
+  let chromium;
+  for (const spec of ["playwright", "/root/workspace/ce-tools/node_modules/playwright/index.mjs", "/root/workspace/ce-tools/node_modules/playwright/index.js"]) {
+    try {
+      ({ chromium } = await import(spec));
+      break;
+    } catch {
+      /* 试下一个路径 */
+    }
+  }
+  if (!chromium) fail("没找到 playwright：先装一份（ce-tools 或项目里都行）");
+  const nojs = flags.includes("--nojs");
+  const url = /^https?:/.test(target) ? target : "file://" + (target.startsWith("/") ? target : path.join(SOURCE, target));
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: !nojs });
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: "load" });
+    await page.waitForTimeout(nojs ? 250 : 900);
+    const info = await page.evaluate(() => {
+      const ind = document.querySelector(".nav-indicator");
+      const wrap = document.querySelector("[data-nav-tabs]");
+      const tabs = [...document.querySelectorAll(".nav-tab")];
+      const cur = tabs.findIndex((t) => t.getAttribute("aria-current") === "page");
+      const r = ind ? ind.getBoundingClientRect() : null;
+      const label = (sel) => {
+        const el = document.querySelector(sel);
+        return el ? el.textContent.trim() : null;
+      };
+      return {
+        title: document.title,
+        lang: document.documentElement.lang,
+        active: wrap ? wrap.dataset.active : null,
+        ariaCurrent: cur,
+        indicatorX: r ? Math.round(r.left) : null,
+        indicatorOpacity: ind ? getComputedStyle(ind).opacity : null,
+        eyebrow: label(".eyebrow"),
+        kicker: label(".kicker"),
+      };
+    });
+    console.log(JSON.stringify({ url, js: !nojs, ...info }, null, 2));
+  } finally {
+    await browser.close();
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -711,6 +784,7 @@ if (verb === "build") {
   }
 } else if (verb === "changelog") {
   // 并发会话共用一个计数器，经常撞号：这里负责看下一个版本号、把写好的条目改成正确编号。
+  // 改号同样持锁；重复条目和乱序交给 lib/changelog.mjs 统一收拾。
   const file = path.join(PROJECT, "CHANGELOG.md");
   const flag = (rest[0] || "").trim();
   const next = deployVersion();
@@ -721,30 +795,29 @@ if (verb === "build") {
   if (flag !== "--renumber") fail("用法：node tools/ce.mjs changelog [--next | --renumber v177]");
   const from = String(rest[1] || "").replace(/^v/, "").trim();
   if (!/^\d+$/.test(from)) fail("要改的版本号不对：给 --renumber v177 这种形式");
-  const text = fs.readFileSync(file, "utf8");
-  const head = "# 更新记录（稠密版）";
-  const headingAt = text.indexOf("## v" + from + " ");
-  if (headingAt < 0) fail("CHANGELOG.md 里找不到 v" + from + " 的条目");
-  if (from === String(next)) {
-    ok("v" + from + " 已经是目标版本，不用改");
-    process.exit(0);
+  const lock = lockAcquire(HERE, "改号");
+  if (!lock.ok) fail(lock.message);
+  try {
+    if (from === String(next)) {
+      ok("v" + from + " 已经是目标版本，不用改");
+    } else {
+      const text = fs.readFileSync(file, "utf8");
+      const today = new Date().toISOString().slice(0, 10);
+      fs.writeFileSync(file, renumberChangelog(text, from, next, today));
+      ok("v" + from + " 的条目已改为 v" + next + " 并移到最前");
+    }
+  } catch (e) {
+    lockRelease(HERE);
+    fail(e.message);
   }
-  const today = new Date().toISOString().slice(0, 10);
-  const restOfFile = text.slice(headingAt);
-  const nextEntry = restOfFile.slice(4).search(/\n## v\d+ /);
-  const blockEnd = nextEntry < 0 ? restOfFile.length : 4 + nextEntry + 1;
-  const block = restOfFile.slice(0, blockEnd).trimEnd() + "\n\n";
-  const renamed = block.replace(/^## v\d+ — \S+/, "## v" + next + " — " + today);
-  const without = (text.slice(0, headingAt) + restOfFile.slice(blockEnd)).replace(/\n{3,}/g, "\n\n");
-  // 说明句里可能写着字面的「## v」；只认行首、后面跟数字的版本标题
-  const headingMatch = without.match(/^## v\d+ /m);
-  const splitAt = headingMatch ? headingMatch.index : -1;
-  const header = splitAt < 0 ? without.trimEnd() + "\n\n" : without.slice(0, splitAt);
-  fs.writeFileSync(file, (header.replace(head || "", head || "") + renamed + (splitAt < 0 ? "" : without.slice(splitAt))).replace(/\n{3,}/g, "\n\n"));
-  ok("v" + from + " 的条目已改为 v" + next + " 并移到最前");
+  lockRelease(HERE);
+} else if (verb === "status") {
+  await status();
+} else if (verb === "probe") {
+  await probe(rest);
 } else if (verb === "shoot") {
   await shoot(rest);
 } else {
-  console.log(`用法：node tools/ce.mjs <build|check|deploy|shoot>`);
+  console.log(`用法：node tools/ce.mjs <build|check|deploy|status|probe|pending|changelog|shoot>`);
   process.exit(1);
 }

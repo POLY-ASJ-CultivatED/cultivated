@@ -279,6 +279,62 @@ const validators = [
       }
     }
     return missing.length ? "数据文件引用了不存在的文件：" + missing.slice(0, 8).join("；") : null;
+  },
+
+  function navHighlightInHtml(dir) {
+    // 顶栏高亮的初始位置必须写进 HTML：app.js 没跑、跑得慢或被缓存卡住时，
+    // 白块落在哪个 tab 由 data-active 决定；只靠 JS 会默认停在第一个 tab（首页），
+    // 2026-12 的 Our Food 故事页就是这么被用户抓到的。
+    const cssFile = path.join(dir, "assets", "style.css");
+    const css = fs.existsSync(cssFile) ? fs.readFileSync(cssFile, "utf8") : "";
+    const used = new Set();
+    for (const page of pages(dir)) {
+      const file = path.join(dir, page);
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, "utf8");
+      const open = html.match(/<div class="nav-tabs" data-nav-tabs([^>]*)>/);
+      if (!open) continue;
+      const attr = open[1].match(/data-active="([^"]*)"/);
+      if (!attr) return page + " 的 nav-tabs 没有 data-active（无 JS 时高亮会停在首页）";
+      // tab 前面还夹着 <div class="nav-indicator">，拿第一个 </div> 当结束会一个 tab 都读不到；
+      // 用「最后一个 nav-tab 之后的 </div>」才能把整排 tab 读进来。
+      const blockStart = open.index + open[0].length;
+      const tail = html.slice(blockStart);
+      const lastTabAt = tail.lastIndexOf('<a class="nav-tab"');
+      const closeAt = tail.indexOf("</div>", lastTabAt >= 0 ? lastTabAt : 0);
+      const block = closeAt >= 0 ? tail.slice(0, closeAt) : tail;
+      const tabs = [...block.matchAll(/<a class="nav-tab"[^>]*>/g)];
+      const cur = tabs.findIndex((m) => m[0].includes('aria-current="page"'));
+      const expected = cur >= 0 ? String(cur) : "none";
+      if (attr[1] !== expected) {
+        return page + " 的 data-active=" + attr[1] + "，但 aria-current 在第 " + (cur + 1) + " 个 tab";
+      }
+      if (expected !== "none") used.add(expected);
+    }
+    for (const v of used) {
+      if (!new RegExp('data-active="' + v + '"').test(css)) {
+        return 'style.css 里缺 [data-active="' + v + '"] 的档位规则';
+      }
+    }
+    return null;
+  },
+
+  function noStalePageLabels(dir) {
+    // 页面改名后，可见标签漏改最刺眼：v159 改名时 EVIDENCE 眉标和首页卡片 kicker
+    // 一直漏到 v200 才被用户看到。这里只扫可见标签；更新日志与 team 的历史叙述放行。
+    const allowed = new Set(["changelog.html", "team.html"]);
+    const stale = [];
+    for (const page of pages(dir)) {
+      if (allowed.has(page)) continue;
+      const file = path.join(dir, page);
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, "utf8");
+      for (const m of html.matchAll(/class="(?:eyebrow|kicker)"[^>]*>\s*([^<]+?)\s*</g)) {
+        const label = m[1].trim().toUpperCase();
+        if (label === "EVIDENCE" || label === "证据库") stale.push(page + " 的标签还是「" + m[1].trim() + "」");
+      }
+    }
+    return stale.length ? stale.join("；") : null;
   }
 ];
 

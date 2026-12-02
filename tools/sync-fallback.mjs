@@ -9,12 +9,42 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync } fro
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { acquireLock, releaseLock } from './lib/lock.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
+const TOOLS = join(ROOT, 'tools');
 const CONTENT = join(SITE, 'assets', 'content.js');
 const WRITE = process.argv.includes('--write');
 const BACKUP = join(ROOT, '.scratch', 'fallback-backup');
+
+// 整文件改写会碰别人刚改过的页面：--write 必须持锁，且写完前后做属性指纹对比。
+// 2026-12-03 真实踩过：顶栏高亮用的 data-active 属性被整文件改写吞掉，部署时才发现。
+if (WRITE) {
+  const lock = acquireLock(TOOLS, '兜底同步');
+  if (!lock.ok) {
+    console.error('✗ ' + lock.message);
+    process.exit(1);
+  }
+  process.on('exit', () => releaseLock(TOOLS));
+}
+
+const attrList = (s) =>
+  [...s.matchAll(/(\bdata-[a-z0-9-]+|\baria-[a-z0-9-]+)\s*=\s*"([^"]*)"/gi)]
+    .map((m) => m[1] + '="' + m[2] + '"')
+    .sort();
+
+const lostAttrs = (before, after) => {
+  const pool = attrList(after);
+  return attrList(before).filter((item) => {
+    const i = pool.indexOf(item);
+    if (i >= 0) {
+      pool.splice(i, 1);
+      return false;
+    }
+    return true;
+  });
+};
 
 const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -78,12 +108,19 @@ for (const file of htmlFiles()) {
     edits.push({ start: el.innerStart, end: el.innerEnd, text: parts[1] + esc(v[lang]) + parts[3] });
   }
   if (WRITE && edits.length) {
+    let next = html;
+    for (const e of edits.sort((a, b) => b.start - a.start)) {
+      next = next.slice(0, e.start) + e.text + next.slice(e.end);
+    }
+    const lost = lostAttrs(html, next);
+    if (lost.length) {
+      console.error('✗ ' + file.replace(SITE + '/', '') + ' 改写会丢掉这些属性：' + lost.join('、'));
+      violation++;
+      continue;
+    }
     mkdirSync(BACKUP, { recursive: true });
     copyFileSync(file, join(BACKUP, file.slice(SITE.length + 1).replace(/[\\/]/g, '_')));
-    for (const e of edits.sort((a, b) => b.start - a.start)) {
-      html = html.slice(0, e.start) + e.text + html.slice(e.end);
-    }
-    writeFileSync(file, html);
+    writeFileSync(file, next);
     files.push(file.slice(SITE.length + 1) + `（${edits.length} 处）`);
   }
 }
@@ -92,6 +129,11 @@ const summary = { 漂移: drift, 含内联标签跳过: withTags, 写入文件: 
 if (WRITE) {
   console.log(JSON.stringify(summary));
   if (files.length) console.log('已改：' + files.join('、'));
+  if (violation) {
+    console.error('✗ 有文件被跳过（改写会丢属性），修好后重跑；本次没有写坏文件。');
+    process.exit(1);
+  }
+  process.exit(0);
 } else {
   console.log(JSON.stringify(summary));
   if (drift) console.log('跑 node tools/sync-fallback.mjs --write 可以修这几处。');
