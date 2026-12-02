@@ -664,8 +664,18 @@ details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease
 
 /* #12 卡片 → 详情页：同一张卡在详情页接力出现 */
 @view-transition { navigation: auto; }
-.work-card.ce-morph, .mx-card.ce-morph { view-transition-name: ce-card; }
-.mx-hero { view-transition-name: ce-card; }
+/* 卡片标题与详情页标题共用一个名字，点击时标题从卡片位置移到页头 */
+#m-title { view-transition-name: ce-title; }
+::view-transition-group(ce-title) { animation-duration: var(--m-move); animation-timing-function: var(--m-ease-settle); }
+::view-transition-old(ce-title), ::view-transition-new(ce-title) { mix-blend-mode: normal; height: 100%; }
+::view-transition-old(ce-title) { animation: none; }
+
+/* 减少动效：连跨文档转场一起关掉 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
 
 /* 所有动画与位移在减少动效偏好下关闭，只保留颜色变化 */
 @media (prefers-reduced-motion: reduce) {

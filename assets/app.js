@@ -551,7 +551,10 @@
       var link = ev.target.closest && ev.target.closest("a");
       if (!link) return;
       var wcard = link.closest(".work-card, .mx-card");
-      if (wcard) { wcard.classList.add("ce-morph"); }
+      if (wcard) {
+        var head = wcard.querySelector("h3, h2");
+        if (head) head.style.viewTransitionName = "ce-title";
+      }
       var a = ev.target.closest('a[href^="preview.html"]');
       if (!a) return;
       var card = a.closest(".card");
