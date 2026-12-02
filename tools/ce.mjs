@@ -19,6 +19,7 @@ import { materializeTree } from "./lib/deploy-tree.mjs";
 import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphanAssets, findTree } from "./lib/site-model.mjs";
 import { messageProblem, changelogProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
 import { validate } from "./lib/validators.mjs";
+import { diffTrees, summarize, toRel, collectFiles } from "./lib/pending.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
@@ -509,8 +510,15 @@ if (verb === "build") {
     ok("站点页面没变，豁免 changelog");
   } else {
     const changelogFile = path.join(PROJECT, "CHANGELOG.md");
-    const badLog = changelogProblem(fs.existsSync(changelogFile) ? fs.readFileSync(changelogFile, "utf8") : "", version);
-    if (badLog) fail(badLog);
+    const logText = fs.existsSync(changelogFile) ? fs.readFileSync(changelogFile, "utf8") : "";
+    const badLog = changelogProblem(logText, version);
+    if (badLog) {
+      const top = (logText.match(/^## v(\d+) /m) || [])[1];
+      const hint = top && top !== String(version)
+        ? "\n  你写的是 v" + top + "，本版应为 v" + version + "：node tools/ce.mjs changelog --renumber v" + top
+        : "\n  先写条目：node tools/ce.mjs changelog --next 看版本号";
+      fail(badLog + hint);
+    }
     ok("CHANGELOG.md 有 v" + version + " 条目");
   }
 
@@ -548,6 +556,64 @@ if (verb === "build") {
   }
   // 归档先写完，再退出失败码：进度不能因为线上还没刷出来就丢
   if (!live) fail("线上还没确认 v" + version + "，稍后手动核对，别当成功");
+} else if (verb === "pending") {
+  // 回答「我改的东西发了没」：按发布时的过滤规则比较源目录与副本，
+  // 比较前把 ?v=NNN 归一化，所以不会把「只是版本号不同」当成改动。
+  bootCheck();
+  const src = findTreeOrFail();
+  if (!fs.existsSync(PUBLISH)) fail("部署副本不存在：" + PUBLISH);
+  const diff = diffTrees(src, PUBLISH, {
+    include: (rel) => {
+      const top = rel.split("/")[0];
+      if (top === "_partials") return false;
+      return !isLocalOnly(rel);
+    },
+    ignoreCopyOnly: (rel) => {
+      const top = rel.split("/")[0];
+      if (["tools", "worker", "uploads", ".git", ".github", "node_modules"].includes(top)) return true;
+      if (rel === "AGENTS.md" || rel === "CODING_STANDARDS.md") return true;
+      return isLocalOnly(rel);
+    }
+  });
+  const sum = summarize(diff);
+  if (!sum) {
+    ok("没有未发布改动：副本与源目录一致（忽略版本号差异）");
+  } else {
+    console.log("未发布改动 " + sum.total + " 个：");
+    for (const line of sum.lines) console.log("  " + line);
+    console.log("\n发：node tools/ce.mjs deploy \"说明\"");
+  }
+} else if (verb === "changelog") {
+  // 并发会话共用一个计数器，经常撞号：这里负责看下一个版本号、把写好的条目改成正确编号。
+  const file = path.join(PROJECT, "CHANGELOG.md");
+  const flag = (rest[0] || "").trim();
+  const next = readVersion(BUILD_FILE) + 1;
+  if (!flag || flag === "--next") {
+    ok("下一个版本：v" + next);
+    process.exit(0);
+  }
+  if (flag !== "--renumber") fail("用法：node tools/ce.mjs changelog [--next | --renumber v177]");
+  const from = String(rest[1] || "").replace(/^v/, "").trim();
+  if (!/^\d+$/.test(from)) fail("要改的版本号不对：给 --renumber v177 这种形式");
+  const text = fs.readFileSync(file, "utf8");
+  const head = "# 更新记录（稠密版）";
+  const headingAt = text.indexOf("## v" + from + " ");
+  if (headingAt < 0) fail("CHANGELOG.md 里找不到 v" + from + " 的条目");
+  if (from === String(next)) {
+    ok("v" + from + " 已经是目标版本，不用改");
+    process.exit(0);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const restOfFile = text.slice(headingAt);
+  const nextEntry = restOfFile.slice(4).search(/\n## v\d+ /);
+  const blockEnd = nextEntry < 0 ? restOfFile.length : 4 + nextEntry + 1;
+  const block = restOfFile.slice(0, blockEnd).trimEnd() + "\n\n";
+  const renamed = block.replace(/^## v\d+ — \S+/, "## v" + next + " — " + today);
+  const without = (text.slice(0, headingAt) + restOfFile.slice(blockEnd)).replace(/\n{3,}/g, "\n\n");
+  const splitAt = without.indexOf("## v");
+  const header = splitAt < 0 ? without.trimEnd() + "\n\n" : without.slice(0, splitAt);
+  fs.writeFileSync(file, (header.replace(head || "", head || "") + renamed + (splitAt < 0 ? "" : without.slice(splitAt))).replace(/\n{3,}/g, "\n\n"));
+  ok("v" + from + " 的条目已改为 v" + next + " 并移到最前");
 } else if (verb === "shoot") {
   await shoot(rest);
 } else {

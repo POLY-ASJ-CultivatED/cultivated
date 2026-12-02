@@ -10,14 +10,24 @@
    部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
    `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
    写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
+   发布前想看会动哪些文件：`node tools/ce.mjs pending`（忽略发布时补的版本号后缀，只列真改动）；
+   版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前。
+   **部署只发 `site/`**；仓库根目录的工具、文档、`deck_tokens.py` 不上线，别用发布来验证工具改动。
    改完页面顺手拿视觉证据：`node tools/ce.mjs shoot --baseline` 建基线、`shoot --diff` 比对（有变化就退出 1），
    本地服务端口不一样时用 `CE_SHOOT_BASE=http://127.0.0.1:<端口>/site` 指路。
+   关本地预览服务别写会匹配到自己的 `pkill -f "http.server 8765"`（会连自己一起杀，命令静默不执行）；
+   用 `pkill -f "[h]ttp.server 8765"`，或者按 PID 关。
    现在 `check` 还会硬拦两类以前靠人记的事：任务详情四段（原文/理解/计划/成果）缺一段、
    `assets/data.js` 或 `assets/missions-data.js` 里引用的图片 PDF 不存在——都是直接失败，不是提醒。
+   改词表别手改 `site/assets/content.js`（快三千行），用 `node tools/i18n-set.mjs k1294 --zh "…" --en "…"`，
+   一次写中英两条，违反文案规则会当场拒绝。
 3. **改样式前先读 `DESIGN-SYSTEM.md`**：颜色/字号/间距/圆角/动效只能取 token 档位，
    `node tools/check-design.mjs` 会拦写死值；改完 `--sync-doc` 同步文档表格。
-4. **PPT 有两条独立流水线**（改 PPT 前看 `DECKS.md`）：
-   中文 `/root/workspace/asj/deck.py → render.py → build_pptx.py`；英文 `/sdcard/CultivatED/deck_en.py → build_en.py`。
+4. **PPT 有三条流水线**（改 PPT 前看 `DECKS.md`）：
+   中文 `/root/workspace/asj/deck.py → render.py → build_pptx.py`；英文 `/sdcard/CultivatED/deck_en.py → build_en.py`；
+   再生纸 `paper-deck/build_deck.py`（中英各一份）。
+   三份稿子的颜色与字号都从仓库根目录 `deck_tokens.py` 取，**改配色只改那一个文件**；
+   `python3 tools/check_decks.py` 会拦写死值，`node tools/verify-decks.mjs` 会确认画面没变。
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；
 证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://poly-asj-cultivated.github.io/cultivated/`）。

@@ -19,9 +19,10 @@ const TEXT_EXT = new Set([
   ".xml", ".svg", ".yml", ".yaml", ".py", ".toml", ".csv"
 ]);
 
-// 版本号归一化：?v=180 与 ?v=179 视为同一个东西
+// 版本号归一化：发布时会给资源引用补 ?v=NNN，源目录没有。
+// 所以把整个 v 参数删掉再比，而不是替换成占位符。
 export function normalizeVersion(text) {
-  return text.replace(/\?v=\d+/g, "?v=V");
+  return text.replace(/([?&])v=\d+(&?)/g, (_m, sep, tail) => (tail ? sep : ""));
 }
 
 export function isText(rel) {
@@ -79,7 +80,7 @@ export function fileSummary(root, rel) {
  * @param {(rel:string)=>boolean} opts.ignoreCopyOnly 副本里哪些路径是副本独有、不该报警
  * @returns {{added:string[], changed:string[], removed:string[]}}
  */
-export function diffTrees(sourceDir, targetDir, { include = () => true, ignoreCopyOnly = () => true } = {}) {
+export function diffTrees(sourceDir, targetDir, { include = () => true, ignoreCopyOnly = () => false } = {}) {
   const sourceFiles = collectFiles(sourceDir).filter(include);
   const sourceSet = new Set(sourceFiles);
 
