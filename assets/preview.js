@@ -33,11 +33,6 @@
     if (typeof v === "string") return v;
     var C=window.CE_CONTENT||{}; if (typeof v === "string" && C[v]) return C[v][lang]||C[v].en||""; return v[lang] || v.zh || v.en || "";
   }
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var ASSET_V = "?v=68";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);

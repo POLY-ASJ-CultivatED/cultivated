@@ -177,6 +177,7 @@
 }
 
 .pm-card {
+  position: relative;
   display: grid;
   gap: var(--sp-1);
   padding: var(--sp-3);
@@ -187,7 +188,22 @@
   transition: border-color var(--m-move) ease, transform var(--m-move) ease;
 }
 
+/* 整卡可点：透明覆盖链接铺满卡片，卡片里的下载按钮另抬一层 */
+.pm-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.pm-hit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .pm-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+.pm-card:has(.pm-hit:hover) { border-color: var(--accent); transform: translateY(-1px); }
 
 .pm-top {
   display: flex;

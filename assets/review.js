@@ -7,21 +7,9 @@
   var cache = {};
   var active = null;
 
-  function auth() { return window.CE && window.CE.auth; }
   function t(key) {
     var i = window.CE && window.CE.i18n;
     return i ? i.t(key) : key;
-  }
-  function esc(value) {
-    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function when(iso) {
-    if (!iso) return "";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
   }
   function canWrite() {
     var s = auth() && auth().state();

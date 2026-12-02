@@ -15,12 +15,6 @@
     if (typeof obj === "string") return obj;
     var C=window.CE_CONTENT||{}; if (typeof obj === "string" && C[obj]) return C[obj][lang()==="zh"?"zh":"en"]||C[obj].en||""; return lang() === "zh" ? (obj.zh || obj.en || "") : (obj.en || obj.zh || "");
   }
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
-  }
-
   // 数据里的日期有三种写法：2026.11.29 / 11.02–11.20 / 12 月粗剪
   function dayKey(raw) {
     var s = String(raw || "").replace(/20\d\d\s*[.\-/年]\s*/, "");

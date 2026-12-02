@@ -22,7 +22,6 @@
   var canScrollTimeline = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
   var pageHref = window.location.href.split("#")[0];
 
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function labelOf(el, lang) {
     var h = el.querySelector("h2");
     if (h) {

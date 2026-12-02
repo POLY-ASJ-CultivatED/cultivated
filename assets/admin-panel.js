@@ -7,7 +7,6 @@
   var root;
   var data = { removed: [], uploads: [], loading: true, error: "" };
 
-  function auth() { return window.CE && window.CE.auth; }
   function t(key) {
     var i = window.CE && window.CE.i18n;
     return i ? i.t(key) : key;
@@ -21,20 +20,9 @@
     if (lead) lead.textContent = t("admin.lead");
     document.title = t("admin.title") + " · CultivatED";
   }
-  function esc(v) {
-    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
   function label(v) {
     var C=window.CE_CONTENT||{}; if (typeof v === "string" && C[v]) return C[v][window.CE_LANG||"en"]||C[v].en||""; if (v && typeof v === "object") return v.zh || v.en || "";
     return String(v == null ? "" : v);
-  }
-  function when(iso) {
-    if (!iso) return "";
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return "";
-    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
   }
   function size(n) {
     if (!n) return "";

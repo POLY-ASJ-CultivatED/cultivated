@@ -6,6 +6,10 @@
    部署仓库 `/root/workspace/cultivated-site/` 是**拷贝产物**，不要直接改，改了下次部署会被覆盖。
 2. **发布只用一个命令**：`node tools/ce.mjs deploy "改了啥"` —— 它自己 build 版本号、跑 check、拷贝、提交、推送、等线上生效。
    改完不部署等于没改；只部署不 check 会被 pre-commit 拦住。
+   发布前有四道硬门槛，任何一道不过都不动版本号、不搭副本：说明至少 6 个字且不能是 fix/更新 这类词；
+   部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
+   `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
+   写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
 3. **PPT 有两条独立流水线**（改 PPT 前看 `DECKS.md`）：
    中文 `/root/workspace/asj/deck.py → render.py → build_pptx.py`；英文 `/sdcard/CultivatED/deck_en.py → build_en.py`。
 

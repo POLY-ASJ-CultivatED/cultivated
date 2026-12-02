@@ -371,12 +371,6 @@
     toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, 3400);
   }
 
-  function esc(value) {
-    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
   /* ---------- 站长系统自检 ---------- */
   function closeHealth() {
     var m = document.querySelector(".ce-health");
