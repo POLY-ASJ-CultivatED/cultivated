@@ -11,9 +11,10 @@
  * 内部实现：版本盖章、若干校验器、发布器、截图器，都可以随便换，调用方不需要知道。
  */
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
+import { publish as publishTree, waitLive as waitForLive, printConflictDetail } from "./lib/publish.mjs";
+import { materializeTree } from "./lib/deploy-tree.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
@@ -350,63 +351,53 @@ function orphanAssets(dir) {
 /* ------------------------------------------------------------------ */
 /* 发布                                                                */
 /* ------------------------------------------------------------------ */
+// 组员上传的东西只存在于发布仓库：源目录里 uploads/ 只是占位，每次发布都要保住。
+const KEEP = ["uploads", "files/preview/up"];
+
 function copyTree() {
-  fs.mkdirSync(PUBLISH, { recursive: true });
-
-  // 组员上传的东西只存在于发布仓库：源目录里 uploads/ 只是占位。
-  // 部署前先搬走，否则每次发布都会把已收的素材和清单清空。
-  const KEEP = ["uploads", "files/preview/up"];
-  const stash = fs.mkdtempSync(path.join(os.tmpdir(), "ce-keep-"));
-  for (const rel of KEEP) {
-    const src = path.join(PUBLISH, rel);
-    if (fs.existsSync(src)) {
-      fs.cpSync(src, path.join(stash, rel.replace(/\//g, "__")), { recursive: true });
-    }
-  }
-
-  // 只清内容，保留 .git（否则历史被删、后面的 commit 全部失败）
-  for (const entry of fs.readdirSync(PUBLISH)) {
-    if (entry === ".git") continue;
-    fs.rmSync(path.join(PUBLISH, entry), { recursive: true, force: true });
-  }
-  fs.cpSync(SOURCE, PUBLISH, {
-    recursive: true,
+  // 不再「先删光再全量拷」：先在旁边把整棵树搭好，搭成了才换位。
+  // 中途断掉（盘满、被杀、上传目录读不了）时，发布树还是完整的上一个版本。
+  materializeTree({
+    source: SOURCE,
+    dest: PUBLISH,
     filter: (src) => {
       const rel = path.relative(SOURCE, src).split(path.sep).join("/");
       if (rel === "_partials" || rel.startsWith("_partials/")) return false; // 页脚模板只服务构建，不上线
       return rel === "" || !isLocalOnly(rel);
+    },
+    // 新树里补齐只有发布树才有的东西（此时旧树还没被换掉，读得到）
+    prepare: (stage) => {
+      for (const rel of KEEP) {
+        const from = path.join(PUBLISH, rel);
+        if (!fs.existsSync(from)) continue;
+        const to = path.join(stage, rel);
+        fs.mkdirSync(path.dirname(to), { recursive: true });
+        fs.cpSync(from, to, { recursive: true });
+      }
+      fs.mkdirSync(path.join(stage, "uploads/raw"), { recursive: true });
+      if (!fs.existsSync(path.join(stage, "uploads/index.json"))) {
+        fs.writeFileSync(path.join(stage, "uploads/index.json"), '{\n "items": []\n}\n');
+      }
+      // 工具与文档跟着走，让部署仓库自带检查能力（CI / hook 都要用）
+      fs.cpSync(path.join(PROJECT, "tools"), path.join(stage, "tools"), { recursive: true });
+      // 上传通道的 Worker 源码跟着仓库走（部署 Cloudflare 时从这里读）
+      if (fs.existsSync(path.join(PROJECT, "worker"))) {
+        fs.cpSync(path.join(PROJECT, "worker"), path.join(stage, "worker"), {
+          recursive: true,
+          filter: (src) => !src.includes("node_modules")
+        });
+      }
+      for (const doc of ["AGENTS.md", "CODING_STANDARDS.md"]) {
+        const f = path.join(PROJECT, doc);
+        if (fs.existsSync(f)) fs.copyFileSync(f, path.join(stage, doc));
+      }
+    },
+    // 换位之后才能做：这两个都会写进新树的目录里
+    afterSwap: () => {
+      writeCi();
+      installHook();
     }
   });
-
-  // 把上传目录放回去；没有就留个空清单占位
-  for (const rel of KEEP) {
-    const from = path.join(stash, rel.replace(/\//g, "__"));
-    const to = path.join(PUBLISH, rel);
-    if (fs.existsSync(from)) {
-      fs.rmSync(to, { recursive: true, force: true });
-      fs.mkdirSync(path.dirname(to), { recursive: true });
-      fs.cpSync(from, to, { recursive: true });
-    }
-  }
-  fs.mkdirSync(path.join(PUBLISH, "uploads/raw"), { recursive: true });
-  if (!fs.existsSync(path.join(PUBLISH, "uploads/index.json"))) {
-    fs.writeFileSync(path.join(PUBLISH, "uploads/index.json"), '{\n "items": []\n}\n');
-  }
-  // 工具与文档跟着走，让部署仓库自带检查能力（CI / hook 都要用）
-  fs.cpSync(path.join(PROJECT, "tools"), path.join(PUBLISH, "tools"), { recursive: true });
-  // 上传通道的 Worker 源码跟着仓库走（部署 Cloudflare 时从这里读）
-  if (fs.existsSync(path.join(PROJECT, "worker"))) {
-    fs.cpSync(path.join(PROJECT, "worker"), path.join(PUBLISH, "worker"), {
-      recursive: true,
-      filter: (src) => !src.includes("node_modules")
-    });
-  }
-  for (const doc of ["AGENTS.md", "CODING_STANDARDS.md"]) {
-    const f = path.join(PROJECT, doc);
-    if (fs.existsSync(f)) fs.copyFileSync(f, path.join(PUBLISH, doc));
-  }
-  writeCi();
-  installHook();
 }
 
 function writeCi() {
@@ -497,103 +488,44 @@ function installHook() {
   fs.chmodSync(hook, 0o755);
 }
 
-function git(args, opts = {}) {
-  return execFileSync("git", args, {
+// git 适配器：真跑 git，返回 {status, stdout, stderr}；不抛异常，交给发布器判断
+function gitRun(args, opts = {}) {
+  const r = spawnSync("git", args, {
     cwd: PUBLISH,
     encoding: "utf8",
-    stdio: opts.quiet ? "pipe" : "inherit",
-    timeout: 600000
+    timeout: opts.timeout || 600000
   });
+  return { status: r.status ?? 1, stdout: r.stdout || "", stderr: r.stderr || "" };
 }
 
 function publish(message) {
-  git(["add", "-A"]);
-  const dirty = spawnSync("git", ["status", "--porcelain"], { cwd: PUBLISH, encoding: "utf8" }).stdout.trim();
-  if (!dirty) {
-    ok("没有改动需要提交");
-    return;
-  }
-  const commit = spawnSync("git", ["commit", "-q", "-m", message], { cwd: PUBLISH, encoding: "utf8" });
-  if (commit.status !== 0) {
-    fail("提交失败（pre-commit 检查没过）：\n" + (commit.stdout || "") + (commit.stderr || ""));
-  }
-  let pushed = false;
-  for (let i = 1; i <= 4; i++) {
-    const r = spawnSync("git", ["push", "origin", "main"], { cwd: PUBLISH, timeout: 600000 });
-    if (r.status === 0) {
-      pushed = true;
-      break;
-    }
-    // 被远端拒绝（另一个会话/电脑端推过）时先对齐再推，别当成网络问题死等
-    const msg = ((r.stderr || "") + (r.stdout || "")).toString();
-    if (/non-fast-forward|rejected|fetch first|behind/i.test(msg)) {
-      console.log("… 远端有新提交，先对齐再推（第 " + i + " 次）");
-      spawnSync("git", ["fetch", "origin"], { cwd: PUBLISH, timeout: 300000 });
-      const rb = spawnSync("git", ["rebase", "origin/main"], { cwd: PUBLISH, timeout: 300000 });
-      if (rb.status !== 0) {
-        printConflictDetail();
-        spawnSync("git", ["rebase", "--abort"], { cwd: PUBLISH });
-        fail("远端与本地冲突，无法自动合并：明细见上，去部署仓库处理后再 deploy");
-      }
-      continue;
-    }
-    console.log("… 推送第 " + i + " 次失败，8 秒后重试");
-    pause(8000);
-  }
-  if (!pushed) fail("推送失败：4 次都没成功（若提示 conflict，说明远端有冲突提交）");
-  // 退出码 0 不等于真的上去了：再问一次远端到底有没有这个提交
-  const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: PUBLISH, encoding: "utf8" }).stdout.trim();
-  for (let i = 1; i <= 3; i++) {
-    const remote = spawnSync("git", ["ls-remote", "origin", "refs/heads/main"], {
-      cwd: PUBLISH,
-      encoding: "utf8",
-      timeout: 90000
-    }).stdout.trim().split(/\s+/)[0];
-    if (remote === head) {
-      ok("已推送并被远端确认（" + head.slice(0, 7) + "）");
-      return;
-    }
-    console.log("… 远端还没看到这次提交，重推（" + i + "/3）");
-    spawnSync("git", ["push", "origin", "main"], { cwd: PUBLISH, timeout: 300000 });
-    pause(10000);
-  }
-  fail("推送未被远端确认，别当成功");
+  return publishTree(message, {
+    git: gitRun,
+    pause,
+    fail,
+    ok,
+    log: console.log,
+    onConflict: () => printConflictDetail({ git: gitRun })
+  });
 }
 
-// 冲突时把「远端多了什么、哪些文件打起来」打出来，别只丢一句「去手动处理」
-function printConflictDetail() {
-  const q = (args) => String(spawnSync("git", args, { cwd: PUBLISH, encoding: "utf8" }).stdout || "").trim();
-  const conflicted = q(["diff", "--name-only", "--diff-filter=U"]);
-  const remoteCommits = q(["log", "--oneline", "-10", "HEAD..origin/main"]);
-  const remoteFiles = q(["diff", "--name-status", "HEAD...origin/main"]);
-  const indent = (l) => "    " + l;
-  console.error("✗ 冲突明细");
-  console.error("  远端比本地多的提交：");
-  console.error(remoteCommits ? remoteCommits.split("\n").map(indent).join("\n") : "    （读不到，可能正处在 rebase 中途）");
-  console.error("  远端带来的文件改动（最多 20 条）：");
-  console.error(remoteFiles ? remoteFiles.split("\n").slice(0, 20).map(indent).join("\n") : "    （读不到）");
-  console.error("  本次冲突文件：");
-  console.error(conflicted ? conflicted.split("\n").map(indent).join("\n") : "    （git 没报冲突文件，更像对齐失败而不是内容冲突）");
-}
-
-function waitLive(version, dir) {
+// 线上有没有真的换成这一版（轮询逻辑在 lib/publish.mjs，这里只给 curl 适配器）
+function checkLive(version, dir) {
   const page = fs.existsSync(path.join(dir, "index.html"))
     ? fs.readFileSync(path.join(dir, "index.html"), "utf8")
     : "";
-  const needle = version ? "?v=" + version : (page.match(/motion\.js[^"]*/) || [""])[0];
-  for (let i = 1; i <= 12; i++) {
-    // 带上 no-cache 和一次性查询串，免得 CDN 把旧页面喂回来
-    const url = LIVE + "/index.html?nocache=" + Date.now();
-    const r = spawnSync("curl", ["-4", "-sS", "-H", "Cache-Control: no-cache", url, "--max-time", "20"], { encoding: "utf8" });
-    if (r.status === 0 && r.stdout.includes(needle)) {
-      ok("线上已生效：" + LIVE + "/?v=" + version);
-      return true;
-    }
-    console.log("… 等 CDN（" + i + "/12）");
-    pause(10000);
-  }
-  console.error("✗ 线上 12 次轮询仍未看到版本 " + version);
-  return false;
+  return waitForLive(version, {
+    liveUrl: LIVE,
+    page,
+    http: (url) => {
+      const r = spawnSync("curl", ["-4", "-sS", "-H", "Cache-Control: no-cache", url, "--max-time", "20"], { encoding: "utf8" });
+      return { status: r.status ?? 1, body: r.stdout || "" };
+    },
+    pause,
+    ok,
+    log: console.log,
+    err: console.error
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -672,7 +604,7 @@ if (verb === "build") {
   copyTree();
   const msg = rest.join(" ") || "deploy v" + version;
   publish(msg);
-  const live = waitLive(version, dir);
+  const live = checkLive(version, dir);
   // 每次成功发布打一个版本标签，将来回滚能直接找到那一版
   if (live) {
     const tag = "v" + version;
