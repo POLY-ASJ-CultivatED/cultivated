@@ -1,5 +1,5 @@
 /* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。 */
-window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
+window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
 "k0001": {
 "zh": "主导航",
 "en": "Main navigation"
@@ -1773,12 +1773,12 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "en": "Full story"
 },
 "k0444": {
-"zh": "一百多个版本，改了什么",
-"en": "Over a hundred versions, and what changed"
+"zh": "一百六十多个版本，改了什么",
+"en": "Over a hundred and sixty versions"
 },
 "k0445": {
-"zh": "这里按阶段列出每个版本给读者带来的变化：多了什么、少了什么、哪里更清楚。早期版本没有逐条记录，只做阶段归纳。",
-"en": "What each version changed for a reader: what appeared, what went away, what became clearer. Early versions have no per-release record, so they are grouped by phase."
+"zh": "这里按阶段列出每个版本给读者带来的变化：多了什么、少了什么、哪里更清楚。早期版本没有逐条记录，保留阶段归纳。",
+"en": "Each phase lists what each version changed for the reader: what was added, removed, or made clearer. Early versions are summarised by phase."
 },
 "k0446": {
 "zh": "起步：站点成形",
@@ -1974,7 +1974,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k0494": {
 "zh": "版本号来自仓库的构建计数，说明文字按提交信息重新写成读者能看懂的话。v69 以前的历史被压缩过，只保留阶段归纳；没有依据的地方写「没有记录」，不补细节。",
-"en": "Version numbers come from the repository's build counter; the prose rewrites commit history for readers. History before v69 was squashed, so it stays at phase level; where evidence is missing, the page says so."
+"en": "Version numbers come from the build count in the repository; each note is rewritten from its commit into something a reader can follow. History before v69 was squashed and kept as phase summaries. Where there is no record, the page says so."
 },
 "k0495": {
 "zh": "关于我们与代码结构 →",
@@ -4903,5 +4903,125 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1226": {
 "zh": "作品库",
 "en": "Artifacts"
+},
+"k1227": {
+"zh": "v143 到 v147",
+"en": "v143 to v147"
+},
+"k1228": {
+"zh": "页面瘦身，读者看不出",
+"en": "Slimmer pages, same reading"
+},
+"k1229": {
+"zh": "删掉未被引用的 PDF 阅读器、旧字体和一批过时图片；页面加载更快，内容没有变化。",
+"en": "Removed the unused PDF reader, old font files and outdated images; pages load faster with the same content."
+},
+"k1230": {
+"zh": "样式统一走 token",
+"en": "Styles run on tokens"
+},
+"k1231": {
+"zh": "颜色和动效时长统一成一套变量，以后调一处，全站跟着变。",
+"en": "Colours and motion durations now come from one set of variables, so a change applies everywhere at once."
+},
+"k1232": {
+"zh": "完整故事的卡片能整张点",
+"en": "Story cards are fully clickable"
+},
+"k1233": {
+"zh": "Full story 里四张任务卡整张都能点开详情，不用瞄准卡片里的那行小字。",
+"en": "All four mission cards in the full story open their detail page when tapped anywhere, including the small text link."
+},
+"k1234": {
+"zh": "页脚和顶栏收成单一来源",
+"en": "One source for header and footer"
+},
+"k1235": {
+"zh": "顶栏与页脚各只保留一份模板，改一处全站同步，不会再出现某一页漏改。",
+"en": "The header and footer each have a single template; one edit updates every page, so no page is left out."
+},
+"k1236": {
+"zh": "部署前会先自检",
+"en": "Deployments check themselves first"
+},
+"k1237": {
+"zh": "每次上线前自动检查版本号、链接和脚本语法；检查没过就不发布，线上确认生效才算完成。",
+"en": "Before each release the version, links and script syntax are checked; a failed check stops the release, and the run only counts as done once the live site confirms it."
+},
+"k1238": {
+"zh": "v148 到 v156",
+"en": "v148 to v156"
+},
+"k1239": {
+"zh": "证据页改名 Paper Trail，故事页排版修好",
+"en": "Paper Trail, and a story page that reads properly on a phone"
+},
+"k1240": {
+"zh": "「证据库」改叫「纸迹 / Paper Trail」，旧链接仍然有效。",
+"en": "The evidence page is now called Paper Trail (纸迹); existing links still work."
+},
+"k1241": {
+"zh": "三份完整故事去掉阶段切换按钮，改为一口气读完；手机上的时间线不再挤在一起，金额单位在中英文里都会正确显示。",
+"en": "The three full stories dropped the phase switcher and now read straight through; the timeline no longer crowds on a phone, and money units show correctly in both languages."
+},
+"k1242": {
+"zh": "v157",
+"en": "v157"
+},
+"k1243": {
+"zh": "一次样式回滚",
+"en": "A style rollback"
+},
+"k1244": {
+"zh": "清理无用样式时误删了 318 行仍在使用的规则，箭头变大、卡片错位。已全部恢复，页面回到正常。",
+"en": "A cleanup removed 318 lines of rules that were still in use, making arrows oversized and misaligning cards. Everything has been restored."
+},
+"k1245": {
+"zh": "v158 到 v162",
+"en": "v158 to v162"
+},
+"k1246": {
+"zh": "站点维护方式重写，发布工具拆开",
+"en": "Site tooling rebuilt"
+},
+"k1247": {
+"zh": "发布与校验拆成独立模块并配了自动测试；版本号只在发布副本里写入，源文件不再被改动。",
+"en": "Publishing and validation became separate modules with automated tests; the version number is now written only into the release copy, leaving source files untouched."
+},
+"k1248": {
+"zh": "v163 到 v166",
+"en": "v163 to v166"
+},
+"k1249": {
+"zh": "全站文案改写，PPT 换字体",
+"en": "Site copy rewritten, slides restyled"
+},
+"k1250": {
+"zh": "全站 1226 条中英文案收进同一个文件管理，切换语言不会再漏出中文；文案改成只陈述事实，去掉第一人称和对比句式，数字一个没动。",
+"en": "All 1,226 bilingual strings now live in one file, so switching language no longer leaves Chinese behind. The copy states facts only, dropping first person and contrast phrasing; no number changed."
+},
+"k1251": {
+"zh": "五套幻灯片全部重写并换成 TaoTu 字体，PPT 独立于站点维护。",
+"en": "All five slide decks were rewritten and switched to the TaoTu typeface; the decks are maintained separately from the site."
+},
+"k1252": {
+"zh": "v1 到 v68",
+"en": "v1 to v68"
+},
+"k1253": {
+"zh": "v69 到 v90",
+"en": "v69 to v90"
+},
+"k1254": {
+"zh": "v93 到 v100",
+"en": "v93 to v100"
+},
+"k1255": {
+"zh": "v101 到 v117",
+"en": "v101 to v117"
+},
+"k1256": {
+"zh": "v119 到 v142",
+"en": "v119 to v142"
 }
 };

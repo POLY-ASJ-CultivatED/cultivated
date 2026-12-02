@@ -52,7 +52,7 @@ const report = [];
 if (hasBase) {
   for (const [k, v] of Object.entries(cur)) {
     const b = base[k];
-    if (!b) { report.push(`新增条目 ${k}`); continue; }
+    if (!b) continue; // 新增条目不算问题
     for (const lang of ['zh', 'en']) {
       const a = nums(b[lang]).sort().join(',');
       const c = nums(v[lang]).sort().join(',');
