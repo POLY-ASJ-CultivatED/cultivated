@@ -13,7 +13,7 @@
   function tr(obj) {
     if (!obj) return "";
     if (typeof obj === "string") return obj;
-    return lang() === "zh" ? (obj.zh || obj.en || "") : (obj.en || obj.zh || "");
+    var C=window.CE_CONTENT||{}; if (typeof obj === "string" && C[obj]) return C[obj][lang()==="zh"?"zh":"en"]||C[obj].en||""; return lang() === "zh" ? (obj.zh || obj.en || "") : (obj.en || obj.zh || "");
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {

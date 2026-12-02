@@ -31,7 +31,7 @@
   function t(v) {
     if (v == null) return "";
     if (typeof v === "string") return v;
-    return v[lang] || v.zh || v.en || "";
+    var C=window.CE_CONTENT||{}; if (typeof v === "string" && C[v]) return C[v][lang]||C[v].en||""; return v[lang] || v.zh || v.en || "";
   }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

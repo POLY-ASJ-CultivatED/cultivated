@@ -12,7 +12,7 @@
   function pick(obj, l) {
     if (obj == null) return "";
     if (typeof obj === "string") return obj;
-    return obj[l] || obj.en || obj.zh || "";
+    var C=window.CE_CONTENT||{}; if (typeof obj === "string" && C[obj]) return C[obj][l]||C[obj].en||""; return obj[l] || obj.en || obj.zh || "";
   }
 
   function el(tag, cls, text) {

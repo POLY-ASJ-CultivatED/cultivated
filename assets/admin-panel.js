@@ -27,7 +27,7 @@
     });
   }
   function label(v) {
-    if (v && typeof v === "object") return v.zh || v.en || "";
+    var C=window.CE_CONTENT||{}; if (typeof v === "string" && C[v]) return C[v][window.CE_LANG||"en"]||C[v].en||""; if (v && typeof v === "object") return v.zh || v.en || "";
     return String(v == null ? "" : v);
   }
   function when(iso) {

@@ -12,15 +12,21 @@
   try { saved = localStorage.getItem("ce-lang") || "en"; } catch (e) {}
   var lang = saved === "zh" ? "zh" : "en";
 
+  var C = window.CE_CONTENT || {};
   function t(v) {
     if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
+    if (typeof v === "string" && Object.prototype.hasOwnProperty.call(C, v)) return C[v][lang] || C[v].en || "";
     return v == null ? "" : v;
+  }
+  function c(k, attr) {
+    var v = C[k];
+    return v ? (v[attr || lang] || v.en || "") : "";
   }
 
   var STATUS = {
-    done: { zh: "已完成", en: "Done" },
-    wip: { zh: "进行中", en: "In progress" },
-    todo: { zh: "还没开始", en: "Not started" }
+    done: "k1202",
+    wip: "k1203",
+    todo: "k1204"
   };
 
   function pad2(n) {
@@ -36,17 +42,17 @@
 
   function applyStatic() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll("[data-zh]").forEach(function (el) {
-      var v = el.getAttribute("data-" + lang);
-      if (v != null) el.textContent = v;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = c(el.getAttribute("data-i18n"));
+      if (v) el.textContent = v;
     });
-    document.querySelectorAll("[data-zh-title]").forEach(function (el) {
-      var v = el.getAttribute("data-" + lang + "-title");
-      if (v != null) document.title = v;
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var v = c(el.getAttribute("data-i18n-title"));
+      if (v) document.title = v;
     });
-    document.querySelectorAll("[data-tip-zh]").forEach(function (el) {
-      var v = el.getAttribute("data-tip-" + lang);
-      if (v != null) {
+    document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
+      var v = c(el.getAttribute("data-i18n-tip"));
+      if (v) {
         el.setAttribute("aria-label", v);
         el.setAttribute("title", v);
       }
@@ -275,10 +281,10 @@
   }
 
   var T = {
-    preview: { zh: "点开预览", en: "Preview" },
-    open: { zh: "打开", en: "Open" },
-    image: { zh: "图片", en: "Image" },
-    reader: { zh: "阅读器打开", en: "Open in reader" }
+    preview: "k1205",
+    open: "k1206",
+    image: "k1207",
+    reader: "k1208"
   };
 
 
@@ -321,7 +327,7 @@
       delete grid.dataset.filterKey;
       return;
     }
-    var names = [{ key: "", label: { zh: "全部", en: "All" } }].concat(
+    var names = [{ key: "", label: "k1209" }].concat(
       people.map(function (n) { return { key: n, label: { zh: n, en: n } }; })
     );
     var activeKey = grid.dataset.filterKey || "";
@@ -387,11 +393,11 @@
   /* 上传条目 → 作品卡。字段对齐 cardHtml 的期望，避免两套渲染 */
   function uploadToWork(it) {
     var label = {
-      image: { zh: "图片", en: "Image" },
+      image: "k1210",
       pdf: "PDF",
-      video: { zh: "视频", en: "Video" },
+      video: "k1211",
       deck: "PPTX", doc: "DOCX", sheet: "XLSX", slides: "KEY",
-      archive: { zh: "压缩包", en: "Archive" }
+      archive: "k1212"
     }[it.kind] || "FILE";
     var badge = typeof label === "string" ? label : null;
     var day = String(it.at || "").slice(0, 10);
@@ -409,7 +415,7 @@
         ? { kind: "pdf", src: it.preview.src, fallback: it.preview.fallback }
         : null,
       cover: it.kind === "image" ? it.url : "",
-      downloads: [{ href: it.url, label: { zh: "下载", en: "Download" } }]
+      downloads: [{ href: it.url, label: "k1213" }]
     };
   }
 
@@ -459,7 +465,7 @@
       acts += '<span class="act go">' + esc(t(T.open)) + " →</span>";
     }
     if (w.preview && w.preview.kind === "pdf") {
-      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t({ zh: "原始记录", en: "Raw records" })) + "</a>";
+      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t("k1214")) + "</a>";
     }
     if (w.downloads) {
       acts += w.downloads
