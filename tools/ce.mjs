@@ -15,6 +15,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { publish as publishTree, waitLive as waitForLive, printConflictDetail } from "./lib/publish.mjs";
 import { materializeTree } from "./lib/deploy-tree.mjs";
+import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphanAssets, findTree } from "./lib/site-model.mjs";
+import { validate } from "./lib/validators.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
@@ -26,28 +28,6 @@ const BUILD_FILE = path.join(HERE, ".build-number");
 // 页面名单改成自动扫描：site 下所有 .html（含 artifacts/ 等子目录）都算一页。
 // 2026-12-02 踩过坑——手写名单只登记 7 个，artifacts/ 子页和漏登记的根页面没盖章，
 // 全站资源版本号一度新旧混杂（149 和 150 并存）。
-const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets", "_partials"];
-function pages(dir) {
-  const out = [];
-  if (!fs.existsSync(dir)) return out;
-  (function walk(d) {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) {
-        if (!PAGE_SKIP.includes(e.name)) walk(p);
-      } else if (e.name.endsWith(".html")) {
-        out.push(path.relative(dir, p).split(path.sep).join("/"));
-      }
-    }
-  })(dir);
-  return out.sort();
-}
-// 只存在本机、永远不随站点上线的素材（整棵拷贝会误公开，2026-11-30 实测踩到）
-const LOCAL_ONLY = [
-];
-function isLocalOnly(rel) {
-  return LOCAL_ONLY.some((p) => rel === p || rel.startsWith(p + "/"));
-}
 
 /* ------------------------------------------------------------------ */
 /* 并发锁与运行日志                                                     */
@@ -117,11 +97,6 @@ function startLog() {
 /* ------------------------------------------------------------------ */
 /* 树定位：同一个工具既能跑源目录，也能跑部署仓库                          */
 /* ------------------------------------------------------------------ */
-function tree() {
-  if (fs.existsSync(path.join(SOURCE, "index.html"))) return SOURCE;
-  if (fs.existsSync(path.join(process.cwd(), "index.html"))) return process.cwd();
-  fail("找不到站点目录（既没有 site/index.html，当前目录也没有 index.html）");
-}
 
 function fail(msg) {
   console.error("✗ " + msg);
@@ -132,35 +107,15 @@ function ok(msg) {
   console.log("✓ " + msg);
 }
 
+function findTreeOrFail() {
+  const dir = findTree({ source: SOURCE, cwd: process.cwd() });
+  if (!dir) fail("找不到站点目录（既没有 site/index.html，当前目录也没有 index.html）");
+  return dir;
+}
+
 /* ------------------------------------------------------------------ */
 /* 版本盖章                                                            */
 /* ------------------------------------------------------------------ */
-function readVersion() {
-  try {
-    return parseInt(fs.readFileSync(BUILD_FILE, "utf8").trim(), 10) || 0;
-  } catch {
-    return 0;
-  }
-}
-
-function writeVersion(n) {
-  fs.writeFileSync(BUILD_FILE, String(n));
-}
-
-function stampVersion(dir, n) {
-  let touched = 0;
-  for (const page of pages(dir)) {
-    const file = path.join(dir, page);
-    if (!fs.existsSync(file)) continue;
-    const before = fs.readFileSync(file, "utf8");
-    const after = before.replace(/(\?v=)\d+/g, "$1" + n);
-    if (after !== before) {
-      fs.writeFileSync(file, after);
-      touched++;
-    }
-  }
-  return touched;
-}
 
 // 构建/部署前先把全站页脚刷成 site/_partials/footer.html 的版本
 function syncFooter() {
@@ -173,111 +128,10 @@ function syncFooter() {
   if (first) console.log("  " + first);
 }
 
-function versionOf(dir) {
-  const found = new Set();
-  for (const page of pages(dir)) {
-    const file = path.join(dir, page);
-    if (!fs.existsSync(file)) continue;
-    const html = fs.readFileSync(file, "utf8");
-    for (const m of html.matchAll(/\?v=(\d+)/g)) found.add(m[1]);
-  }
-  return [...found];
-}
 
 /* ------------------------------------------------------------------ */
 /* 校验器集合（check 只是把它们跑一遍）                                   */
 /* ------------------------------------------------------------------ */
-const validators = [
-  function versionsAgree(dir) {
-    const vs = versionOf(dir);
-    if (vs.length === 0) return "页面里没有 ?v= 版本号（不需要就当通过）";
-    if (vs.length > 1) return "版本号不一致：" + vs.join(" / ") + "（先跑 build）";
-    return null;
-  },
-
-  function localLinksExist(dir) {
-    const missing = [];
-    // 子目录页面（artifacts/ 等）以前从没被扫过，坏链一直活着：这里按 pages() 全量走
-    for (const page of pages(dir)) {
-      const file = path.join(dir, page);
-      if (!fs.existsSync(file)) continue;
-      const html = fs.readFileSync(file, "utf8");
-      // 带 <base href="../"> 的页面，base 先相对页面目录求解，再拼链接（不能直接 base+ref）
-      const baseM = html.match(/<base\s[^>]*href="([^"]*)"/i);
-      const base = baseM ? baseM[1] : "";
-      const pageDir = path.posix.dirname(page) === "." ? "" : path.posix.dirname(page);
-      const baseDir = base ? path.posix.normalize(path.posix.join(pageDir || ".", base)) : pageDir;
-      for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-        const ref = m[1];
-        if (/^(https?:|mailto:|tel:|data:|#|javascript:)/.test(ref)) continue;
-        const clean = ref.split("?")[0].split("#")[0];
-        if (!clean) continue;
-        const target = path.posix.normalize(path.posix.join(baseDir || ".", clean));
-        if (!fs.existsSync(path.join(dir, target))) missing.push(page + " → " + ref);
-      }
-    }
-    return missing.length ? "引用了不存在的文件：\n    " + missing.slice(0, 8).join("\n    ") : null;
-  },
-
-  function jsParses(dir) {
-    const assets = path.join(dir, "assets");
-    if (!fs.existsSync(assets)) return null;
-    for (const f of fs.readdirSync(assets).filter((f) => f.endsWith(".js"))) {
-      const r = spawnSync(process.execPath, ["--check", path.join(assets, f)], { encoding: "utf8" });
-      if (r.status !== 0) return f + " 语法错误：" + (r.stderr || "").split("\n").slice(0, 3).join(" ");
-    }
-    return null;
-  },
-
-  function cssBalanced(dir) {
-    const file = path.join(dir, "assets", "style.css");
-    if (!fs.existsSync(file)) return null;
-    const css = fs.readFileSync(file, "utf8");
-    let depth = 0;
-    for (const ch of css) {
-      if (ch === "{") depth++;
-      else if (ch === "}") depth--;
-      if (depth < 0) return "style.css 多了一个 }";
-    }
-    if (depth !== 0) return "style.css 括号不配平（缺 " + depth + " 个 }）";
-    // 只删了选择器、留下空壳的坏块：`foo, }` 或 `{ }`
-    const leftover = css.match(/[^{}]\{[^{}]*$/);
-    if (leftover) return "style.css 末尾有未闭合的规则块";
-    if (/,\s*\}/.test(css)) return "style.css 里有空的逗号选择器（`..., }`），多半是删代码删坏了";
-    return null;
-  },
-
-  function noStaleClaim(dir) {
-    // 只看页面；规则文档里提到这个词是用来禁它的，不算残留
-    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".html"));
-    for (const f of files) {
-      const text = fs.readFileSync(path.join(dir, f), "utf8");
-      if (/Cloudflare Pages/.test(text)) return f + " 里还写着 Cloudflare Pages（已迁到 GitHub Pages）";
-    }
-    return null;
-  },
-
-  function navComplete(dir) {
-    const file = path.join(dir, "index.html");
-    const html = fs.readFileSync(file, "utf8");
-    for (const must of ["index.html", "evidence.html", "artifacts.html"]) {
-      if (!html.includes('href="' + must + '"')) return "index.html 导航缺少 " + must;
-    }
-    if (!html.includes('class="about-link" href="team.html"')) return "index.html 页脚缺少 About us 入口";
-    return null;
-  },
-
-  // 页脚只有 site/_partials/footer.html 一份来源：谁单独改了某页页脚，这里就拦下
-  function footerSynced() {
-    if (!fs.existsSync(path.join(PROJECT, "site", "_partials", "footer.html"))) return null;
-    const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-footer.mjs"), "--check"], {
-      cwd: PROJECT,
-      encoding: "utf8"
-    });
-    if (r.status !== 0) return (r.stderr || r.stdout || "").trim().split("\n").slice(0, 12).join("\n    ");
-    return null;
-  }
-];
 
 // 本地等待：不依赖系统 sleep 命令，node 自带就能等
 function pause(ms) {
@@ -292,7 +146,6 @@ function pause(ms) {
 }
 
 function check(dir) {
-  const problems = [];
   // 孤儿资源先报：就算版本/链接有问题也让人看到哪些资源没人用
   const orphans = orphanAssets(dir);
   if (orphans.length) {
@@ -300,15 +153,7 @@ function check(dir) {
     for (const o of orphans.slice(0, 12)) console.log("  - " + o);
     if (orphans.length > 12) console.log("  … 另外 " + (orphans.length - 12) + " 个");
   }
-  for (const v of validators) {
-    let r;
-    try {
-      r = v(dir);
-    } catch (e) {
-      r = "校验器抛错：" + e.message;
-    }
-    if (r) problems.push(v.name + "：" + r);
-  }
+  const problems = validate(dir, { project: PROJECT });
   if (problems.length) {
     console.error("✗ check 失败（" + problems.length + " 项）");
     for (const p of problems) console.error("  - " + p);
@@ -317,36 +162,6 @@ function check(dir) {
   ok("check 通过：版本一致 / 链接完整 / JS 语法 / CSS 配平 / 文案无残留" + (orphans.length ? "（孤儿资源 " + orphans.length + " 个已提示）" : ""));
 }
 
-// 扫 assets/ 下有没有文件从未被任何 HTML/CSS/JS 提到过
-function orphanAssets(dir) {
-  const assetsDir = path.join(dir, "assets");
-  if (!fs.existsSync(assetsDir)) return [];
-  const corpus = [];
-  (function walk(d) {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) {
-        if (!["uploads", "node_modules", ".git"].includes(e.name)) walk(p);
-      } else if (/\.(html|css|js|mjs|json|svg|xml|txt)$/.test(e.name)) {
-        try {
-          corpus.push(fs.readFileSync(p, "utf8"));
-        } catch {
-          /* 读不动就跳过 */
-        }
-      }
-    }
-  })(dir);
-  const text = corpus.join("\n");
-  const orphans = [];
-  (function walk(d) {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (!text.includes(e.name)) orphans.push(path.relative(dir, p).split(path.sep).join("/"));
-    }
-  })(assetsDir);
-  return orphans.sort();
-}
 
 /* ------------------------------------------------------------------ */
 /* 发布                                                                */
@@ -551,7 +366,7 @@ async function shoot() {
   const out = "/tmp/ce-shots";
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
-  const version = readVersion();
+  const version = readVersion(BUILD_FILE);
   for (const [label, w, h] of [["phone", 390, 844], ["desktop", 1440, 900]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
     const page = await ctx.newPage();
@@ -577,9 +392,9 @@ const [verb, ...rest] = process.argv.slice(2);
 
 if (verb === "build") {
   syncFooter();
-  const dir = tree();
-  const next = readVersion() + 1;
-  writeVersion(next);
+  const dir = findTreeOrFail();
+  const next = readVersion(BUILD_FILE) + 1;
+  writeVersion(BUILD_FILE, next);
   const touched = stampVersion(dir, next);
   ok("版本 → v" + next + "（改了 " + touched + " 个页面）");
   if (fs.existsSync(PUBLISH)) {
@@ -587,17 +402,17 @@ if (verb === "build") {
     if (also) console.log("  部署树同步 " + also + " 个页面");
   }
 } else if (verb === "check") {
-  check(tree());
+  check(findTreeOrFail());
 } else if (verb === "deploy") {
   startLog();
   acquireLock();
   syncFooter();
-  const dir = tree();
+  const dir = findTreeOrFail();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。
   // （以前只有 build 会盖章，deploy 只读计数器，两边一不同步就永远等不到。）
-  const version = Math.max(readVersion(), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
-  writeVersion(version);
+  const version = Math.max(readVersion(BUILD_FILE), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
+  writeVersion(BUILD_FILE, version);
   const touched = stampVersion(dir, version);
   ok("版本 → v" + version + "（盖章 " + touched + " 个页面）");
   check(dir);
