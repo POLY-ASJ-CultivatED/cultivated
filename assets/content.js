@@ -1,5 +1,5 @@
 /* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。 */
-window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
+window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
 "k0001": {
 "zh": "主导航",
 "en": "Main navigation"
@@ -554,7 +554,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k0139": {
 "zh": "无垃圾午餐＋自带水杯餐具（已做）；过度包装＋购物清单；本地市场调查。数字先留空，不补数、不猜数。",
-"en": "Lunch without waste plus a reusable bottle and cutlery (already done); less packaging plus a shopping list; a local market survey. Numbers stay blank for now."
+"en": "Lunch without waste plus a reusable bottle and cutlery (already done); less packaging plus a shopping list; a local market survey. Numbers stay blank; none are filled in or guessed."
 },
 "k0140": {
 "zh": "这个阶段的四个任务",
