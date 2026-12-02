@@ -445,7 +445,7 @@
     var corner = "";
     if (w.preview && w.preview.kind === "pdf" && w.preview.fallback) {
       var cc = w.preview.fallback.count;
-      corner = '<span class="corner">' + (w.corner || (w.order === 0 ? "EN · " + cc + "p" : "中文 · " + cc + "p")) + "</span>";
+      corner = '<span class="corner">' + (t(w.corner) || ((w.order === 0 ? "EN · " : "ZH · ") + cc + "p")) + "</span>";
     }
     var cover = w.cover
       ? '<div class="cover"><img src="' + esc(w.cover) + '" alt="" loading="lazy" decoding="async">' + corner + "</div>"
@@ -560,7 +560,7 @@
   function transportRow(r) {
     return (
       '<div class="row"><span class="name">' + esc(t(r.name)) + "</span>" +
-      '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + " · " + esc(r.date) + "</span>" +
+      '<span class="meta">' + esc(r.count) + " " + (lang === "zh" ? "笔" : "rows") + " · " + esc(t(r.date)) + "</span>" +
       '<span class="amt">' + esc(r.amount) + "</span>" +
       (r.delta ? '<span class="delta ' + (r.dir === "up" ? "is-up" : "is-down") + '">' + esc(r.delta) + "</span>" : "") +
       "</div>"

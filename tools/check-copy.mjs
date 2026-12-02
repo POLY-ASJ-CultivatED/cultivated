@@ -5,7 +5,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 
 const CUR = 'site/assets/content.js';
-const BASE = process.argv[2] || '/tmp/content.v163.backup.js';
+const BASE = process.argv[2] || 'tools/copy-baseline.js';
 
 function load(file) {
   const s = readFileSync(file, 'utf8');

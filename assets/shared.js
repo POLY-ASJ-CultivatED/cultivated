@@ -41,4 +41,38 @@
   window.esc = esc;
   window.auth = auth;
   window.when = when;
+
+  /* 词库应用器：给不引入 app.js 的页面（admin / preview）用。
+   * app.js 自己也会做一遍，两边写入同样的值，重复执行无副作用。 */
+  function applyContentI18n() {
+    var C = window.CE_CONTENT || {};
+    if (!C || !document.querySelector) return;
+    var lang = "en";
+    try {
+      var saved = localStorage.getItem("ce-lang") || document.documentElement.lang || "en";
+      lang = String(saved).indexOf("zh") === 0 ? "zh" : "en";
+    } catch (e) {}
+    var get = function (k) { var v = C[k]; return v ? (v[lang] || v.en || "") : ""; };
+    var all = function (sel) { return document.querySelectorAll(sel); };
+    all("[data-i18n]").forEach(function (el) {
+      var v = get(el.getAttribute("data-i18n"));
+      if (v) el.textContent = v;
+    });
+    all("[data-i18n-title]").forEach(function (el) {
+      var v = get(el.getAttribute("data-i18n-title"));
+      if (v) document.title = v;
+    });
+    all("[data-i18n-tip]").forEach(function (el) {
+      var v = get(el.getAttribute("data-i18n-tip"));
+      if (v) el.setAttribute("aria-label", v);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyContentI18n);
+  } else {
+    applyContentI18n();
+  }
+  window.CE_APPLY_I18N = applyContentI18n;
+
 })();

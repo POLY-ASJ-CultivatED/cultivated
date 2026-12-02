@@ -101,7 +101,7 @@ window.CE_DATA = {
       slug: "recycled-paper",
       phase: "climate",
       desc: "k1078",
-      status: "done", badge: "PPTX", date: "2026.11.29", by: "Leo + Andrew", corner: "双语 · 8p",
+      status: "done", badge: "PPTX", date: "2026.11.29", by: "Leo + Andrew", corner: "k1290",
       href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68",
       preview: {
         kind: "pdf",
@@ -148,7 +148,7 @@ window.CE_DATA = {
       slug: "mission-deck",
       phase: "climate",
       desc: "k1088",
-      status: "done", badge: "PPTX", date: "2026.11.29", by: "Shawn", corner: "双语",
+      status: "done", badge: "PPTX", date: "2026.11.29", by: "Shawn", corner: "k1291",
       href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68",
       preview: {
         kind: "pdf",
@@ -258,15 +258,15 @@ window.CE_DATA = {
     totalNote: "k1116",
     rows: [
       { name: "k1117",
-        count: "18 → 21 → 6", date: "9 → 11 月", amount: "¥492 → ¥151", delta: "-¥341", dir: "down" },
+        count: "18 → 21 → 6", date: "k1292", amount: "¥492 → ¥151", delta: "-¥341", dir: "down" },
       { name: "k1118",
-        count: "10 → 11 → 33", date: "9 → 11 月", amount: "¥35 → ¥127", delta: "+¥92", dir: "up" },
+        count: "10 → 11 → 33", date: "k1292", amount: "¥35 → ¥127", delta: "+¥92", dir: "up" },
       { name: "k1119",
-        count: "15 → 6 → 24", date: "9 → 11 月", amount: "¥41 → ¥73", delta: "+¥32", dir: "up" }
+        count: "15 → 6 → 24", date: "k1292", amount: "¥41 → ¥73", delta: "+¥32", dir: "up" }
     ],
     aside: [
       { name: "k1120",
-        count: "3 → 1 → 0", date: "9 → 11 月", amount: "¥830 → ¥0", delta: "-¥830", dir: "down" }
+        count: "3 → 1 → 0", date: "k1292", amount: "¥830 → ¥0", delta: "-¥830", dir: "down" }
     ],
     monthTotal: "¥1,397 → ¥909 → ¥352",
     sum: { label: "k1121", amount: "¥1,397 → ¥909 → ¥352", delta: "-¥1,045", dir: "down" },

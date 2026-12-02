@@ -2792,5 +2792,21 @@ window.CE_CONTENT = {
 "k1289": {
 "zh": "访谈记录在案，逐字稿还没整理，回收去向也缺一份实地拍照。",
 "en": "Interview notes are on file. Transcripts are not written up, and a dated photo of where the material goes is still missing."
+},
+"k1290": {
+"zh": "双语 · 8p",
+"en": "Bilingual · 8p"
+},
+"k1291": {
+"zh": "双语",
+"en": "Bilingual"
+},
+"k1292": {
+"zh": "9 → 11 月",
+"en": "Sep → Nov"
+},
+"k1293": {
+"zh": "同期",
+"en": "Same period"
 }
 };

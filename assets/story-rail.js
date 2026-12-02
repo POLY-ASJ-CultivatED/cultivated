@@ -25,8 +25,16 @@
   function labelOf(el, lang) {
     var h = el.querySelector("h2");
     if (h) {
+      var keyEl = h.querySelector("[data-i18n]") || h;
+      var key = keyEl.getAttribute("data-i18n");
+      var C = window.CE_CONTENT || {};
+      if (key && C[key]) {
+        var v = C[key][lang] || C[key].en || C[key].zh || "";
+        if (v) return String(v).replace(/\s+/g, " ").trim();
+      }
       var label = h.getAttribute(lang === "zh" ? "data-zh" : "data-en");
       if (label) return label.replace(/\s+/g, " ").trim();
+      if (key) return keyEl.textContent.replace(/\s+/g, " ").trim();
     }
     return (el.getAttribute("data-step-label") || (h ? h.textContent : el.textContent) || "").replace(/\s+/g, " ").trim();
   }
