@@ -2254,10 +2254,10 @@ body .page-head h2 { font-size: var(--fs-head); }
 .prose { max-width: 62ch; }
 .prose > p, .prose > ul, .prose > ol { max-width: 62ch; }
 
-/* ===== 深层页面面包屑（成果子页 / 任务详情） =====
+/* ===== 深层页面面包屑（成果子页 / 任务详情 / 完整故事） =====
    夹在 header 与 hero 之间，单行不换行；当前页是纯文本，不可点。 */
-.crumbs { padding: var(--sp-3) 0 0; }
-.crumbs ol {
+.crumb { padding: var(--sp-4) 0 0; }
+.crumb ol {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -2267,32 +2267,22 @@ body .page-head h2 { font-size: var(--fs-head); }
   list-style: none;
   min-width: 0;
   white-space: nowrap;
-  font-size: var(--fs-caption, 12px);
+  overflow: hidden;
+  font-size: var(--fs-meta);
   letter-spacing: 0.04em;
-}
-.crumbs li { display: inline-block; min-width: 0; }
-.crumbs li[hidden] { display: none; }
-.crumbs li + li::before {
-  content: "/";
-  margin-right: var(--sp-2);
-  color: var(--line-strong);
-}
-.crumbs a { color: var(--muted); text-decoration: none; }
-@media (hover: hover) and (pointer: fine) {
-  .crumbs a:hover { color: var(--ink); }
-}
-.crumbs a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.crumbs [aria-current="page"] {
   color: var(--ink-soft);
+}
+.crumb li { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
+.crumb li[hidden] { display: none; }
+.crumb li + li::before { content: "/"; color: var(--line-strong); }
+.crumb a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .crumb a:hover { color: var(--ink); border-bottom-color: currentColor; }
+}
+.crumb a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.crumb [aria-current="page"] {
+  color: var(--ink);
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* ---------------- 深层页面包屑 ---------------- */
-.crumb { padding: var(--sp-8) 0 0; }
-.crumb ol { display: flex; align-items: center; gap: var(--sp-8); margin: 0; padding: 0; list-style: none; font-size: var(--fs-meta); color: var(--ink-soft); white-space: nowrap; overflow-x: auto; }
-.crumb li { display: flex; align-items: center; gap: var(--sp-8); min-width: 0; }
-.crumb li + li::before { content: "/"; color: var(--line-strong); }
-.crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
-.crumb a:hover { color: var(--ink); border-bottom-color: currentColor; }
-.crumb [aria-current="page"] { color: var(--ink); overflow: hidden; text-overflow: ellipsis; }

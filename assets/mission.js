@@ -27,10 +27,11 @@
 
   // 面包屑第二段跟当前任务名走；编号无效时整段去掉，只留「任务」。
   function setCrumb(txt) {
-    var tail = document.querySelector("#crumb-tail");
-    if (!tail) return;
-    tail.hidden = !txt;
-    tail.textContent = txt || "";
+    var item = document.querySelector("#crumb-item");
+    var name = document.querySelector("#crumb-name");
+    if (!item || !name) return;
+    item.hidden = !txt;
+    if (txt) name.textContent = txt;
   }
 
   // 兜底页：?m= 缺失、编号不存在、或数据没加载出来时，明确说“没找到”，
