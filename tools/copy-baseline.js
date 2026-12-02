@@ -18,12 +18,12 @@ window.CE_CONTENT = {
 "en": "What was made"
 },
 "k0011": {
-"zh": "按徽章三大阶段分开看。要直接看正在做的那一段，点下面的按钮。",
-"en": "Grouped by the three badge phases. To go straight to the one in progress, use the button below."
+"zh": "三个阶段分开列。想看正在做的那一段，点下面的按钮。",
+"en": "The page lists the three badge phases separately. If you want the phase in progress, the button below jumps straight to it."
 },
 "k0012": {
-"zh": "完成一件放一件。状态只写做没做完。",
-"en": "One finished piece, one entry. The status says done or not done."
+"zh": "做完一件就放一件。状态只写做没做完。",
+"en": "Each finished piece gets one entry. The status only says whether it is done."
 },
 "k0013": {
 "zh": "跳到当前阶段",
@@ -46,8 +46,8 @@ window.CE_CONTENT = {
 "en": "Archived"
 },
 "k0018": {
-"zh": "11 月的交通、纸张、回收。缺的数字写清楚，就封存。",
-"en": "November transport, paper and recycling. Missing numbers are listed, then archived."
+"zh": "11 月的交通、纸张和回收都记了。缺的数字写清楚，然后封存。",
+"en": "November travel, paper and recycling are all logged. Where a number is missing, the page says so, then the record is archived."
 },
 "k0019": {
 "zh": "2026.11 · 7 件作品",
@@ -66,8 +66,8 @@ window.CE_CONTENT = {
 "en": "In progress"
 },
 "k0023": {
-"zh": "12 月转入徽章第二板块。三项自选已定，数字先留空，不补不猜。",
-"en": "The second section of the badge handbook starts in December. Three actions are chosen; numbers stay blank, with nothing filled in or guessed."
+"zh": "12 月转到徽章第二板块。三项自选已经定了，数字先空着，不补也不猜。",
+"en": "The badge moves into its second section in December. Three actions are already chosen, and the numbers stay blank. Nobody fills them in or guesses."
 },
 "k0024": {
 "zh": "2026.12 起 · 暂无成品",
@@ -82,8 +82,8 @@ window.CE_CONTENT = {
 "en": "Not started"
 },
 "k0028": {
-"zh": "手册里的第三板块还没开始，先留个位置。",
-"en": "The third section of the handbook has not started; a place is kept for it."
+"zh": "手册的第三板块还没动，这页先给它留着。",
+"en": "Work has not started on the handbook's third section, so this page holds a place for it."
 },
 "k0029": {
 "zh": "日期未定",
@@ -99,15 +99,15 @@ window.CE_CONTENT = {
 },
 "k0032": {
 "zh": "组员入口 · 提交你的作品",
-"en": "Member entry · submit your work"
+"en": "Members · submit your work"
 },
 "k0033": {
 "zh": "还要交什么",
 "en": "Still to hand in"
 },
 "k0034": {
-"zh": "11.29 阶段提交要四项证据齐全；12.18 交书面方案。缺的那几件，成果库里挂着「还没开始」。",
-"en": "The 29 Nov milestone needs all four pieces of evidence; the written proposal is due 18 Dec. Anything missing shows as not started."
+"zh": "11.29 那次提交要四项证据齐全，12.18 交书面方案。缺的那几件在成果库里标着「还没开始」。",
+"en": "All four pieces of evidence have to be in by 29 Nov, and the written proposal is due on 18 Dec. The artifact library marks anything still missing as not started."
 },
 "k0054": {
 "zh": "成果库 · CultivatED",
@@ -115,7 +115,7 @@ window.CE_CONTENT = {
 },
 "k0071": {
 "zh": "11 月打底的部分已封存：每一笔低碳出行、每一张纸都记成能查的数字。",
-"en": "The archived climate work: transport, paper and recycling, all checkable."
+"en": "The November climate work is archived, and every trip and sheet of paper can be checked."
 },
 "k0072": {
 "zh": "看完整故事",
@@ -127,7 +127,7 @@ window.CE_CONTENT = {
 },
 "k0074": {
 "zh": "交通账本、再生纸、社区回收、碳足迹。缺的数字写明来源，不补、不猜。",
-"en": "Transport ledger, recycled paper, community recycling, carbon footprint. Missing numbers are labelled; none are filled in or guessed."
+"en": "The page keeps the transport ledger, recycled paper, community recycling and carbon footprint. Missing numbers show the source, and none are filled in or guessed."
 },
 "k0075": {
 "zh": "这个阶段的四个任务",
@@ -135,7 +135,7 @@ window.CE_CONTENT = {
 },
 "k0076": {
 "zh": "一个主任务加三个可选任务；每个任务都有自己的做法记录与成品。",
-"en": "One main mission plus three optional ones, each with its own record of how it was done and what came out."
+"en": "There is one main mission and three optional ones. Each mission has its own record of how it was done and what came out of it."
 },
 "k0077": {
 "zh": "主任务",
@@ -147,7 +147,7 @@ window.CE_CONTENT = {
 },
 "k0080": {
 "zh": "把每天的交通、餐食与用电记成账本，让减排有数字可查。",
-"en": "A daily ledger of travel, meals and power, so the carbon argument has numbers behind it."
+"en": "The ledger logs each day's travel, meals and power, so the case for cutting carbon has numbers behind it."
 },
 "k0081": {
 "zh": "做法与成果",
@@ -167,7 +167,7 @@ window.CE_CONTENT = {
 },
 "k0085": {
 "zh": "废纸打浆抄成新纸，六步走完一个循环。",
-"en": "Waste paper pulped and pulled into new sheets: six steps, one loop."
+"en": "Waste paper becomes new sheets in six steps, and that closes the loop."
 },
 "k0087": {
 "zh": "下载 PPT",
@@ -183,7 +183,7 @@ window.CE_CONTENT = {
 },
 "k0092": {
 "zh": "数一周校园用纸，找出最该减的那一块。",
-"en": "A week of campus paper counted to find the block worth cutting."
+"en": "Students count one week of campus paper to find what is worth cutting most."
 },
 "k0097": {
 "zh": "社区回收物",
@@ -191,7 +191,7 @@ window.CE_CONTENT = {
 },
 "k0098": {
 "zh": "采访管回收的老师与每天投递的同学。",
-"en": "Interviews with the recycling teacher and the students who use the point."
+"en": "Students interview the recycling teacher and the classmates who drop off waste every day."
 },
 "k0120": {
 "zh": "Our Climate · CultivatED",
@@ -199,7 +199,7 @@ window.CE_CONTENT = {
 },
 "k0136": {
 "zh": "这一阶段从 12 月开始：把食物选择做成能查的行动。三项自选的数字留空。",
-"en": "This phase starts in December: food choices become checkable actions. Numbers for the three chosen actions stay blank."
+"en": "This phase starts in December, when food choices turn into actions you can check. The numbers for the three chosen actions stay blank."
 },
 "k0138": {
 "zh": "三项自选：",
@@ -207,11 +207,11 @@ window.CE_CONTENT = {
 },
 "k0139": {
 "zh": "无垃圾午餐＋自带水杯餐具（已做）；过度包装＋购物清单；本地市场调查。数字先留空，不补数、不猜数。",
-"en": "Lunch without waste plus a reusable bottle and cutlery (already done); less packaging plus a shopping list; a local market survey. Numbers stay blank; none are filled in or guessed."
+"en": "Students have already done a waste-free lunch with a reusable bottle and cutlery. The other two are less packaging with a shopping list and a local market survey. Numbers stay blank, and nobody fills them in or guesses."
 },
 "k0141": {
 "zh": "这一阶段四个位置都还空着：等与老师商讨后再填。",
-"en": "All four slots are open: they will be filled after talking with the teacher."
+"en": "All four slots are still open. Students fill them in after a talk with the teacher."
 },
 "k0142": {
 "zh": "待定",
@@ -227,7 +227,7 @@ window.CE_CONTENT = {
 },
 "k0145": {
 "zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
+"en": "Nothing gets filled in until the phase starts and the teacher agrees, and nobody pencils in a name yet."
 },
 "k0147": {
 "zh": "可选任务 · 待定",
@@ -235,7 +235,7 @@ window.CE_CONTENT = {
 },
 "k0158": {
 "zh": "进行中 · 暂无成品。数字先留空，不补数、不猜数。",
-"en": "In progress · no finished works yet. Numbers stay blank."
+"en": "Work is under way, with no finished pieces yet. Numbers stay blank."
 },
 "k0179": {
 "zh": "Our Food · CultivatED",
@@ -243,7 +243,7 @@ window.CE_CONTENT = {
 },
 "k0195": {
 "zh": "这一阶段还没开始：先把四个位置留好，任务与做法等与老师商讨之后再填。",
-"en": "This phase has not started: the four slots are reserved, and missions will be filled in after talking with the teacher."
+"en": "This phase has not started yet. The page keeps four slots ready, and students fill in the missions after they talk with the teacher."
 },
 "k0197": {
 "zh": "现在能确定的是：",
@@ -251,7 +251,7 @@ window.CE_CONTENT = {
 },
 "k0198": {
 "zh": "这一阶段属于 Our World，任务是社区与回收方向；具体四个任务还没定，所以不写名字、不填数字。",
-"en": "The phase belongs to Our World, aimed at community and recycling; the four specific missions are undecided, so no names and no numbers are written in."
+"en": "This phase belongs to Our World and points at community and recycling work. The four missions are not settled yet, so the page leaves out both names and numbers."
 },
 "k0217": {
 "zh": "这个阶段的作品",
@@ -259,7 +259,7 @@ window.CE_CONTENT = {
 },
 "k0218": {
 "zh": "阶段还没开始，暂时没有作品。开始之后，这里会按任务逐件加入。",
-"en": "The phase has not started, so there are no works yet. Once it does, they will be added mission by mission."
+"en": "The phase has not started, so there are no finished works yet. Once it starts, each mission adds its pieces here one by one."
 },
 "k0238": {
 "zh": "Our World · CultivatED",
@@ -267,15 +267,15 @@ window.CE_CONTENT = {
 },
 "k0253": {
 "zh": "Our Food：把食物选择做成行动",
-"en": "Our Food: turning food choices into action"
+"en": "Our Food turns food choices into action."
 },
 "k0254": {
 "zh": "12 月从 Climate 转过来。市场调查已经定了，另两项等小组讨论。数字先留空，做了什么写什么。",
-"en": "The phase moves over from Climate in December. The market survey is settled; the other two wait for the group. Numbers stay blank until records exist."
+"en": "The phase moves over from Climate in December. The market survey is settled, and the other two are waiting on the group. Numbers stay blank until there are records."
 },
 "k0255": {
 "zh": "三项自选：一项已定，两项待议",
-"en": "Three actions: one settled, two under discussion"
+"en": "One of the three actions is settled and two are still open."
 },
 "k0256": {
 "zh": "无垃圾午餐＋自带水杯餐具",
@@ -283,7 +283,7 @@ window.CE_CONTENT = {
 },
 "k0257": {
 "zh": "已经做过，下一阶段直接归进来，不用重做。手册里自带水杯是 Our Food 的条目。",
-"en": "Already done; next phase takes it as done. The handbook files the reusable bottle under Our Food."
+"en": "That one already happened, so the next phase counts it as done. The handbook files the reusable bottle under Our Food."
 },
 "k0258": {
 "zh": "过度包装＋购物清单",
@@ -291,7 +291,7 @@ window.CE_CONTENT = {
 },
 "k0259": {
 "zh": "买东西前写清单，少买多余的。光盘行动挂在这里，手册里没有这个词。",
-"en": "Write a list before shopping and buy less extra. The clean-plate action sits here; the handbook has no such phrase."
+"en": "Students write a list before shopping and skip what they do not need. The clean-plate action sits here, though the handbook never names it."
 },
 "k0260": {
 "zh": "本地市场调查",
@@ -299,7 +299,7 @@ window.CE_CONTENT = {
 },
 "k0261": {
 "zh": "去市场认哪些是本地食物、哪些是进口的，再找能替代的多余物品。",
-"en": "At the market, identify local and imported food, then look for extra items that could be swapped."
+"en": "At the market, students sort food into local and imported, then look for extra items they could swap."
 },
 "k0262": {
 "zh": "入门必做，不用挑",
@@ -307,7 +307,7 @@ window.CE_CONTENT = {
 },
 "k0263": {
 "zh": "看食品标签，找出运输最远或最耗水的那个",
-"en": "Read labels and find the food with the longest trip or biggest water use"
+"en": "Students read the labels and find the food that travels farthest or uses the most water."
 },
 "k0264": {
 "zh": "规则已定",
@@ -315,11 +315,11 @@ window.CE_CONTENT = {
 },
 "k0265": {
 "zh": "查自来水能不能直饮",
-"en": "Check whether tap water is safe to drink"
+"en": "Students check if the tap water is safe to drink."
 },
 "k0267": {
 "zh": "手册规定每个板块先做一个入门必做，再自选三个。上面两条是手册规则。",
-"en": "The handbook sets one must-do activity and three chosen activities per phase. The two above come from that rule."
+"en": "The handbook sets one must-do activity and three chosen ones for each phase. The two items above follow that rule."
 },
 "k0268": {
 "zh": "Food 这一步怎么做",
@@ -331,7 +331,7 @@ window.CE_CONTENT = {
 },
 "k0270": {
 "zh": "三项自选和两条入门必做定死，不再挑。",
-"en": "Three chosen actions and two must-dos are fixed."
+"en": "The three chosen actions and two must-dos are locked in."
 },
 "k0271": {
 "zh": "做",
@@ -339,7 +339,7 @@ window.CE_CONTENT = {
 },
 "k0272": {
 "zh": "按清单买、去市场看、带水杯，重点在重复做。",
-"en": "Shop with a list, visit the market, bring a bottle. Repetition is the point."
+"en": "Students shop with a list, visit the market and bring a bottle. Repeating it is the point."
 },
 "k0273": {
 "zh": "记",
@@ -347,7 +347,7 @@ window.CE_CONTENT = {
 },
 "k0274": {
 "zh": "记日期、记件数、记照片；没记的不算证据。",
-"en": "Dates, counts and photos; what is not logged is not evidence."
+"en": "Students log dates, counts and photos. What is not logged is not evidence."
 },
 "k0275": {
 "zh": "写",
@@ -355,7 +355,7 @@ window.CE_CONTENT = {
 },
 "k0276": {
 "zh": "写进 12.18 书面方案，和 Climate 的衔接一起写清。",
-"en": "Write it into the 18 Dec proposal alongside the Climate handover."
+"en": "This section goes into the 18 Dec written proposal, with the Climate handover."
 },
 "k0277": {
 "zh": "数字先留空",
@@ -363,7 +363,7 @@ window.CE_CONTENT = {
 },
 "k0278": {
 "zh": "自带水杯／无垃圾午餐次数",
-"en": "reusable bottle / waste-free lunch count"
+"en": "Students count bottles and waste-free lunches."
 },
 "k0279": {
 "zh": "少用的包装件数",
@@ -399,7 +399,7 @@ window.CE_CONTENT = {
 },
 "k0288": {
 "zh": "条形按真实件数画，不写百分比。",
-"en": "Bars follow real counts; no percentages are shown."
+"en": "The bars show real counts, and no percentages appear."
 },
 "k0289": {
 "zh": "自带水杯次数",
@@ -415,11 +415,11 @@ window.CE_CONTENT = {
 },
 "k0292": {
 "zh": "空图表位是给真实数字留的，做了再填。",
-"en": "Empty chart slots wait for real numbers."
+"en": "The empty slots wait for real numbers."
 },
 "k0293": {
 "zh": "没有原始记录就不写数。等真做了、真记了，再换掉这里的横线。",
-"en": "No raw record, no number. Once an action is done and logged, the dashes get replaced."
+"en": "Numbers need a raw record before they go in. Once the action is done and logged, the dashes get replaced."
 },
 "k0294": {
 "zh": "Climate 与 Food 的分界",
@@ -427,7 +427,7 @@ window.CE_CONTENT = {
 },
 "k0295": {
 "zh": "节水节电、低碳通勤留在 Climate，不搬过来",
-"en": "Energy and water saving, plus low-carbon commuting, stay in Climate"
+"en": "Saving energy and water stays in Climate, and so does low-carbon commuting."
 },
 "k0296": {
 "zh": "留在 Climate",
@@ -435,7 +435,7 @@ window.CE_CONTENT = {
 },
 "k0297": {
 "zh": "自带水杯从 Climate 移到 Food",
-"en": "The reusable bottle moves from Climate to Food"
+"en": "The reusable bottle moves from Climate into Food."
 },
 "k0298": {
 "zh": "归入",
@@ -443,7 +443,7 @@ window.CE_CONTENT = {
 },
 "k0299": {
 "zh": "本地食材不加回来，只写手册出处，不算做过的行动",
-"en": "Local food is not added back; cite the handbook only, do not claim it as an action"
+"en": "Local food does not go back in. The page only cites the handbook, and nobody claims it as an action."
 },
 "k0300": {
 "zh": "不做",
@@ -455,7 +455,7 @@ window.CE_CONTENT = {
 },
 "k0302": {
 "zh": "三项自选都还没留下带日期的原始记录",
-"en": "No dated raw records for the three actions yet"
+"en": "None of the three actions has a dated raw record yet."
 },
 "k0303": {
 "zh": "待补",
@@ -463,7 +463,7 @@ window.CE_CONTENT = {
 },
 "k0304": {
 "zh": "光盘行动在手册里没有原词，归到食物选择。",
-"en": "Clean plate has no handbook phrase of its own; it falls under food choices."
+"en": "The handbook has no phrase for the clean plate, so it goes under food choices."
 },
 "k0305": {
 "zh": "说明",
@@ -471,7 +471,7 @@ window.CE_CONTENT = {
 },
 "k0306": {
 "zh": "本地食材不加回来，只写手册出处",
-"en": "Local food not added back; handbook citation only"
+"en": "Local food stays out, and the page only cites the handbook."
 },
 "k0308": {
 "zh": "Food 要交什么",
@@ -507,7 +507,7 @@ window.CE_CONTENT = {
 },
 "k0317": {
 "zh": "三项自选写进 12.18 书面方案，Climate 的衔接一并写清。",
-"en": "Put the three actions into the 18 Dec written proposal and explain the handover from Climate."
+"en": "The three actions go into the 18 Dec written proposal, and it also explains the handover from Climate."
 },
 "k0318": {
 "zh": "书面方案交上去",
@@ -515,7 +515,7 @@ window.CE_CONTENT = {
 },
 "k0319": {
 "zh": "Food 一节写完，数字留空的地方照实标出。",
-"en": "Finish the Food section and mark the blank-number places honestly."
+"en": "The Food section is done, and the page marks where a number is missing."
 },
 "k0320": {
 "zh": "照做并记录",
@@ -523,7 +523,7 @@ window.CE_CONTENT = {
 },
 "k0321": {
 "zh": "按清单和调查表做，留下带日期的记录，再回来填数字。",
-"en": "Follow the list and survey, keep dated records, then come back and fill in the numbers."
+"en": "Students work from the list and the survey, keep dated records, then come back to fill in the numbers."
 },
 "k0322": {
 "zh": "回 Our Food 阶段页看作品 →",
@@ -531,11 +531,11 @@ window.CE_CONTENT = {
 },
 "k0357": {
 "zh": "Our World：还没开始，先把位置留好",
-"en": "Our World: not started, the place is kept ready"
+"en": "Our World has not started. The page holds a place for it."
 },
 "k0358": {
 "zh": "手册第三个板块，还没正式开始。先写清要做什么、什么时候做，数字一律留空。",
-"en": "The third handbook phase has not started. The plan and the timing are written down; every number stays blank."
+"en": "The third phase of the handbook has not formally started. The plan and the timing are written down, and every number stays blank."
 },
 "k0359": {
 "zh": "当前状态：灰位",
@@ -543,7 +543,7 @@ window.CE_CONTENT = {
 },
 "k0360": {
 "zh": "Our Climate 已经做完要封存，Our Food 12 月转入；Our World 还没排到，先在成果库里留一个不能点的灰卡，免得和别阶段混在一起。",
-"en": "Climate is done and being archived; Food starts in December; World has not been scheduled. It sits as a grey card in the artifact library so it does not get mixed up with the other phases."
+"en": "Climate is finished and about to be archived, and Food takes over in December. World is not scheduled yet, so it sits in the artifact library as a grey card that does not open, which keeps it apart from the other phases."
 },
 "k0361": {
 "zh": "手册对这个板块的要求",
@@ -551,7 +551,7 @@ window.CE_CONTENT = {
 },
 "k0362": {
 "zh": "三个板块都做完，要展示、要反思、要办颁奖礼",
-"en": "Once all three phases are done: show, reflect and hold an awards ceremony"
+"en": "When all three phases end, students show the work, reflect and hold an awards ceremony."
 },
 "k0363": {
 "zh": "还没做",
@@ -563,7 +563,7 @@ window.CE_CONTENT = {
 },
 "k0366": {
 "zh": "每个板块：入门必做 1 个 + 按年龄自选 3 个",
-"en": "Each phase: one must-do plus three chosen by age group"
+"en": "Each phase has one must-do and three chosen by age group."
 },
 "k0367": {
 "zh": "规则",
@@ -575,7 +575,7 @@ window.CE_CONTENT = {
 },
 "k0369": {
 "zh": "M14 社区回收物：手册里同时算 Climate 的 3R 和 Our World 的 Take action",
-"en": "M14 community recycling counts towards Climate 3R and Our World Take action in the handbook"
+"en": "M14 community recycling counts towards both Climate 3R and Our World Take action in the handbook."
 },
 "k0370": {
 "zh": "横跨两块",
@@ -583,7 +583,7 @@ window.CE_CONTENT = {
 },
 "k0371": {
 "zh": "2027 年 5–6 月跨校展示，对应手册的「展示」环节",
-"en": "The cross-school showcase in May–June 2027 is the handbook's show step"
+"en": "The cross-school showcase in May–June 2027 serves as the handbook's show step."
 },
 "k0372": {
 "zh": "还没到",
@@ -591,7 +591,7 @@ window.CE_CONTENT = {
 },
 "k0373": {
 "zh": "牵涉到某个任务，不等于这个板块做完了。这里只写关系，不把别的阶段的成果算成 Our World 的。",
-"en": "A task being involved does not finish a phase. Only the link is stated here; work from other phases is not counted as Our World."
+"en": "A task linked to a phase does not mean the phase is finished. The page only records the link, and it does not count work from other phases as Our World."
 },
 "k0374": {
 "zh": "Our World 打算怎么做",
@@ -603,7 +603,7 @@ window.CE_CONTENT = {
 },
 "k0376": {
 "zh": "先把 Climate 缺的数字写清楚封存，再收好 Food 的证据。",
-"en": "Archive Climate with its gaps noted, then gather Food evidence."
+"en": "Students archive Climate and note what is missing, then gather Food evidence."
 },
 "k0377": {
 "zh": "补齐",
@@ -611,7 +611,7 @@ window.CE_CONTENT = {
 },
 "k0378": {
 "zh": "每个任务至少一张带日期照片和一个真实数字。",
-"en": "Each task needs a dated photo and one real number."
+"en": "Each task needs at least one dated photo and one real number."
 },
 "k0379": {
 "zh": "展示",
@@ -619,7 +619,7 @@ window.CE_CONTENT = {
 },
 "k0380": {
 "zh": "海报、视频、跨校展示，向来宾说明做了什么。",
-"en": "Poster, film and a cross-school showcase explaining the work done."
+"en": "A poster, a film and a cross-school showcase tell visitors what the students did."
 },
 "k0381": {
 "zh": "收尾",
@@ -627,7 +627,7 @@ window.CE_CONTENT = {
 },
 "k0382": {
 "zh": "反思、办颁奖礼、把成果寄给 FAO。",
-"en": "Reflect, hold the awards ceremony and send results to FAO."
+"en": "Students reflect, hold the awards ceremony, then send results to FAO."
 },
 "k0383": {
 "zh": "数字留空",
@@ -683,7 +683,7 @@ window.CE_CONTENT = {
 },
 "k0397": {
 "zh": "M14 横跨两块，Our World 仍未完成",
-"en": "M14 spans two phases; Our World remains incomplete"
+"en": "M14 spans two phases, so Our World is still not finished."
 },
 "k0398": {
 "zh": "只写关系",
@@ -723,7 +723,7 @@ window.CE_CONTENT = {
 },
 "k0410": {
 "zh": "先补齐 Our Climate 和 Our Food 的证据、做完复测，再谈第三板块。",
-"en": "Finish and re-measure Climate and Food evidence before the third phase."
+"en": "Students finish and re-measure the Climate and Food evidence before the third phase."
 },
 "k0411": {
 "zh": "登台展示 · 还没到",
@@ -731,7 +731,7 @@ window.CE_CONTENT = {
 },
 "k0412": {
 "zh": "海报定稿、视频成片、跨校展示，顺带完成手册的展示与反思。",
-"en": "Final poster, final cut and a cross-school showcase, also covering the handbook's show step."
+"en": "Students finish the poster and video, hold a cross-school showcase, and do the handbook's show and reflect steps."
 },
 "k0413": {
 "zh": "回成果库看三阶段 →",
@@ -747,11 +747,11 @@ window.CE_CONTENT = {
 },
 "k0444": {
 "zh": "一百六十多个版本，改了什么",
-"en": "Over a hundred and sixty versions"
+"en": "What changed across a hundred and sixty versions"
 },
 "k0445": {
-"zh": "这里按阶段列出每个版本给读者带来的变化：多了什么、少了什么、哪里更清楚。早期版本没有逐条记录，保留阶段归纳。",
-"en": "Each phase lists what each version changed for the reader: what was added, removed, or made clearer. Early versions are summarised by phase."
+"zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
+"en": "The page groups versions by phase. Each phase describes what changed for a reader and says what was added, what was removed, and what became clearer. Early versions have no record for each release, only a phase summary."
 },
 "k0446": {
 "zh": "起步：站点成形",
@@ -759,7 +759,7 @@ window.CE_CONTENT = {
 },
 "k0447": {
 "zh": "这一段没有逐条记录，按当时上线的内容归纳。",
-"en": "No per-release record survives here, so this is grouped by what went live."
+"en": "This phase has no record of each release, so the page groups changes by what went live."
 },
 "k0448": {
 "zh": "三个入口",
@@ -767,7 +767,7 @@ window.CE_CONTENT = {
 },
 "k0449": {
 "zh": "首页、证据库、成果库上线，全站共用一套页头与页脚。",
-"en": "Home, evidence and artifacts went live with one shared header and footer."
+"en": "The home page, evidence and artifacts went live, all sharing one header and footer."
 },
 "k0450": {
 "zh": "作品可提交",
@@ -775,7 +775,7 @@ window.CE_CONTENT = {
 },
 "k0451": {
 "zh": "访客能提交作品，管理员可以决定哪些公开。",
-"en": "Visitors can submit work, and an admin decides what becomes public."
+"en": "Visitors can submit their work, and an admin decides which pieces go public."
 },
 "k0452": {
 "zh": "评论与 issue",
@@ -783,7 +783,7 @@ window.CE_CONTENT = {
 },
 "k0453": {
 "zh": "每份作品下面能留言，也能以读者身份提出哪里不对。",
-"en": "Each artifact accepts comments, and readers can raise an issue about what looks wrong."
+"en": "Every artifact has a comment box, and readers can flag anything that looks wrong."
 },
 "k0454": {
 "zh": "证据库初版",
@@ -791,7 +791,7 @@ window.CE_CONTENT = {
 },
 "k0455": {
 "zh": "账本、截图与原始记录上线，数字可以自己核对。",
-"en": "Ledgers, screenshots and raw records went up so numbers can be checked."
+"en": "The ledgers, screenshots and raw records went up, so anyone can check the numbers."
 },
 "k0456": {
 "zh": "内容成型",
@@ -799,23 +799,23 @@ window.CE_CONTENT = {
 },
 "k0457": {
 "zh": "交通账本有独立页面，只放证据。",
-"en": "The transport ledger got its own evidence-only page."
+"en": "The transport ledger now has its own page for evidence only."
 },
 "k0458": {
 "zh": "作品筛选修好：没标作者的作品不再被筛掉。",
-"en": "The artifact filter stopped dropping works with no author tag."
+"en": "The artifact filter no longer drops work that has no author tag."
 },
 "k0459": {
 "zh": "成果库按三个阶段分组，Our Food 单开一页；旧链接自动跳转。",
-"en": "Artifacts grouped by the three phases, Our Food got its own page, and old links redirect."
+"en": "The artifact library groups work by the three phases, Our Food has its own page, and old links redirect."
 },
 "k0460": {
 "zh": "三份完整故事上线：Climate、Food、World。",
-"en": "Three full stories went live: Climate, Food, World."
+"en": "Three full stories went live, for Climate, Food and World."
 },
 "k0461": {
 "zh": "导航转场、阶段高亮、阅读进度、窄屏布局与「减少动态」降级一起上线。",
-"en": "Nav transitions, phase highlighting, reading progress, narrow screens and reduced-motion fallbacks arrived together."
+"en": "The site gained nav transitions, phase highlighting, reading progress, a narrow-screen layout and reduced-motion fallbacks together."
 },
 "k0462": {
 "zh": "排版统一",
@@ -823,19 +823,19 @@ window.CE_CONTENT = {
 },
 "k0463": {
 "zh": "全站字号、间距、行高统一，页面之间的留白不再各写各的。",
-"en": "Type, spacing and line-height unified site-wide; pages stopped spacing themselves differently."
+"en": "Type, spacing and line-height are now the same across the site, so pages no longer set their own spacing."
 },
 "k0464": {
 "zh": "内容分区进场，长页面读起来更有节奏。",
-"en": "Content enters section by section, giving long pages a readable rhythm."
+"en": "Content comes in one section at a time, which gives long pages a steadier rhythm."
 },
 "k0465": {
 "zh": "证据页加了吸顶导航，可以横向定位章节；窄屏上账目排版正常。",
-"en": "The evidence page gained a sticky chapter nav, and ledger tables behave on narrow screens."
+"en": "The evidence page got a sticky nav for jumping between sections, and ledger tables now behave on narrow screens."
 },
 "k0466": {
 "zh": "修掉两个高亮同时亮起的问题；数字配色与总计一致。",
-"en": "Fixed two highlights lighting up at once; number colours now match the totals."
+"en": "The page no longer lights up two highlights at once, and number colours now match the totals."
 },
 "k0467": {
 "zh": "顶栏定稿",
@@ -843,27 +843,27 @@ window.CE_CONTENT = {
 },
 "k0468": {
 "zh": "这一段版本号涨得最快，其中几版读者看不出差别。下面只列能看见的变化，重复的合并成一条。",
-"en": "Version numbers moved fastest here, and several releases look identical to a reader. Only visible changes are listed; repeats are merged."
+"en": "Version numbers climbed fastest here, and a reader cannot tell a few releases apart. The list below covers only visible changes, and repeats are merged into one line."
 },
 "k0469": {
 "zh": "顶栏与胶囊行改成磨砂玻璃；手机顶栏从 60px 收到 52px。",
-"en": "Header and pill row became frosted glass; the mobile header shrank from 60px to 52px."
+"en": "The header and the pill row became frosted glass, and on phones the header shrank from 60px to 52px."
 },
 "k0470": {
 "zh": "锚点跳转位置统一；顶栏改为实色，页面顶部的渐隐带撤掉。",
-"en": "Anchor offsets unified; the header went solid and the fade band at the top was removed."
+"en": "Anchor jumps now land in the same place, the header went solid, and the fade band at the top is gone."
 },
 "k0471": {
 "zh": "次顶栏取消，胶囊改成悬浮的一行，页面少一条横线。",
-"en": "The sub-header was dropped; pills became one floating row, removing a horizontal band."
+"en": "The sub-header is gone, the pills float as a single row, and the page lost one horizontal line."
 },
 "k0472": {
 "zh": "胶囊最后定为紧贴顶栏、不带底板。",
-"en": "Pills ended up flush with the header and without a backing panel."
+"en": "In the end the pills sit flush against the header and have no backing panel."
 },
 "k0473": {
 "zh": "控件随顶栏缩到 40px；未选中胶囊加实底；选中高亮即时生效。",
-"en": "Controls scaled to 40px with the header; unselected pills got a solid base; selection highlights immediately."
+"en": "The controls shrank to 40px with the header, unselected pills got a solid fill, and the highlight shows the moment you pick one."
 },
 "k0474": {
 "zh": "哪些版本被合并了",
@@ -879,19 +879,19 @@ window.CE_CONTENT = {
 },
 "k0477": {
 "zh": "读者看到的是同一件事：顶部那条渐隐带先出现、后被撤掉。",
-"en": "A reader saw one thing: the fade band appeared, then went away."
+"en": "A reader saw one story, where the fade band showed up and then went away."
 },
 "k0478": {
 "zh": "胶囊底板加了又撤，最终没有底板。",
-"en": "A backing panel was added then removed; the final design has none."
+"en": "The pills got a backing panel, then lost it, and the final design has none."
 },
 "k0479": {
 "zh": "两次重建，页面上没有变化。",
-"en": "Two rebuilds with no visible difference."
+"en": "The page did not change across two rebuilds."
 },
 "k0480": {
 "zh": "只改了版本号与断点，页面看不出区别。",
-"en": "Only version numbers and breakpoints changed; nothing visible."
+"en": "The version number and breakpoints changed, and the page looks the same."
 },
 "k0481": {
 "zh": "搬家与新增页面",
@@ -899,55 +899,55 @@ window.CE_CONTENT = {
 },
 "k0482": {
 "zh": "站点迁到组织账号，地址变为 poly-asj-cultivated.github.io。",
-"en": "The site moved under the organisation to poly-asj-cultivated.github.io."
+"en": "The site moved to an organisation account and now sits at poly-asj-cultivated.github.io."
 },
 "k0483": {
 "zh": "故事页的作品时间线稳定：七件作品按日期落轴，没有日期的也不会消失。",
-"en": "The artifact timeline settled: seven artifacts placed by date, and an undated one no longer disappears."
+"en": "On the story page, the artifact timeline is stable now. Seven artifacts sit by date, and an undated one no longer disappears."
 },
 "k0484": {
 "zh": "新增更新日志页；关于我们补上站点维护者、仓库地址与代码结构。",
-"en": "The changelog page appeared; About us gained the site maintainer, repository address and code layout."
+"en": "The changelog page went live, and About us now names the site maintainer and lists the repository address and code layout."
 },
 "k0485": {
 "zh": "任务列表与四个任务详情页上线，任务里能看到做法、图片与幻灯片下载。",
-"en": "A mission index and four mission pages went live, each with how it was done, images and a downloadable deck."
+"en": "A mission index and four mission pages went live, and each mission shows how it was done, its images and a deck you can download."
 },
 "k0486": {
 "zh": "全站换字体并自托管；再生纸图廊统一比例，图注整齐；幻灯片配图标明来源。",
-"en": "Fonts became self-hosted site-wide; the recycled-paper gallery got a uniform crop and tidy captions; deck images are labelled."
+"en": "The site now hosts its own fonts. Images in the recycled-paper gallery share one ratio with tidy captions, and deck images carry a credit line."
 },
 "k0487": {
 "zh": "三个阶段、多列页脚、阅读节奏",
-"en": "Three phases, a fuller footer, calmer reading"
+"en": "Three phases, a fuller footer and easier reading"
 },
 "k0488": {
 "zh": "成果库分成三层：首页是三张阶段卡，阶段页上半屏读完整故事，下半屏是四个任务位置。Our Climate 已填满；Our Food 与 Our World 标为待定；补上 Our World 页。",
-"en": "Artifacts became three layers: the index holds three phase cards; each phase page opens with the full story and holds four mission slots. Our Climate is filled; Our Food and Our World are marked to-be-decided; the Our World page now exists."
+"en": "The artifact library now has three layers. The index holds three phase cards, each phase page opens with the full story and then lists four mission slots. Our Climate is filled in, Our Food and Our World are marked to be decided, and the Our World page exists now."
 },
 "k0489": {
 "zh": "页脚变成多列，About us 与 Changelog 常驻底部。",
-"en": "The footer became multi-column with About us and Changelog always at the bottom."
+"en": "The footer now has several columns, and About us and Changelog stay at the bottom."
 },
 "k0490": {
 "zh": "滚动时内容出现得更早，读的时候已经就位；第一次进完整故事有整页入场。",
-"en": "Content appears earlier while scrolling, already in place by the time you read it; the first visit to a full story gets a whole-page entrance."
+"en": "Content shows up earlier as you scroll, so it is already in place when you read it, and a full story plays a whole-page entrance the first time you open it."
 },
 "k0491": {
 "zh": "完整故事加了三节：四个任务各自的做法、怎么自己核对、还没做完的部分。",
-"en": "The full story gained three sections: what each mission does, how to check it yourself, and what is unfinished."
+"en": "The full story gained three sections. They explain what each mission does, how to check it yourself, and what is unfinished."
 },
 "k0492": {
 "zh": "字体换成开源版；各阶段故事拆成独立页面；成果库页地址改为 artifacts.html；故事页吸顶导航与顶栏之间留出空隙。",
-"en": "Fonts moved to open-source faces; each phase got its own story page; the artifacts page now lives at artifacts.html; the sticky story nav keeps a gap below the header."
+"en": "Fonts moved to open-source faces, each phase got a story page of its own, the artifacts page now lives at artifacts.html, and the sticky story nav keeps a gap below the header."
 },
 "k0493": {
 "zh": "这一页怎么来的",
 "en": "How this page was made"
 },
 "k0494": {
-"zh": "版本号来自仓库的构建计数，说明文字按提交信息重新写成读者能看懂的话。v69 以前的历史被压缩过，只保留阶段归纳；没有依据的地方写「没有记录」，不补细节。",
-"en": "Version numbers come from the build count in the repository; each note is rewritten from its commit into something a reader can follow. History before v69 was squashed and kept as phase summaries. Where there is no record, the page says so."
+"zh": "版本号来自仓库的构建计数。每条说明都按提交信息重写，用读者看得懂的话说清楚。v69 以前的历史被压缩过，只剩阶段归纳；没有依据的地方就写「没有记录」，不补细节。",
+"en": "Version numbers come from the build count in the repository. Each note is rewritten from its commit into plain language a reader can follow. History before v69 is compressed into phase summaries, and where there is no record, the page says so."
 },
 "k0495": {
 "zh": "关于我们与代码结构 →",
@@ -962,8 +962,8 @@ window.CE_CONTENT = {
 "en": "The kind someone else can check"
 },
 "k0530": {
-"zh": "可核查的材料在这儿：账本逐笔、交通记录、打卡、清单。非交通交易不公开；有就写有，没有就写没有。",
-"en": "Checkable material lives here: ledger rows, transport records, check-ins, lists. Non-transport transactions stay private. Each entry is marked present or absent."
+"zh": "能核对的东西都在这一页：账本逐笔、交通记录、打卡、清单。跟交通无关的交易不公开。有就写有，没有就写没有。",
+"en": "Everything you can check sits on this page, from ledger rows to transport records, check-ins and lists. Transactions that are not about transport stay private. Each line says whether the thing exists or not."
 },
 "k0531": {
 "zh": "钱花在哪",
@@ -983,39 +983,39 @@ window.CE_CONTENT = {
 },
 "k0536": {
 "zh": "钱：9 月到 11 月，打车少了 69%",
-"en": "Money: September to November, taxi down 69%"
+"en": "Taxi trips fell 69% between September and November"
 },
 "k0537": {
 "zh": "11 月出行账本",
 "en": "November transport ledger"
 },
 "k0538": {
-"zh": "取自支付宝记账本同一页，按时间和商户逐笔归类，页头金额与逐日合计对得上。",
-"en": "Taken from one Alipay ledger screen, sorted row by row by time and merchant; the header total matches the daily rows."
+"zh": "截图取自支付宝记账本同一页。按时间和商户一笔一笔归类，页头的金额和每天的小计对得上。",
+"en": "The screenshot comes from a single page of the Alipay ledger. Rows are sorted by time and merchant, and the total at the top matches what the daily rows add up to."
 },
 "k0539": {
 "zh": "同一本账里还有打车，只作记录：",
-"en": "The same ledger also lists taxi rides, recorded for reference only:"
+"en": "The same ledger also lists taxi rides, which are recorded for reference only."
 },
 "k0540": {
-"zh": "交通账本截图：只保留交通相关记录与合计，日期和金额未改。",
-"en": "Transport ledger screenshot: only transport-related records and totals are shown; dates and amounts are unchanged."
+"zh": "交通账本截图。这里只留交通相关的记录和合计，日期、金额都没改。",
+"en": "This is a screenshot of the transport ledger. Only transport records and totals appear here, and the dates and amounts are unchanged."
 },
 "k0541": {
-"zh": "三个口径。",
+"zh": "三条规矩。",
 "en": "Three rules."
 },
 "k0542": {
-"zh": "时间戳不修改；金额与日期逐笔对得上；每一笔交通记录都能在这张截图里找到。",
-"en": "Timestamps are not edited; every amount and date matches row by row; every transport record is findable in this screenshot."
+"zh": "时间戳没动；金额和日期一笔一笔都对得上；每一笔交通记录都能在这张截图里找到。",
+"en": "The timestamps are untouched, every amount and date matches row by row, and you can find every transport record in this screenshot."
 },
 "k0543": {
-"zh": "钱花在哪：打车、地铁与骑行的分项",
-"en": "Where the money went: taxi, metro and bikes"
+"zh": "钱花在哪：打车、地铁、骑行分开算",
+"en": "Where the money went, split by taxi, metro and bike"
 },
 "k0544": {
-"zh": "10 月整月、11 月记到 28 号；长途打车（单笔 ≥100 元）单列，不混进通勤对比。",
-"en": "All of October versus 1–28 November; long taxi trips (single fare ≥¥100) are listed separately and kept out of the commute comparison."
+"zh": "10 月算整月，11 月只记到 28 号。长途打车（单笔 ≥100 元）单独列出来，不算进通勤对比。",
+"en": "October counts in full, but November only covers 1 to 28. Long taxi trips (single fare ≥¥100) are listed on their own and kept out of the commute comparison."
 },
 "k0545": {
 "zh": "10 月 · 打车",
@@ -1062,12 +1062,12 @@ window.CE_CONTENT = {
 "en": "How to read: "
 },
 "k0556": {
-"zh": "真正变的是结构：打车从 24 笔掉到 6 笔，地铁加骑行从 17 笔涨到 57 笔。总额少了 ¥557，四百多来自少打车。",
-"en": "What changed is the mix: taxi trips fell from 24 to 6, metro and bike trips rose from 17 to 57. The total dropped ¥557, most of it from taking fewer taxis."
+"zh": "变的是结构：打车从 24 笔掉到 6 笔，地铁加骑行从 17 笔涨到 57 笔。总额少了 ¥557，四百多来自少打车。",
+"en": "What changed is the mix. Taxi trips fell from 24 to 6, and metro plus bike trips rose from 17 to 57. The total dropped ¥557, most of it from fewer taxi trips."
 },
 "k0557": {
 "zh": "出行：六十次骑行，每一次都有一张截图",
-"en": "Movement: sixty rides, every one with a screenshot"
+"en": "Sixty rides by bike, and every one of them has a screenshot"
 },
 "k0558": {
 "zh": "一次一张截图",
@@ -1079,11 +1079,11 @@ window.CE_CONTENT = {
 },
 "k0560": {
 "zh": "手表每天记的步数，10 月和 11 月摆在一起看。目标是 5,000 步，满圈就是做到了。",
-"en": "What the watch recorded each day, October and November side by side. The goal is 5,000 steps; a full ring means it happened."
+"en": "The steps the watch recorded each day, with October and November side by side. The goal is 5,000 steps, and a full ring means you made it."
 },
 "k0561": {
 "zh": "换掉的是习惯，车费只是其中一部分",
-"en": "The habit changed; the fare is part of it"
+"en": "The habit changed, and the fare is part of that."
 },
 "k0562": {
 "zh": "以前",
@@ -1091,7 +1091,7 @@ window.CE_CONTENT = {
 },
 "k0563": {
 "zh": "早上骑车上学。晚上路程短，有时打车。赶时间的日子来回都打车。",
-"en": "Morning ride to school by bike. Short evening trips sometimes by taxi. On rushed days, taxis both ways."
+"en": "The ride to school is by bike in the morning. Evening trips are short, sometimes by taxi. On rushed days, both ways are by taxi."
 },
 "k0564": {
 "zh": "现在",
@@ -1099,7 +1099,7 @@ window.CE_CONTENT = {
 },
 "k0565": {
 "zh": "每天上下学骑车加地铁，来回都算低碳。省下的是车费和每天那点运动量。",
-"en": "Bike plus metro every day, both directions low-carbon. The saving is the fare and the daily exercise."
+"en": "Every school day is bike plus metro, both ways low-carbon. It saves the fare and adds a little exercise each day."
 },
 "k0566": {
 "zh": "日常打车支出（9 → 11 月）",
@@ -1118,12 +1118,12 @@ window.CE_CONTENT = {
 "en": "daily steps, Oct → Nov"
 },
 "k0570": {
-"zh": "口径：支付宝交通记录 2026.09.01–11.28，逐行统计。长途打车（单笔 ≥100 元，回老家与出游）单列，不计入通勤对比。",
-"en": "Method: Alipay transport records, 1 Sep – 28 Nov 2026, counted line by line. Long taxi trips (single fare ≥¥100, trips home and outings) are listed separately and left out of the commute comparison."
+"zh": "这些数字来自支付宝交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车（单笔 ≥100 元，回老家和出游）单独列出，不算进通勤对比。",
+"en": "These numbers come from the Alipay transport records for 1 September to 28 November 2026, counted line by line. Long taxi trips (single fare ≥¥100, trips home and outings) are listed on their own and kept out of the commute comparison."
 },
 "k0571": {
-"zh": "交付：手上有的实物和文件，缺哪件也写在这里",
-"en": "Hand in: what exists as an object or file, and what is still missing"
+"zh": "这一栏写手上有的：实物还是文件，缺哪件也写在这里。",
+"en": "This column lists what you have, an object or a file, and what is still missing."
 },
 "k0572": {
 "zh": "材料清单",
@@ -1131,7 +1131,7 @@ window.CE_CONTENT = {
 },
 "k0573": {
 "zh": "交上去之前，每一条都得对得上一份实物或一个文件。",
-"en": "Before submission every line has to point at a real file or object."
+"en": "Before you submit, every line has to match a real file or a real object."
 },
 "k0574": {
 "zh": "说清楚：",
@@ -1139,27 +1139,27 @@ window.CE_CONTENT = {
 },
 "k0575": {
 "zh": "标「还没开始」的不等于没做，有些做了但没留记录。两类分开写，汇报时才不会说过头。",
-"en": "Not started does not mean nothing happened; some actions were done without a record. The two are listed apart so the report stays accurate."
+"en": "Calling something not started does not mean nobody did it, because some of the work happened without a record. The page lists the two cases apart so the report stays accurate."
 },
 "k0576": {
 "zh": "原始记录（可查证）",
 "en": "Raw records, checkable"
 },
 "k0577": {
-"zh": "上面的数字来自这些交通记录。点开可以逐笔核对；只保留交通条目，日期、金额和时间戳没有修改。",
-"en": "The numbers above come from these transport records. Open one and check row by row; only transport entries are shown, with dates, amounts and timestamps unchanged."
+"zh": "上面的数字都来自这些交通记录。点开能一笔一笔核对；这里只放交通条目，日期、金额、时间戳都没改。",
+"en": "Every number above comes from these transport records. You can open one and check it row by row. Only transport entries appear here, and the dates, amounts and timestamps are unchanged."
 },
 "k0578": {
 "zh": "Our Food：三项自选，数字先留空",
-"en": "Our Food: three chosen actions, numbers still blank"
+"en": "Our Food picks three actions and leaves the numbers blank."
 },
 "k0580": {
-"zh": "无垃圾午餐＋自带水杯餐具（已做，不用重做）；过度包装＋购物清单；本地市场调查。数字先留空，不补数、不猜数；光盘行动挂靠在这里，但不写成手册要求。",
-"en": "Lunch without waste plus a reusable bottle and cutlery (already done, no need to redo); less packaging plus a shopping list; a local market survey. Numbers stay blank; they are not filled in and not guessed. The clean-plate action sits here without being called a handbook requirement."
+"zh": "无垃圾午餐，自带水杯餐具（已经做过，不用再做）；少用过度包装，加一份购物清单；本地市场调查。数字先空着，不补也不猜。光盘行动也算在这里，但不写成手册要求。",
+"en": "Students eat a waste-free lunch and bring a reusable bottle and cutlery, which are already done, so nobody needs to redo them. They use less packaging and keep a shopping list, and they survey the local market. The numbers stay blank, and nobody fills them in or guesses. The clean-plate action belongs here too, but the handbook does not require it."
 },
 "k0581": {
 "zh": "去 Our Food 阶段页看故事和作品 →",
-"en": "See the story and the work on the Our Food phase page →"
+"en": "You can see the story and the work on the Our Food phase page →"
 },
 "k0601": {
 "zh": "纸迹 · CultivatED",
@@ -1167,15 +1167,15 @@ window.CE_CONTENT = {
 },
 "k0617": {
 "zh": "对我们反馈",
-"en": "Feedback for our team"
+"en": "Goes straight to the team"
 },
 "k0618": {
 "zh": "哪里不对，直接指出。",
 "en": "Point out anything incorrect."
 },
 "k0619": {
-"zh": "错别字、页面问题、作品信息，以及任何建议，都可以写在这儿。",
-"en": "Typos, page faults, artifact details, and any other suggestion can be written here."
+"zh": "错别字、页面问题、作品信息，或者别的建议，都写在这儿。",
+"en": "You can put typos, page problems, artifact details or any other suggestion here."
 },
 "k0620": {
 "zh": "称呼（选填）",
@@ -1202,12 +1202,12 @@ window.CE_CONTENT = {
 "en": "Is feedback public?"
 },
 "k0626": {
-"zh": "反馈正文会创建一条公开 GitHub Issue；称呼、联系方式和来源页面不会公开，只在站长后台私下保存。",
-"en": "The feedback text becomes a public GitHub Issue. Your name, contact and source page stay private in the admin dashboard."
+"zh": "反馈正文会变成一条公开的 GitHub Issue。称呼、联系方式和你从哪一页点进来的，只存在站长后台，不对外公开。",
+"en": "Your feedback becomes a public GitHub Issue. Your name, your contact details and the page you came from stay private in the admin console."
 },
 "k0627": {
-"zh": "私下信息保存 90 天后自动删除。请不要填写密码、验证码或不想公开的敏感内容。",
-"en": "Private details are deleted automatically after 90 days. Do not include passwords, verification codes or sensitive information."
+"zh": "这些私下信息 90 天后自动删除。请不要填写密码、验证码，或不想公开的敏感内容。",
+"en": "The site deletes these private details after 90 days. Do not enter passwords, verification codes or anything else you would not want made public."
 },
 "k0647": {
 "zh": "提交反馈 · CultivatED",
@@ -1227,7 +1227,7 @@ window.CE_CONTENT = {
 },
 "k0662": {
 "zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
+"en": "Upload a PPTX, PDF, image or video"
 },
 "k0663": {
 "zh": "把减碳做成",
@@ -1239,7 +1239,7 @@ window.CE_CONTENT = {
 },
 "k0665": {
 "zh": "八个人，八个月，一张海报和一支视频。每一笔低碳出行、每一顿饭、每一张纸，都记成别人能查的数字。",
-"en": "Eight people, eight months, one poster and one film. Every low-carbon trip, every meal and every sheet of paper is recorded as a number that others can check."
+"en": "Eight people worked for eight months and made one poster and one film. Every low-carbon trip, every meal and every sheet of paper went down as a number other people can check."
 },
 "k0666": {
 "zh": "看 Climate 故事",
@@ -1251,51 +1251,51 @@ window.CE_CONTENT = {
 },
 "k0668": {
 "zh": "成员",
-"en": "Who is involved"
+"en": "The team"
 },
 "k0669": {
 "zh": "11.05 · CultivatED 线上启动会，全组在教室一起看",
-"en": "5 Nov · the online CultivatED kickoff, watched together in class"
+"en": "On 5 Nov the class watched the online CultivatED kickoff together."
 },
 "k0670": {
 "zh": "8 个人 · 8 个月 · 2 件成品",
-"en": "8 people · 8 months · 2 deliverables"
+"en": "8 people · 8 months · 2 finished pieces"
 },
 "k0671": {
-"zh": "海报负责让人停下来",
+"zh": "海报让人停下来",
 "en": "The poster makes a passer-by stop"
 },
 "k0672": {
-"zh": "视频负责让人记住",
+"zh": "视频让人记住",
 "en": "The film makes a viewer remember"
 },
 "k0673": {
-"zh": "附录负责让人相信",
+"zh": "附录让人相信",
 "en": "An appendix makes a reader believe"
 },
 "k0674": {
 "zh": "最近做出来的三件",
-"en": "The three most recent"
+"en": "The latest three"
 },
 "k0675": {
 "zh": "做完一件放进成果库。这里永远只显示最新的三件。",
-"en": "Each finished piece goes into the archive; this strip shows the newest three only."
+"en": "Each finished piece goes into the archive, and this strip shows only the three newest ones."
 },
 "k0676": {
 "zh": "当前进度",
 "en": "Progress so far"
 },
 "k0677": {
-"zh": "徽章三大板块：Our Climate、Our Food、Our World。点进去看每个阶段的故事和作品。",
-"en": "Three badge phases: Our Climate, Our Food and Our World. Each opens into its own story and works."
+"zh": "徽章分三个板块：Our Climate、Our Food、Our World。点进去看每个阶段的故事和作品。",
+"en": "The badge has three phases, and they are Our Climate, Our Food and Our World. Each phase opens into a story and the work behind it."
 },
 "k0679": {
 "zh": "11 月打底：交通、纸张、回收，数字写清楚。",
-"en": "November foundation: transport, paper and recycling, with the numbers written down."
+"en": "The group laid the groundwork in November by writing down the transport, paper and recycling numbers."
 },
 "k0682": {
-"zh": "12 月转入本阶段：三项自选已定，数字留空。",
-"en": "Entered this phase in December: three self-chosen actions set, numbers left blank."
+"zh": "12 月进这个阶段：三项自选已经定了，数字还空着。",
+"en": "This phase began in December. The group has settled on its three chosen actions, and the numbers are still blank."
 },
 "k0685": {
 "zh": "手册第三板块，还没开始。",
@@ -1306,24 +1306,24 @@ window.CE_CONTENT = {
 "en": "Choose a section"
 },
 "k0688": {
-"zh": "账本逐笔、交通记录、材料清单。没留证据的，写明没留。",
-"en": "Ledger rows, transport records and the materials list. Absent proof is marked as absent."
+"zh": "账本一笔一笔、交通记录、材料清单。没留证据的，就写明没留。",
+"en": "The page shows ledger rows, transport records and the materials list. Where no proof exists, the page says so."
 },
 "k0691": {
-"zh": "海报、视频、PPT、书面方案。做好和没做的都在这儿，状态一眼可见。",
-"en": "Poster, film, decks and written proposal. Finished items and outstanding ones sit together, each with its status."
+"zh": "海报、视频、PPT、书面方案。做好和没做的都在这儿，每件都标着状态。",
+"en": "The page lists the poster, the film, the decks and the written proposal. Finished and unfinished pieces sit together, and each one carries its status."
 },
 "k0693": {
 "zh": "关于我们",
 "en": "About us"
 },
 "k0694": {
-"zh": "八个人怎么分工，四项任务各做到哪一步，以及到明年六月的四个阶段。",
-"en": "How the eight people divide the work, how far each of the four missions has got, and the four phases running to June next year."
+"zh": "八个人怎么分工、四项任务各做到哪一步、到明年六月要走哪四个阶段。",
+"en": "The page shows how the eight people divide the work, how far each of the four missions has got, and the four phases that run to June next year."
 },
 "k0696": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "One school's carbon footprint, explained with a checkable ledger."
+"zh": "这本账记着一所学校的碳足迹，每一笔都能自己查。",
+"en": "This site tracks one school's carbon footprint in a ledger anyone can check."
 },
 "k0697": {
 "zh": "站点",
@@ -1359,7 +1359,7 @@ window.CE_CONTENT = {
 },
 "k0714": {
 "zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas; direct access from mainland China usually fails."
+"en": "GitHub is hosted abroad, so it usually won't load from mainland China."
 },
 "k0715": {
 "zh": "把减碳做成可核对的证据",
@@ -1382,20 +1382,20 @@ window.CE_CONTENT = {
 "en": "Four missions, one main"
 },
 "k0760": {
-"zh": "每个任务都在回答同一个问题：学校这一小块地方，能减掉多少碳。主任务记账，三个可选任务各管一个环节：纸、用纸习惯、社区回收。",
-"en": "Every mission answers the same question: how much carbon one part of a school can cut. The main mission keeps the ledger; three optional missions each cover one step: paper, paper habits and community recycling."
+"zh": "四个任务查的是同一件事：这所学校能减掉多少碳。主任务一笔一笔记账，三个可选任务各管一段：纸、用纸的习惯、社区回收。",
+"en": "All four missions ask how much carbon this school can cut. The main mission keeps the ledger, and the three optional missions each take one piece of the work, namely paper, paper habits and community recycling."
 },
 "k0762": {
 "zh": "全员参与 · 贯穿三个阶段",
-"en": "All members · spans all three phases"
+"en": "Everyone · all three phases"
 },
 "k0763": {
 "zh": "Kellie · Shawn",
 "en": "Kellie · Shawn"
 },
 "k0766": {
-"zh": "把每一天的交通、餐食与用电记成账本，让每一项减排都有数字可查。",
-"en": "A daily ledger of travel, meals and electricity, so emission cuts have numbers behind them."
+"zh": "交通、餐食、用电一天天记进账本，每一项减排都有数字可查。",
+"en": "The group logs travel, meals and electricity day by day, so every emission cut has a number behind it."
 },
 "k0768": {
 "zh": "阶段一",
@@ -1407,7 +1407,7 @@ window.CE_CONTENT = {
 },
 "k0772": {
 "zh": "废纸 → 纸浆 → 新纸，六步亲手走完一个循环，七张过程照片。",
-"en": "Waste paper to pulp to new paper, a six-step loop done by hand, with seven process photos."
+"en": "The team turns waste paper into pulp and then back into new paper over six steps done by hand, and it keeps seven process photos."
 },
 "k0774": {
 "zh": "阶段二",
@@ -1418,8 +1418,8 @@ window.CE_CONTENT = {
 "en": "Nathalie · Sunny"
 },
 "k0778": {
-"zh": "数一周校园用纸，发现最该减的是重复的一次性打印；学生的作业不必动。",
-"en": "A week of paper counted, revealing that duplicate single-use printing is what should go; homework can stay."
+"zh": "数了一周校园用纸，最该减的是重复的一次性打印；作业不用动。",
+"en": "The students counted a week of campus paper use, and they found the biggest saving is duplicate single-use printing. Homework stays."
 },
 "k0780": {
 "zh": "阶段三",
@@ -1430,8 +1430,8 @@ window.CE_CONTENT = {
 "en": "Dora · Ann"
 },
 "k0784": {
-"zh": "采访社区里管回收的老师与每天投递的同学，找出「投进去却没被回收」的那一步。",
-"en": "Interviews with the teacher running the recycling point and the students who use it, finding the point where \"dropped in\" falls short of \"recycled\"."
+"zh": "问了社区管回收的老师和每天来投递的同学：东西投进去，卡在哪一步才没被回收。",
+"en": "The group interviewed the teacher who runs the community recycling point and the students who drop things off every day, to find out where an item goes in and never comes out recycled."
 },
 "k0785": {
 "zh": "← 回成果库",
@@ -1450,12 +1450,12 @@ window.CE_CONTENT = {
 "en": "Preview · CultivatED"
 },
 "k0822": {
-"zh": "把减碳做成可核对的证据",
-"en": "Carbon cuts recorded as checkable evidence"
+"zh": "这半年做了什么",
+"en": "What six months produced"
 },
 "k0823": {
-"zh": "这一页比汇报稿更细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹查原件。",
-"en": "More detail than the deck: who did what, where each number came from, and what remains missing. Every figure links back to a record on the Paper Trail."
+"zh": "这一页比汇报稿细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹，查原件。",
+"en": "This page goes into more detail than the deck. It says who did what, where each number came from, and what is still missing. Every figure links back to the original on the Paper Trail."
 },
 "k0824": {
 "zh": "11.05 启动会",
@@ -1474,40 +1474,40 @@ window.CE_CONTENT = {
 "en": "Eight people, one job each"
 },
 "k0828": {
-"zh": "主任务代表全组对外，分任务各自管自己的证据。谁做了什么，下面写清楚。",
-"en": "The main mission speaks for the group; each side mission owns its evidence. Who did what is written out below."
+"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么，下面一条条写着。",
+"en": "The main mission speaks for the whole group. Each side mission looks after its own evidence. The list below shows who did what, one entry at a time."
 },
 "k0829": {
 "zh": "主任务 · 减碳足迹",
 "en": "Main mission · carbon footprint"
 },
 "k0830": {
-"zh": "Kellie 和 Shawn。对外交海报、视频、书面方案；自己那部分是上下学通勤整个换掉，骑车加地铁，账本逐月记。",
-"en": "Kellie and Shawn. They hand over the poster, film and written proposal; their own task was replacing the school run with bike plus metro, logged month by month."
+"zh": "Kellie 和 Shawn。他们交海报、视频和书面方案；自己那部分是把上下学通勤整个换成骑车加地铁，账本按月记。",
+"en": "Kellie and Shawn hand over the poster, the film and the written proposal. Their own part was swapping the whole school run for bike and metro, which they log month by month."
 },
 "k0832": {
 "zh": "Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。",
-"en": "Leo and Andrew. They collect waste paper, then soak, pulp, pull and dry it, documented in an 8-page bilingual deck. This is the handbook's make-your-own-paper activity."
+"en": "Leo and Andrew collect waste paper, then soak it, pulp it, pull a sheet and dry it, and they wrote it up in an 8-page bilingual deck. This is the handbook's make-your-own-paper activity."
 },
 "k0834": {
-"zh": "Nathalie 和 Sunny。数校园一周用多少纸，想找出能省的地方。还差手册问的「减少了百分之多少」。",
-"en": "Nathalie and Sunny. They count a week of campus paper use and look for what can be cut. Still missing the percentage reduction the handbook asks for."
+"zh": "Nathalie 和 Sunny。他们数了校园一周用掉多少纸，找哪里能省。手册问的「减少了百分之多少」，还没算出来。",
+"en": "Nathalie and Sunny counted a week of campus paper use and looked for what can be cut. They still have to work out the percentage reduction the handbook asks for."
 },
 "k0836": {
 "zh": "Dora 和 Ann。查社区回收站收什么、怎么分、最后去哪。现在缺带日期的现场照片。",
-"en": "Dora and Ann. They find out what the local recycling point takes, how it is sorted and where it goes. Dated photos are still missing."
+"en": "Dora and Ann found out what the local recycling point takes, how it sorts things and where they end up. The group still needs dated photos from the site."
 },
 "k0837": {
 "zh": "Dora 和 Ann 还负责 Level 1 食物与交通，和三件小行动一起算在 Climate 这一阶段里。",
-"en": "Dora and Ann also cover Level 1 food and transport, counted in the Climate phase together with the three small actions."
+"en": "Dora and Ann also cover Level 1 food and transport, which the Climate phase counts together with the three small actions."
 },
 "k0838": {
 "zh": "几个数字，摆在一起看",
 "en": "The numbers, side by side"
 },
 "k0839": {
-"zh": "下面这些数都来自已经公开的账本和记录。三套口径不一样，没有合并。",
-"en": "These figures come from published records. Three bases do not match and have not been merged."
+"zh": "下面这些数来自已经公开的账本和记录。三套数各按各的规矩算，没有合并。",
+"en": "These figures come from the ledger and records that are already public. The three sets were counted by different rules, so they stay separate."
 },
 "k0840": {
 "zh": "次骑行（9–11 月，加起来 ¥73.10）",
@@ -1535,7 +1535,7 @@ window.CE_CONTENT = {
 },
 "k0854": {
 "zh": "账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。",
-"en": "Latest ledger: 22 November transport rows, ¥211.66; 16 low-carbon rows, ¥60.20; 6 taxis, ¥151.46 listed separately and excluded from low-carbon. October comparison ¥788.51. The deck carries a third basis; all three sit side by side until a decision is made."
+"en": "The latest ledger has 22 transport rows from November for ¥211.66; 16 of them are low-carbon and come to ¥60.20. The 6 taxi rows come to ¥151.46 and sit apart, outside the low-carbon total. October comes to ¥788.51 for comparison. The deck uses a third way of counting, so all three sets sit side by side until someone decides."
 },
 "k0855": {
 "zh": "去纸迹逐笔看 →",
@@ -1543,43 +1543,43 @@ window.CE_CONTENT = {
 },
 "k0856": {
 "zh": "从 11 月到明年 6 月，四步走",
-"en": "From November to June, four steps"
+"en": "November to June next year, four steps"
 },
 "k0857": {
-"zh": "项目时间线跟徽章的三大板块是两套坐标。现在走到第二步。",
-"en": "The project timeline is a separate axis from the three badge phases. Work is at step two."
+"zh": "项目时间线跟徽章的三段各算各的。现在走到第二步。",
+"en": "The project timeline and the three badge phases run on separate counts. The work is now at step two."
 },
 "k0858": {
 "zh": "打底 · 已做完",
 "en": "Foundation · done"
 },
 "k0859": {
-"zh": "11.05 开会；11.09–11.11 拍了三次；11.02 起逐笔记账；11.22 十四天打卡收官。",
-"en": "Kickoff on 5 Nov; three shoots on 9–11 Nov; the ledger from 2 Nov; the 14-day window closed on 22 Nov."
+"zh": "11.05 启动会；11.09–11.11 拍了三次；11.02 起逐笔记账；11.22 十四天打卡结束。",
+"en": "The kickoff was 5 Nov, three shoots ran 9–11 Nov, the ledger started 2 Nov and the 14-day check-in ended 22 Nov."
 },
 "k0860": {
 "zh": "定型 · 正在做",
-"en": "Lock down · in progress"
+"en": "Firming up · in progress"
 },
 "k0861": {
-"zh": "12.18 交书面方案：问题、目标、行动、分工、证据、时间线都写清；海报主张和视频脚本出第一版。徽章也转入 Our Food。",
-"en": "Written proposal on 18 Dec: problem, goal, actions, roles, evidence and timeline; first poster claim and video script. The badge also moves to Our Food."
+"zh": "12.18 交书面方案：问题、目标、行动、分工、证据、时间线都写清。海报主张和视频脚本出第一版。徽章也转到 Our Food。",
+"en": "The written proposal is due on 18 Dec, and it sets out the problem, the goal, the actions, the roles, the evidence and the timeline. The first version of the poster claim and of the video script comes out then. The badge moves on to Our Food as well."
 },
 "k0862": {
 "zh": "执行 · 还没开始",
 "en": "Run · not started"
 },
 "k0863": {
-"zh": "1 月定范围和基线，2–3 月真去做、收反馈，4 月做一次能比的复测。",
-"en": "Scope and baseline in January, action and feedback in February–March, a comparable re-measure in April."
+"zh": "1 月定范围和基线，2–3 月开始做、收反馈，4 月按同样的方法再测一次。",
+"en": "The group sets the scope and the baseline in January, does the work and collects feedback in February–March, then measures again the same way in April."
 },
 "k0864": {
 "zh": "登台 · 还没开始",
 "en": "Show · not started"
 },
 "k0865": {
-"zh": "海报定稿、视频成片、英文讲稿彩排，然后面对跨校来宾展示和答问。",
-"en": "Final poster, final cut, English script and rehearsals, then the cross-school showcase and Q&amp;A."
+"zh": "海报定稿、视频剪完、英文讲稿彩排，然后当着跨校来宾展示、答问。",
+"en": "The group finishes the poster and the film, rehearses the English script, then presents to visiting schools and takes questions."
 },
 "k0866": {
 "zh": "数字是怎么一步步做出来的",
@@ -1591,7 +1591,7 @@ window.CE_CONTENT = {
 },
 "k0868": {
 "zh": "逐笔记录，来源是支付宝记账本，11.02–11.20。",
-"en": "Every row is logged from the Alipay ledger, 2 to 20 November."
+"en": "The group logs every row from the Alipay ledger between 2 and 20 November."
 },
 "k0869": {
 "zh": "裁",
@@ -1599,7 +1599,7 @@ window.CE_CONTENT = {
 },
 "k0870": {
 "zh": "只留交通相关条目，裁成 4 段、106 条；其余交易不公开。",
-"en": "Transport rows only: 4 crops, 106 entries. No other transactions are published."
+"en": "Only transport rows appear, in 4 crops and 106 entries. Other transactions stay unpublished."
 },
 "k0871": {
 "zh": "核",
@@ -1607,11 +1607,11 @@ window.CE_CONTENT = {
 },
 "k0872": {
 "zh": "全组复核，每笔都能在截图里找到；日期、金额、时间戳不改。",
-"en": "The group checks that every row appears in the crops; dates, amounts and timestamps stay untouched."
+"en": "The whole group checks that every row appears in the crops, and the dates, amounts and timestamps stay untouched."
 },
 "k0874": {
-"zh": "能算的进总账，不能算的单列；口径冲突并列写出来，不合并。",
-"en": "What counts goes into the total; what does not is listed separately. Conflicting bases are written side by side."
+"zh": "能算的进总账，不能算的单列；两组数对不上，就并排写出来，不合并。",
+"en": "Anything the group can count goes into the total, and anything it cannot count gets a line of its own. Where the two sets disagree, the page writes both out and merges nothing."
 },
 "k0875": {
 "zh": "哪些地方还站不住",
@@ -1623,7 +1623,7 @@ window.CE_CONTENT = {
 },
 "k0877": {
 "zh": "本组八个人，不代表整个校区",
-"en": "Eight participants; campus-wide claims are excluded"
+"en": "Eight people took part, so the numbers do not cover the whole campus."
 },
 "k0878": {
 "zh": "不能外推",
@@ -1631,15 +1631,15 @@ window.CE_CONTENT = {
 },
 "k0879": {
 "zh": "账本由一个人记录，口径也只由这一个人掌握。",
-"en": "One person keeps the ledger, so consistency rests on that person"
+"en": "One person keeps the ledger, so how it gets counted depends on that one person."
 },
 "k0880": {
 "zh": "单点",
 "en": "single point"
 },
 "k0881": {
-"zh": "步数是 App 估算，无实测数据",
-"en": "Steps are an app estimate; no measured data"
+"zh": "步数是 App 估的，没人实测过。",
+"en": "The app estimates the step count, and nobody has measured it."
 },
 "k0882": {
 "zh": "估算",
@@ -1647,7 +1647,7 @@ window.CE_CONTENT = {
 },
 "k0883": {
 "zh": "60 张骑行截图里，只有 28 张能读出日期",
-"en": "Only 28 of 60 ride screenshots have a readable date"
+"en": "Only 28 of the 60 ride screenshots show a date you can read."
 },
 "k0884": {
 "zh": "部分缺日期",
@@ -1655,7 +1655,7 @@ window.CE_CONTENT = {
 },
 "k0885": {
 "zh": "11 月有些证据是截图，没有原始导出",
-"en": "Some November evidence exists only as screenshots, with no raw export"
+"en": "Some of the November evidence is just screenshots, and there is no raw export behind them."
 },
 "k0886": {
 "zh": "非原始",
@@ -1663,19 +1663,19 @@ window.CE_CONTENT = {
 },
 "k0887": {
 "zh": "还缺：14 天打卡的每日计数",
-"en": "Still missing: the daily counts for the 14-day check-in"
+"en": "The page is still missing the daily counts from the 14-day check-in."
 },
 "k0889": {
 "zh": "还缺：纸张调查的减少百分比",
-"en": "Still missing: the paper survey percentage reduction"
+"en": "The page is still missing the percentage reduction from the paper survey."
 },
 "k0891": {
 "zh": "标出来，评委就不用再替组员猜哪句站得住。",
-"en": "Marking these saves reviewers from working out which claims hold."
+"en": "Each claim is marked, so reviewers do not have to guess which ones hold."
 },
 "k0892": {
 "zh": "三件小事确实改了",
-"en": "Three small changes, made"
+"en": "Three small changes, all landed"
 },
 "k0893": {
 "zh": "光盘行动",
@@ -1683,7 +1683,7 @@ window.CE_CONTENT = {
 },
 "k0894": {
 "zh": "不带一次性餐盒的一餐算一次。少一个盒子就少一个盒子，没数就不写数。",
-"en": "A meal without a takeaway box counts once. One fewer box is one fewer box; no count means no number."
+"en": "A meal without a takeaway box counts as one. One box fewer is one box fewer, and if nobody counted it, the page writes no number."
 },
 "k0895": {
 "zh": "自带水杯",
@@ -1691,15 +1691,15 @@ window.CE_CONTENT = {
 },
 "k0896": {
 "zh": "不再买瓶装水。手册把这条写在 Our Food，下一阶段直接归过去，无需重做。",
-"en": "No more bottled water. The handbook files this under Our Food, so the next phase takes it as done."
+"en": "The group buys no more bottled water. The handbook files this action under Our Food, so the next phase takes it as done."
 },
 "k0897": {
 "zh": "随手关灯 + 地铁骑行",
 "en": "Lights off, metro and bike"
 },
 "k0898": {
-"zh": "省电有限；通勤换成地铁加骑行，账本里逐笔对得上。",
-"en": "Turning lights off saves little. The commute switch to metro and bike shows up row by row in the ledger."
+"zh": "关灯省下的电不多；通勤换成地铁加骑行，账本里逐笔对得上。",
+"en": "Turning the lights off saves very little. The commute switch to metro and bike shows up row by row in the ledger."
 },
 "k0899": {
 "zh": "四件成品，两件已经成型",
@@ -1715,7 +1715,7 @@ window.CE_CONTENT = {
 },
 "k0902": {
 "zh": "一个主张、几个数字、一个二维码指向本站。",
-"en": "One claim, the numbers, one QR code pointing here."
+"en": "A poster shows the claim and numbers; a QR code points here."
 },
 "k0903": {
 "zh": "12 月粗剪",
@@ -1726,8 +1726,8 @@ window.CE_CONTENT = {
 "en": "60–90-second vertical film"
 },
 "k0905": {
-"zh": "素材拍了 17:43，成片还没剪。人脸会打码。",
-"en": "17:43 of footage shot; the cut is not done. Faces will be blurred."
+"zh": "素材一共 17:43，还没剪。人脸会打码。",
+"en": "The group has 17 minutes 43 seconds of footage so far and has not cut it yet. Faces will be blurred."
 },
 "k0906": {
 "zh": "数据集 + 两版汇报",
@@ -1735,7 +1735,7 @@ window.CE_CONTENT = {
 },
 "k0907": {
 "zh": "账本、六十次骑行、英文 9 页主版和中文 14 页简读版。",
-"en": "The ledger, sixty rides, a 9-slide English deck and a 14-slide abridged Chinese version."
+"en": "This page shows the ledger, sixty rides, a 9-slide English deck and a 14-slide abridged Chinese version."
 },
 "k0908": {
 "zh": "12.18 截止",
@@ -1747,19 +1747,19 @@ window.CE_CONTENT = {
 },
 "k0910": {
 "zh": "问题、目标、行动、分工、证据、时间线，六样都要写清。",
-"en": "Problem, goal, actions, roles, evidence, timeline. All six are written out."
+"en": "A plan sets out the problem, the goal, actions, roles, evidence and the timeline."
 },
 "k0911": {
-"zh": "作品库里七件都在 11 月到 12 月之间落地：4 件已交，1 件在剪，2 件要等 12.18 之后。",
-"en": "All seven artifacts land between November and December: four handed in, one in the edit, two after 12.18."
+"zh": "作品库里的七件都在 11 月到 12 月之间做出来：4 件已交，1 件在剪，2 件要等 12.18 之后。",
+"en": "The seven artifacts all fall between November and December. Four are handed in, one is in the edit, and two come after 12.18."
 },
 "k0912": {
 "zh": "怎么算的",
 "en": "How it is calculated"
 },
 "k0913": {
-"zh": "来源：作品的日期与状态取自数据文件，一件作品一行。窗口：11 月初到 12.18。口径：圆点颜色表示状态，实心强调色为已交，实心墨色为在做，空心为未交；横轴位置按日期落在 11.01–12.20 之间，没有日期的作品落在轴尾标为待定。已知误差：三件作品的日期都是 11.29，呈一列；日期写法不统一（有的带年份、有的只是「12 月粗剪」），已统一解析成月.日，缺日期的按当月 15 日放置。",
-"en": "Source: dates and status come from the data file, one row per artifact. Window: early November to 12.18. Basis: dot colour shows status; solid accent is handed in, solid ink is in progress, hollow is outstanding. Horizontal position is the date within 11.01–12.20; undated artifacts sit at the end marked TBD. Known gap: three artifacts share 11.29 and stack in one column. Mixed date formats, some with a year and some as prose, are normalised to month.day; a missing day is placed on the 15th."
+"zh": "这张图的数据来自一个表格，一件作品一行。横轴从 11 月初排到 12.18。圆点颜色是状态：实心强调色是已交，实心墨色是在做，空心是未交。每件按日期落在 11.01–12.20 之间，没写日期的放在轴尾，标「待定」。有三件的日期都是 11.29，所以在图上叠成一列，数据本来就长这样。原始日期写法不统一，有的带年份，有的只写「12 月粗剪」；这里统一成月.日，缺日期的按当月 15 日放。",
+"en": "The dates and status in this chart come from a table with one row per artifact. The window runs from early November to 12.18. Each dot's colour shows where that artifact stands. A solid accent dot means the work is handed in, a solid ink dot means it is in progress, and a hollow dot means it is still outstanding. Each dot sits at its date between 11.01 and 12.20, and anything without a date goes at the end marked TBD. Three artifacts carry the date 11.29, so they stack into one column, which is what the source data looks like. The source dates were written in different ways. Some carry a year, and some just say things like \"rough cut in Dec\". Every date is parsed to month.day, and a missing day sits on the 15th."
 },
 "k0914": {
 "zh": "去成果库看作品 →",
@@ -1771,19 +1771,19 @@ window.CE_CONTENT = {
 },
 "k0916": {
 "zh": "四项证据交齐",
-"en": "Four evidence sets in"
+"en": "Four evidence sets, all in"
 },
 "k0917": {
-"zh": "做完当天就交，交了就计入。",
-"en": "Done that day; hand it in and it counts."
+"zh": "一件做完就交，交了就算。",
+"en": "A piece counts once it is done and handed in."
 },
 "k0918": {
 "zh": "海报主张定稿，数字锁住",
 "en": "Poster claim locked, numbers frozen"
 },
 "k0919": {
-"zh": "把要写的数定下来，后面不再改口径。",
-"en": "Lock the figures so the basis stops changing."
+"zh": "把要写的数定死，后面别再改怎么算。",
+"en": "You fix the numbers now so the method stops changing."
 },
 "k0920": {
 "zh": "视频粗剪 + 方案主线",
@@ -1791,7 +1791,7 @@ window.CE_CONTENT = {
 },
 "k0921": {
 "zh": "视频先出粗剪，书面方案把主线搭起来。",
-"en": "A rough cut of the film and the spine of the written proposal."
+"en": "The film gets a rough cut first, and the written proposal sets out its storyline."
 },
 "k0922": {
 "zh": "定稿、校对、提交",
@@ -1807,7 +1807,7 @@ window.CE_CONTENT = {
 },
 "k0925": {
 "zh": "主任务负责把账记清楚，三个可选任务各管一个环节：材料、用量、去向。四条路子最后都回到同一本账。",
-"en": "The main mission keeps the ledger; three optional missions cover material, volume and destination. All four routes return to the same ledger."
+"en": "The main mission keeps the ledger. Three optional missions cover one step each, whether material, volume or destination. All four routes lead back to the same ledger."
 },
 "k0926": {
 "zh": "主任务 L3",
@@ -1815,7 +1815,7 @@ window.CE_CONTENT = {
 },
 "k0928": {
 "zh": "Kellie 与 Shawn：把交通、餐食、用电逐笔记下来，任何数字都能顺着条目核对。",
-"en": "Kellie and Shawn log travel, meals and power line by line, so any figure can be traced back."
+"en": "Kellie and Shawn log travel, meals and power line by line, so anyone can trace a figure back to its entry."
 },
 "k0929": {
 "zh": "看这个任务 →",
@@ -1827,15 +1827,15 @@ window.CE_CONTENT = {
 },
 "k0932": {
 "zh": "Leo 与 Andrew：把废纸打成浆再抄成纸，六步走完一个循环，材料没出校园。",
-"en": "Leo and Andrew pulp waste paper and pull new sheets: six steps, with the material never leaving campus."
+"en": "Leo and Andrew pulp waste paper and pull new sheets. The work takes six steps, and the material never leaves campus."
 },
 "k0934": {
 "zh": "可选 M10",
 "en": "Optional M10"
 },
 "k0936": {
-"zh": "Nathalie 与 Sunny 数了一周用纸：结论是重复的一次性打印最该减；学生写字的部分不必动。",
-"en": "Nathalie and Sunny counted a week of paper use: repeated one-off printing is what most needs cutting; handwriting does not need to change."
+"zh": "Nathalie 与 Sunny 数了一周用纸，最该减的是重复打印，学生写字那部分不用动。",
+"en": "Nathalie and Sunny counted a week of paper use. Printing the same thing twice is the biggest saving, and paper for handwriting can stay."
 },
 "k0938": {
 "zh": "可选 M14",
@@ -1843,7 +1843,7 @@ window.CE_CONTENT = {
 },
 "k0940": {
 "zh": "Dora 与 Ann 采访管回收的老师与每天投递的同学，找出「投进去却没被回收」的那一步。",
-"en": "Dora and Ann interview the recycling teacher and the students who drop items off, to find the step where something dropped in does not get recycled."
+"en": "Dora and Ann interview the teacher who runs recycling and the students who drop items off each day, to find the step where a dropped item never gets recycled."
 },
 "k0942": {
 "zh": "这一页的数字可以自己查",
@@ -1851,51 +1851,51 @@ window.CE_CONTENT = {
 },
 "k0943": {
 "zh": "这一页的每个数字背后都留了入口。三条路，随便挑一条走到底。",
-"en": "Every number here has a way in. Three routes; any one can be followed to the end."
+"en": "Every number here opens onto its record. You can take any of the three routes to the end."
 },
 "k0944": {
-"zh": "想看原始记录：去纸迹，截图为脱敏后的原样，未做二次加工。",
-"en": "For raw records: the Paper Trail keeps redacted originals, with no reworking."
+"zh": "想看原始记录就去纸迹：截图是脱敏后的原样，没有二次加工。",
+"en": "If you want the raw records, open the Paper Trail. The screenshots are redacted originals, with nothing reworked."
 },
 "k0945": {
 "zh": "纸迹 →",
 "en": "Paper Trail →"
 },
 "k0946": {
-"zh": "想看每一版改了什么：更新日志按阶段列了全部版本，包括修坏又改回来的那几次。",
-"en": "For what changed and when: the changelog lists every version by phase, including the fixes that were reverted."
+"zh": "每一版改了什么，更新日志里按阶段全列着，包括修坏又改回来的那几次。",
+"en": "The changelog lists what changed in each version, by phase, including the ones that broke and were reverted."
 },
 "k0947": {
 "zh": "更新日志 →",
 "en": "Changelog →"
 },
 "k0948": {
-"zh": "想看代码怎么算的：仓库是公开的，数据与页面都在里面。",
-"en": "For how the numbers are computed: the repository is public, data and pages included."
+"zh": "代码怎么算的也查得到：仓库是公开的，数据和页面都在里面。",
+"en": "You can also check how the code counts. The repository is public, and the data and pages are all in it."
 },
 "k0950": {
 "zh": "还没做完的部分，也写在这里",
-"en": "What is still unfinished, written down too"
+"en": "This page also lists what is still unfinished."
 },
 "k0951": {
 "zh": "下面这些是明确的待办。",
-"en": "The items below are concrete outstanding tasks."
+"en": "Below are the things still to do."
 },
 "k0952": {
 "zh": "M14 的采访原文与逐字稿还没整理，页面上目前只有转述。",
-"en": "M14's interview transcripts are not written up; the page currently holds a paraphrase only."
+"en": "The M14 interview transcripts are not written up yet, so the page only has a paraphrase for now."
 },
 "k0953": {
 "zh": "M10 的分地点明细与行动后复测还没补进页面。",
-"en": "M10's per-location breakdown and the after-action re-measurement are not on the page yet."
+"en": "M10 still needs its breakdown by location and the follow-up measurement added to the page."
 },
 "k0954": {
-"zh": "M9 用的是幻灯片配图，现场实拍补齐后逐张替换。",
-"en": "M9 uses deck images; they will be swapped one by one once on-site photographs exist."
+"zh": "M9 现在用的是幻灯片配图；等现场照片拍到，再一张张换掉。",
+"en": "M9 uses images from the deck for now, and each one gets swapped once the on-site photos arrive."
 },
 "k0955": {
 "zh": "A1 海报与竖屏视频还在定稿，12 月交。",
-"en": "The A1 poster and the vertical film are still being finalised, due in December."
+"en": "The A1 poster and the vertical film are still being finalised, and both are due in December."
 },
 "k0975": {
 "zh": "Our Climate · 完整故事 · CultivatED",
@@ -1903,7 +1903,7 @@ window.CE_CONTENT = {
 },
 "k0983": {
 "zh": "完整故事按阶段分开了，这里是 Our Climate 那一篇。",
-"en": "Full stories are now split by phase; this is the Our Climate one."
+"en": "The full stories are now split by phase, and this is the Our Climate one."
 },
 "k0992": {
 "zh": "八个人，四项任务",
@@ -1911,7 +1911,7 @@ window.CE_CONTENT = {
 },
 "k0993": {
 "zh": "ASJ 琶洲校区的 Our World 主任务组，指导老师 George。四项 Climate 任务各有一组人，最后收进一张海报和一支视频。",
-"en": "The Main Mission group at ASJ Pazhou, supervised by George. Four Climate missions, each with its own pair, feeding one poster and one film."
+"en": "The Main Mission group at ASJ Pazhou works under George. The four Climate missions each have their own pair, and all of the work ends up in one poster and one film."
 },
 "k0994": {
 "zh": "谁做什么",
@@ -1922,8 +1922,8 @@ window.CE_CONTENT = {
 "en": "Four missions"
 },
 "k0996": {
-"zh": "每项都写清楚：这任务到底做什么、还缺什么。缺的不藏。",
-"en": "For each one: what the task actually asks, and what is still missing. Nothing hidden."
+"zh": "每项都写清楚：这任务到底做什么、还缺什么。",
+"en": "Each mission card spells out what the task actually asks and what is still missing."
 },
 "k0997": {
 "zh": "到明年六月，四个阶段",
@@ -1931,7 +1931,7 @@ window.CE_CONTENT = {
 },
 "k0998": {
 "zh": "手册给的是建议路线，日期以 George 最新通知为准。",
-"en": "The handbook suggests a route; dates follow George's latest notice."
+"en": "The handbook suggests a route, but the dates come from George's latest notice."
 },
 "k0999": {
 "zh": "这个站点是谁在维护",
@@ -1939,11 +1939,11 @@ window.CE_CONTENT = {
 },
 "k1000": {
 "zh": "一个人从头维护到尾，版本号从 v1 走到 v118。",
-"en": "One person kept it going from start to finish; the version number ran from v1 to v118."
+"en": "One person has kept this site going the whole way, from v1 to v118."
 },
 "k1001": {
-"zh": "主任务组里负责汇报、素材、账本与证据，也负责这个站点的制作与托管。站点是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，加上作品库与阶段筛选、评论与 issue、站长后台、故事页那条作品时间线。域名、部署与后台服务也由他维护。",
-"en": "On the Main Mission team he owns the deck, clips, ledger and evidence, and builds and hosts this site. Successive versions turned the ledger into a checkable evidence library and the three climate narratives into full stories, and added the artifact library with phase filters, comments, issues, the admin console and the artifact timeline. He also maintains the domain, deployment and backend."
+"zh": "主任务组里，他管汇报、素材、账本和证据，也管这个站的制作和托管。站是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，还加上作品库、阶段筛选、评论、issue、站长后台，和故事页那条作品时间线。域名、部署和后台也归他。",
+"en": "On the Main Mission team he owns the reports, the footage, the ledger and the evidence, and he also builds and hosts this site. He rebuilt it version after version, turning the ledger into an evidence library anyone can check and the three climate narratives into full stories. Along the way he added the artifact library, phase filters, comments, issues, the admin console and the artifact timeline. The domain, deployment and backend are his too."
 },
 "k1002": {
 "zh": "页面上每句话，都要能被点开核对。",
@@ -1959,7 +1959,7 @@ window.CE_CONTENT = {
 },
 "k1005": {
 "zh": "仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。",
-"en": "The repository is public: pages, styles, scripts, data and checks are all inside. Any number can be traced in the source."
+"en": "The repository is public, and the pages, styles, scripts, data and checking tools are all in it. If you want to check where a number came from, read the source."
 },
 "k1006": {
 "zh": "仓库结构",
@@ -1971,7 +1971,7 @@ window.CE_CONTENT = {
 },
 "k1008": {
 "zh": "注：国内直连需要代理才能看代码。",
-"en": "Note: reading the code takes a proxy from mainland China."
+"en": "Note: from mainland China you need a proxy to view the code."
 },
 "k1028": {
 "zh": "关于我们 · CultivatED",
@@ -1979,7 +1979,7 @@ window.CE_CONTENT = {
 },
 "k1036": {
 "zh": "这一页已改名为成果库，正在跳转。",
-"en": "This page is now called Artifacts. Redirecting now."
+"en": "This page is now called Artifacts, so it is redirecting."
 },
 "k1037": {
 "zh": "中文",
@@ -1999,7 +1999,7 @@ window.CE_CONTENT = {
 },
 "k1043": {
 "zh": "主任务 · 汇报、素材、账本与证据",
-"en": "Main mission · deck, clips, ledger & evidence"
+"en": "Main mission covers the deck, clips, ledger and evidence"
 },
 "k1044": {
 "zh": "Mission 9 · 手工再生纸",
@@ -2019,11 +2019,11 @@ window.CE_CONTENT = {
 },
 "k1051": {
 "zh": "启动 + 拍素材 + 记第一本账",
-"en": "Kick off, shoot footage, start the ledger"
+"en": "Kick off, shoot footage and open the first ledger"
 },
 "k1052": {
 "zh": "11.05 启动会、11.09–11.11 三次户外拍摄、11.02 起逐笔记账、11.22 十四天打卡收官。",
-"en": "Kickoff on 11.05, three shoots 11.09–11.11, the ledger from 11.02, and the 14-day window closing on 11.22."
+"en": "The kickoff is on 11.05 and three outdoor shoots run 11.09–11.11. The ledger starts on 11.02, and the 14-day run closes on 11.22."
 },
 "k1053": {
 "zh": "定型",
@@ -2035,7 +2035,7 @@ window.CE_CONTENT = {
 },
 "k1055": {
 "zh": "问题、目标、行动、8 人分工、证据、时间线写清楚；海报主张和视频脚本出第一版。",
-"en": "Problem, goal, actions, eight roles, evidence and timeline written out; first poster claim and video script drafted."
+"en": "The team writes out the problem, goal, actions, eight roles, evidence and timeline, and drafts the first poster claim and video script."
 },
 "k1056": {
 "zh": "执行",
@@ -2047,7 +2047,7 @@ window.CE_CONTENT = {
 },
 "k1058": {
 "zh": "1 月确认范围与基线，2–3 月行动与反馈，4 月做可比复测。",
-"en": "Scope and baseline in January, action and feedback in Feb–March, and a comparable re-measure in April."
+"en": "The team sets scope and baseline in January, runs action and feedback in Feb–March, and repeats the same measure in April."
 },
 "k1059": {
 "zh": "登台",
@@ -2055,11 +2055,11 @@ window.CE_CONTENT = {
 },
 "k1060": {
 "zh": "海报定稿，视频成片，跨校展示",
-"en": "Final poster, final cut, cross-school showcase"
+"en": "Poster and film are final for the cross-school showcase."
 },
 "k1061": {
 "zh": "英文讲稿与分段彩排，面向跨校来宾展示并答问。",
-"en": "English script, rehearsals by section, then the showcase and Q&A with visiting schools."
+"en": "Students write an English script, rehearse by section, then present to visiting schools and take questions."
 },
 "k1065": {
 "zh": "交通记录 · 第 1 段",
@@ -2071,7 +2071,7 @@ window.CE_CONTENT = {
 },
 "k1067": {
 "zh": "仅保留交通相关条目；非交通交易已移除，日期与金额未改。",
-"en": "Transport entries only; non-transport transactions removed. Dates and amounts unchanged."
+"en": "The ledger keeps only transport entries; other transactions were removed, dates and amounts unchanged."
 },
 "k1068": {
 "zh": "交通记录 · 第 2 段",
@@ -2099,11 +2099,11 @@ window.CE_CONTENT = {
 },
 "k1077": {
 "zh": "再生纸 · 从废纸到纸浆",
-"en": "Recycled paper · from waste paper to pulp"
+"en": "Recycled paper goes from waste paper to pulp."
 },
 "k1078": {
 "zh": "Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料。",
-"en": "Leo and Andrew documented collecting, soaking, blending, diluting and rinsing, sheet forming and drying in six on-site photos. The final paper shown is raw material."
+"en": "Leo and Andrew documented the six steps in six on-site photos, from collecting and soaking through blending, diluting and rinsing, sheet forming and drying. The paper shown at the end is the raw material."
 },
 "k1079": {
 "zh": "PPTX 原文件",
@@ -2127,11 +2127,11 @@ window.CE_CONTENT = {
 },
 "k1088": {
 "zh": "一份汇报，两个语言版本。点进去后可以随时切换：英文 6 页给评审，中文 7 页给同学和中文老师。",
-"en": "One deck, two languages. Open it and switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates."
+"en": "This is one deck in two languages. Open it and you can switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates."
 },
 "k1098": {
 "zh": "六段分镜已写完，素材 17 分 43 秒，够剪。等粗剪。",
-"en": "Six-shot storyboard written; 17:43 of footage, enough to edit. The first cut is pending."
+"en": "The storyboard is written in six shots, and 17:43 of footage is enough to edit. The first cut comes next."
 },
 "k1099": {
 "zh": "12 月粗剪",
@@ -2143,7 +2143,7 @@ window.CE_CONTENT = {
 },
 "k1101": {
 "zh": "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
-"en": "Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not published."
+"en": "The Alipay ledger lists transport records for metro, HelloBike and Qianan, and you can check each one row by row. Non-transport transactions are not published."
 },
 "k1102": {
 "zh": "自拍素材 A / B / C",
@@ -2151,7 +2151,7 @@ window.CE_CONTENT = {
 },
 "k1103": {
 "zh": "三段共 17 分 43 秒；素材里有人脸，只公开打码后的封面。",
-"en": "Three clips, 17:43 in total; the footage shows faces, so only blurred stills are published."
+"en": "There are three clips, 17:43 in total. The footage shows faces, so only blurred stills are published."
 },
 "k1104": {
 "zh": "四项任务书面材料",
@@ -2159,7 +2159,7 @@ window.CE_CONTENT = {
 },
 "k1105": {
 "zh": "M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。",
-"en": "One per mission, M9 / M10 / M14 / Level 3, each with process, numbers and reflection. All due 11.29."
+"en": "M9, M10, M14 and Level 3 each need one copy with the process, the numbers and a reflection, all due before 11.29."
 },
 "k1106": {
 "zh": "11.29",
@@ -2167,11 +2167,11 @@ window.CE_CONTENT = {
 },
 "k1108": {
 "zh": "最终交上去的那一份，选题在 12 月锁死。",
-"en": "The final document; the topic locks in December."
+"en": "The final submitted document locks its topic in December."
 },
 "k1109": {
 "zh": "60 次骑行的订单详情；状态栏和广告已裁掉，行程信息全部保留。",
-"en": "Order pages for 60 rides; status bar and ads cropped, every trip detail kept."
+"en": "The order pages for 60 rides have the status bar and ads cropped, with every trip detail kept."
 },
 "k1110": {
 "zh": "5,000 步/天",
@@ -2195,11 +2195,11 @@ window.CE_CONTENT = {
 },
 "k1115": {
 "zh": "手表步数，目标 5,000 步/天，满圈才算达标。照片已裁掉状态栏。",
-"en": "Watch step count, 5,000 a day; a full ring counts. Status bar cropped."
+"en": "The watch counts steps toward 5,000 a day; a full ring counts. Status bar cropped."
 },
 "k1116": {
 "zh": "11 月日常打车；9 月是 ¥492，10 月 ¥503",
-"en": "daily taxi in Nov; Sep was ¥492, Oct ¥503"
+"en": "Daily taxi in Nov; Sep was ¥492, Oct ¥503."
 },
 "k1117": {
 "zh": "日常打车（10–100 元）",
@@ -2215,7 +2215,7 @@ window.CE_CONTENT = {
 },
 "k1120": {
 "zh": "长途打车（≥100 元，回老家与出游，不计入通勤对比）",
-"en": "Long trips (≥¥100, trips home and outings; outside the commute comparison)"
+"en": "Long trips (≥¥100) are trips home and outings, and sit outside the commute comparison."
 },
 "k1121": {
 "zh": "交通总支出 9 → 11 月",
@@ -2267,7 +2267,7 @@ window.CE_CONTENT = {
 },
 "k1134": {
 "zh": "过程 PPT 已发布；还缺：成品照片",
-"en": "Process deck published; still missing: finished-sheet photos"
+"en": "The process deck is out; the finished-sheet photos are still missing."
 },
 "k1135": {
 "zh": "Mission 10 基线日均",
@@ -2295,27 +2295,27 @@ window.CE_CONTENT = {
 },
 "k1142": {
 "zh": "把废纸打成浆、抄成纸，做成能用的纸品",
-"en": "Waste paper pulped into sheets and turned into usable paper"
+"en": "The team pulps waste paper, pulls it into sheets and makes usable paper."
 },
 "k1143": {
 "zh": "成品已出（幻灯片六步流程）；现场实拍仍缺，页面暂用幻灯片配图并已标明",
-"en": "Deck shipped with the six-step cycle; on-site photographs are still missing, so the page uses deck images and says so"
+"en": "The deck is out and it walks through the six-step cycle. The on-site photos are still missing, so the page uses deck images and says so."
 },
 "k1145": {
 "zh": "数清校园一周用纸量，找出可减的环节",
-"en": "A week of campus paper counted, to find the parts that can be cut"
+"en": "Students counted a week of campus paper to find the steps that can be cut."
 },
 "k1146": {
 "zh": "调查已完成；分地点明细与复测数据仍缺，补到时再填进页面",
-"en": "Survey done; the per-location breakdown and the re-measurement are still missing, to be filled in when they arrive"
+"en": "The survey is done. The breakdown by location and the re-measurement are still missing, and they go on the page when they arrive."
 },
 "k1148": {
 "zh": "查社区回收站收哪些、怎么投、最后去哪",
-"en": "What the local recycling point takes, how it is sorted and where it goes"
+"en": "Students check what the local recycling point takes, how to drop it off and where it goes."
 },
 "k1149": {
 "zh": "仍缺：本地实际接收类别、投放规则与来源",
-"en": "Pending: accepted categories, drop-off rules and provenance"
+"en": "The page still lacks the categories taken, drop-off rules and sources."
 },
 "k1150": {
 "zh": "减碳足迹（本组主任务）",
@@ -2323,43 +2323,43 @@ window.CE_CONTENT = {
 },
 "k1151": {
 "zh": "把上下学通勤整个换掉：早上骑车、晚上打车变成每天骑车加地铁，交通记录逐月对比",
-"en": "The school run replaced: bike in the morning and taxi home became bike plus metro every day, tracked by monthly transport records"
+"en": "He changed his school commute. He used to bike in and take a taxi home; now he bikes and takes the metro every day, and compares his transport records by month."
 },
 "k1152": {
 "zh": "交通记录已补齐（9.1–11.28）；30 天打卡的原始记录、真实困难与反思仍缺",
-"en": "Transport records are in place (1 Sep–28 Nov); the raw 30-day log, the real obstacles and a reflection are still missing"
+"en": "The transport records are complete now (1 Sep–28 Nov). The raw log from the 30 days, the real obstacles and a reflection are still missing."
 },
 "k1154": {
-"zh": "本组主任务：把日常的碳排一笔笔记下来",
-"en": "The main mission: keep a carbon ledger of ordinary days"
+"zh": "本组的主任务：把每天的碳排一条条记下来",
+"en": "The group's main job is to write down its carbon emissions one day at a time."
 },
 "k1155": {
-"zh": "想知道一个学校的日常到底排多少碳，先得把每一天记下来：怎么来、吃什么、用多少电。主任务记的是账本，每一条都能追到原始记录。",
-"en": "To know how much carbon a school emits day to day, the days have to be written down: travel, food, electricity. The main mission keeps a ledger, with every line traceable to a record."
+"zh": "一所学校每天到底排多少碳，得先把日子一天天记下来：怎么来、吃什么、用多少电。主任务做的就是这本账，每一行都能追回原始记录。",
+"en": "To know how much carbon a school emits each day, students first have to log the days, noting how people get there, what they eat and how much power is used. The main mission builds that ledger, and every line traces back to a record."
 },
 "k1156": {
 "zh": "为什么做这个",
 "en": "Why this mission"
 },
 "k1157": {
-"zh": "气候议题容易停在口号上。这个任务的顺序是先记账，再说话。可核对的数字是讨论减排的前提。",
-"en": "Climate talk often stops at slogans. This mission keeps the books first and speaks second. Checkable numbers are the basis for discussing emission cuts."
+"zh": "气候议题容易停在口号上。这个任务反过来：先把账记下来，再谈减排。没有能核对的数字，减排就聊不下去。",
+"en": "Climate talk often stops at slogans. This mission does it the other way round. It keeps the books first and talks about cuts after. Without numbers anyone can check, there is nothing to discuss."
 },
 "k1158": {
 "zh": "记了什么",
 "en": "What was logged"
 },
 "k1159": {
-"zh": "交通是最大的一块：每趟出行的时间、方式、花费，按天并入账本。餐食与用电也记了。只保留与碳相关的条目，非相关交易已经移除，日期与金额一个都没改。",
-"en": "Travel is the largest block: time, mode and cost of each trip, folded into the daily ledger. Meals and electricity are logged too. Only carbon-relevant entries remain; unrelated transactions were removed, with dates and amounts untouched."
+"zh": "交通占得最多：每趟出行的时间、方式和花费，按天并进账本。餐食和用电也记。账里只留跟碳有关的条目，不相关的交易去掉了，日期和金额一个没改。",
+"en": "Travel takes up the most space. Each trip's time, mode and cost go into the ledger by day. Meals and electricity are in there too. Only entries that have to do with carbon stay, and the unrelated transactions came out; no date or amount was changed."
 },
 "k1160": {
 "zh": "怎么保证可信",
 "en": "How the record stays checkable"
 },
 "k1161": {
-"zh": "证据页放的是原始截图与账目，不做二次加工；折算系数单独列，方便别人换一套系数重算。看的人可以不同意结论，但数字确实存在。",
-"en": "The evidence page holds the original screenshots and ledger entries, with no reworking; conversion factors are listed separately, so anyone can swap in their own and recompute. Readers may disagree with the conclusion; the numbers are there."
+"zh": "证据页放的是原始截图和账目，没有二次加工。折算系数单独列出来，谁想换一套重算都行。结论可以不同意，数字就摆在那里。",
+"en": "The evidence page holds the original screenshots and ledger entries, with nothing reworked. The conversion factors sit in a list of their own, so anyone can drop in a different set and recompute. Readers may disagree with the conclusion; the numbers stay where they are."
 },
 "k1162": {
 "zh": "逐日账本（脱敏后）",
@@ -2374,40 +2374,40 @@ window.CE_CONTENT = {
 "en": "Read the full story →"
 },
 "k1166": {
-"zh": "废纸 → 纸浆 → 新纸：一个能亲手走完的循环",
-"en": "Waste paper → pulp → new paper: a loop you can do by hand"
+"zh": "废纸 → 纸浆 → 新纸，整个循环都自己动手",
+"en": "Students turn waste paper into pulp, then into new paper, all by hand."
 },
 "k1167": {
-"zh": "把用过的纸重新变成纸。几张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。过程靠耐心。",
-"en": "Turning used paper back into paper. A few photos, one cycle: collect, soak, blend, form, press, dry. The process takes patience."
+"zh": "把用过的纸做成新纸。收集、浸泡、打浆、抄纸、压水、晾干，六步，配几张照片。",
+"en": "Students turn used paper back into new paper. They collect, soak, blend, form, press and dry it in six steps, with a few photos."
 },
 "k1168": {
 "zh": "为什么是纸",
 "en": "Why paper"
 },
 "k1169": {
-"zh": "纸是校园里最容易看见、也最容易被当成垃圾的东西。纤维还在，只是被扔掉了。把这个循环走一遍，比标语更能说明什么叫循环。",
-"en": "Paper is the most visible item on campus and the one most easily treated as rubbish. The fibres remain; the sheets were discarded. Walking the loop once explains circularity better than a slogan."
+"zh": "校园里最显眼、也最容易被当垃圾扔的，就是纸。纤维还在，扔掉的只是纸本身。亲手走完一轮，就知道循环是怎么一回事。",
+"en": "Paper is the most visible thing on campus, and the easiest to throw away. The fibres are still there, so what goes in the bin is still paper. Once you have walked the loop yourself, you know what recycling actually means."
 },
 "k1170": {
 "zh": "六步流程",
 "en": "The six steps"
 },
 "k1171": {
-"zh": "① 原料：收干净的废纸，去掉胶带、塑料膜和订书钉，撕成小块。② 浸泡：完全没入水中，揉到变软，撕一角看纤维有没有散开。③ 打浆：先放纸再加水，水略多于纸，打到没有整块。④ 稀释冲洗：太稀抄不起来就再加纸浆，冲掉杂质。⑤ 抄纸压水：纸浆铺在网框上让水漏走，纤维留下，轻压挤掉余水。⑥ 晾干揭纸：平放彻底晾干，慢慢从网框上揭下，修边。",
-"en": "① Raw material: collect clean waste paper, strip tape, film and staples, tear it small. ② Soak: keep every scrap under water, rub until soft, tear a corner to check the fibres have opened. ③ Blend: paper first, then water slightly in excess, until no chunks remain. ④ Dilute and rinse: if it is too thin to lift, add pulp back; rinse out debris. ⑤ Form and press: spread pulp on a screen, let water fall, press gently. ⑥ Dry and peel: dry flat and completely, then peel slowly off the screen and trim the edges."
+"zh": "① 收纸：挑干净的废纸，去掉胶带、塑料膜和订书钉，撕成小块。② 浸泡：完全没入水中，揉到变软，撕一角看纤维有没有散开。③ 打浆：先放纸再加水，水比纸略多，打到没有整块。④ 稀释冲洗：太稀抄不起来就再加点纸浆，把杂质冲掉。⑤ 抄纸压水：纸浆铺在网框上，水漏走，纤维留下，轻压挤掉余水。⑥ 晾干揭纸：平放晾到彻底干，再从网框上慢慢揭下，修边。",
+"en": "① Collect. Pick clean waste paper, take out the tape, plastic film and staples, and tear it into small pieces. ② Soak. Keep every scrap under water, rub it until it softens, then tear a corner to see whether the fibres have opened. ③ Blend. Put the paper in first, add a little more water than paper, and blend until no whole pieces are left. ④ Dilute and rinse. If the pulp is too thin to lift, add more pulp and rinse the debris out. ⑤ Form and press. Spread the pulp on a screen, let the water run through, and press gently. ⑥ Dry and peel. Leave it flat until it is completely dry, then peel it slowly off the screen and trim the edges."
 },
 "k1172": {
 "zh": "学到的内容",
 "en": "Points learned"
 },
 "k1173": {
-"zh": "第一次抄出来的纸一碰就碎，原因是浆太稀；加浆之后才立得住。也试过用勺子搅，效果不如用手。第 05、06 步（抄纸、晾干）在幻灯片里是示意配图，无现场实拍。",
-"en": "The first sheet fell apart at a touch because the pulp was too thin; adding pulp made it hold. A spoon was tried and worked less well than hands. Steps 05 and 06 (sheet forming, drying) are diagrams in the deck; no on-site photographs exist for them."
+"zh": "第一次抄出来的纸一碰就碎，因为浆太稀；加了浆才立得住。也用勺子搅过，不如用手。第 05、06 步（抄纸、晾干）在幻灯片里是示意图，没有现场实拍。",
+"en": "The first sheet fell apart at a touch because the pulp was too thin. Adding more pulp made it hold together. A spoon stirred the pulp worse than hands did. Steps 05 and 06 (forming and drying) are diagrams in the deck; there are no photos of them from the site."
 },
 "k1174": {
-"zh": "以下图片来自 M9 幻灯片，其中几张是示意配图。补齐实拍后会逐张替换，替换掉一张就删一条说明。",
-"en": "The images below come from the M9 deck; several are illustrative diagrams. They will be replaced with on-site photos one by one, and each note removed on replacement."
+"zh": "下面的图来自 M9 的幻灯片，有几张只是示意。拍到实照会一张张换掉，换一张就删一条说明。",
+"en": "The images below come from the M9 deck, and a few are only diagrams. Real photos will replace them one by one, and each swap takes its note with it."
 },
 "k1175": {
 "zh": "幻灯片配图 01",
@@ -2446,12 +2446,12 @@ window.CE_CONTENT = {
 "en": "Download the full deck (ZH)"
 },
 "k1185": {
-"zh": "数清一周用纸量，找出真正能减的环节",
-"en": "A week of paper use counted, to find the parts that can really be cut"
+"zh": "数清一周用纸量，看哪一段能减下来",
+"en": "Students count a week of paper use to see which part can come down."
 },
 "k1186": {
-"zh": "减排要先知道量在哪。这个任务数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。",
-"en": "Emission cuts need a starting quantity. This mission counted a week of campus paper use: printing, homework, notices and tissue, recorded separately to see which block matters most."
+"zh": "要减，得先知道量在哪。这里数了一周校园用纸：打印、作业、通知、纸巾分开记，再看哪一块最值得动。",
+"en": "Cutting anything starts with knowing where the volume is. This page counts a week of campus paper, keeping printing, homework, notices and tissue apart, to see which block is worth changing first."
 },
 "k1187": {
 "zh": "怎么数",
@@ -2459,15 +2459,15 @@ window.CE_CONTENT = {
 },
 "k1188": {
 "zh": "按地点分：打印室、教室、办公室、洗手间。按用途分：一次性打印、双面打印、手写作业、通知单。每天固定时间记一次，避免凭印象补记。",
-"en": "By place: print room, classrooms, offices, washrooms. By use: single-sided printing, double-sided printing, handwritten homework, notices. Counted at the same time every day, so nothing is filled in later from memory."
+"en": "The counts are split by place (print room, classrooms, offices, washrooms) and by use (single-sided printing, double-sided printing, handwritten homework, notices). Students count at the same time every day, so nothing gets filled in from memory."
 },
 "k1189": {
 "zh": "发现了什么",
 "en": "What was found"
 },
 "k1190": {
-"zh": "最大的一块是通知与打印：同一份通知常常既贴又发还印。能减的是「重复的一次性打印」，少写字不在范围内。",
-"en": "The largest block is notices and printing: the same notice is posted, sent and printed. Duplicated single-use printing can be cut; handwriting is outside the scope."
+"zh": "最多的是通知和打印：同一份通知常常既贴出来、又发一份、还印一遍。能减的是重复的一次性打印，少写字不算在内。",
+"en": "Notices and printing take the largest share. The same notice often gets posted, sent out and printed again. The duplicate single-use printing is what can come down; writing less does not count."
 },
 "k1191": {
 "zh": "接下来",
@@ -2475,39 +2475,39 @@ window.CE_CONTENT = {
 },
 "k1192": {
 "zh": "把「双面默认」提给学校，并在一周后复测同一批地点。复测数据待补。",
-"en": "Propose double-sided as the default to the school, then re-measure the same locations a week later. The re-measurement is still pending."
+"en": "The plan is to propose double-sided printing as the school default, then re-measure the same locations a week later. The second measurement is still pending."
 },
 "k1194": {
 "zh": "查清社区回收站收什么、怎么投、最后去哪",
-"en": "What the local recycling point takes, how to drop it off, where it goes"
+"en": "Students find out what the local point takes, how to drop off and where it goes."
 },
 "k1195": {
 "zh": "回收最怕「投进去了但没被回收」。这里问了两类人：在社区里管回收的老师，和每天往那儿投东西的同学。",
-"en": "The risk with recycling is something being dropped in and never recycled. Two groups were asked: the teacher who runs the community point, and the students who use it daily."
+"en": "The risk with recycling is that something gets dropped in and then never recycled. Two groups were interviewed here, the teacher who runs the community point and the students who use it every day."
 },
 "k1196": {
 "zh": "采访计划",
 "en": "Interview plan"
 },
 "k1197": {
-"zh": "老师一侧问三件事：这里实际收哪几类、哪些常被投错、收走之后去哪。同学一侧问三件事：平时投什么、看不看分类标识、遇到不确定会怎么办。每个问题都留了追问：为什么。",
-"en": "On the teacher's side: which categories are actually accepted, what gets dropped wrong most often, and where it goes afterwards. On the student side: what they drop off, whether they read the labels, and what they do when unsure. Each question keeps one follow-up: why."
+"zh": "问老师三件事：这里实际收哪几类、哪些常被投错、收走之后去哪。问同学三件事：平时投什么、看不看分类标识、拿不准的时候怎么办。每个问题都追一句：为什么。",
+"en": "Students ask the teacher which categories the point actually takes, which ones get dropped in the wrong bin most often, and where it all goes afterwards. They ask the students what they throw in, whether they read the labels and what they do when they are unsure. Every question gets one follow-up, and that follow-up is always why."
 },
 "k1198": {
 "zh": "已经问到的",
 "en": "Responses so far"
 },
 "k1199": {
-"zh": "老师提到最难处理的是「看起来能回收、其实不能」的复合包装；同学普遍以为投进桶里就算完成。两边的落差就是结论：回收站缺的是投放前的判断。",
-"en": "The teacher named composite packaging that looks recyclable but is not as the hardest case; students generally treat the bin as the end of the job. That gap is the finding: the point lacks judgement before anything is dropped."
+"zh": "老师最难处理的是「看着能回收、其实不能」的复合包装；同学大多以为扔进桶里就算完成。两边说的是同一件事：回收站缺的是投之前的判断。",
+"en": "The teacher named composite packaging as the hardest case, the kind that looks recyclable and is not. Students mostly treat the bin as the end of the job. Both sides describe the same gap, which is judgement before anything goes in."
 },
 "k1200": {
 "zh": "待补",
 "en": "Still missing"
 },
 "k1201": {
-"zh": "采访原文与逐字稿：待补。等整理完会把问答贴在这里。",
-"en": "Interview transcripts: pending. Once written up, the questions and answers will be posted here."
+"zh": "采访原文和逐字稿还在整理，整理完贴在这里。",
+"en": "The interview transcripts are still being written up and will go up here once they are done."
 },
 "k1204": {
 "zh": "还没开始",
@@ -2526,7 +2526,7 @@ window.CE_CONTENT = {
 "en": "Image"
 },
 "k1208": {
-"zh": "阅读器打开",
+"zh": "用阅读器打开",
 "en": "Open in reader"
 },
 "k1209": {
@@ -2558,8 +2558,8 @@ window.CE_CONTENT = {
 "en": "Admin console"
 },
 "k1218": {
-"zh": "审核、隐藏或删除组员上传；把站内已有作品从页面上撤下。撤下只是隐藏，随时可以恢复。",
-"en": "Review, hide or delete member uploads. Artifacts can be pulled from a page: pulling hides them and can be undone at any time."
+"zh": "审核、隐藏或删除组员传上来的东西。站上已有的作品也能撤下来，撤下只是隐藏，随时能恢复。",
+"en": "You can review, hide or delete anything a member uploads. You can also pull work that is already on a page. Pulling it only hides it, and you can put it back at any time."
 },
 "k1219": {
 "zh": "一 / SPEND",
@@ -2599,7 +2599,7 @@ window.CE_CONTENT = {
 },
 "k1229": {
 "zh": "删掉未被引用的 PDF 阅读器、旧字体和一批过时图片；页面加载更快，内容没有变化。",
-"en": "Removed the unused PDF reader, old font files and outdated images; pages load faster with the same content."
+"en": "The unused PDF reader, old font files and a set of outdated images are gone, so pages load faster and the content has not changed."
 },
 "k1230": {
 "zh": "样式统一走 token",
@@ -2619,15 +2619,15 @@ window.CE_CONTENT = {
 },
 "k1239": {
 "zh": "证据页改名 Paper Trail，故事页排版修好",
-"en": "Paper Trail, and a story page that reads properly on a phone"
+"en": "The evidence page is now Paper Trail, and the story page fits a phone."
 },
 "k1240": {
 "zh": "「证据库」改叫「纸迹 / Paper Trail」，旧链接仍然有效。",
-"en": "The evidence page is now called Paper Trail (纸迹); existing links still work."
+"en": "The evidence page is now called Paper Trail (纸迹), and existing links still work."
 },
 "k1241": {
 "zh": "三份完整故事去掉阶段切换按钮，改为一口气读完；手机上的时间线不再挤在一起，金额单位在中英文里都会正确显示。",
-"en": "The three full stories dropped the phase switcher and now read straight through; the timeline no longer crowds on a phone, and money units show correctly in both languages."
+"en": "The three full stories no longer have a phase switcher and now read straight through. The timeline no longer crowds together on a phone, and money units show correctly in both languages."
 },
 "k1242": {
 "zh": "v157",
@@ -2639,7 +2639,7 @@ window.CE_CONTENT = {
 },
 "k1244": {
 "zh": "清理无用样式时误删了 318 行仍在使用的规则，箭头变大、卡片错位。已全部恢复，页面回到正常。",
-"en": "A cleanup removed 318 lines of rules that were still in use, making arrows oversized and misaligning cards. Everything has been restored."
+"en": "Cleaning up unused styles took out 318 lines of rules still in use, so arrows grew too big and cards fell out of line. All of it is restored and the pages look right."
 },
 "k1245": {
 "zh": "v158 到 v162",
@@ -2651,7 +2651,7 @@ window.CE_CONTENT = {
 },
 "k1247": {
 "zh": "发布与校验拆成独立模块并配了自动测试；版本号只在发布副本里写入，源文件不再被改动。",
-"en": "Publishing and validation became separate modules with automated tests; the version number is now written only into the release copy, leaving source files untouched."
+"en": "Publishing and checking now live in separate modules, with automated tests for both. The version number is written only into the release copy, so source files are left alone."
 },
 "k1248": {
 "zh": "v163 到 v166",
@@ -2663,11 +2663,11 @@ window.CE_CONTENT = {
 },
 "k1250": {
 "zh": "全站 1226 条中英文案收进同一个文件管理，切换语言不会再漏出中文；文案改成只陈述事实，去掉第一人称和对比句式，数字一个没动。",
-"en": "All 1,226 bilingual strings now live in one file, so switching language no longer leaves Chinese behind. The copy states facts only, dropping first person and contrast phrasing; no number changed."
+"en": "All 1,226 bilingual strings now live in one file, so switching language no longer leaves Chinese behind. The copy states facts only, with no first person and no contrast phrasing, and no number changed."
 },
 "k1251": {
 "zh": "五套幻灯片全部重写并换成 TaoTu 字体，PPT 独立于站点维护。",
-"en": "All five slide decks were rewritten and switched to the TaoTu typeface; the decks are maintained separately from the site."
+"en": "The five slide decks have all been rewritten in the TaoTu typeface, and the decks are now kept separate from the site."
 },
 "k1252": {
 "zh": "v1 到 v68",
@@ -2722,76 +2722,76 @@ window.CE_CONTENT = {
 "en": "Our Climate must-do 2 · PDF p.8"
 },
 "k1272": {
-"zh": "手册只要求减少足迹，没规定怎么记。这里的读法是先记账再谈减少：每天的交通、餐食、用电逐条记下来，否则复盘时说不清数字从哪来。",
-"en": "The handbook asks for a smaller footprint and does not say how to record one. The reading here is to keep books before claiming cuts: travel, meals and power logged day by day, so a later review can trace every number back."
+"zh": "手册只要求减少足迹，没规定怎么记。做法是先记账再谈减少：每天的交通、餐食、用电一条条记下来，不然复盘时说不清数字从哪来。",
+"en": "The handbook asks for a smaller footprint and does not say how to record one. Here the books come first and the cuts come later, with travel, meals and power logged day by day, so a review can trace each number back."
 },
 "k1273": {
 "zh": "逐日记账，月底做一次对照，找出可以替换的项，再拍板要改哪几件。",
-"en": "Log each day, compare at month end, find what can be swapped, then decide which items to change."
+"en": "Students log each day, compare at month end, find what can be swapped and then decide which items to change."
 },
 "k1274": {
-"zh": "账本已累到 106 条交通记录、两次月度对照；60 次骑行的订单页面逐张留存。",
-"en": "The ledger holds 106 transport rows and two monthly comparisons; order pages for 60 rides are kept one by one."
+"zh": "账本里有 106 条交通记录和两次月度对照；60 次骑行的订单页面一张张存着。",
+"en": "The ledger holds 106 transport rows and two monthly comparisons, and the order pages for all 60 rides are kept one by one."
 },
 "k1275": {
 "zh": "学习亲手制作再生纸",
-"en": "Learn how to make your own recycled paper"
+"en": "Learn to make recycled paper by hand"
 },
 "k1276": {
 "zh": "Our Climate · 保护森林 · PDF 页 10 · L1",
 "en": "Our Climate · Protect forests · PDF p.10 · L1"
 },
 "k1277": {
-"zh": "手册只写「学做」，没规定流程和成品数量。这里的读法是把它拆成六个步骤，每步留一张照片，证明纸是亲手做出来的。",
-"en": "The handbook says learn to make it and sets no process or output count. The reading here is to split it into six steps, each with a photograph, so each sheet can be traced back to the work done by hand."
+"zh": "手册只写「学做」，没规定流程，也没规定做几张。做法是拆成六步，每步留一张照片，证明纸是亲手做出来的。",
+"en": "The handbook only says to learn how to make it; it sets no process and no number of sheets. Here the work is split into six steps, with one photograph at each step, so every sheet traces back to work done by hand."
 },
 "k1278": {
 "zh": "收纸、浸泡、打浆、稀释冲洗、抄纸压水、晾干揭纸；做完再排一次双语说明。",
-"en": "Collect, soak, blend, dilute and rinse, form and press, dry and peel; then lay out a bilingual write-up."
+"en": "Students collect, soak, blend, dilute and rinse, form and press, then dry and peel, then put together a bilingual write-up."
 },
 "k1279": {
 "zh": "七张过程照片和一份八页双语幻灯片，纸样是成品。",
-"en": "Seven process photographs and an eight-slide bilingual deck; the paper itself is the output."
+"en": "There are seven process photos and an eight-slide bilingual deck, and the paper itself is the finished piece."
 },
 "k1280": {
 "zh": "调查学校用掉多少纸张和纸板，其中多少进了垃圾桶、多少被回收；你实现了多少百分比的减少？",
-"en": "Find out how much paper and card is used in your school, how much goes in the bin and how much is recycled. What is the percentage reduction you have achieved?"
+"en": "Work out how much paper and card your school uses, how much of it goes in the bin and how much gets recycled. What percentage reduction have you achieved?"
 },
 "k1281": {
 "zh": "Our Climate · 保护森林 · PDF 页 10 · L2–3",
 "en": "Our Climate · Protect forests · PDF p.10 · L2–3"
 },
 "k1282": {
-"zh": "手册问的是「减少了多少百分比」。只报用量答不上这个问题，必须有前后两次对照。",
-"en": "The handbook asks for a percentage reduction. A single measurement cannot answer it; two readings are needed."
+"zh": "手册要的是「减少了多少百分比」。只报一个用量答不上来，得前后各测一次。",
+"en": "The handbook wants to know the percentage reduction. One measurement cannot answer that, so students take a reading before and after."
 },
 "k1283": {
 "zh": "先数一周，找出重复打印那一段，提出双面默认，一周后在同样的地点复测。",
-"en": "Count one week, find the duplicate-printing block, propose double-sided as the default, then re-measure the same locations a week later."
+"en": "Students count one week, find the duplicate-printing block and propose double-sided printing as the default, then re-measure the same locations a week later."
 },
 "k1284": {
 "zh": "一周用量已数完，复测和百分比还没做，页面上照实标着待补。",
-"en": "A week of use is counted. The re-measurement and the percentage are not done, and the page marks them as pending."
+"en": "The week of use is counted. The second measurement and the percentage are still open, and the page says so."
 },
 "k1285": {
 "zh": "3R · Reduce, Reuse, Recycle；调查社区里哪些垃圾能回收、画分类标识",
-"en": "3R · Reduce, Reuse, Recycle; find out what can be recycled in the community and make sorting signs"
+"en": "3R · Reduce, Reuse, Recycle. Students find out what can be recycled in the community and make sorting signs."
 },
 "k1286": {
 "zh": "Our Climate · 3R · PDF 页 9 · L2–3；同一件事在 Our World 的 Take action 里也算。",
 "en": "Our Climate · 3R · PDF p.9 · L2–3; the same work also counts under Our World Take action."
 },
 "k1287": {
-"zh": "手册把回收分在两处写。这里的读法是先按 Climate 的 3R 做，Our World 那部分等第三阶段再算，不重复计功。",
-"en": "The handbook files recycling under two phases. The reading here is to work on Climate 3R first and leave the Our World side for the third phase, without counting it twice."
+"zh": "手册把回收写在两处。做法是先做 Climate 的 3R，Our World 那部分留到第三阶段再算，不重复记功。",
+"en": "The handbook files recycling under two phases. Here the Climate 3R side comes first, the Our World part waits for the third phase, and nothing gets counted twice."
 },
 "k1288": {
 "zh": "采访管回收的老师，也采访每天来投递的同学，找出「投进去却没被回收」是哪一步。",
-"en": "Interview the teacher who runs the point and the students who use it daily, to find where something dropped in stops short of being recycled."
+"en": "Students interview the teacher who runs the point and the students who use it daily, to find the step where something dropped in stops being recycled."
 },
 "k1289": {
-"zh": "访谈记录在案，逐字稿还没整理，回收去向也缺一份实地拍照。",
-"en": "Interview notes are on file. Transcripts are not written up, and an on-site photo of where the material goes is still missing."
+"zh": "访谈记录已经存好，逐字稿还没整理，回收之后去哪也还缺一张现场照片。",
+"en": "The interview notes are on file. The transcripts are not written up yet, and there is still no photograph of where the material goes once it is collected."
 },
 "k1290": {
 "zh": "双语 · 8p",
@@ -2815,7 +2815,7 @@ window.CE_CONTENT = {
 },
 "k1295": {
 "zh": "一次调查占一行。去市场或超市时带这张清单，每样东西记一行；没记下的不算证据。",
-"en": "One row per record. Take this list to the market or supermarket and log each item; anything unrecorded is not evidence."
+"en": "Each visit gets one row. Take this list to the market or supermarket and log each item; anything you do not write down is not evidence."
 },
 "k1296": {
 "zh": "日期",
@@ -2859,14 +2859,74 @@ window.CE_CONTENT = {
 },
 "k1306": {
 "zh": "记录格先留空。真去看了、拍了照，再回来把每一格换掉；统计位只填真实件数。",
-"en": "The grid stays blank for now. Once you have visited and photographed, replace each cell; the totals take real counts only."
+"en": "The grid stays blank for now. Once you have been to the site and taken photographs, go back and fill in each cell; the totals take only real counts."
 },
 "k1307": {
 "zh": "统计：本地 ＿＿ 件，进口 ＿＿ 件，含过度包装 ＿＿ 件",
-"en": "Totals: local ＿＿ items, imported ＿＿ items, over-packaged ＿＿ items"
+"en": "The totals are ＿＿ local items, ＿＿ imported items and ＿＿ over-packaged items."
 },
 "k1308": {
 "zh": "市场调查已定；无垃圾午餐与包装清单等小组讨论后定。",
-"en": "The market survey is settled; the zero-waste lunch and packaging list wait for the group."
+"en": "The market survey is settled; the zero-waste lunch and the packaging list wait for a group discussion."
+}
+,
+"k1309": {
+"zh": "填写反馈",
+"en": "Send feedback"
+}
+,
+"k1320": {
+"zh": "读到这儿，往哪走都行",
+"en": "Where to go from here"
+}
+,
+"k1321": {
+"zh": "三条路，不用再滚回页脚。",
+"en": "Three ways on. You no longer have to scroll back to the footer."
+}
+,
+"k1322": {
+"zh": "看纸迹",
+"en": "See the paper trail"
+}
+,
+"k1323": {
+"zh": "每一笔记账都有原始截图，可以自己核对。",
+"en": "Every ledger line has its raw screenshot, so you can check it yourself."
+}
+,
+"k1324": {
+"zh": "看成果",
+"en": "See the work"
+}
+,
+"k1325": {
+"zh": "四件做出来的东西。",
+"en": "Four things actually made."
+}
+,
+"k1326": {
+"zh": "说哪里不对",
+"en": "Say what is wrong"
+}
+,
+"k1327": {
+"zh": "直接甩过来，改。",
+"en": "Send it over. It gets fixed."
+}
+,
+"k1328": {
+"zh": "PHASE 02 · 自选动作",
+"en": "PHASE 02 · OPTIONAL ACTIONS"
+}
+,
+"k1329": {
+"zh": "阶段 01 · 基础数据",
+"en": "PHASE 01 · BASE DATA"
+}
+,
+"k1330": {
+"zh": "阶段 03 · 还没开始",
+"en": "PHASE 03 · NOT STARTED"
 }
 };
