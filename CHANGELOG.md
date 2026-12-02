@@ -1,0 +1,377 @@
+# 更新记录（稠密版）
+
+一行讲清改了什么、动了哪些文件、怎么验的。给人看的摘要版本在 `site/changelog.html`；
+v162 及更早只记在那页上，这里从 v163 起记。
+
+部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
+（站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
+
+## v${NEXT#v} — 2026-12-03
+
+再删一个遗留跳转壳。
+
+- 删除 `site/works.html`（369 字节的老链接跳转壳：noindex + meta refresh 到 artifacts.html，canonical 也指向 artifacts.html，无实际内容）
+- `tools/ce.mjs` 的 `shoot` 截图页列表把 works.html 换成 artifacts.html（否则会拍到 404）
+- `site/README.md` 页面表与本地预览说明同步
+- `ce check` 通过
+
+## v207 — 2026-12-03
+
+删掉遗留的跳转壳页面，文档同步。
+
+- 删除 `site/story.html`（431 字节的老链接跳转壳：noindex + meta refresh 到 story-our-climate.html，全站零引用、无任何故事内容）
+- `site/README.md` 页面表同步：去掉 story.html 一行，story-our-climate.html 标为唯一叙事页
+- `ce check` 通过（版本一致 / 链接完整 / JS 语法 / CSS 配平 / 文案无残留）
+
+## v206 — 2026-12-03
+
+- 部署仓库改成「生成物」对待：推送被拒时对齐远端、按源目录整棵重建再推，不再 rebase 合并别人推的内容。
+- 版本号不再只看本机计数器：同时读远端已发布的号和 CHANGELOG 里最大的号，避免多会话撞号。
+- 修 CHANGELOG 说明句里的字面版本标题，它会让改号命令把标题塞回说明句；新增结构测试，拦格式错、重复号、最新条目没排在最前。
+- 兜底同步从临时脚本收进 `tools/sync-fallback.mjs`：`--check` 报告、`--write` 按词表改回，顺手修掉 4 处页面兜底与词表不一致。
+- 数字基线检查挂进 `check` 提示，并给它加了 `--accept`；页面兜底漂移也会在 `check` 里提示修法。
+- `AGENTS.md` 补了文案检查、语感标准、兜底同步、部署重建的导航。
+
+## v205 — 2026-12-03
+hero 骨架统一 + 顶栏高亮兜底 + 成果库列表页补 hero。
+
+hero 与首屏：
+
+- 除首页落地页外，全部内容页第一屏收敛成同一套 `page-hero > wrap.page-head`，四套旧外壳（`hero-story` / `mx-hero` / `cl-hero` / `phase-hero`）从页面与样式表里一并移除
+- 迁移 missions / mission / changelog / evidence / team / feedback / story-our-climate / story-food / story-world 九页，加上成果库列表页补齐 hero
+- 全站内容页 h1 统一 48px，横向溢出 0（1440 / 390 两档逐页核对），无 JS 报错
+- 反馈页只统一头部，表单双栏与隐私卡保持原样；任务页无参数时仍走兜底
+- 删除 style.css 里四套旧外壳规则，变量与修饰类（mx-sub / phase-top 等）保留
+- 成果库列表页（artifacts.html）此前没有 hero，补上统一骨架，与三个子页对齐
+
+顶栏高亮：
+
+- 高亮位置改为由 `sync-shell` 在构建时注入 `data-active`（每页的 tab 索引或 none），CSS 补 0/1/2/3/none 五档；app.js 没跑、跑得慢或被缓存卡住时，白色高亮块也落在本页的 tab 上，不再默认停在「首页」
+- 关于我们、更新日志、反馈这类没有对应 tab 的页面，未跑 JS 时高亮块保持隐藏，和 JS 跑完后的行为一致
+- 验证：无 JS 渲染 Our Food 故事页 / 纸迹 / 任务，高亮位置与开 JS 时一致（104 / 64 / 144px），team 页透明度 0；`node tools/ce.mjs check` 通过
+
+## v202 — 2026-12-02
+英文那一版重写：把「照着中文摘要逐句翻」的英文，改成英语母语者会写的样子。
+
+- 重写 299 句英文（页面上长度 40 字符以上的全部，另加人物页和共用标签 9 条），中文一个字没动
+- 去掉没主语的电报体、冒号结尾列举、名词堆标题，直译的四字词换成人话（可核对不再写 checkable，逐笔写 row by row，口径写 how it gets counted）
+- 每句补主语，被动改主动，长度控制在原文 1.25 倍以内；数字、日期、金额、人名、链接未动
+- 英文自检 0 命中禁用句式；测试 73 条全过，`node tools/ce.mjs check` 通过
+- 中文版在 v196 已重写过语气，两版各自自然，不逐字对译
+
+## v200 — 2026-12-03
+纸迹改名收尾，外加成果库三页先统一第一屏。
+
+- 证据页页头大标签、首页「从这里进去」纸迹卡片的 kicker 仍是 EVIDENCE，改成 PAPER TRAIL（导航、页脚、title、目录标题 v159 已改；网址仍 evidence.html，旧链接不断）
+- 成果库三页（Our Climate / Our Food / Our World）第一屏改用统一骨架 `page-hero > wrap.page-head`，眉题从重复页名改成阶段标签（PHASE 01 · BASE DATA / PHASE 02 · OPTIONAL ACTIONS / PHASE 03 · NOT STARTED）
+- 顶部死区收窄，面包屑到眉题不再空出约 150px；右侧空半边补说明卡，桌面端左右平衡，手机端单列堆叠
+- 设计骨架合同写进 `DESIGN-SYSTEM.md`；390/1440 两档截图核对，三页横向溢出均为 0；`check-design` 122 token 无写死值
+
+## v196 — 2026-12-02
+整站文案分两轮重写：先修违规句和漏译、把网页兜底拉回词表、给文案加机器检查；再按「人话标准」重写语气，把报告体、简历体、名词堆叠和段末拔高句改成具体的话。
+
+- 语气重写 128 个键，中英各自重写：首页与人物 18、任务与成果 35、证据页 12、长文页 37、反馈与后台 8、全站通用 18
+- 第一轮词表中文改 30 条、英文改 55 条；网页兜底 180 处同步回词表，复扫 0 不一致、0 违规
+- 脚本内嵌文案 28 处去省略号、长破折号换间隔号、补双语兜底
+- 护栏：文案检查从「只扫词表」扩到「词表 + HTML 兜底 + assets/*.js 内嵌文案」，违禁硬拦、兜底漂移只警告；规则表合并成一份；missions-data 的英文改成键引用
+- 测试 73 条全过，`node tools/ce.mjs check` 通过；数字、日期、人名、来源、链接未动
+- 6 项事实冲突（七张实拍口径、k0854 拍板人、69% 口径等）留给作者确认，未答复期间用保住数字的中性写法
+
+## v195 — 2026-12-03
+按使用者视角做了一次全站体验审计，把审计结论拆成 6 张票逐个落地：修好反馈提交链路、任务详情兜底、顶栏容量、页脚文案、故事页出口与深层页面包屑。
+
+- 反馈接口只在线上来源时回 CORS 放行头（`netlify/functions/feedback.mjs`），新增 3 条跨域用例；提交失败不再甩英文 raw error，改按网络、限流、服务端分类给中文提示
+- 任务详情 `?m=` 缺失或无效时不再静默回落 M9，改为「没找到这个任务 + 回任务列表」，运行时注入 noindex
+- 顶栏加「任务」入口（4 个标签），语言按钮可见「中 / EN」，修 561–680px 与 ≤400px 两处顶栏溢出
+- 页脚「提交作品」改为「填写反馈」（新 key k1309），与它实际指向的反馈页对齐，顶栏 k0661 未动
+- 完整故事页换 H1（k0822），文末加三条去向卡（纸迹、成果、反馈）
+- 成果子页、任务详情、故事页加面包屑；任务页第二段跟随渲染数据
+- 面包屑间距改用 sp-1/sp-4（此前误用 sp-8 会撑到 64px 并折行），当前段补中英 key，任务页第二段由 mission.js 按语言与数据渲染，无效编号时整段隐藏
+- 补验 360/600/640/681/700 宽顶栏均无横向溢出（561–661px 窗口已修）
+- `node --test netlify/tests/*.test.mjs` 10 条全过；`node tools/ce.mjs check` 通过；`check-design` 122 个 token 无写死值
+
+## v185 — 2026-12-02
+两份 README 从零重写（不看旧版，只按仓库事实写）：
+
+- 仓库根 `README.md`（101 行）：定位与线上地址、接手先跑的三条命令、目录表、发布门槛、
+  校验命令表、内容规模、事实口径、已知的坑、不适合谁
+- 站点 `site/README.md`（82 行）：发布到 GitHub 首页；站上 7 件作品逐条标状态、
+  13 个页面表、技术栈、本地打开方式、后台与版权
+- 旧版备份在 `/tmp/README-before.md` 与 `/tmp/site-README-before.md`
+- 顺带改准三处：本地预览两种起服务方式都可用、assets 实为 26 个、
+  `shoot` 的 playwright 走 `/root/workspace/ce-tools/` 那一份
+
+验证：`check` 通过；README 里出现的命令逐条实跑过（`check` / `pending` / `changelog --next` /
+`i18n-set` 用法 / 单测 64 条 / 设计检查 / 稿子检查 / 本地预览 200 / 线上 200）；相对链接 0 缺失。
+
+
+## v183 — 2026-12-03
+重写两份 README，把过期信息换成当前实际情况。
+
+- 原文档写的线上地址是 `shawnsun-debug.github.io`，实际是 `poly-asj-cultivated.github.io`；
+  仓库地址同样过期，照抄会 404
+- 原文档说「改完刷新浏览器就生效」「JS/CSS 记得把 `?v=3` 递增」，描述的是早期流程；
+  现在的发布只有一条命令，版本号由 `ce.mjs deploy` 自动写入
+- 原文档说每句文字都有 `data-zh` / `data-en` 两份；实际已迁到 `assets/content.js` 中央词表，
+  按 `data-i18n` 取键，手改 `data-zh` 不会生效
+- 根目录 README 重写为可照做的版本：本地预览、改内容对照表、发布与四道门槛、真实目录树、
+  三条 PPT 流水线、常见问题与事实口径
+- `site/README.md` 从 107 行缩到 50 行，只讲这个目录里有什么、改哪里、怎么发布
+- 修正文档里写错的检查脚本名（`check-decks.py` 实际为 `tools/check_decks.py`）
+
+验证：`node tools/ce.mjs check` 通过；`site/README.md` 里指向上级目录的相对链接会 404，
+改成文字说明。
+
+## v182 — 2026-12-03
+把这一轮踩的坑改成机器检查：
+
+- `node tools/ce.mjs pending`：按发布规则比源目录与副本，版本号后缀不算改动，
+  回答「我改的东西发了没」。核心里在 `tools/lib/pending.mjs`，带 3 条单测
+- `node tools/ce.mjs changelog --renumber v177`：版本号被并发会话顶掉时自动改号并挪到最前；
+  发布时条目版本对不上会直接给出这条命令
+- `node tools/i18n-set.mjs k1294 --zh "…" --en "…"`：一次写中英两条，重复键、文案违规当场拒绝；
+  文案规则抽成 `tools/lib/copy-rules.mjs`，`check-copy` 与它共用一份
+- `node tools/verify-decks.mjs`：三份演示稿重新渲染后与基准逐字节比，画面变了就退出 1；
+  基准只存哈希（`tools/.deck-baseline.json`），`--accept` 更新
+- `AGENTS.md`：PPT 改为三条流水线并写明 `deck_tokens.py` 是唯一配色来源；补充「部署只发 site/」
+  与「别用会匹配到自己的 pkill 模式」
+
+验证：`node --test tools/tests/*.test.mjs` 全过；`node tools/verify-decks.mjs` 三份稿子画面无变化；
+`check` 与 `check-design` 通过。
+
+## v181 — 2026-12-03
+动效第二波：补齐第一轮没覆盖的 12 处交互。
+
+- 锚点落点：`:target` 与故事页目录点击后，目标段落底色闪一次再褪，说明落在哪
+- 账本行：悬停时行底色微亮，横向读一列数字时不串行（仅精细指针设备）
+- 灯箱开合：由透明淡入并配 `@starting-style`，关掉时反向过渡，不再硬开硬关
+- 图片加载失败：捕获全局 `error` 事件给图片打标记，显示虚线占位而不是一片空白
+- 语言按钮：图标随当前语言转 180°，按钮同时带 `data-lang-state`
+- 首屏文案：标题、副标题、正文按 `--m-stagger` 依次上移淡入
+- 表单报错：出错时滚到第一个出错的字段，手机键盘占半屏时也能看见提示
+- 目录指示条：新增 `.toc-ind`，随当前项位置滑动，明确滚到哪一段
+- 提交菜单：原生 popover 补开合过渡与 chevron 翻转
+- 行动链接：悬停整条前移 `--m-nudge`
+- 表单标签：聚焦或有内容时上移缩小，标出正在填哪一栏
+- 骨架屏交接：内容替换上来时淡入，不再硬切
+
+参数全部取 `assets/motion.css` 现有档位（本轮核对发现文档里 `--m-surface`、`--m-exit`、
+`--m-slide`、`--m-open` 四个值与代码不一致，以代码为准）。所有位移与动画在
+`prefers-reduced-motion: reduce` 下关闭，悬停类效果只在 `hover: hover` 与 `pointer: fine` 下启用。
+
+验证：本地起服务后逐条读取计算样式，语言状态、首屏动画、目录指示条、锚点闪烁、表单标签过渡均生效，
+无控制台报错；`check`、`check-design`、61 个测试全部通过。
+
+## v180 — 2026-12-03
+Our Food 板块落地第一步（市场调查）：
+
+- 故事页第 04 节新增「市场调查怎么记」记录格：日期 / 地点 / 商品 / 产地 / 本地或进口 / 价格与包装 / 照片编号，
+  后面留三个记录位，全部标「待填」
+- 三项自选状态按实情改写：市场调查已定，无垃圾午餐与包装清单标注「等小组讨论」
+- 新增 `.sub-h` 小标题样式（字号取 `--fs-d3`，间距取 `--sp-40`），不新增色值
+- 中英文词表各补 15 条
+
+验证：`check` 通过（含文案规则与 i18n 键健康）；`check-design` 通过（无写死值）；截图确认记录格在小屏与桌面均正常。
+
+## v179 — 2026-12-02
+把几条「靠记性」的规矩改成机器拦，顺手修掉一处陈年补丁。
+
+- 开机检查（归档 `progress.md` 是否变了）不再只写在 `AGENTS.md`：`build` / `check` / `deploy`
+  开头都会自动跑一遍，变了直接打印；网络或凭据问题只提示一行，不阻断发布。
+- `check` 新增两条硬拦：任务详情页四段（01 原文 / 02 理解 / 03 计划 / 04 成果）缺一段就失败；
+  `data.js` 与 `missions-data.js` 里引用的本地图片、PDF 不存在就失败。
+- 第二条当场抓到一个真问题：任务页引用了一张早就不存在的预览图，已换成现成的交通账本截图。
+- 截图命令加了视觉基线：`shoot --baseline` 建基线，`shoot --diff` 比对，页面变了就退出 1；
+  基线放在本机、不跟着部署仓库走，`CE_SHOOT_BASE` 可指定本地服务地址。
+- 侧边栏高亮去掉了「锁 1 秒」的魔法数字，改成滚到点中那节、或人一动滚轮才交还；
+  页面变高（图片懒加载）不再只靠滚动事件发现，加了尺寸监听。
+
+## v178 — 2026-12-03
+语言切换与阅读模式切换的转场，改成和卡片进详情页同一套参数。
+
+- 原来语言切换是「旧页 80ms 淡出 + 新页 150ms 淡入」，用的是 `--ease-out`；
+  卡片进详情页用的是 `--m-move`（200ms）配 `--m-ease-settle`。两者手感对不上
+- 现在四处转场（语言切换、阅读模式切换，各自的旧页与新页）统一为 `var(--m-move)` + `var(--m-ease-settle)`
+- 跨文档转场仍保持整页不淡入、只让共有元素移动，未受影响
+
+验证：改前实测语言切换新页动画时长 200ms；把该规则临时换成 `--m-enter` 后实测变为 320ms，
+确认新规则确实在生效而非被旧规则覆盖；还原后语言中英切换正常、无控制台报错；
+58 个测试通过，`check` 与文案校验通过。
+
+## v177 — 2026-12-03
+再生纸稿接入同一套设计 token：
+
+- `deck_tokens.py` 增加浅色主题 `LIGHT`（纸底/墨字/陶土/线）与 `hx()` / `rgb()` 一对转换
+- `paper-deck/build_deck.py`：7 处十六进制色改为 `hx(LIGHT[...])`，字体路径改为 token，删掉本地 `rgb()`，
+  默认字号走 `fs(32)`
+- `tools/check_decks.py` 的 token 校验覆盖第三份脚本：十六进制色、裸字号、`Pt()` 都会被拦
+- `DECKS.md` 与 `DESIGN-SYSTEM.md` 写明「深色给主 deck、浅色给再生纸稿」
+
+验证：中英两版 50 张渲染图与改前逐字节一致（纸感未变）；`check_decks.py` 通过（原语一致 + token 检查）；
+中英 pptx/PDF 已重建。
+
+## v176 — 2026-12-03
+卡片进详情页的转场从"挂了个名字"做到真能对上元素。
+
+- 原实现给整张卡挂 `view-transition-name`，详情页对应的是页头整块，两边形状、内容都不匹配，
+  飞过去只会像一块色块在缩放
+- 改为共用**标题文字**：点击时把卡片的 `h3` 命名为 `ce-title`，详情页 `#m-title` 用同一个名字，
+  于是标题从卡片位置移动到页头位置，其余内容正常交叉淡入
+- 旧标题快照设 `animation: none`，避免与交叉淡入叠加产生重影；`mix-blend-mode: normal`
+  防止两版文字叠在一起发灰
+- 浏览器不支持跨文档转场时自动退化为普通跳转，不额外判断
+
+验证：本地点击 `.work-card` 跳到 `mission.html?m=l3`，详情页 `#m-title` 计算样式为 `ce-title`、
+文字已渲染、无控制台报错；`CSS.supports('view-transition-name')` 为真；
+录屏取帧确认跳转前后页面正常。58 个测试通过，`check` 与文案校验通过。
+
+## v175 — 2026-12-03
+演示稿接入设计系统（配色统一为「墨底反相」）：
+
+- 新增 `deck_tokens.py`：色板、字号刻度、版心、线宽、字体，英文稿与中文稿共用同一份
+- 英文稿 `deck_en.py`：30 处字号改为 `fs()` 取档、色板改为导入；渲染结果与选定方案逐字节一致（9/9）
+- 中文稿 `/root/workspace/asj/deck.py`：66 处字号、6 处旧色、默认参数与遮罩归位；旧域名链接改为
+  `poly-asj-cultivated.github.io`
+- `tools/check_decks.py` 增加 token 检查：稿子里写死颜色或裸字号会退出非零
+- `DECKS.md` 与 `DESIGN-SYSTEM.md` 补「演示稿」一节
+
+验证：`check_decks.py` 通过（11 个受保护原语一致 + token 检查通过）；英文渲染 9/9 与选定方案逐字节一致；
+中英 pptx/PDF 均重建成功。
+
+## v174 — 2026-12-02
+交互回执层：按「最值得加的 12 条」把全站可交互元素补上反馈动效。
+
+- 按压回执：按钮、卡片、chip、语言开关按下时缩到 `--m-scale-surface`，抬起走 spring
+- 表单结果提示改成淡入上移，避免提示插入时版面跳一下
+- 输入框与多行框聚焦时下边线由中间向两侧展开，聚焦位置一眼可见
+- 反馈提交中锁定宽度并显示 spinner，配合 `aria-busy`，防止连点与文字跳动
+- 正文内链下划线在悬停时拉开 2px→4px，比换色更轻
+- 卡片族（条目、任务卡、故事卡、作品卡）统一抬升 `--m-nudge`
+- 返回链接悬停左移，方向感与前进链接一致
+- 折叠块补 chevron，展开时旋转 180°、内容淡入
+- 故事卡右下角补箭头角标，悬停滑入，明确「整张卡能点进去」
+- 账本数据变化后，更新过的行底色闪一次（颜色提示透明），靠签名比对识别
+- 后台行入场淡入上移、出场淡出
+- 故事卡与任务卡点击时挂上 `view-transition-name`，进入详情页接力出现
+
+全部位移与动画在 `prefers-reduced-motion: reduce` 下关闭，仅保留颜色变化；
+hover 效果包在 `@media (hover: hover)` 内，触屏设备不触发。
+
+验证：`/tmp/verify-motion.cjs` 逐条读取计算样式确认生效；reduce 模式下卡片 transition 为 none；
+折叠 chevron 与卡片角标截图核对；58 个测试通过；`check` 与 `check-design` 通过；文案 702 条 0 问题。
+
+## v173 — 2026-12-02
+设计系统固化 + 全站 CSS 收干净 + 站点专用 skill：
+
+- 新增 `DESIGN-SYSTEM.md`：审美三条、token 档位、组件配方、动效选择表、反模式。其中 token 表由
+  `tools/lib/design-doc.mjs` 从 CSS 的 `:root` 生成，`--verify-doc` 会比对，文档不可能与代码漂开
+- 新增 `tools/check-design.mjs` + `tools/lib/design-guard.mjs`：扫写死的颜色/时长/圆角/间距/曲线，
+  合理例外（中性 rgba、0、`var()` 兜底、`token-ok` 注释）放行；接进 `check`，基线清零后为硬拦
+- 全站 CSS 写死值 168 → 0：94 处 rgba 换成 `color-mix()`，圆角统一到三档，自创曲线归到 token，
+  删掉 `motion.css` 里被后续定义覆盖的 3 个曲线 token；新增 token：`--sp-0-5` `--sp-1-5` `--media-void`
+  `--m-shimmer` `--m-ambient` `--m-instant` `--m-ease-expo` `--pv-ink/line/deep/void`
+- 新增 skill `cultivated`（`~/.agents/skills/cultivated/`）：入口按任务分诊到设计系统 / 动效 /
+  开发流程 / 踩坑四份参考
+
+验证：`shoot` 20 张截图逐字节一致；`preview.html` 与改前比 0.11% 像素差、单通道最大差 1（8 位色深舍入）；
+58 个测试通过；`check` 通过（121→122 个 token 全部有定义）。
+
+## v172 — 2026-12-02
+清掉英文模式下仍会冒出中文的几处，并把公共取词补齐：
+
+- `shared.js` 增加 `applyContentI18n()`：`admin.html`、`preview.html` 不引 `app.js`，
+  之前 `data-i18n` 在这两页上从不生效，切到英文仍显示中文。现在所有页面统一走它，
+  与 `app.js` 写入相同的值，重复执行无副作用
+- `data.js` 里 `corner: "双语 · 8p"`、`corner: "双语"`、`date: "9 → 11 月"` 改为词条引用，
+  `app.js` 渲染时用 `t()` 取值；兜底文案 `"中文 · "` 改成语言中性的 `"ZH · "`
+- `story-rail.js` 的 `labelOf()` 还在读已经废弃的 `data-zh`/`data-en`，改成先取
+  `h2` 内 `[data-i18n]` 的键查表，故事页侧栏因此显示英文
+- `preview.css` 窄屏（≤560px）工具条改为可换行、`pv-tools` 允许收缩，
+  修掉英文模式右侧按钮顶出视口 41px 的横向溢出
+- 修 `content.js` 顶部的 `window.CE_CONTENT = window.CE_CONTENT = {...}` 重复赋值（v171 整并时带出）
+- `tools/check-copy.mjs` 的比对基准从 `/tmp` 临时文件改成仓库内 `tools/copy-baseline.js`，
+  v171 整并后旧基准会误报「丢了 500 多条」
+
+验证：本地起服务用 Playwright 逐页切英文（16 页 × 中英），除 changelog 英文句里
+故意保留的中文名「纸迹」外无中文残留；preview 溢出从 41px 降到 0；`check-copy` 702 条 0 问题；
+49 个测试通过；`check` 通过。
+
+## v171 — 2026-12-02
+中央文案表整并（`site/assets/content.js` 1286 → 698 条，130.3 → 91.9 KB）：
+
+- 78 组是同一句话存了多份（如「成果库」存了 44 个键）；中文相同而英文不同的不并。
+  规范键选「被引用且编号最小」的那个，引用处跟着改键名，文案本身一字未动
+- 48 条完全没人引用的词条删除
+- 新增 `tools/lib/i18n.mjs`（解析 / 分析 / 整并）与 `tools/i18n-clean.mjs`（可重复运行，
+  默认只报告，`--write` 才落盘）
+- `check` 增加文案表校验：引用了不存在的键直接拦下（会渲染成空白）；死词与重复只提醒
+
+验证：33 个文件（含 `_partials` 的页脚与顶栏模板）改写前后解析出的中英文案逐文件完全一致；
+49 个测试通过；partial 一致；`check` 通过。
+
+## v170 — 2026-12-02
+任务卡改成整张可点，任务详情页重排成「手册原文 / 我们的理解 / 我们的计划 / 最终成果」四段：
+
+- 阶段页 4 张 `.pm-card` 由 `<article>` 改成覆盖链接 `<a class="pm-hit">` 铺满整卡，
+  卡内「看做法与成果 →」小链接删除；下载按钮留在 `.pm-links` 并抬到 `z-index: 2`，
+  链接嵌链接的非法结构得以避免。`story-our-climate.html` 的 `work-card` 早就是 `<a>`，未动
+- 任务详情页四段（`mission.html` + `mission.js` + `missions-data.js`）：
+  手册原文引用未经改写的英文原句并附译文与出处（哪一节、PDF 第几页、级别）；
+  计划段支持条形图（L3 用 10/11 月打车与地铁骑行次数，24/6/17/57）与步骤列表；
+  成果段给「去纸迹 / 看作品库」两个跳转
+- 修掉一个一直没被发现的取词 bug：`mission.js`、`story-timeline.js`、`preview.js` 的
+  `pick()` 对字符串一律原样返回，导致 `missions-data.js` 里转成键名的 49 条文案
+  整段显示成 `k1154` 这样的键号。现在字符串先查 `window.CE_CONTENT`
+- `check-copy.mjs` 与 `validators.mjs` 的豁免表补上「我们的理解 / 我们的计划」两个栏目名
+
+验证：`check` 通过；`check-copy` 1286 条 0 问题；本地起服务用 Playwright 实测
+`mission.html?m=l3` 渲染出 4 段、4 条图表，中英标题都正确；阶段页 4 个 `.pm-hit`
+指向 `mission.html?m=l3|m9|m10|m14`，卡内残留小链接 0 个。
+
+## v169 — 2026-12-02
+前端公共小工具收成一份 `site/assets/shared.js`（`esc` / `auth` / `when`），16 个页面在其它脚本之前引入：
+
+- `esc` 原本 7 份：6 份等价，`story-timeline.js` 那份漏转义单引号，往属性里插值会被截断
+  （等于留了个注入口子）。现在全站一份，单引号转成 `&#39;`
+- `auth`、`when` 各 2 份且实现完全一致，一并收进去
+- `t()` 没有合并：前端取词有四种语义（查 `window.CE.i18n`、查 `CE_CONTENT` 词库、查 `DICT`、
+  按 `{zh,en}` 对象取），兜底顺序各不相同，合成一个会改掉部分页面的取词结果；四份留在原文件并注明
+
+验证：`check` 通过；40 个测试通过；在 Node 里实跑 `shared.js` 确认 `esc(null)`→空串、
+`esc(0)`→`"0"`、`esc("'")`→`&#39;`、`when("2026-11-29")`→`2026.11.29`、`auth()` 仍返回 `CE.auth`。
+
+## v168 — 2026-12-02
+部署四道硬门槛，新增 `tools/lib/release-gates.mjs`，接入 `deploy`（都在动版本号和搭副本之前跑）：
+
+- 部署说明少于 6 字、或只有 fix / 更新 这类词 → 拒绝
+- 部署仓库有未提交改动（`uploads/`、`files/preview/up/` 除外）→ 停下，不再静默覆盖
+- 部署前自动跑 `node --test tools/tests/*.test.mjs`，不过就不发布
+- 必须有本版本条目；发布成功后记录站点指纹，页面没变时下次可豁免
+
+partial 同步收成引擎：新增 `tools/lib/partial-sync.mjs`（遍历、幂等、`--check`、退出码）和
+`tools/sync-partials.mjs`（一次跑完页脚 + 顶栏）；`tools/sync-footer.mjs` 96→57 行、
+`tools/sync-shell.mjs` 88→68 行，各自只留规则；`tools/ce.mjs` 两个 wrapper 合一；
+校验器 `footerSynced` + `navSynced` 合成 `partialsSynced`。
+
+验证：测试 28→34 全过；`node tools/ce.mjs check` 通过；`node tools/sync-partials.mjs --check` 报告一致。
+
+## v167 — 2026-12-02
+`site/changelog.html` 补齐 v143–v166：新增五个阶段块（页面瘦身、Paper Trail 改名、样式回滚、
+发布工具拆分、全站文案改写）；版本区间标签与头部描述改由词库管理。
+
+## v166 — 2026-12-02
+整站文案改写：首页、纸迹、任务、成果库、故事页、团队、反馈按客观陈述重写。新增
+`tools/check-copy.mjs`，校验数字不变与禁用句式，接入 `check`。
+
+## v165 — 2026-12-02
+11 个完整顶栏页面的 header 收成 `site/_partials/nav.html` 单一来源；新增
+`tools/sync-shell.mjs` 与顶栏一致性校器（现为 `partialsSynced`）。
+
+## v164 — 2026-12-02
+deck 画图原语加漂移检查（`tools/check_decks.py`，AST 比对 11 个受保护原语）；删掉根目录
+影子副本 `deck.py`；`DECKS.md`、`OurWorld-摘要.md` 指向中文流水线的真实位置。
+
+## v163 — 2026-12-02
+语言系统重构：PPT 五条流水线全部改写为客观陈述；站点 1229 条文案收进中央词库
+`site/assets/content.js`，HTML/JS 改为键引用；修掉 87 处第一人称、对比句、破折号，
+以及 15 处英文模式漏中文。

@@ -1,0 +1,281 @@
+共扫描 1111 对文案，违规 93 对
+
+site/artifacts.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts.html:53 [tag] ZH命中='' EN命中='we'
+  zh: 做出来的，都在这儿
+  en: Everything we have made
+site/artifacts.html:55 [tag] ZH命中='' EN命中='—'
+  zh: 完成一件放一件。状态写着做没做完，不假装。
+  en: One finished piece, one entry. The status says whether it is done — no pretending.
+site/artifacts/our-climate.html:38 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts/our-climate.html:56 [tag] ZH命中='' EN命中=', not'
+  zh: 交通账本、再生纸、社区回收、碳足迹。缺的数字写清楚，不补、不猜。
+  en: Transport ledger, recycled paper, community recycling and carbon footprint. Missing numbers are listed, not fi
+site/artifacts/our-food.html:38 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts/our-food.html:54 [tag] ZH命中='' EN命中='—'
+  zh: 这一阶段从 12 月开始：把食物选择做成能查的行动。
+  en: Three chosen actions from the handbook, with the numbers still left blank — no guesses.
+site/artifacts/our-world.html:38 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts/story-food.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts/story-food.html:54 [tag] ZH命中='——' EN命中='we'
+  zh: 12 月从 Climate 转过来。三项自选已经定好，数字先留空——做了什么写什么，没做的写没做。
+  en: In December we move over from Climate. Three actions are chosen; numbers stay blank until we have them.
+site/artifacts/story-food.html:70 [tag] ZH命中='' EN命中='we'
+  zh: 买东西前写清单，少买多余的。光盘行动挂靠在这里，但手册没有「光盘」原词，不写成手册要求。
+  en: Write a list before shopping and buy less extra. The clean-plate action sits here, but the handbook has no suc
+site/artifacts/story-food.html:74 [tag] ZH命中='' EN命中='we'
+  zh: 去市场认哪些是本地食物、哪些是进口的，再找能替代的多余物品。
+  en: Go to the market, tell local from imported food, and look for extra things we could swap.
+site/artifacts/story-food.html:87 [tag] ZH命中='我' EN命中=', not'
+  zh: 手册规定每个板块先做一个入门必做，再自选三个。上面两条是规则，不是我们挑的。
+  en: The handbook says one must-do activity then three chosen ones per phase. These two are the rule, not our pick.
+site/artifacts/story-food.html:96 [tag] ZH命中='' EN命中='—'
+  zh: 按清单买、去市场看、带水杯，重点是重复做。
+  en: Shop with a list, visit the market, bring a bottle — the point is repetition.
+site/artifacts/story-food.html:124 [tag] ZH命中='' EN命中='we'
+  zh: 没有原始记录就不写数。等真做了、真记了，再把这里的横线换掉。
+  en: No raw record means no number. When we actually do it and log it, the dashes get replaced.
+site/artifacts/story-food.html:144 [tag] ZH命中='' EN命中='not a'
+  zh: 光盘行动不是手册原词，只能解释为食物选择
+  en: Clean plate is not a handbook phrase, only an interpretation
+site/artifacts/story-world.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/artifacts/story-world.html:54 [tag] ZH命中='我' EN命中='we'
+  zh: 这是手册第三个板块。我们还没正式开始，先把要做什么、什么时候做写清楚，数字一律留空。
+  en: This is the third badge phase. It has not started; we write down what is coming and leave every number blank.
+site/artifacts/story-world.html:81 [tag] ZH命中='我' EN命中=''
+  zh: 我们已经沾到的事
+  en: Things that already brush against it
+site/artifacts/story-world.html:86 [tag] ZH命中='' EN命中='We'
+  zh: 沾到不等于做完。这里只写关系，不把别的阶段的成果算成 Our World 的。
+  en: Touching it is not finishing it. We only state the link; we do not count other phases' work as Our World's.
+site/artifacts/story-world.html:96 [tag] ZH命中='' EN命中='we'
+  zh: 海报、视频、跨校展示，面向来宾讲清楚做了什么。
+  en: Poster, film and a cross-school showcase explaining what we did.
+site/artifacts/story-world.html:124 [tag] ZH命中='' EN命中=', not'
+  zh: M14 横跨两块，不算 Our World 做完
+  en: M14 spans two phases, not a completed Our World
+site/evidence.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/evidence.html:54 [tag] ZH命中='' EN命中='we'
+  zh: 可核查的材料在这儿：账本逐笔、交通记录、打卡、清单。非交通交易不公开；有就是有，没有就写没有。
+  en: Checkable material lives here: ledger rows, transport records, check-ins, the checklist. Non-transport transac
+site/evidence.html:67 [tag] ZH命中='' EN命中='we'
+  zh: 怎么出行
+  en: How we moved
+site/evidence.html:68 [tag] ZH命中='' EN命中='we'
+  zh: 能交出什么
+  en: What we hand over
+site/evidence.html:201 [tag] ZH命中='不只是' EN命中=', not'
+  zh: 换掉的是习惯，不只是车费
+  en: What changed was the habit, not just the fare
+site/evidence.html:206 [tag] ZH命中='' EN命中='I'
+  zh: 早上骑车上学，晚上懒得骑，就打车回家。有时候赶时间，来回都打车。
+  en: Biked to school in the morning. Too lazy to bike back, so I took a taxi home. On rushed days, taxi both ways.
+site/evidence.html:211 [tag] ZH命中='不只是' EN命中='not only'
+  zh: 每天上下学都骑车加地铁，来回都算低碳。省下的不只是钱，还有每天那点运动量。
+  en: Bike plus metro every day, both directions low-carbon. What it saves is not only money — it is the exercise, t
+site/evidence.html:235 [tag] ZH命中='' EN命中='we'
+  zh: 材料清单
+  en: What we can hand over
+site/evidence.html:244 [tag] ZH命中='我' EN命中='not the'
+  zh: 标记「还没开始」的不等于没做，有些是做了但没留记录。这两类我们分开写，免得汇报时说过头。
+  en: “Not started” is not the same as “did not happen” — some of it was done and never written down. We keep the tw
+site/feedback.html:35 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/feedback.html:50 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/feedback.html:51 [tag] ZH命中='我' EN命中='us'
+  zh: 哪里不对，直接告诉我们。
+  en: If something is off, tell us.
+site/feedback.html:52 [tag] ZH命中='' EN命中='—'
+  zh: 错别字、页面问题、作品信息，或者任何建议，都可以写在这儿。
+  en: Typos, page problems, work details, or any suggestion — write it here.
+site/index.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/index.html:65 [tag] ZH命中='我' EN命中='we'
+  zh: 我们是谁
+  en: Who we are
+site/index.html:112 [tag] ZH命中='' EN命中='we'
+  zh: 走到哪了
+  en: Where we are
+site/index.html:144 [tag] ZH命中='我' EN命中='we'
+  zh: 账本逐笔、交通记录、材料清单。没留证据的，我们写清楚没留。
+  en: Ledger rows, transport records, the checklist. Where there is no proof, we say so.
+site/index.html:153 [tag] ZH命中='' EN命中='—'
+  zh: 海报、视频、PPT、书面方案。做好的和还没做的都摆在这儿，状态一眼看得见。
+  en: Poster, film, decks, proposal — done and not done, all in one place.
+site/missions.html:39 [tag] ZH命中='——' EN命中='—'
+  zh: 每个任务都在回答同一个问题：学校这一小块地方，能减掉多少碳。主任务是记账，三个可选任务各自解决一个具体环节——纸、用纸的习惯、社区回收。
+  en: Every mission answers the same question: how much carbon can this small part of a school actually cut. The mai
+site/preview.html:31 [tag] ZH命中='…' EN命中='…'
+  zh: 正在加载…
+  en: Loading…
+site/story-our-climate.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/story-our-climate.html:53 [tag] ZH命中='我' EN命中='We'
+  zh: 我们把减碳做成了能查的证据
+  en: We turned carbon cuts into proof you can check
+site/story-our-climate.html:54 [tag] ZH命中='' EN命中='we'
+  zh: 这一页比汇报稿说得细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹查原件。
+  en: More detail than the deck: who did what, where the numbers came from, and what we still cannot show. Every fig
+site/story-our-climate.html:87 [tag] ZH命中='' EN命中='—'
+  zh: Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。
+  en: Leo and Andrew. Collect, soak, pulp, pull sheets and dry — an 8-page bilingual deck. This is the handbook's ma
+site/story-our-climate.html:119 [tag] ZH命中='我' EN命中='we'
+  zh: 下面这些数都来自已经公开的账本和记录。三套口径不一样，我们没自己合并。
+  en: These figures come from records already published. Three bases do not match; we have not merged them.
+site/story-our-climate.html:135 [tag] ZH命中='我' EN命中=''
+  zh: 账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不算低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，等老师/我们自己拍板。
+  en: Latest ledger: 22 November transport rows, ¥211.66; 16 low-carbon rows, ¥60.20; 6 taxis, ¥151.46 listed separa
+site/story-our-climate.html:145 [tag] ZH命中='' EN命中='We'
+  zh: 这是项目时间线，跟徽章的三大板块不是一套东西，别混。现在走到第二步。
+  en: This is the project timeline, a different axis from the three badge phases. We are at step two.
+site/story-our-climate.html:183 [tag] ZH命中='' EN命中='we'
+  zh: 说清楚做不到什么，比装作全做到了更有用。
+  en: Saying what we cannot show is more useful than pretending everything worked.
+site/story-our-climate.html:187 [tag] ZH命中='' EN命中=', not'
+  zh: 只有本组八个人，不能代表整个校区
+  en: Eight people only, not the whole campus
+site/story-our-climate.html:189 [tag] ZH命中='' EN命中=', not'
+  zh: 步数是 App 估算，不是实测
+  en: Steps are an app estimate, not a measurement
+site/story-our-climate.html:191 [tag] ZH命中='' EN命中=', not'
+  zh: 11 月有些证据是截图，不是原始导出
+  en: Some November evidence is screenshots, not raw exports
+site/story-our-climate.html:195 [tag] ZH命中='我' EN命中=''
+  zh: 标出来是为了让评委不必替我们猜哪句站得住。
+  en: Marking these lets reviewers see which claims hold without guessing.
+site/story-our-climate.html:203 [tag] ZH命中='' EN命中='we'
+  zh: 真的改了三件小事
+  en: Three small things we actually changed
+site/story-our-climate.html:228 [tag] ZH命中='' EN命中='—'
+  zh: 问题、目标、行动、分工、证据、时间线，六样都要写清。
+  en: Problem, goal, actions, roles, evidence and timeline — all six.
+site/story-our-climate.html:236 [tag] ZH命中='——' EN命中='—'
+  zh: 来源：作品的日期与状态取自数据文件，一件作品一行。窗口：11 月初到 12.18。口径：圆点颜色表示状态——实心强调色是已交，实心墨色是在做，空心是未交；横轴位置按日期落在 11.01–12.20 之间，没有日期的作品落
+  en: Source: dates and status come from the data file, one row per artifact. Window: early November to 12.18. Basis
+site/story-our-climate.html:266 [tag] ZH命中='' EN命中='—'
+  zh: 主任务负责把账记清楚，三个可选任务各自咬住一个具体环节：材料、用量、去向。四条路子最后都回到同一本账。
+  en: The main mission keeps the ledger honest; the three optional ones each bite into one concrete link — material,
+site/story-our-climate.html:313 [tag] ZH命中='我' EN命中='our'
+  zh: 不用信我们，可以自己查
+  en: You do not have to take our word
+site/story-our-climate.html:314 [tag] ZH命中='' EN命中='—'
+  zh: 这一页的每个数字背后都留了入口。三条路，随便挑一条走到底。
+  en: Every number here has a way in behind it. Three routes — pick any and follow it to the end.
+site/story-our-climate.html:318 [tag] ZH命中='' EN命中=', not'
+  zh: 想看原始记录：去纸迹，截图为脱敏后的原样，不做二次加工。
+  en: For raw records: the evidence library keeps redacted originals, not reworking.
+site/story-our-climate.html:329 [tag] ZH命中='' EN命中=', not'
+  zh: 把缺口摆出来，比假装完整更有用。下面这些是明确的待办，不是修辞。
+  en: Naming the gaps is more useful than pretending completeness. These are concrete outstanding items, not rhetori
+site/story-our-climate.html:333 [tag] ZH命中='我' EN命中='our'
+  zh: M14 的采访原文与逐字稿还没整理，页面上目前只有我们的转述。
+  en: M14's interview transcripts are not written up; the page currently holds only our paraphrase.
+site/team.html:37 [tag] ZH命中='我' EN命中='our'
+  zh: 对我们反馈
+  en: Feedback for our team
+site/team.html:113 [tag] ZH命中='' EN命中='—'
+  zh: 主任务组里负责汇报、素材、账本与证据，也负责这个站点的制作与托管。站点是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，做了作品库与阶段筛选、评论与 issue、站长后台，以及故事页那
+  en: On the Main Mission team he owns the deck, clips, ledger and evidence — and he builds and hosts this site. Eve
+site/team.html:128 [tag] ZH命中='' EN命中='—'
+  zh: 仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。
+  en: The repository is public — pages, styles, scripts, data and the checks are all there, so any number can be tra
+site/team.html:152 [tag] ZH命中='' EN命中='—'
+  zh: 后端（登录、评论、issue）跑在 Netlify，不在这个仓库里；页面上看不到的密钥也不会出现在这里。
+  en: The backend — sign-in, comments, issues — runs on Netlify and is not in this repository; secrets never appear 
+site/team.html:156 [tag] ZH命中='' EN命中='—'
+  zh: 注：GitHub 是海外网站，国内直连大概率打不开；要看代码请自备代理。
+  en: Note: GitHub is hosted overseas, so direct access from mainland China usually fails — you will need a proxy to
+site/assets/data.js:16 [js] ZH命中='' EN命中=', not'
+  zh: 日常打车支出（9 → 11 月，先少打车才省出这笔）
+  en: daily taxi spend, Sep → Nov (the saving, not the point)
+site/assets/data.js:45 [js] ZH命中='' EN命中='—'
+  zh: 问题、目标、行动、8 人分工、证据、时间线写清楚；海报主张和视频脚本出第一版。
+  en: Problem, goal, actions, the eight roles, evidence and timeline — plus the first poster claim and video script.
+site/assets/data.js:115 [js] ZH命中='' EN命中=', not'
+  zh: Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料，不是成品。
+  en: Leo and Andrew document collecting, soaking, blending, diluting and rinsing, sheet forming, and drying. The fi
+site/assets/data.js:248 [js] ZH命中='' EN命中='—'
+  zh: M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。
+  en: One per mission — M9, M10, M14 and Level 3 — each with process, numbers and reflection. Due 11.29.
+site/assets/data.js:259 [js] ZH命中='' EN命中='we'
+  zh: 最终交上去的那一份，选题在 12 月锁死。
+  en: The document we finally hand in; the topic locks in December.
+site/assets/missions-data.js:14 [js] ZH命中='不是结论，是' EN命中='not a'
+  zh: 想知道一个学校的日常到底排多少碳，先得把每一天记下来：怎么来、吃什么、用多少电。主任务做的不是结论，是账本——每一条都能追到原始记录。
+  en: To know what a school day actually emits, you first have to write the day down: how you travelled, what you at
+site/assets/missions-data.js:21 [js] ZH命中='我' EN命中='We'
+  zh: 气候议题最容易停在口号上。我们换了个顺序：先记账，再说话。只有先有可核对的数字，讨论减排才有意义；否则谁都可以说「我们很环保」。
+  en: Climate talk easily stops at slogans. We reversed the order: keep the books first, speak second. Numbers you c
+site/assets/missions-data.js:27 [js] ZH命中='' EN命中='we'
+  zh: 记了什么
+  en: What we logged
+site/assets/missions-data.js:28 [js] ZH命中='' EN命中='—'
+  zh: 交通是最大的一块：每趟出行的时间、方式、花费，按天并入账本。除此之外还记了餐食与用电。所有条目只保留与碳相关的那部分，非相关的交易已经从记录里移除，日期与金额一个都没改。
+  en: Travel is the biggest block: time, mode and cost of every trip, folded into the daily ledger. Meals and electr
+site/assets/missions-data.js:34 [js] ZH命中='' EN命中='we'
+  zh: 怎么保证可信
+  en: How we keep it honest
+site/assets/missions-data.js:35 [js] ZH命中='我' EN命中='our'
+  zh: 证据页放的是原始截图与账目，不做二次加工；折算系数单独列，方便别人换一套系数重算。看的人可以不同意我们的结论，但能同意这些数字确实存在。
+  en: The evidence page carries the raw screenshots and ledger entries without reworking them, and the conversion fa
+site/assets/missions-data.js:61 [js] ZH命中='' EN命中='—'
+  zh: 把用过的纸重新变成纸。几张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。没有神秘配方，只有耐心。
+  en: Turning used paper back into paper. A few photographs, one cycle: collect, soak, blend, form, press, dry. No s
+site/assets/missions-data.js:68 [js] ZH命中='我' EN命中='we'
+  zh: 纸是校园里最容易看见、也最容易被当成垃圾的东西。它其实只是「放错位置的材料」：纤维还在，只是被我们扔掉了。把这个循环走一遍，比任何标语都更能说明什么叫循环。
+  en: Paper is the most visible thing on a campus and the easiest to treat as rubbish. It is really material in the 
+site/assets/missions-data.js:81 [js] ZH命中='我' EN命中='we'
+  zh: 我们学到的
+  en: What we learned
+site/assets/missions-data.js:82 [js] ZH命中='不如' EN命中='—'
+  zh: 第一次抄出来的纸一碰就碎，原因是浆太稀；加浆之后才立得住。也试过用勺子搅，不如用手。第 05、06 步（抄纸、晾干）在幻灯片里用的是示意图而不是照片——当时手上全是浆，没人能腾出手拍。
+  en: The first sheet fell apart at a touch because the pulp was too thin; adding pulp fixed it. A spoon stirred wor
+site/assets/missions-data.js:88 [js] ZH命中='' EN命中='rather than'
+  zh: 以下是 M9 幻灯片里的图，其中几张是示意配图而非现场实拍；补齐实拍后会逐张替换，替换掉一张就删一条说明。
+  en: The images below come from the M9 deck; several are illustrative rather than on-site photographs. They will be
+site/assets/missions-data.js:115 [js] ZH命中='我' EN命中='We'
+  zh: 减排要先知道量在哪。我们数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。
+  en: Cutting first means knowing where the volume is. We counted a week of campus paper — printing, homework, notic
+site/assets/missions-data.js:121 [js] ZH命中='' EN命中='we'
+  zh: 怎么数
+  en: How we counted
+site/assets/missions-data.js:122 [js] ZH命中='' EN命中='—'
+  zh: 按地点分：打印室、教室、办公室、洗手间。按用途分：一次性打印、双面打印、手写作业、通知单。每天固定时间记一次，避免凭印象补数。
+  en: By place — print room, classrooms, offices, washrooms — and by use — single-sided printing, double-sided, hand
+site/assets/missions-data.js:128 [js] ZH命中='' EN命中='we'
+  zh: 发现了什么
+  en: What we found
+site/assets/missions-data.js:129 [js] ZH命中='不是学生作业，是' EN命中=', not'
+  zh: 最大的一块不是学生作业，是通知与打印：同一份通知常常既贴又发还印。真正能减的是「重复的一次性打印」，而不是让大家少写字。
+  en: The biggest block was not student homework but notices and printing: the same notice often gets posted, sent a
+site/assets/missions-data.js:154 [js] ZH命中='我' EN命中='We'
+  zh: 回收这件事，最怕「投进去了但没被回收」。我们去问了两类人：在社区里管回收的老师，和每天往那儿投东西的同学。
+  en: The risk with recycling is dropping something in and assuming it was recycled. We asked two kinds of people: t
+site/assets/missions-data.js:167 [js] ZH命中='' EN命中='we'
+  zh: 已经问到的
+  en: What we have so far
+site/assets/missions-data.js:168 [js] ZH命中='不是桶，是' EN命中=''
+  zh: 老师提到最难处理的是「看起来能回收、其实不能」的复合包装；同学则普遍以为只要投进桶里就算完成。两边的落差本身就是结论：回收站缺的不是桶，是投放前那一步的判断。
+  en: The teacher
+site/assets/missions-data.js:175 [js] ZH命中='我' EN命中='rather than'
+  zh: 采访原文与逐字稿：待补。等整理完会把问答贴在这里，而不是只留我们的转述。
+  en: The interview transcripts: still pending. Once written up, the questions and answers will be posted here rathe

@@ -1,0 +1,315 @@
+### k0010
+ZH: 做出来的，都在这儿
+EN: Everything we have made
+
+### k0012
+ZH: 完成一件放一件。状态写着做没做完，不假装。
+EN: One finished piece, one entry. The status says whether it is done — no pretending.
+
+### k0074
+ZH: 交通账本、再生纸、社区回收、碳足迹。缺的数字写清楚，不补、不猜。
+EN: Transport ledger, recycled paper, community recycling and carbon footprint. Missing numbers are listed, not filled in.
+
+### k0136
+ZH: 这一阶段从 12 月开始：把食物选择做成能查的行动。
+EN: Three chosen actions from the handbook, with the numbers still left blank — no guesses.
+
+### k0254
+ZH: 12 月从 Climate 转过来。三项自选已经定好，数字先留空——做了什么写什么，没做的写没做。
+EN: In December we move over from Climate. Three actions are chosen; numbers stay blank until we have them.
+
+### k0259
+ZH: 买东西前写清单，少买多余的。光盘行动挂靠在这里，但手册没有「光盘」原词，不写成手册要求。
+EN: Write a list before shopping and buy less extra. The clean-plate action sits here, but the handbook has no such phrase, so we do not call it a requirement.
+
+### k0261
+ZH: 去市场认哪些是本地食物、哪些是进口的，再找能替代的多余物品。
+EN: Go to the market, tell local from imported food, and look for extra things we could swap.
+
+### k0267
+ZH: 手册规定每个板块先做一个入门必做，再自选三个。上面两条是规则，不是我们挑的。
+EN: The handbook says one must-do activity then three chosen ones per phase. These two are the rule, not our pick.
+
+### k0272
+ZH: 按清单买、去市场看、带水杯，重点是重复做。
+EN: Shop with a list, visit the market, bring a bottle — the point is repetition.
+
+### k0293
+ZH: 没有原始记录就不写数。等真做了、真记了，再把这里的横线换掉。
+EN: No raw record means no number. When we actually do it and log it, the dashes get replaced.
+
+### k0304
+ZH: 光盘行动不是手册原词，只能解释为食物选择
+EN: Clean plate is not a handbook phrase, only an interpretation
+
+### k0358
+ZH: 这是手册第三个板块。我们还没正式开始，先把要做什么、什么时候做写清楚，数字一律留空。
+EN: This is the third badge phase. It has not started; we write down what is coming and leave every number blank.
+
+### k0368
+ZH: 我们已经沾到的事
+EN: Things that already brush against it
+
+### k0380
+ZH: 海报、视频、跨校展示，面向来宾讲清楚做了什么。
+EN: Poster, film and a cross-school showcase explaining what we did.
+
+### k0530
+ZH: 可核查的材料在这儿：账本逐笔、交通记录、打卡、清单。非交通交易不公开；有就是有，没有就写没有。
+EN: Checkable material lives here: ledger rows, transport records, check-ins, the checklist. Non-transport transactions are not public. What exists is here; what does not, we say so.
+
+### k0532
+ZH: 怎么出行
+EN: How we moved
+
+### k0533
+ZH: 能交出什么
+EN: What we hand over
+
+### k0561
+ZH: 换掉的是习惯，不只是车费
+EN: What changed was the habit, not just the fare
+
+### k0563
+ZH: 早上骑车上学，晚上懒得骑，就打车回家。有时候赶时间，来回都打车。
+EN: Biked to school in the morning. Too lazy to bike back, so I took a taxi home. On rushed days, taxi both ways.
+
+### k0565
+ZH: 每天上下学都骑车加地铁，来回都算低碳。省下的不只是钱，还有每天那点运动量。
+EN: Bike plus metro every day, both directions low-carbon. What it saves is not only money — it is the exercise, too.
+
+### k0572
+ZH: 材料清单
+EN: What we can hand over
+
+### k0575
+ZH: 标记「还没开始」的不等于没做，有些是做了但没留记录。这两类我们分开写，免得汇报时说过头。
+EN: “Not started” is not the same as “did not happen” — some of it was done and never written down. We keep the two apart so the report never oversells.
+
+### k0618
+ZH: 哪里不对，直接告诉我们。
+EN: If something is off, tell us.
+
+### k0619
+ZH: 错别字、页面问题、作品信息，或者任何建议，都可以写在这儿。
+EN: Typos, page problems, work details, or any suggestion — write it here.
+
+### k0668
+ZH: 我们是谁
+EN: Who we are
+
+### k0676
+ZH: 走到哪了
+EN: Where we are
+
+### k0688
+ZH: 账本逐笔、交通记录、材料清单。没留证据的，我们写清楚没留。
+EN: Ledger rows, transport records, the checklist. Where there is no proof, we say so.
+
+### k0691
+ZH: 海报、视频、PPT、书面方案。做好的和还没做的都摆在这儿，状态一眼看得见。
+EN: Poster, film, decks, proposal — done and not done, all in one place.
+
+### k0760
+ZH: 每个任务都在回答同一个问题：学校这一小块地方，能减掉多少碳。主任务是记账，三个可选任务各自解决一个具体环节——纸、用纸的习惯、社区回收。
+EN: Every mission answers the same question: how much carbon can this small part of a school actually cut. The main mission keeps the ledger; the three optional ones each attack a concrete link — paper, paper habits, community recycling.
+
+### k0812
+ZH: 正在加载…
+EN: Loading…
+
+### k0822
+ZH: 我们把减碳做成了能查的证据
+EN: We turned carbon cuts into proof you can check
+
+### k0823
+ZH: 这一页比汇报稿说得细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹查原件。
+EN: More detail than the deck: who did what, where the numbers came from, and what we still cannot show. Every figure links back to a checkable record.
+
+### k0832
+ZH: Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。
+EN: Leo and Andrew. Collect, soak, pulp, pull sheets and dry — an 8-page bilingual deck. This is the handbook's make-your-own-paper activity.
+
+### k0839
+ZH: 下面这些数都来自已经公开的账本和记录。三套口径不一样，我们没自己合并。
+EN: These figures come from records already published. Three bases do not match; we have not merged them.
+
+### k0854
+ZH: 账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不算低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，等老师/我们自己拍板。
+EN: Latest ledger: 22 November transport rows, ¥211.66; 16 low-carbon rows, ¥60.20; 6 taxis, ¥151.46 listed separately. October comparison ¥788.51. The deck has another basis; all three sit side by side until someone decides.
+
+### k0857
+ZH: 这是项目时间线，跟徽章的三大板块不是一套东西，别混。现在走到第二步。
+EN: This is the project timeline, a different axis from the three badge phases. We are at step two.
+
+### k0876
+ZH: 说清楚做不到什么，比装作全做到了更有用。
+EN: Saying what we cannot show is more useful than pretending everything worked.
+
+### k0877
+ZH: 只有本组八个人，不能代表整个校区
+EN: Eight people only, not the whole campus
+
+### k0881
+ZH: 步数是 App 估算，不是实测
+EN: Steps are an app estimate, not a measurement
+
+### k0885
+ZH: 11 月有些证据是截图，不是原始导出
+EN: Some November evidence is screenshots, not raw exports
+
+### k0891
+ZH: 标出来是为了让评委不必替我们猜哪句站得住。
+EN: Marking these lets reviewers see which claims hold without guessing.
+
+### k0892
+ZH: 真的改了三件小事
+EN: Three small things we actually changed
+
+### k0910
+ZH: 问题、目标、行动、分工、证据、时间线，六样都要写清。
+EN: Problem, goal, actions, roles, evidence and timeline — all six.
+
+### k0913
+ZH: 来源：作品的日期与状态取自数据文件，一件作品一行。窗口：11 月初到 12.18。口径：圆点颜色表示状态——实心强调色是已交，实心墨色是在做，空心是未交；横轴位置按日期落在 11.01–12.20 之间，没有日期的作品落在轴尾标为待定。已知误差：三件作品的日期都是 11.29，所以呈一列；日期写法不统一（有的带年份、有的只是「12 月粗剪」），已统一解析成月.日，缺日期的按当月 15 日放置。
+EN: Source: dates and status come from the data file, one row per artifact. Window: early November to 12.18. Basis: dot colour is the status — solid accent means handed in, solid ink means in progress, hollow means not started; horizontal position is the date within 11.01–12.20, and an artifact without a date sits at the end marked TBD. Known gap: three artifacts share 11.29 so they stack in one column; date formats are mixed (some carry a year, some are prose like a December rough cut), normalised to month.day, and a missing day is placed on the 15th.
+
+### k0925
+ZH: 主任务负责把账记清楚，三个可选任务各自咬住一个具体环节：材料、用量、去向。四条路子最后都回到同一本账。
+EN: The main mission keeps the ledger honest; the three optional ones each bite into one concrete link — material, volume, destination. All four routes come back to the same book.
+
+### k0942
+ZH: 不用信我们，可以自己查
+EN: You do not have to take our word
+
+### k0943
+ZH: 这一页的每个数字背后都留了入口。三条路，随便挑一条走到底。
+EN: Every number here has a way in behind it. Three routes — pick any and follow it to the end.
+
+### k0944
+ZH: 想看原始记录：去纸迹，截图为脱敏后的原样，不做二次加工。
+EN: For raw records: the evidence library keeps redacted originals, not reworking.
+
+### k0951
+ZH: 把缺口摆出来，比假装完整更有用。下面这些是明确的待办，不是修辞。
+EN: Naming the gaps is more useful than pretending completeness. These are concrete outstanding items, not rhetoric.
+
+### k0952
+ZH: M14 的采访原文与逐字稿还没整理，页面上目前只有我们的转述。
+EN: M14's interview transcripts are not written up; the page currently holds only our paraphrase.
+
+### k1001
+ZH: 主任务组里负责汇报、素材、账本与证据，也负责这个站点的制作与托管。站点是他一版一版改出来的：把逐笔账目做成能核对的证据库，把三份气候叙事写成能读的完整故事，做了作品库与阶段筛选、评论与 issue、站长后台，以及故事页那条作品时间线；域名、部署与后台服务也由他维护。
+EN: On the Main Mission team he owns the deck, clips, ledger and evidence — and he builds and hosts this site. Every version is his: the ledger turned into a checkable evidence library, three climate narratives written as full stories, plus the artifact library with phase filters, comments and issues, the admin console, and the artifact timeline. The domain, deployment pipeline and backend are his too.
+
+### k1005
+ZH: 仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。
+EN: The repository is public — pages, styles, scripts, data and the checks are all there, so any number can be traced in the source.
+
+### k1007
+ZH: 后端（登录、评论、issue）跑在 Netlify，不在这个仓库里；页面上看不到的密钥也不会出现在这里。
+EN: The backend — sign-in, comments, issues — runs on Netlify and is not in this repository; secrets never appear here either.
+
+### k1008
+ZH: 注：GitHub 是海外网站，国内直连大概率打不开；要看代码请自备代理。
+EN: Note: GitHub is hosted overseas, so direct access from mainland China usually fails — you will need a proxy to read the code.
+
+### k1040
+ZH: 日常打车支出（9 → 11 月，先少打车才省出这笔）
+EN: daily taxi spend, Sep → Nov (the saving, not the point)
+
+### k1055
+ZH: 问题、目标、行动、8 人分工、证据、时间线写清楚；海报主张和视频脚本出第一版。
+EN: Problem, goal, actions, the eight roles, evidence and timeline — plus the first poster claim and video script.
+
+### k1078
+ZH: Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料，不是成品。
+EN: Leo and Andrew document collecting, soaking, blending, diluting and rinsing, sheet forming, and drying. The final paper shown is raw material, not a finished sheet.
+
+### k1105
+ZH: M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。
+EN: One per mission — M9, M10, M14 and Level 3 — each with process, numbers and reflection. Due 11.29.
+
+### k1108
+ZH: 最终交上去的那一份，选题在 12 月锁死。
+EN: The document we finally hand in; the topic locks in December.
+
+### k1155
+ZH: 想知道一个学校的日常到底排多少碳，先得把每一天记下来：怎么来、吃什么、用多少电。主任务做的不是结论，是账本——每一条都能追到原始记录。
+EN: To know what a school day actually emits, you first have to write the day down: how you travelled, what you ate, how much power you used. The main mission is not a conclusion but a ledger — every line traceable to a record.
+
+### k1157
+ZH: 气候议题最容易停在口号上。我们换了个顺序：先记账，再说话。只有先有可核对的数字，讨论减排才有意义；否则谁都可以说「我们很环保」。
+EN: Climate talk easily stops at slogans. We reversed the order: keep the books first, speak second. Numbers you can check make the argument about cutting emissions meaningful; without them anyone can claim to be green.
+
+### k1158
+ZH: 记了什么
+EN: What we logged
+
+### k1159
+ZH: 交通是最大的一块：每趟出行的时间、方式、花费，按天并入账本。除此之外还记了餐食与用电。所有条目只保留与碳相关的那部分，非相关的交易已经从记录里移除，日期与金额一个都没改。
+EN: Travel is the biggest block: time, mode and cost of every trip, folded into the daily ledger. Meals and electricity are logged too. Only carbon-relevant entries are kept — unrelated transactions were removed, with dates and amounts left untouched.
+
+### k1160
+ZH: 怎么保证可信
+EN: How we keep it honest
+
+### k1161
+ZH: 证据页放的是原始截图与账目，不做二次加工；折算系数单独列，方便别人换一套系数重算。看的人可以不同意我们的结论，但能同意这些数字确实存在。
+EN: The evidence page carries the raw screenshots and ledger entries without reworking them, and the conversion factors are listed separately so anyone can recompute with their own. A reader may disagree with our conclusion, but not with whether the numbers exist.
+
+### k1167
+ZH: 把用过的纸重新变成纸。几张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。没有神秘配方，只有耐心。
+EN: Turning used paper back into paper. A few photographs, one cycle: collect, soak, blend, form, press, dry. No secret recipe — just patience.
+
+### k1169
+ZH: 纸是校园里最容易看见、也最容易被当成垃圾的东西。它其实只是「放错位置的材料」：纤维还在，只是被我们扔掉了。把这个循环走一遍，比任何标语都更能说明什么叫循环。
+EN: Paper is the most visible thing on a campus and the easiest to treat as rubbish. It is really material in the wrong place: the fibres are still there, we just threw them out. Walking the loop once says more about circularity than any slogan.
+
+### k1172
+ZH: 我们学到的
+EN: What we learned
+
+### k1173
+ZH: 第一次抄出来的纸一碰就碎，原因是浆太稀；加浆之后才立得住。也试过用勺子搅，不如用手。第 05、06 步（抄纸、晾干）在幻灯片里用的是示意图而不是照片——当时手上全是浆，没人能腾出手拍。
+EN: The first sheet fell apart at a touch because the pulp was too thin; adding pulp fixed it. A spoon stirred worse than fingers. Steps 05 and 06 — forming and drying — are shown in the deck as diagrams rather than photographs: everyone's hands were covered in pulp at that point.
+
+### k1174
+ZH: 以下是 M9 幻灯片里的图，其中几张是示意配图而非现场实拍；补齐实拍后会逐张替换，替换掉一张就删一条说明。
+EN: The images below come from the M9 deck; several are illustrative rather than on-site photographs. They will be replaced with real shots one by one, and this note removed as that happens.
+
+### k1186
+ZH: 减排要先知道量在哪。我们数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。
+EN: Cutting first means knowing where the volume is. We counted a week of campus paper — printing, homework, notices, tissue — kept separate, then looked at which block is worth moving.
+
+### k1187
+ZH: 怎么数
+EN: How we counted
+
+### k1188
+ZH: 按地点分：打印室、教室、办公室、洗手间。按用途分：一次性打印、双面打印、手写作业、通知单。每天固定时间记一次，避免凭印象补数。
+EN: By place — print room, classrooms, offices, washrooms — and by use — single-sided printing, double-sided, handwritten homework, notices. Counted at a fixed time each day so nothing was reconstructed from memory.
+
+### k1189
+ZH: 发现了什么
+EN: What we found
+
+### k1190
+ZH: 最大的一块不是学生作业，是通知与打印：同一份通知常常既贴又发还印。真正能减的是「重复的一次性打印」，而不是让大家少写字。
+EN: The biggest block was not student homework but notices and printing: the same notice often gets posted, sent and printed. What can be cut is the duplicated single-use print, not anyone's handwriting.
+
+### k1195
+ZH: 回收这件事，最怕「投进去了但没被回收」。我们去问了两类人：在社区里管回收的老师，和每天往那儿投东西的同学。
+EN: The risk with recycling is dropping something in and assuming it was recycled. We asked two kinds of people: the teacher who runs the community point, and the students who use it every day.
+
+### k1198
+ZH: 已经问到的
+EN: What we have so far
+
+### k1199
+ZH: 老师提到最难处理的是「看起来能回收、其实不能」的复合包装；同学则普遍以为只要投进桶里就算完成。两边的落差本身就是结论：回收站缺的不是桶，是投放前那一步的判断。
+EN: The teacher's hardest case is composite packaging that looks recyclable but is not; students generally assume the bin is the end of the job. That gap is itself the finding: what the point lacks is not bins but the judgement made before dropping things in.
+
+### k1201
+ZH: 采访原文与逐字稿：待补。等整理完会把问答贴在这里，而不是只留我们的转述。
+EN: The interview transcripts: still pending. Once written up, the questions and answers will be posted here rather than only our paraphrase.

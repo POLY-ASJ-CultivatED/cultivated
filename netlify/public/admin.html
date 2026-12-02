@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>管理 · CultivatED</title>
+<style>
+  :root{
+    --paper:#f7f4ee; --ink:#1f1e1d; --muted:#6a6357; --line:#ded7c9; --accent:#a94e2c; --ok:#3f6b45;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.65 -apple-system,"PingFang SC","Noto Sans SC",system-ui,sans-serif;
+    padding:28px 20px 64px;max-width:720px;margin-inline:auto}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 26px}
+  .card{background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:20px}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+  input{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;font:inherit;color:var(--ink)}
+  input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button{min-height:44px;padding:11px 18px;border-radius:999px;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);font:inherit;font-size:14px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink)}
+  button.danger{background:transparent;color:var(--accent);border-color:var(--accent)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .hide{display:none!important}
+  .msg{font-size:14px;margin:12px 0 0}
+  .msg.err{color:var(--accent)}
+  .msg.ok{color:var(--ok)}
+  ul.items{list-style:none;padding:0;margin:22px 0 0}
+  ul.items li{border-top:1px solid var(--line);padding:16px 0}
+  ul.items li:first-child{border-top:0}
+  .t{font-weight:600;margin:0 0 4px}
+  .m{color:var(--muted);font-size:13px;margin:0 0 10px}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;
+    padding:1px 9px;margin-left:6px;color:var(--muted)}
+  .tag.off{border-color:var(--accent);color:var(--accent)}
+  h2{font-size:18px;margin:34px 0 0}
+  .feedback-list{list-style:none;padding:0;margin:12px 0 0}
+  .feedback-list li{border-top:1px solid var(--line);padding:18px 0}
+  .feedback-list li:first-child{border-top:0}
+  .feedback-body{white-space:pre-wrap;margin:10px 0;color:var(--ink)}
+  .private{color:var(--accent);font-size:12px}
+  dialog{border:1px solid var(--line);border-radius:16px;background:#fffdf9;color:var(--ink);
+    padding:22px;width:min(420px,calc(100vw - 48px))}
+  dialog h1{font-size:19px;margin:0 0 8px}
+  dialog:modal{overscroll-behavior:contain}
+  dialog::backdrop{overflow:hidden;overscroll-behavior:contain;background-color:rgba(31,30,29,.45)}
+  dialog{opacity:0;transition-property:opacity,display,overlay;transition-duration:.18s;
+    transition-timing-function:ease-out;transition-behavior:allow-discrete}
+  dialog[open]{opacity:1}
+  dialog[open]{@starting-style{opacity:0}}
+  @media (prefers-reduced-motion:reduce){dialog{transition-duration:.05s}}
+</style>
+</head>
+<body>
+<h1>管理</h1>
+<p class="sub">只有你能进。隐藏只是从作品库拿掉，删除是连文件一起清掉。</p>
+
+<section class="card" id="login-card">
+  <label for="code">管理员口令</label>
+  <input id="code" type="password" autocomplete="current-password" placeholder="找 Shawn 要">
+  <div class="row"><button id="login-btn">进去</button></div>
+  <p class="msg hide" id="login-msg"></p>
+</section>
+
+<section class="hide" id="panel">
+  <div class="row">
+    <button class="ghost" id="refresh-btn" type="button">刷新</button>
+    <button class="ghost" id="logout-btn" type="button">退出</button>
+  </div>
+  <ul class="items" id="list"></ul>
+  <p class="msg hide" id="act-msg"></p>
+  <h2>反馈 · 私下信息</h2>
+  <p class="sub">称呼、联系方式和来源页面只在这里显示，90 天后自动删除。</p>
+  <ul class="feedback-list" id="feedback-list"></ul>
+</section>
+
+<dialog id="confirm-del" closedby="any" aria-labelledby="confirm-del-title">
+  <h1 id="confirm-del-title">连文件一起删掉？</h1>
+  <p class="m">作品库立刻看不到，git 历史里还能找回。</p>
+  <form method="dialog" class="row">
+    <button type="submit" value="cancel" autofocus class="ghost">先留着</button>
+    <button type="submit" value="delete" class="danger">删掉</button>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function msg(el, text, kind) {
+    el.textContent = text || "";
+    el.className = "msg" + (kind ? " " + kind : "") + (text ? "" : " hide");
+  }
+  function show(el, on) { el.classList.toggle("hide", !on); }
+
+  fetch("/api/admin/list", { credentials: "same-origin" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d) enter(d); })
+    .catch(function () {});
+
+  function enter(d) {
+    show($("#login-card"), false);
+    show($("#panel"), true);
+    render(d.items);
+    renderFeedback(d.feedback || []);
+  }
+
+  function fmtSize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.round(n / 1024) + " KB"; }
+
+  function render(items) {
+    var el = $("#list");
+    if (!items.length) {
+      el.innerHTML = '<li><p class="m">还没有人交东西。</p></li>';
+      return;
+    }
+    el.innerHTML = items.map(function (it) {
+      return '<li data-id="' + it.id + '">' +
+        '<p class="t">' + esc(it.title) +
+          (it.hidden ? '<span class="tag off">已隐藏</span>' : "") +
+          (it.hasPreview ? '<span class="tag">有预览</span>' : "") + "</p>" +
+        '<p class="m">' + esc(it.by) + " · " + esc(it.kind) + " · " + fmtSize(it.size) +
+          " · " + esc(String(it.at).slice(0, 10)) + "</p>" +
+        '<div class="row">' +
+          '<button class="ghost" data-act="toggle" data-id="' + it.id + '">' +
+            (it.hidden ? "放出来" : "隐藏") + "</button>" +
+          '<a class="m" href="' + esc(it.url) + '" target="_blank" rel="noopener">看原件</a>' +
+          '<button class="danger" data-act="delete" data-id="' + it.id + '">删除</button>' +
+        "</div></li>";
+    }).join("");
+  }
+
+  function renderFeedback(items) {
+    var el = $("#feedback-list");
+    if (!items.length) {
+      el.innerHTML = '<li><p class="m">还没有反馈。</p></li>';
+      return;
+    }
+    el.innerHTML = items.map(function (it) {
+      return '<li data-feedback-id="' + esc(it.id) + '">' +
+        '<p class="t">' + esc(it.name || "匿名") + '<span class="tag">' + esc(it.lang === "zh" ? "中文" : "English") + '</span></p>' +
+        '<p class="m">' + esc(it.createdAt || "").replace("T", " ").slice(0, 16) +
+          " · 来源 " + esc(it.source || "unknown") + " · 到期 " + esc(String(it.expiresAt || "").slice(0, 10)) + "</p>" +
+        '<p class="m private">联系方式：' + esc(it.contact || "未留") + "</p>" +
+        '<p class="feedback-body">' + esc(it.message) + "</p>" +
+        (it.issueUrl ? '<a class="m" href="' + esc(it.issueUrl) + '" target="_blank" rel="noopener">查看公开 Issue #' + esc(it.issueNumber) + " →</a>" : "") +
+        "</li>";
+    }).join("");
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function load() {
+    fetch("/api/admin/list", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) { render(d.items); renderFeedback(d.feedback || []); } })
+      .catch(function () {});
+  }
+
+  $("#login-btn").addEventListener("click", function () {
+    var code = $("#code").value.trim();
+    if (!code) return msg($("#login-msg"), "先填口令", "err");
+    msg($("#login-msg"), "验证中…");
+    fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code: code })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) return msg($("#login-msg"), res.d.error || "进不去", "err");
+        load();
+        show($("#login-card"), false);
+        show($("#panel"), true);
+      })
+      .catch(function () { msg($("#login-msg"), "网络不行，再试一次", "err"); });
+  });
+
+  $("#code").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") $("#login-btn").click();
+  });
+
+  $("#refresh-btn").addEventListener("click", load);
+
+  $("#logout-btn").addEventListener("click", function () {
+    document.cookie = "ce_admin=; Path=/; Max-Age=0";
+    show($("#panel"), false);
+    show($("#login-card"), true);
+  });
+
+  var pendingDel = null;
+  var confirmDlg = $("#confirm-del");
+  function focusStatus() {
+    var m = $("#act-msg");
+    m.setAttribute("tabindex", "-1");
+    m.focus({ preventScroll: true });
+  }
+  function doAct(btn, id, action) {
+    btn.disabled = true;
+    fetch("/api/admin/act", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: id, action: action })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        btn.disabled = false;
+        if (!res.ok) { msg($("#act-msg"), res.d.error || "没成功", "err"); focusStatus(); return; }
+        msg($("#act-msg"), action === "delete" ? "删掉了" : "改好了", "ok");
+        focusStatus();
+        load();
+      })
+      .catch(function () { btn.disabled = false; msg($("#act-msg"), "网络不行", "err"); focusStatus(); });
+  }
+  if (confirmDlg) confirmDlg.addEventListener("close", function () {
+    var v = confirmDlg.returnValue;
+    confirmDlg.returnValue = "";
+    if (v === "delete" && pendingDel) { var p = pendingDel; pendingDel = null; doAct(p.btn, p.id, "delete"); }
+    else pendingDel = null;
+  });
+
+  $("#list").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+    var action = act === "delete" ? "delete" : (btn.textContent.trim() === "隐藏" ? "hide" : "unhide");
+    if (action === "delete") {
+      pendingDel = { btn: btn, id: id };
+      confirmDlg.returnValue = "";
+      if (typeof confirmDlg.showModal === "function") { confirmDlg.showModal(); return; }
+      if (!confirm("连文件一起删掉，确定？")) { pendingDel = null; return; }
+      var p = pendingDel; pendingDel = null; doAct(p.btn, p.id, "delete"); return;
+    }
+    doAct(btn, id, action);
+  });
+})();
+</script>
+</body>
+</html>

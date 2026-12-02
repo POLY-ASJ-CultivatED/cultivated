@@ -1,0 +1,812 @@
+/* CultivatED — motion layer
+ * 统一令牌 + 交互反馈 + 入场 + 图片聚焦 + 图表生长。
+ * 只在 html.ce-motion 下生效，JS 不跑或系统「减少动态效果」时自动退化为静态。
+ * --m-* 语义令牌已并入本文件 :root，全站唯一来源。
+ */
+
+/* ---------------- 令牌 ---------------- */
+:root {
+  /* 高速出场：用于大面积位移的收尾 */
+  --m-ease-expo: cubic-bezier(.23, 1, .32, 1);
+
+  /* 环境动效：骨架屏微光与极慢环境位移 */
+  --m-shimmer: 1.6s;
+  --m-ambient: 8s;
+  --m-instant: 1ms;
+
+  --d-fast: 140ms;
+  --d-base: 220ms;
+  --d-slow: 420ms;
+  --d-page: 300ms;
+  --stagger: 45ms;
+  --rise: 14px;
+
+  /* ---- --m-* 语义令牌（原 motion-tokens.css，2026-12 并入，取消门控）---- */
+  /* 来源：Nwflower/dsh-claude-style（MIT）tokens.json，数值未改 */
+  --m-instant: 80ms;
+  --m-feedback: 120ms;
+  --m-surface: 150ms;
+  --m-exit: 120ms;
+  --m-move: 200ms;
+  --m-slide: 240ms;
+  --m-open: 250ms;
+  --m-enter: 320ms;
+  --m-reveal: 280ms;
+  --m-page: 300ms;
+  --m-swap: 150ms;
+  --m-swap-gap: 50ms;
+  --m-stagger: 70ms;
+  --m-ease-standard: ease;
+  --m-ease-out: ease-out;
+  --m-ease-settle: cubic-bezier(.22, 1, .36, 1);
+  --m-ease-enter: cubic-bezier(.34, 1.3, .64, 1);
+  --m-ease-glide: cubic-bezier(.22, .61, .36, 1);
+  --m-ease-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --m-nudge: 4px;
+  --m-travel: 8px;
+  --m-rise: 12px;
+  --m-scale-surface: .98;
+  --m-scale-dropdown: .97;
+  --m-scale-dialog: .96;
+}
+
+/* ---------------- 1. 按下反馈（全站） ---------------- */
+.ce-motion a,
+.ce-motion button,
+.ce-motion .chip,
+.ce-motion .act,
+.ce-motion .lang,
+.ce-motion .pv-btn,
+.ce-motion .card,
+.ce-motion .bike-cell,
+.ce-motion .ev-card {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--d-fast) var(--ease-out),
+              border-color var(--d-base) var(--ease-out),
+              background-color var(--d-base) var(--ease-out),
+              color var(--d-base) var(--ease-out);
+}
+
+.ce-motion a:active,
+.ce-motion button:active,
+.ce-motion .chip:active,
+.ce-motion .act:active,
+.ce-motion .lang:active,
+.ce-motion .pv-btn:active,
+.ce-motion .card:active,
+.ce-motion .bike-cell:active,
+.ce-motion .ev-card:active {
+  transform: scale(0.97);
+}
+
+/* 键盘焦点：清楚、不花哨 */
+.ce-motion a:focus-visible,
+.ce-motion button:focus-visible,
+.ce-motion .chip:focus-visible {
+  outline: 2px solid var(--ink, #1f1e1d);
+  outline-offset: 2px;
+}
+
+/* ---------------- 2. 悬停（只给有鼠标的设备） ---------------- */
+@media (hover: hover) and (pointer: fine) {
+  .ce-motion .card,
+  .ce-motion .ev-card,
+  .ce-motion .bike-cell {
+    transition: transform var(--d-base) var(--ease-out),
+                border-color var(--d-base) var(--ease-out);
+  }
+  .ce-motion .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .ce-motion .card .cover img,
+  .ce-motion .card img.thumb {
+    transition: transform var(--m-move, 200ms) var(--ease-out);
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb {
+    transform: scale(1.04);
+  }
+  .ce-motion .bike-cell:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink, #1f1e1d) !important;
+  }
+}
+
+/* ---------------- 3. 区块入场 ----------------
+   起止状态在这里定义；过渡时长/曲线统一由文件末尾「逐页改造 v0.4」的
+   .ce-motion .reveal 覆盖（此前的 --d-slow/--ease-out 版本已删除，是死代码）。 */
+.ce-motion .reveal {
+  opacity: 0;
+  transform: translateY(var(--rise));
+}
+.ce-motion .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- 4. 图片两段加载：模糊 → 对焦 ---------------- */
+/* 列表里的图只淡入，不做模糊（60 张同时模糊会掉帧） */
+.ce-motion img {
+  opacity: 0;
+  transition: opacity var(--d-base) var(--ease-out);
+}
+.ce-motion img.img-in {
+  opacity: 1;
+}
+/* 只有阅读器里的大图做「模糊 → 对焦」 */
+.ce-motion .pv-page img {
+  filter: blur(6px);
+  transform: scale(1.02);
+  transition: opacity var(--d-base) var(--ease-out),
+              filter var(--d-base) var(--ease-out),
+              transform var(--m-enter, 320ms) var(--ease-out);
+}
+.ce-motion .pv-page img.img-in {
+  filter: none;
+  transform: none;
+}
+/* 头像这类小图不糊，直接淡入 */
+.ce-motion .avatar img,
+.ce-motion .member img,
+.ce-motion img[data-plain] {
+  filter: none;
+  transform: none;
+}
+
+/* ---------------- 5. 图表生长 ---------------- */
+/* 只保留横向填充一套节奏（style.css 的 scaleX + 错峰）；
+   此处曾再叠一层 scaleY 竖向生长，同一根柱子被两套时长驱动，
+   高度落定与宽度落定差了三倍以上，视觉上像卡顿。 */
+
+/* ---------------- 6. 骨架屏（等待态） ---------------- */
+.sk {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--ink) 6%, transparent) 25%,
+    color-mix(in srgb, var(--ink) 11%, transparent) 37%,
+    color-mix(in srgb, var(--ink) 6%, transparent) 63%);
+  background-size: 400% 100%;
+  animation: sk-shimmer 1.6s ease-in-out infinite;
+  border-radius: 4px;
+}
+@keyframes sk-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* ---------------- 7. 导航选中胶囊（滑动） ---------------- */
+.nav { position: relative; }
+.nav-flip a[aria-current="page"] { border-color: transparent !important; }
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  border: 2px solid var(--ink, #1f1e1d);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(0, -50%);
+  transition: transform var(--m-slide, 240ms) var(--ease-out),
+              width var(--m-slide, 240ms) var(--ease-out),
+              opacity var(--m-surface, 150ms) var(--ease-out);
+  z-index: 0;
+}
+.nav-pill.on { opacity: 1; }
+
+/* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
+.ce-motion body.lang-in .wrap,
+.ce-motion body.lang-in .pv-main {
+  animation: ce-lang-in var(--m-surface, 150ms) var(--ease-out) both;
+}
+@keyframes ce-lang-in {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ---------------- 9. 阅读器 ---------------- */
+.ce-motion .pv-main {
+  animation: pv-in var(--d-page) var(--ease-out) both;
+}
+@keyframes pv-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.ce-motion .pv-bar {
+  transition: background-color var(--d-base) var(--ease-out);
+}
+.ce-motion .pv-bar.stuck {
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ce-motion .pv-page {
+  animation: pv-page var(--d-slow) var(--ease-out) both;
+}
+@keyframes pv-page {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* 页码数字滚动切换 */
+.pv-count {
+  transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
+}
+.pv-count.roll {
+  opacity: 0.2;
+  transform: translateY(-3px);
+}
+
+/* ---------------- 10. 返回顶部 ---------------- */
+.ce-motion .to-top {
+  transition: opacity var(--m-move, 200ms) var(--ease-out),
+              transform var(--m-move, 200ms) var(--ease-out),
+              border-color var(--m-surface);
+}
+.ce-motion .to-top:not(.on) {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+/* ---------------- 10b. 交互闭环：滚动 / 筛选 / 语言 / 阅读器 ---------------- */
+html.ce-motion {
+  scroll-behavior: smooth;
+  /* 2026-12：与 [id] 的 scroll-margin-top 是同一个 calc，两者相乘导致
+     故事页点 tab 落点翻倍（实测差 153px）。滚动偏移只留 scroll-margin-top。 */
+  scroll-padding-top: 0;
+}
+
+@keyframes ce-scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ce-motion .scroll-progress {
+  transform-origin: left center;
+  animation: ce-scroll-progress linear both;
+  animation-timeline: scroll(root);
+  transition: none;
+}
+@supports not (animation-timeline: scroll()) {
+  .ce-motion .scroll-progress { display: none; }
+}
+
+.ce-motion .card:focus-within {
+  outline: 2px solid var(--accent, #a94e2c);
+  outline-offset: 4px;
+}
+.ce-motion .ev-card:focus-visible,
+.ce-motion .bike-cell:focus-visible,
+.ce-motion .toc-list a:focus-visible,
+.ce-motion .act:focus-visible,
+.ce-motion .pv-back:focus-visible {
+  outline: 2px solid var(--accent, #a94e2c);
+  outline-offset: 3px;
+}
+.ce-motion .pv-btn[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--surface-2);
+}
+
+html.lang-vt::view-transition-old(root),
+html.lang-vt::view-transition-new(root),
+html.reader-vt::view-transition-old(root),
+html.reader-vt::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+/* 与卡片进详情页的转场对齐：同为 --m-move + --m-ease-settle，切换手感一致 */
+html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-move) var(--m-ease-settle) both; }
+html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) var(--m-ease-settle) both; }
+html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-move) var(--m-ease-settle) both; }
+html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) var(--m-ease-settle) both; }
+@keyframes ce-vt-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ce-vt-in { from { opacity: 0; } to { opacity: 1; } }
+
+::view-transition-group(*) {
+  animation-duration: var(--m-move, 200ms);
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(*) { animation: ce-vt-out var(--m-feedback, 120ms) var(--ease-out) both; }
+::view-transition-new(*) { animation: ce-vt-in var(--m-move, 200ms) var(--ease-out) both; }
+
+/* ---------------- 11. 减少动态效果：全部退化为静态 ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ce-motion .reveal,
+  .ce-motion img {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ce-motion .chart .bar,
+  .ce-motion .chart .col {
+    transform: none !important;
+    transition: none !important;
+  }
+  .ce-motion .pv-main,
+  .ce-motion .pv-page,
+  .ce-motion .scroll-progress {
+    animation: none !important;
+  }
+  .ce-motion .scroll-progress { display: none !important; }
+  html.ce-motion { scroll-behavior: auto; }
+  .ce-motion .toc-list a,
+  .ce-motion .pv-clip { transition: none !important; }
+  .ce-motion .rail-fill { transition: none !important; }
+  .ce-motion a:active,
+  .ce-motion button:active,
+  .ce-motion .card:active,
+  :is(button, .chip, [role="tab"], .btn, .card-hit):not(:disabled):active {
+    transform: none !important;
+  }
+  .ce-motion .card:hover,
+  .ce-motion .ev-card:hover,
+  .ce-motion .bike-cell:hover,
+  .chip:hover {
+    transform: none !important;
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb,
+  .ce-motion .bike-cell:hover img {
+    transform: none !important;
+  }
+  .nav-pill { transition: none !important; }
+  .sk { animation: none !important; }
+  .ce-motion .wrap,
+  .ce-motion .pv-main { transition-duration: var(--m-stagger, 70ms) !important; }
+}
+
+/* ---------------- 12. 触屏不保留 hover 位移 ---------------- */
+/* 手指点一下会触发 :hover，位移和缩放会「粘住」到下一次点击 */
+@media (hover: none), (pointer: coarse) {
+  .ce-motion .card:hover,
+  .ce-motion .ev-card:hover,
+  .ce-motion .bike-cell:hover,
+  .ce-motion .steps-card:hover,
+  .member:hover,
+  .entry:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .ce-motion .card:hover .cover img,
+  .ce-motion .card:hover img.thumb,
+  .bike-cell:hover img,
+  .ev-card:hover .ev-thumb img,
+  .steps-shots a:hover img {
+    transform: none;
+  }
+  .nav a:hover::after { transform: scaleX(0); }
+  .nav a[aria-current]::after { transform: scaleX(1); }
+}
+
+/* ---------------- 13. 卡片 → 阅读器：同一张纸飞过去 ---------------- */
+/* 跨文档视图过渡：只在支持的环境生效，老浏览器直接正常跳转 */
+@view-transition { navigation: auto; }
+
+/* 整页不做交叉淡入，只让共享元素自己动 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(detail-cover) {
+  animation-duration: var(--m-open, 250ms);
+  animation-timing-function: var(--m-ease-expo);
+}
+::view-transition-old(detail-cover) { animation-duration: var(--m-surface, 150ms); }
+::view-transition-new(detail-cover) { animation-duration: var(--m-move, 200ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(detail-cover),
+  ::view-transition-old(detail-cover),
+  ::view-transition-new(detail-cover),
+  html.lang-vt::view-transition-old(root),
+  html.lang-vt::view-transition-new(root),
+  html.reader-vt::view-transition-old(root),
+  html.reader-vt::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* 兼容层 v0.2：把现有 --d-* 接到 --m-* 语义令牌。
+   放在文件末尾以确保胜出；全站默认生效，无需任何开关。 */
+:root {
+  --d-fast: var(--m-feedback);
+  --d-base: var(--m-move);
+  --d-slow: var(--m-enter);
+  --d-page: var(--m-page);
+  --stagger: var(--m-stagger);
+  --rise: var(--m-rise);
+  --ease-out: var(--m-ease-settle);
+  --ease-in-out: var(--m-ease-glide);
+  --ease-spring: var(--m-ease-enter);
+}
+/* 可见升级 v0.3（全站默认生效）：
+   卡片悬浮抬升 + 图片微缩放 + 按钮按压，全部只动 transform/opacity。 */
+.card,
+.ev-card {
+  transition: transform var(--m-move) var(--m-ease-out);
+}
+.card img,
+.ev-thumb img {
+  transition: transform var(--m-move) var(--m-ease-out);
+}
+.btn:active,
+.card-hit:active {
+  transform: scale(.975);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .ev-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .card:hover img,
+  .ev-card:hover img {
+    transform: scale(1.015);
+  }
+}
+/* 逐页改造 v0.4：进入曲线 / 页面转场 / 提交菜单开合，全部走 --m-* 令牌 */
+.ce-motion .reveal {
+  /* 2026-12：入场只做淡入 + 上移，不做回弹过冲；--m-ease-enter 的 1.3 过冲
+     会让整块内容「弹一下」，改走 settle 曲线（.22,1,.36,1）。时长收到 280ms。 */
+  transition: opacity var(--m-reveal, 280ms) var(--m-ease-out),
+              transform var(--m-reveal, 280ms) var(--m-ease-settle);
+  /* 组内最多错 4 步（280ms），避免长列表末位等半秒 */
+  transition-delay: calc(min(var(--i, 0), 4) * var(--m-stagger));
+}
+::view-transition-old(*) {
+  animation-duration: var(--m-page);
+  animation-timing-function: var(--m-ease-standard);
+}
+::view-transition-new(*) {
+  animation-duration: var(--m-page);
+  animation-timing-function: var(--m-ease-settle);
+}
+/* root 不参与通用转场；语言/阅读器/共享封面仍各自保留 */
+:root:not(.lang-vt):not(.reader-vt)::view-transition-old(root),
+:root:not(.lang-vt):not(.reader-vt)::view-transition-new(root) {
+  animation: none;
+}
+.submit-menu[popover] {
+  transition-duration: var(--m-surface);
+  transition-timing-function: var(--m-ease-settle);
+}
+.submit-menu[popover]:not(:popover-open) {
+  transition-duration: var(--m-exit);
+  transition-timing-function: var(--m-ease-standard);
+}
+.submit-menu[popover] { --m-nudge: 4px; }
+/* 全覆盖 v0.5（仅 token 模式）：所有可交互元素统一反馈时长与曲线。
+   卡片、弹层、图片另有专属规则，这里用 :not 排除，避免互相覆盖。 */
+:is(a, button, summary, input, select, textarea, [role="button"], [role="tab"], .chip):not(.card):not(.ev-card) {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--m-feedback);
+  transition-timing-function: var(--m-ease-standard), var(--m-ease-standard),
+                              var(--m-ease-standard), var(--m-ease-standard),
+                              var(--m-ease-settle);
+}
+:is(button, .chip, [role="tab"]):not(:disabled):active {
+  transform: scale(.97);
+}
+a:not(.card):not(.ev-card):active {
+  opacity: .82;
+}
+.chip[aria-pressed="true"] {
+  transition-duration: var(--m-surface), var(--m-feedback);
+}
+.chip:hover {
+  transform: translateY(-1px);
+}
+:is(input, select, textarea):focus-visible {
+  /* 阴影不参与过渡（票 08）：避免每次变化都重绘整层 */
+}
+
+/* 减少动态：--m-* 全部压到近乎静止（原在 motion-tokens.css） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m-instant: .01ms;
+    --m-feedback: .01ms;
+    --m-surface: .01ms;
+    --m-exit: .01ms;
+    --m-move: .01ms;
+    --m-slide: .01ms;
+    --m-open: .01ms;
+    --m-enter: .01ms;
+    --m-page: .01ms;
+    --m-swap: .01ms;
+    --m-swap-gap: 0ms;
+    --m-stagger: 0ms;
+  }
+}
+
+
+/* 预加载：已在视口里的内容不再走入场过渡 */
+.ce-motion .reveal.instant { transition: none !important; opacity: 1 !important; transform: none !important; }
+
+/* 完整故事首次进入：整页一次入场 */
+@keyframes ce-story-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+body.story-intro main,
+body.story-intro .hero,
+body.story-intro > section:first-of-type,
+body.story-intro .wrap {
+  animation: ce-story-in .8s var(--m-ease-glide) both;
+}
+
+/* ==========================================================================
+   交互回执层（v173）
+   规则：只用既有 --m-* token；一切位移/缩放/动画都在 prefers-reduced-motion 下关闭；
+   hover 效果只在 hover:hover 设备启用，触屏不触发。
+   ========================================================================== */
+
+/* #1 按压回执：所有可点元素按下去有回执，抬起用 spring 回弹 */
+.btn, .btn-ghost, .submit-trigger, .feedback-submit, .pv-btn, .chip, .lang,
+.entry, .mx-card, .pm-card, .work-card {
+  transition:
+    transform var(--m-feedback) var(--m-ease-spring),
+    background-color var(--m-feedback) var(--m-ease-settle),
+    border-color var(--m-feedback) var(--m-ease-settle),
+    color var(--m-feedback) var(--m-ease-settle);
+}
+.btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
+.pv-btn:active, .chip:active, .lang:active {
+  transform: scale(var(--m-scale-surface));
+  transition-duration: var(--m-instant);
+}
+
+/* #2 表单结果提示：插入时会推挤版面，改为淡入上移 */
+.form-status:not(:empty) { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
+@keyframes ce-rise-in {
+  from { opacity: 0; transform: translateY(var(--m-rise)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* #3 输入框聚焦：下边线由中间向两侧展开，聚焦位置一眼可见 */
+:is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea):not([tabindex="-1"]) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 0% 2px;
+  transition: background-size var(--m-surface) var(--m-ease-settle);
+}
+:is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea):not([tabindex="-1"]):focus { background-size: 100% 2px; }
+
+/* #4 提交中：宽度锁定 + 内嵌 spinner，避免连点与文字跳动 */
+.feedback-submit[aria-busy="true"] { pointer-events: none; opacity: .9; }
+.feedback-submit[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: .7em; block-size: .7em;
+  margin-inline-start: .5em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: ce-spin .8s linear infinite;
+}
+@keyframes ce-spin { to { transform: rotate(360deg); } }
+
+/* #5 正文内链：下划线拉开一点距离，比换色更轻 */
+:is(p, li, dd, figcaption) a:not([class]) {
+  text-underline-offset: 2px;
+  transition: text-underline-offset var(--m-feedback) var(--m-ease-settle),
+              text-decoration-thickness var(--m-feedback) var(--m-ease-settle);
+}
+
+/* #6 卡片族统一抬升：三套卡片手感一致 */
+@media (hover: hover) {
+  .entry:hover, .mx-card:hover, .pm-card:hover, .work-card:hover {
+    transform: translateY(calc(-1 * var(--m-nudge)));
+  }
+  :is(p, li, dd, figcaption) a:not([class]):hover { text-underline-offset: 4px; }
+  .about-link:hover { text-underline-offset: 4px; }
+}
+
+/* #7 箭头族：返回链接左移，方向感明确 */
+.pv-back { transition: transform var(--m-move) var(--m-ease-spring); }
+@media (hover: hover) { .pv-back:hover { transform: translateX(calc(-1 * var(--m-nudge))); } }
+.pv-back:active { transform: translateX(calc(-1 * var(--m-nudge))) scale(var(--m-scale-surface)); }
+
+/* #8 折叠块：chevron 旋转 + 内容展开，状态一眼可读 */
+summary { cursor: pointer; list-style: none; padding-inline-end: 1.4em; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .25em;
+  inset-block-start: 50%;
+  inline-size: .42em; block-size: .42em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--m-move) var(--m-ease-settle);
+}
+details[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease-enter) both; }
+
+/* #9 故事卡角标：悬停/聚焦时角标滑入，明确"可点进去" */
+.work-card { position: relative; }
+.work-card::after {
+  content: "→";
+  position: absolute;
+  inset-block-end: .7em;
+  inset-inline-end: .8em;
+  inline-size: 1.7em; block-size: 1.7em;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, Canvas 88%, transparent);
+  color: CanvasText;
+  font-size: .85em;
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--m-nudge)));
+  transition: opacity var(--m-feedback) var(--m-ease-settle),
+              transform var(--m-move) var(--m-ease-spring);
+  pointer-events: none;
+}
+@media (hover: hover) { .work-card:hover::after { opacity: 1; transform: translateX(0); } }
+.work-card:focus-visible::after { opacity: 1; transform: translateX(0); }
+
+/* #10 账本行刚更新过：底色闪一下再退回，说明"这条是新的" */
+.row.is-fresh { animation: ce-fresh var(--m-surface) var(--m-ease-settle) both; }
+@keyframes ce-fresh {
+  0%   { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* #11 后台行增删：入场淡入上移、出场淡出 */
+.ce-admin-row { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
+.ce-admin-row.is-leaving { animation: ce-fade-out var(--m-exit) var(--m-ease-settle) both; }
+@keyframes ce-fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(calc(-1 * var(--m-nudge))); }
+}
+
+/* #12 卡片 → 详情页：同一张卡在详情页接力出现 */
+@view-transition { navigation: auto; }
+/* 卡片标题与详情页标题共用一个名字，点击时标题从卡片位置移到页头 */
+#m-title { view-transition-name: ce-title; }
+::view-transition-group(ce-title) { animation-duration: var(--m-move); animation-timing-function: var(--m-ease-settle); }
+::view-transition-old(ce-title), ::view-transition-new(ce-title) { mix-blend-mode: normal; height: 100%; }
+::view-transition-old(ce-title) { animation: none; }
+
+/* 减少动效：连跨文档转场一起关掉 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* 所有动画与位移在减少动效偏好下关闭，只保留颜色变化 */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-ghost, .submit-trigger, .feedback-submit, .pv-btn, .chip, .lang,
+  .entry, .mx-card, .pm-card, .work-card, .pv-back,
+  :is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea),
+  summary::after, .work-card::after {
+    transition: none !important;
+  }
+  .btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
+  .pv-btn:active, .chip:active, .lang:active,
+  .entry:hover, .mx-card:hover, .pm-card:hover, .work-card:hover,
+  .pv-back:hover, .pv-back:active {
+    transform: none !important;
+  }
+  .form-status:not(:empty), details[open] > :not(summary),
+  .row.is-fresh, .ce-admin-row, .ce-admin-row.is-leaving {
+    animation: none !important;
+  }
+  .feedback-submit[aria-busy="true"]::after { animation: none !important; border-inline-end-color: currentColor; }
+}
+
+/* ==========================================================================
+   交互回执层 第二轮（v180）
+   与第一轮同一套约束：只用 --m-* token；位移/动画在 reduce 下关闭；hover 仅精细指针。
+   ========================================================================== */
+
+/* #1 锚点落点：跳过去后底色闪一次，说明"你在这" */
+[id]:target { scroll-margin-block-start: 96px; animation: ce-flash var(--m-enter) var(--m-ease-settle) both; }
+section.is-anchor-hit { animation: ce-flash var(--m-enter) var(--m-ease-settle) both; }
+@keyframes ce-flash {
+  0%   { background-color: color-mix(in srgb, currentColor 9%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* #2 账本行：横向读数字时锁定当前行 */
+@media (hover: hover) and (pointer: fine) {
+  .row { transition: background-color var(--m-feedback) var(--m-ease-settle); }
+  .row:hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+}
+
+/* #3 灯箱开合：由暗到亮、由小到大，关闭时反向 */
+.lightbox {
+  opacity: 0;
+  transition: opacity var(--m-move) var(--m-ease-glide), display var(--m-move) allow-discrete;
+}
+.lightbox.open { opacity: 1; }
+@starting-style { .lightbox.open { opacity: 0; } }
+
+/* #4 图片加载失败：留一块可辨认的占位，不留白 */
+img.is-broken {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  animation: ce-flash-in var(--m-surface) var(--m-ease-settle) both;
+}
+@keyframes ce-flash-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* #5 语言按钮：图标随语言转到另一面 */
+[data-lang-toggle] svg { transition: transform var(--m-move) var(--m-ease-settle); }
+[data-lang-toggle][data-lang-state="zh"] svg { transform: rotate(180deg); }
+
+/* #6 首屏文案：依次上来，像纸被放上去 */
+.hero-copy > * { animation: ce-rise-in var(--m-enter) var(--m-ease-settle) both; }
+.hero-copy > :nth-child(2) { animation-delay: var(--m-stagger); }
+.hero-copy > :nth-child(3) { animation-delay: calc(var(--m-stagger) * 2); }
+.hero-copy > :nth-child(n+4) { animation-delay: calc(var(--m-stagger) * 3); }
+
+/* #8 目录指示条：在项之间滑动，说明滚到哪一段 */
+.toc-list { position: relative; }
+.toc-ind {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  opacity: .8;
+  transition: transform var(--m-move) var(--m-ease-glide), block-size var(--m-move) var(--m-ease-glide);
+  pointer-events: none;
+}
+
+/* #9 提交菜单：开时上来淡入，关时快速退场；chevron 跟着翻 */
+.submit-menu[popover] {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--m-nudge)));
+  transition: opacity var(--m-enter) var(--m-ease-settle),
+              transform var(--m-enter) var(--m-ease-settle),
+              display var(--m-enter) allow-discrete;
+}
+.submit-menu[popover]:popover-open { opacity: 1; transform: translateY(0); }
+@starting-style { .submit-menu[popover]:popover-open { opacity: 0; transform: translateY(calc(-1 * var(--m-nudge))); } }
+.submit-trigger::after {
+  content: "";
+  display: inline-block;
+  inline-size: .42em; block-size: .42em;
+  margin-inline-start: .45em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--m-move) var(--m-ease-settle);
+}
+.submit-trigger[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+
+/* #10 行动链接：整条轻微前移，方向感来自位移 */
+.act { display: inline-block; transition: transform var(--m-feedback) var(--m-ease-spring); }
+.act:hover { transform: translateX(var(--m-nudge)); }
+
+/* #11 表单标签：聚焦时上移缩小，键盘挡屏时也能看出在填哪栏 */
+.field > span {
+  display: inline-block;
+  transition: transform var(--m-move) var(--m-ease-glide), color var(--m-move) var(--m-ease-settle);
+}
+.field:focus-within > span,
+.field:has(input:not(:placeholder-shown)) > span,
+.field:has(textarea:not(:placeholder-shown)) > span {
+  transform: translateY(-2px) scale(.94);
+  transform-origin: left center;
+}
+
+/* #12 骨架屏交接：内容顶上来时淡入，不再硬切 */
+[data-skeleton] > *:not(.sk) { animation: ce-rise-in var(--m-surface) var(--m-ease-settle) both; }
+
+/* 第二轮同样遵守减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  [id]:target, section.is-anchor-hit, .hero-copy > *, img.is-broken,
+  .submit-menu[popover], .submit-trigger::after, .act,
+  .field > span, [data-skeleton] > *:not(.sk), .toc-ind, .lightbox,
+  [data-lang-toggle] svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .lightbox { opacity: 1; }
+}

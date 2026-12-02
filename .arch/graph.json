@@ -1,0 +1,55 @@
+{
+  "step": 5,
+  "topology": "pipeline",
+  "nodes": [
+    {
+      "id": "entry_input",
+      "label": "设计基线（现状盘查与尺度定义）",
+      "status": "solid",
+      "type": "port",
+      "spec": "确认全站设计/动效现状：字号 6 档兜底一致、间距 token 8 档但另有 211 处硬编码、行高 10 种、动效 token 36 项未接线；产出真实可用的 --fs-*/--sp-*/--lh-*/--m-* 定义",
+      "file_path": "",
+      "last_tag": ""
+    },
+    {
+      "id": "core_transform",
+      "label": "token 层补实与全站吸附",
+      "status": "solid",
+      "type": "port",
+      "spec": "步骤：1 补 --fs-* 声明（零视觉变化）；2 补 --sp-*/--lh-* 声明；3 脚本批量吸附 211 处硬编码间距到 4px 网格并人工过 diff；4 行高收 4 档；5 动效 token 并入 motion.css 并删 motion-tokens.css；6 全站回归 check 与 12 页目测",
+      "file_path": "DESIGN-SYSTEM-PLAN.md",
+      "last_tag": "",
+      "impl": "built",
+      "verify": {
+        "level": "none",
+        "date": ""
+      }
+    },
+    {
+      "id": "final_output",
+      "label": "? 最终输出与动作",
+      "status": "hole",
+      "type": "port",
+      "spec": "待定义系统的最终交付形态或副作用",
+      "file_path": "",
+      "last_tag": "",
+      "impl": "built",
+      "verify": {
+        "level": "none",
+        "date": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "entry_input",
+      "to": "core_transform",
+      "contract": "已确认的四项决策（范围/网格/行高/动效归属）"
+    },
+    {
+      "from": "core_transform",
+      "to": "final_output",
+      "contract": "全站尺度与动效 token 均有真实定义且被引用"
+    }
+  ]
+}

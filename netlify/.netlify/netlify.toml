@@ -1,0 +1,35 @@
+headersOrigin = "config"
+plugins = []
+functionsDirectory = "/sdcard/CultivatED/netlify/functions"
+functionsDirectoryOrigin = "config-v1"
+redirects = []
+
+[functions]
+
+[functions."*"]
+node_bundler = "esbuild"
+
+[build]
+publish = "/sdcard/CultivatED/netlify/public"
+publishOrigin = "config"
+functions = "/sdcard/CultivatED/netlify/functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Robots-Tag = "noindex"

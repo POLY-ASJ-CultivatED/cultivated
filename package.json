@@ -1,0 +1,13 @@
+{
+  "name": "cultivated-site-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/ce.mjs build",
+    "check": "node tools/ce.mjs check",
+    "check:decks": "python3 tools/check_decks.py",
+    "test": "node --test tools/tests/*.test.mjs",
+    "deploy": "node tools/ce.mjs deploy",
+    "shoot": "node tools/ce.mjs shoot"
+  }
+}

@@ -1,0 +1,8 @@
+.scratch/
+node_modules/
+.deploy.lock
+.deploy.log
+progress-repo/
+tools/.progress-seen.json
+__pycache__/
+*.pyc

@@ -1,0 +1,536 @@
+共 178 条
+
+k1037 [data.js]
+  zh: 中文
+  en: English
+k1038 [data.js]
+  zh: 次骑行（9–11 月，加起来 73.10 元）
+  en: rides, Sep–Nov (¥73.10 in total)
+k1039 [data.js]
+  zh: 步 / 天（11 月，App 估算）
+  en: steps a day, Nov (app estimate)
+k1040 [data.js]
+  zh: 日常打车支出（9 → 11 月）
+  en: daily taxi spend, Sep → Nov
+k1041 [data.js]
+  zh: Our World 书面方案截止
+  en: written proposal due
+k1042 [data.js]
+  zh: 主任务 · 视频与统筹
+  en: Main mission · video & lead
+k1043 [data.js]
+  zh: 主任务 · 汇报、素材、账本与证据
+  en: Main mission · deck, clips, ledger & evidence
+k1044 [data.js]
+  zh: Mission 9 · 手工再生纸
+  en: Mission 9 · recycled paper
+k1045 [data.js]
+  zh: Mission 9 · 手工再生纸
+  en: Mission 9 · recycled paper
+k1046 [data.js]
+  zh: Mission 10 · 校园纸张调查
+  en: Mission 10 · campus paper survey
+k1047 [data.js]
+  zh: Mission 10 · 校园纸张调查
+  en: Mission 10 · campus paper survey
+k1048 [data.js]
+  zh: Mission 14 · 社区回收
+  en: Mission 14 · community recycling
+k1049 [data.js]
+  zh: Mission 14 · 社区回收
+  en: Mission 14 · community recycling
+k1050 [data.js]
+  zh: 打底
+  en: foundation
+k1051 [data.js]
+  zh: 启动 + 拍素材 + 记第一本账
+  en: Kick off, shoot footage, start the ledger
+k1052 [data.js]
+  zh: 11.05 启动会、11.09–11.11 三次户外拍摄、11.02 起逐笔记账、11.22 十四天打卡收官。
+  en: Kickoff on 11.05, three shoots 11.09–11.11, the ledger from 11.02, and the 14-day window closing on 11.22.
+k1053 [data.js]
+  zh: 定型
+  en: lock down
+k1054 [data.js]
+  zh: 12.18 交书面方案
+  en: Written proposal on 12.18
+k1055 [data.js]
+  zh: 问题、目标、行动、8 人分工、证据、时间线写清楚；海报主张和视频脚本出第一版。
+  en: Problem, goal, actions, eight roles, evidence and timeline written out; first poster claim and video script drafted.
+k1056 [data.js]
+  zh: 执行
+  en: run
+k1057 [data.js]
+  zh: 确认范围，行动，复测
+  en: Confirm scope, act, re-measure
+k1058 [data.js]
+  zh: 1 月确认范围与基线，2–3 月行动与反馈，4 月做可比复测。
+  en: Scope and baseline in January, action and feedback in Feb–March, and a comparable re-measure in April.
+k1059 [data.js]
+  zh: 登台
+  en: show
+k1060 [data.js]
+  zh: 海报定稿，视频成片，跨校展示
+  en: Final poster, final cut, cross-school showcase
+k1061 [data.js]
+  zh: 英文讲稿与分段彩排，面向跨校来宾展示并答问。
+  en: English script, rehearsals by section, then the showcase and Q&A with visiting schools.
+k1062 [data.js]
+  zh: Our Climate
+  en: Our Climate
+k1063 [data.js]
+  zh: Our Food
+  en: Our Food
+k1064 [data.js]
+  zh: Our World
+  en: Our World
+k1065 [data.js]
+  zh: 交通记录 · 第 1 段
+  en: Transport records · part 1
+k1066 [data.js]
+  zh: 2026.11.28 → 11 月初
+  en: 28 Nov → early Nov 2026
+k1067 [data.js]
+  zh: 仅保留交通相关条目；非交通交易已移除，日期与金额未改。
+  en: Transport entries only; non-transport transactions removed. Dates and amounts unchanged.
+k1068 [data.js]
+  zh: 交通记录 · 第 2 段
+  en: Transport records · part 2
+k1069 [data.js]
+  zh: 11 月 → 10 月
+  en: Nov → Oct 2026
+k1070 [data.js]
+  zh: 仅保留交通相关条目；非交通交易已移除，日期与金额未改。
+  en: Transport entries only; non-transport transactions removed. Dates and amounts unchanged.
+k1071 [data.js]
+  zh: 交通记录 · 第 3 段
+  en: Transport records · part 3
+k1072 [data.js]
+  zh: 10 月 → 9 月
+  en: Oct → Sep 2026
+k1073 [data.js]
+  zh: 仅保留交通相关条目；非交通交易已移除，日期与金额未改。
+  en: Transport entries only; non-transport transactions removed. Dates and amounts unchanged.
+k1074 [data.js]
+  zh: 交通记录 · 第 4 段
+  en: Transport records · part 4
+k1075 [data.js]
+  zh: 9 月 → 9.01
+  en: Sep → 1 Sep 2026
+k1076 [data.js]
+  zh: 仅保留交通相关条目；非交通交易已移除，日期与金额未改。
+  en: Transport entries only; non-transport transactions removed. Dates and amounts unchanged.
+k1077 [data.js]
+  zh: 再生纸 · 从废纸到纸浆
+  en: Recycled paper · from waste paper to pulp
+k1078 [data.js]
+  zh: Leo 和 Andrew 用 6 张现场照片记录收集、浸泡、打浆、稀释清洗、抄纸与晾干；最后那张纸是原料。
+  en: Leo and Andrew documented collecting, soaking, blending, diluting and rinsing, sheet forming and drying in six on-site photos. The final paper shown is raw material.
+k1079 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1080 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1081 [data.js]
+  zh: English
+  en: English
+k1082 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1083 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1084 [data.js]
+  zh: 中文
+  en: Chinese
+k1085 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1086 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1087 [data.js]
+  zh: 主任务汇报
+  en: Main mission deck
+k1088 [data.js]
+  zh: 一份汇报，两个语言版本。点进去后可以随时切换：英文 6 页给评审，中文 7 页给同学和中文老师。
+  en: One deck, two languages. Open it and switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates.
+k1089 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1090 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1091 [data.js]
+  zh: English
+  en: English
+k1092 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1093 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1094 [data.js]
+  zh: 中文
+  en: Chinese
+k1095 [data.js]
+  zh: PPTX 原文件
+  en: PPTX
+k1096 [data.js]
+  zh: PDF（可搜索）
+  en: PDF (searchable)
+k1097 [data.js]
+  zh: 60–90 秒竖屏视频
+  en: 60–90 second vertical film
+k1098 [data.js]
+  zh: 六段分镜已写完，素材 17 分 43 秒够剪，等粗剪。
+  en: Six-shot storyboard is written; 17:43 of footage is enough. Waiting on a first cut.
+k1099 [data.js]
+  zh: 12 月粗剪
+  en: rough cut in Dec
+k1100 [data.js]
+  zh: 出行账本 · 11 月
+  en: Transport ledger · November
+k1101 [data.js]
+  zh: 支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。
+  en: Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not public.
+k1102 [data.js]
+  zh: 自拍素材 A / B / C
+  en: Self-shot clips A / B / C
+k1103 [data.js]
+  zh: 三段共 17 分 43 秒；素材里有人脸，只公开打码后的封面。
+  en: Three clips, 17:43 in total; the footage shows faces, so only blurred stills are published.
+k1104 [data.js]
+  zh: 四项任务书面材料
+  en: Four mission write-ups
+k1105 [data.js]
+  zh: M9 / M10 / M14 / Level 3 各一份，带过程、数据与反思。11.29 前要齐。
+  en: One per mission, M9 / M10 / M14 / Level 3, each with process, numbers and reflection. All due 11.29.
+k1106 [data.js]
+  zh: 11.29
+  en: 11.29
+k1107 [data.js]
+  zh: Our World 书面方案
+  en: Our World written proposal
+k1108 [data.js]
+  zh: 最终交上去的那一份，选题在 12 月锁死。
+  en: The final document; the topic locks in December.
+k1109 [data.js]
+  zh: 60 次骑行的订单详情；状态栏和广告已裁掉，行程信息全部保留。
+  en: Order pages for 60 rides; status bar and ads cropped, every trip detail kept.
+k1110 [data.js]
+  zh: 5,000 步/天
+  en: 5,000 steps a day
+k1111 [data.js]
+  zh: 10 月
+  en: October
+k1112 [data.js]
+  zh: 达标 16/31 天
+  en: 16 of 31 days met
+k1113 [data.js]
+  zh: 11 月
+  en: November
+k1114 [data.js]
+  zh: 较 10 月 +1,409 步，连续 5 天达标
+  en: +1,409 steps vs October, 5-day streak
+k1115 [data.js]
+  zh: 手表步数，目标 5,000 步/天，满圈才算达标。照片已裁掉状态栏。
+  en: Watch step count, 5,000 a day; a full ring counts. Status bar cropped.
+k1116 [data.js]
+  zh: 11 月日常打车；9 月是 ¥492，10 月 ¥503
+  en: daily taxi in Nov; Sep was ¥492, Oct ¥503
+k1117 [data.js]
+  zh: 日常打车（10–100 元）
+  en: Daily taxi (¥10–100)
+k1118 [data.js]
+  zh: 地铁 · 城市通
+  en: Metro · city pass
+k1119 [data.js]
+  zh: 骑行（美团 / 哈啰 / 骑安）
+  en: Bikes (Meituan / Hello / Qianan)
+k1120 [data.js]
+  zh: 长途打车（≥100 元，回老家与出游，不计入通勤对比）
+  en: Long trips (≥¥100, trips home and outings; not in the commute comparison)
+k1121 [data.js]
+  zh: 交通总支出 9 → 11 月
+  en: total transport, Sep → Nov
+k1122 [data.js]
+  zh: 日常打车笔数 9→11 月
+  en: daily taxi trips, Sep→Nov
+k1123 [data.js]
+  zh: 地铁公交笔数 9→11 月
+  en: metro trips, Sep→Nov
+k1124 [data.js]
+  zh: 骑行笔数 9→11 月
+  en: bike trips, Sep→Nov
+k1125 [data.js]
+  zh: 交通总支出 9→11 月
+  en: total transport, Sep→Nov
+k1126 [data.js]
+  zh: 启动会现场照 + 当天邮件截图
+  en: Kickoff photo + the event email
+k1127 [data.js]
+  zh: 11.05 · 已确认
+  en: 11.05 · confirmed
+k1128 [data.js]
+  zh: 三段自拍素材
+  en: Three self-shot clips
+k1129 [data.js]
+  zh: 11 月出行账本
+  en: November transport ledger
+k1130 [data.js]
+  zh: 22 笔 · 见上表
+  en: 22 rows · table above
+k1131 [data.js]
+  zh: 14 天打卡原始记录
+  en: Raw 14-day check-in sheets
+k1132 [data.js]
+  zh: 还缺：每天的计数
+  en: missing: the daily counts
+k1133 [data.js]
+  zh: Mission 9 成品照片 + 反思
+  en: Mission 9 photos + reflection
+k1134 [data.js]
+  zh: 过程 PPT 已发布；还缺：成品照片
+  en: Process deck published; still missing: finished-sheet photos
+k1135 [data.js]
+  zh: Mission 10 基线日均
+  en: Mission 10 paper baseline
+k1136 [data.js]
+  zh: 还缺：改同期对比
+  en: fallback: same-period comparison
+k1137 [data.js]
+  zh: Mission 14 社区回收记录
+  en: Mission 14 recycling record
+k1138 [data.js]
+  zh: 还缺：带日期的照片
+  en: missing: dated photo
+k1139 [data.js]
+  zh: Level 3 30 天打卡数据
+  en: Level 3 30-day log
+k1140 [data.js]
+  zh: 还缺：汇总表
+  en: missing: summary sheet
+k1141 [data.js]
+  zh: 手工再生纸
+  en: Handmade recycled paper
+k1142 [data.js]
+  zh: 把废纸打成浆、抄成纸，做成能用的纸品
+  en: Pulp waste paper, pull sheets, make usable paper
+k1143 [data.js]
+  zh: 成品已出（幻灯片六步流程）；还缺：现场实拍，页面暂用幻灯片配图并已标明
+  en: Deck shipped with the six-step cycle; still missing on-site photographs, so the page uses deck images and says so
+k1144 [data.js]
+  zh: 校园纸张调查
+  en: Campus paper survey
+k1145 [data.js]
+  zh: 数清校园一周用纸量，找出可减的环节
+  en: Count a week of campus paper use and find what can be cut
+k1146 [data.js]
+  zh: 调查已完成；还缺：分地点明细与复测数据，补到时再填进页面
+  en: Survey done; still missing the per-location breakdown and the re-measurement, to be filled in when they arrive
+k1147 [data.js]
+  zh: 社区回收物
+  en: Community recycling
+k1148 [data.js]
+  zh: 查社区回收站收哪些、怎么投、最后去哪
+  en: Find what the local recycling point takes, how it is sorted and where it goes
+k1149 [data.js]
+  zh: 还缺：本地实际接收类别、投放规则与来源
+  en: Missing: accepted categories, drop-off rules and provenance
+k1150 [data.js]
+  zh: 减碳足迹（本组主任务）
+  en: Low-carbon footprint (this deck)
+k1151 [data.js]
+  zh: 把上下学通勤整个换掉：早上骑车、晚上打车 → 每天骑车加地铁，交通记录逐月对比
+  en: Replace the school run: bike in the morning and taxi home became bike plus metro every day, tracked by monthly transport records
+k1152 [data.js]
+  zh: 交通记录已补齐（9.1–11.28）；还缺：30 天打卡的原始记录、真实困难与反思
+  en: Transport records are in place (1 Sep–28 Nov); still missing: the raw 30-day log, the real obstacles and a reflection
+k1153 [missions-data.js]
+  zh: 减碳足迹
+  en: Low-carbon footprint
+k1154 [missions-data.js]
+  zh: 本组主任务：把日常的碳排一笔笔记下来
+  en: The main mission: keep a carbon ledger of ordinary days
+k1155 [missions-data.js]
+  zh: 想知道一个学校的日常到底排多少碳，先得把每一天记下来：怎么来、吃什么、用多少电。主任务记的是账本，每一条都能追到原始记录。
+  en: To know what a school day emits, the day has to be written down: travel, food, electricity. The main mission keeps a ledger, with every line traceable to a record.
+k1156 [missions-data.js]
+  zh: 为什么做这个
+  en: Why this mission
+k1157 [missions-data.js]
+  zh: 气候议题容易停在口号上。这里换了个顺序：先记账，再说话。可核对的数字是讨论减排的前提。
+  en: Climate talk often stops at slogans. The order here is reversed: keep the books first, speak second. Checkable numbers are the basis for discussing emission cuts.
+k1158 [missions-data.js]
+  zh: 记了什么
+  en: What was logged
+k1159 [missions-data.js]
+  zh: 交通是最大的一块：每趟出行的时间、方式、花费，按天并入账本。餐食与用电也记了。只保留与碳相关的条目，非相关交易已经移除，日期与金额一个都没改。
+  en: Travel is the largest block: time, mode and cost of each trip, folded into the daily ledger. Meals and electricity are logged too. Only carbon-relevant entries remain; unrelated transactions were removed, with dates and amounts untouched.
+k1160 [missions-data.js]
+  zh: 怎么保证可信
+  en: How the record stays checkable
+k1161 [missions-data.js]
+  zh: 证据页放的是原始截图与账目，不做二次加工；折算系数单独列，方便别人换一套系数重算。看的人可以不同意结论，数字确实存在。
+  en: The evidence page carries raw screenshots and ledger entries without reworking; conversion factors are listed separately so anyone can recompute with their own. A reader may disagree with the conclusion; the numbers exist.
+k1162 [missions-data.js]
+  zh: 逐日账本（脱敏后）
+  en: The daily ledger, redacted
+k1163 [missions-data.js]
+  zh: 看纸迹 →
+  en: Open the Paper Trail →
+k1164 [missions-data.js]
+  zh: 读完整故事 →
+  en: Read the full story →
+k1165 [missions-data.js]
+  zh: 手工再生纸
+  en: Handmade recycled paper
+k1166 [missions-data.js]
+  zh: 废纸 → 纸浆 → 新纸：一个能亲手走完的循环
+  en: Waste paper → pulp → new paper: a loop you can do by hand
+k1167 [missions-data.js]
+  zh: 把用过的纸重新变成纸。几张照片，一条循环：收集、浸泡、打浆、抄纸、压水、晾干。过程靠耐心。
+  en: Turning used paper back into paper. A few photos, one cycle: collect, soak, blend, form, press, dry. The process takes patience.
+k1168 [missions-data.js]
+  zh: 为什么是纸
+  en: Why paper
+k1169 [missions-data.js]
+  zh: 纸是校园里最容易看见、也最容易被当成垃圾的东西。纤维还在，只是被扔掉了。把这个循环走一遍，比标语更能说明什么叫循环。
+  en: Paper is the most visible item on campus and the one most easily treated as rubbish. The fibres remain; the sheets were discarded. Walking the loop once explains circularity better than a slogan.
+k1170 [missions-data.js]
+  zh: 六步流程
+  en: The six steps
+k1171 [missions-data.js]
+  zh: ① 原料：收干净的废纸，去掉胶带、塑料膜和订书钉，撕成小块。② 浸泡：完全没入水中，揉到变软，撕一角看纤维有没有散开。③ 打浆：先放纸再加水，水略多于纸，打到没有整块。④ 稀释冲洗：太稀抄不起来就再加纸浆，冲掉杂质。⑤ 抄纸压水：纸浆铺在网框上让水漏走，纤维留下，轻压挤掉余水。⑥ 晾干揭纸：平放彻底晾干，慢慢从网框上揭下，修边。
+  en: ① Raw material: collect clean waste paper, strip tape, film and staples, tear it small. ② Soak: keep every scrap under water, rub until soft, tear a corner to check the fibres have opened. ③ Blend: paper first, then water slightly in excess, until no chunks remain. ④ Dilute and rinse: if it is too thin to lift, add pulp back; rinse out debris. ⑤ Form and press: spread pulp on a screen, let water fall, press gently. ⑥ Dry and peel: dry flat and completely, then peel slowly off the screen and trim the edges.
+k1172 [missions-data.js]
+  zh: 学到的内容
+  en: Points learned
+k1173 [missions-data.js]
+  zh: 第一次抄出来的纸一碰就碎，原因是浆太稀；加浆之后才立得住。也试过用勺子搅，效果不如用手。第 05、06 步（抄纸、晾干）在幻灯片里是示意配图，无现场实拍。
+  en: The first sheet fell apart at a touch because the pulp was too thin; adding pulp made it hold. A spoon was tried and worked less well than hands. Steps 05 and 06 (sheet forming, drying) are diagrams in the deck; no on-site photographs exist for them.
+k1174 [missions-data.js]
+  zh: 以下图片来自 M9 幻灯片，其中几张是示意配图。补齐实拍后会逐张替换，替换掉一张就删一条说明。
+  en: The images below come from the M9 deck; several are illustrative diagrams. They will be replaced with on-site photos one by one, and each note removed on replacement.
+k1175 [missions-data.js]
+  zh: 幻灯片配图 01
+  en: Deck image 01
+k1176 [missions-data.js]
+  zh: 幻灯片配图 02
+  en: Deck image 02
+k1177 [missions-data.js]
+  zh: 幻灯片配图 03
+  en: Deck image 03
+k1178 [missions-data.js]
+  zh: 幻灯片配图 04
+  en: Deck image 04
+k1179 [missions-data.js]
+  zh: 幻灯片配图 05
+  en: Deck image 05
+k1180 [missions-data.js]
+  zh: 幻灯片配图 06
+  en: Deck image 06
+k1181 [missions-data.js]
+  zh: 幻灯片配图 07
+  en: Deck image 07
+k1182 [missions-data.js]
+  zh: 下载完整幻灯片（EN）
+  en: Download the full deck (EN)
+k1183 [missions-data.js]
+  zh: 下载完整幻灯片（中文）
+  en: Download the full deck (ZH)
+k1184 [missions-data.js]
+  zh: 校园纸张调查
+  en: Campus paper survey
+k1185 [missions-data.js]
+  zh: 数清一周用纸量，找出真正能减的环节
+  en: Count a week of paper use and find what can actually be cut
+k1186 [missions-data.js]
+  zh: 减排要先知道量在哪。这里数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。
+  en: Emission cuts need a starting quantity. Campus paper use was counted for one week: printing, homework, notices and tissue, recorded separately to see which block matters most.
+k1187 [missions-data.js]
+  zh: 怎么数
+  en: Counting method
+k1188 [missions-data.js]
+  zh: 按地点分：打印室、教室、办公室、洗手间。按用途分：一次性打印、双面打印、手写作业、通知单。每天固定时间记一次，避免凭印象补记。
+  en: By place: print room, classrooms, offices, washrooms. By use: single-sided printing, double-sided printing, handwritten homework, notices. Counted at a fixed time each day to avoid reconstruction from memory.
+k1189 [missions-data.js]
+  zh: 发现了什么
+  en: What was found
+k1190 [missions-data.js]
+  zh: 最大的一块是通知与打印：同一份通知常常既贴又发还印。能减的是「重复的一次性打印」，少写字不在范围内。
+  en: The largest block is notices and printing: the same notice is posted, sent and printed. Duplicated single-use printing can be cut; handwriting is outside the scope.
+k1191 [missions-data.js]
+  zh: 接下来
+  en: What comes next
+k1192 [missions-data.js]
+  zh: 把「双面默认」提给学校，并在一周后复测同一批地点。复测数据待补。
+  en: Proposing double-sided as the default to the school, then re-measuring the same locations a week later. The re-measurement is still pending.
+k1193 [missions-data.js]
+  zh: 社区回收物
+  en: Community recycling
+k1194 [missions-data.js]
+  zh: 查清社区回收站收什么、怎么投、最后去哪
+  en: What the local recycling point takes, how to drop it off, where it goes
+k1195 [missions-data.js]
+  zh: 回收最怕「投进去了但没被回收」。这里问了两类人：在社区里管回收的老师，和每天往那儿投东西的同学。
+  en: The risk with recycling is dropping something in and assuming it was recycled. Two groups were asked: the teacher who runs the community point, and the students who use it daily.
+k1196 [missions-data.js]
+  zh: 采访计划
+  en: Interview plan
+k1197 [missions-data.js]
+  zh: 老师一侧问三件事：这里实际收哪几类、哪些常被投错、收走之后去哪。同学一侧问三件事：平时投什么、看不看分类标识、遇到不确定会怎么办。每个问题都留了追问：为什么。
+  en: On the teacher's side: which categories are actually accepted, what gets dropped wrong most often, and where it goes afterwards. On the student side: what they drop off, whether they read the labels, and what they do when unsure. Each question keeps one follow-up: why.
+k1198 [missions-data.js]
+  zh: 已经问到的
+  en: Responses so far
+k1199 [missions-data.js]
+  zh: 老师提到最难处理的是「看起来能回收、其实不能」的复合包装；同学普遍以为投进桶里就算完成。两边的落差就是结论：回收站缺的是投放前的判断。
+  en: The teacher named composite packaging that looks recyclable but is not as the hardest case; students generally treat the bin as the end of the job. That gap is the finding: what the point lacks is judgement before dropping.
+k1200 [missions-data.js]
+  zh: 待补
+  en: Still missing
+k1201 [missions-data.js]
+  zh: 采访原文与逐字稿：待补。等整理完会把问答贴在这里。
+  en: Interview transcripts: pending. Once written up, the questions and answers will be posted here.
+k1202 [app.js]
+  zh: 已完成
+  en: Done
+k1203 [app.js]
+  zh: 进行中
+  en: In progress
+k1204 [app.js]
+  zh: 还没开始
+  en: Not started
+k1205 [app.js]
+  zh: 点开预览
+  en: Preview
+k1206 [app.js]
+  zh: 打开
+  en: Open
+k1207 [app.js]
+  zh: 图片
+  en: Image
+k1208 [app.js]
+  zh: 阅读器打开
+  en: Open in reader
+k1209 [app.js]
+  zh: 全部
+  en: All
+k1210 [app.js]
+  zh: 图片
+  en: Image
+k1211 [app.js]
+  zh: 视频
+  en: Video
+k1212 [app.js]
+  zh: 压缩包
+  en: Archive
+k1213 [app.js]
+  zh: 下载
+  en: Download
+k1214 [app.js]
+  zh: 原始记录
+  en: Raw records

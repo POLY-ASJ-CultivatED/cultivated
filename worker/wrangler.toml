@@ -1,0 +1,15 @@
+name = "cultivated-upload"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# 静态上传页由 Worker 优先处理，再回落到 public/
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+REPO = "ShawnSun-debug/cultivated"
+BRANCH = "main"
+# 本地开发用；正式环境请用 wrangler secret put MEMBERS 覆盖
+MEMBERS = '{"DEV-CODE":"本地测试"}'
