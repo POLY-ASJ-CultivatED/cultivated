@@ -1,5 +1,5 @@
 /* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。 */
-window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
+window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
 "k0001": {
 "zh": "主导航",
 "en": "Main navigation"
@@ -4149,7 +4149,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "en": "English"
 },
 "k1038": {
-"zh": "次骑行（9–11 月，加起来 73.10 元）",
+"zh": "次骑行（9–11 月，合计 73.10 元）",
 "en": "rides, Sep–Nov (¥73.10 in total)"
 },
 "k1039": {
@@ -4389,12 +4389,12 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "en": "60–90 second vertical film"
 },
 "k1098": {
-"zh": "六段分镜已写完，素材 17 分 43 秒够剪，等粗剪。",
-"en": "Six-shot storyboard is written; 17:43 of footage is enough. Waiting on a first cut."
+"zh": "六段分镜已写完，素材 17 分 43 秒，够剪。等粗剪。",
+"en": "Six-shot storyboard written; 17:43 of footage, enough to edit. The first cut is pending."
 },
 "k1099": {
 "zh": "12 月粗剪",
-"en": "rough cut in Dec"
+"en": "first cut in Dec"
 },
 "k1100": {
 "zh": "出行账本 · 11 月",
@@ -4402,7 +4402,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1101": {
 "zh": "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
-"en": "Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not public."
+"en": "Transport records from the Alipay ledger: metro, HelloBike and Qianan, row by row; non-transport transactions are not published."
 },
 "k1102": {
 "zh": "自拍素材 A / B / C",
@@ -4478,7 +4478,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1120": {
 "zh": "长途打车（≥100 元，回老家与出游，不计入通勤对比）",
-"en": "Long trips (≥¥100, trips home and outings; not in the commute comparison)"
+"en": "Long trips (≥¥100, trips home and outings; outside the commute comparison)"
 },
 "k1121": {
 "zh": "交通总支出 9 → 11 月",
@@ -4542,7 +4542,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1136": {
 "zh": "还缺：改同期对比",
-"en": "fallback: same-period comparison"
+"en": "Pending: same-period comparison"
 },
 "k1137": {
 "zh": "Mission 14 社区回收记录",
@@ -4550,7 +4550,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1138": {
 "zh": "还缺：带日期的照片",
-"en": "missing: dated photo"
+"en": "Pending: dated photo"
 },
 "k1139": {
 "zh": "Level 3 30 天打卡数据",
@@ -4558,7 +4558,7 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1140": {
 "zh": "还缺：汇总表",
-"en": "missing: summary sheet"
+"en": "Pending: summary sheet"
 },
 "k1141": {
 "zh": "手工再生纸",
@@ -4566,11 +4566,11 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1142": {
 "zh": "把废纸打成浆、抄成纸，做成能用的纸品",
-"en": "Pulp waste paper, pull sheets, make usable paper"
+"en": "Waste paper pulped into sheets and turned into usable paper"
 },
 "k1143": {
-"zh": "成品已出（幻灯片六步流程）；还缺：现场实拍，页面暂用幻灯片配图并已标明",
-"en": "Deck shipped with the six-step cycle; still missing on-site photographs, so the page uses deck images and says so"
+"zh": "成品已出（幻灯片六步流程）；现场实拍仍缺，页面暂用幻灯片配图并已标明",
+"en": "Deck shipped with the six-step cycle; on-site photographs are still missing, so the page uses deck images and says so"
 },
 "k1144": {
 "zh": "校园纸张调查",
@@ -4578,11 +4578,11 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1145": {
 "zh": "数清校园一周用纸量，找出可减的环节",
-"en": "Count a week of campus paper use and find what can be cut"
+"en": "A week of campus paper counted, to find the parts that can be cut"
 },
 "k1146": {
-"zh": "调查已完成；还缺：分地点明细与复测数据，补到时再填进页面",
-"en": "Survey done; still missing the per-location breakdown and the re-measurement, to be filled in when they arrive"
+"zh": "调查已完成；分地点明细与复测数据仍缺，补到时再填进页面",
+"en": "Survey done; the per-location breakdown and the re-measurement are still missing, to be filled in when they arrive"
 },
 "k1147": {
 "zh": "社区回收物",
@@ -4590,23 +4590,23 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1148": {
 "zh": "查社区回收站收哪些、怎么投、最后去哪",
-"en": "Find what the local recycling point takes, how it is sorted and where it goes"
+"en": "What the local recycling point takes, how it is sorted and where it goes"
 },
 "k1149": {
-"zh": "还缺：本地实际接收类别、投放规则与来源",
-"en": "Missing: accepted categories, drop-off rules and provenance"
+"zh": "仍缺：本地实际接收类别、投放规则与来源",
+"en": "Pending: accepted categories, drop-off rules and provenance"
 },
 "k1150": {
 "zh": "减碳足迹（本组主任务）",
 "en": "Low-carbon footprint (this deck)"
 },
 "k1151": {
-"zh": "把上下学通勤整个换掉：早上骑车、晚上打车 → 每天骑车加地铁，交通记录逐月对比",
-"en": "Replace the school run: bike in the morning and taxi home became bike plus metro every day, tracked by monthly transport records"
+"zh": "把上下学通勤整个换掉：早上骑车、晚上打车变成每天骑车加地铁，交通记录逐月对比",
+"en": "The school run replaced: bike in the morning and taxi home became bike plus metro every day, tracked by monthly transport records"
 },
 "k1152": {
-"zh": "交通记录已补齐（9.1–11.28）；还缺：30 天打卡的原始记录、真实困难与反思",
-"en": "Transport records are in place (1 Sep–28 Nov); still missing: the raw 30-day log, the real obstacles and a reflection"
+"zh": "交通记录已补齐（9.1–11.28）；30 天打卡的原始记录、真实困难与反思仍缺",
+"en": "Transport records are in place (1 Sep–28 Nov); the raw 30-day log, the real obstacles and a reflection are still missing"
 },
 "k1153": {
 "zh": "减碳足迹",
@@ -4625,8 +4625,8 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "en": "Why this mission"
 },
 "k1157": {
-"zh": "气候议题容易停在口号上。这里换了个顺序：先记账，再说话。可核对的数字是讨论减排的前提。",
-"en": "Climate talk often stops at slogans. The order here is reversed: keep the books first, speak second. Checkable numbers are the basis for discussing emission cuts."
+"zh": "气候议题容易停在口号上。这个任务的顺序是先记账，再说话。可核对的数字是讨论减排的前提。",
+"en": "Climate talk often stops at slogans. This mission keeps the books first and speaks second. Checkable numbers are the basis for discussing emission cuts."
 },
 "k1158": {
 "zh": "记了什么",
@@ -4738,11 +4738,11 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 },
 "k1185": {
 "zh": "数清一周用纸量，找出真正能减的环节",
-"en": "Count a week of paper use and find what can actually be cut"
+"en": "A week of paper use counted, to find the parts that can really be cut"
 },
 "k1186": {
-"zh": "减排要先知道量在哪。这里数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。",
-"en": "Emission cuts need a starting quantity. Campus paper use was counted for one week: printing, homework, notices and tissue, recorded separately to see which block matters most."
+"zh": "减排要先知道量在哪。这个任务数了一周校园的用纸：打印、作业、通知、纸巾，分开记，再回头看哪一块最值得动。",
+"en": "Emission cuts need a starting quantity. This mission counted a week of campus paper use: printing, homework, notices and tissue, recorded separately to see which block matters most."
 },
 "k1187": {
 "zh": "怎么数",

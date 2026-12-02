@@ -9,17 +9,13 @@
  * 每页只变「当前项高亮」这一处：aria-current 由页面路径决定。
  * 未列入 TARGETS 的页面完全不动。
  *
- * 用法：
- *   node tools/sync-shell.mjs          # 写回
- *   node tools/sync-shell.mjs --check  # 只检查是否同步，退出码 1 表示有差异
+ * 骨架在 lib/partial-sync.mjs，这里只描述顶栏的规则。
  */
-
 import fs from "node:fs";
 import path from "node:path";
+import { applyBlocks, runCli } from "./lib/partial-sync.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const SITE = path.join(ROOT, "site");
-const PARTIALS = path.join(SITE, "_partials");
+const PROJECT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const TABS = ["index", "evidence", "artifacts"];
 
 export const TARGETS = [
@@ -43,46 +39,30 @@ export function activeTab(page) {
   return TABS.includes(base) ? base : "";
 }
 
-export function syncNav({ siteDir = SITE, partialsDir = PARTIALS, check = false, targets = TARGETS } = {}) {
-  const navTpl = fs.readFileSync(path.join(partialsDir, "nav.html"), "utf8");
-  const pending = [];
-
-  for (const page of targets) {
-    const file = path.join(siteDir, page);
-    if (!fs.existsSync(file)) continue;
-    const html = fs.readFileSync(file, "utf8");
-    const navBlock = html.match(/<header[\s\S]*?<\/header>/);
-    if (!navBlock) {
-      pending.push(page + "（没有 header，跳过）");
-      continue;
-    }
-
-    const active = activeTab(page);
-    let nav = navTpl;
-    for (const tab of TABS) {
-      nav = nav.replace("{{CUR_" + tab + "}}", tab === active ? ' aria-current="page"' : "");
-    }
-
-    const next = html.replace(navBlock[0], nav);
-    if (next !== html) {
-      pending.push(page);
-      if (!check) fs.writeFileSync(file, next);
-    }
+export function syncNav({ siteDir = path.join(PROJECT, "site"), partialsDir, write = true, targets = TARGETS } = {}) {
+  const partial = path.join(partialsDir || path.join(siteDir, "_partials"), "nav.html");
+  if (!fs.existsSync(partial)) {
+    return { changed: [], skipped: [], errors: [{ rel: "<模板>", reason: "找不到顶栏来源：" + partial }] };
   }
-  return pending;
+  const navTpl = fs.readFileSync(partial, "utf8");
+
+  return applyBlocks({
+    siteDir,
+    pages: targets,
+    write,
+    transform(page, before) {
+      const navBlock = before.match(/<header[\s\S]*?<\/header>/);
+      if (!navBlock) return { skip: true, reason: "没有 header" };
+      const active = activeTab(page);
+      let nav = navTpl;
+      for (const tab of TABS) {
+        nav = nav.replace("{{CUR_" + tab + "}}", tab === active ? ' aria-current="page"' : "");
+      }
+      return { html: before.replace(navBlock[0], nav) };
+    }
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  const check = process.argv.includes("--check");
-  const pending = syncNav({ check });
-  if (check) {
-    if (pending.length) {
-      console.error("✗ 顶栏不同步（" + pending.length + " 页）：");
-      for (const p of pending.slice(0, 12)) console.error("  - " + p);
-      process.exit(1);
-    }
-    console.log("✓ 顶栏一致：" + TARGETS.length + " 页都来自 _partials/nav.html");
-  } else {
-    console.log("✓ 顶栏已同步：" + pending.length + " 页有更新（共 " + TARGETS.length + " 页）");
-  }
+  runCli("顶栏", ({ write }) => syncNav({ write }));
 }

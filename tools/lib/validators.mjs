@@ -141,24 +141,12 @@ const validators = [
     return null;
   },
 
-  // 顶栏只有 site/_partials/nav.html 一份来源（只覆盖 11 个完整顶栏页）
-  function navSynced(dir, ctx = {}) {
+  // 页脚与顶栏都只有 _partials 一份来源：谁单独改了某页，这里就拦下
+  function partialsSynced(dir, ctx = {}) {
     const project = ctx.project;
     if (!project) return null;
-    if (!fs.existsSync(path.join(project, "site", "_partials", "nav.html"))) return null;
-    const r = spawnSync(process.execPath, [path.join(project, "tools", "sync-shell.mjs"), "--check"], {
-      cwd: project,
-      encoding: "utf8"
-    });
-    if (r.status !== 0) return (r.stderr || r.stdout || "").trim().split("\n").slice(0, 12).join("\n    ");
-    return null;
-  },
-
-  // 页脚只有 site/_partials/footer.html 一份来源：谁单独改了某页页脚，这里就拦下
-  function footerSynced(dir, ctx = {}) {    const project = ctx.project;
-    if (!project) return null;
     if (!fs.existsSync(path.join(project, "site", "_partials", "footer.html"))) return null;
-    const r = spawnSync(process.execPath, [path.join(project, "tools", "sync-footer.mjs"), "--check"], {
+    const r = spawnSync(process.execPath, [path.join(project, "tools", "sync-partials.mjs"), "--check"], {
       cwd: project,
       encoding: "utf8"
     });

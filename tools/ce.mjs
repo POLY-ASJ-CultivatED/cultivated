@@ -16,6 +16,7 @@ import { spawnSync } from "node:child_process";
 import { publish as publishTree, waitLive as waitForLive, printConflictDetail } from "./lib/publish.mjs";
 import { materializeTree } from "./lib/deploy-tree.mjs";
 import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphanAssets, findTree } from "./lib/site-model.mjs";
+import { messageProblem, changelogProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
 import { validate } from "./lib/validators.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
@@ -118,24 +119,13 @@ function findTreeOrFail() {
 /* ------------------------------------------------------------------ */
 
 // 构建/部署前先把全站页脚刷成 site/_partials/footer.html 的版本
-function syncNav() {
-  const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-shell.mjs")], {
+function syncPartials() {
+  const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-partials.mjs")], {
     cwd: PROJECT,
     encoding: "utf8"
   });
-  if (r.status !== 0) fail("顶栏同步失败：\n" + (r.stderr || r.stdout || ""));
-  const first = (r.stdout || "").trim().split("\n")[0];
-  if (first) console.log("  " + first);
-}
-
-function syncFooter() {
-  const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-footer.mjs")], {
-    cwd: PROJECT,
-    encoding: "utf8"
-  });
-  if (r.status !== 0) fail("页脚同步失败：\n" + (r.stderr || r.stdout || ""));
-  const first = (r.stdout || "").trim().split("\n")[0];
-  if (first) console.log("  " + first);
+  if (r.status !== 0) fail("partial 同步失败：\n" + (r.stderr || r.stdout || ""));
+  for (const line of (r.stdout || "").trim().split("\n").filter(Boolean)) console.log("  " + line);
 }
 
 
@@ -409,8 +399,7 @@ async function shoot() {
 const [verb, ...rest] = process.argv.slice(2);
 
 if (verb === "build") {
-  syncFooter();
-  syncNav();
+  syncPartials();
   const dir = findTreeOrFail();
   const next = readVersion(BUILD_FILE) + 1;
   writeVersion(BUILD_FILE, next);
@@ -421,13 +410,46 @@ if (verb === "build") {
 } else if (verb === "deploy") {
   startLog();
   acquireLock();
-  syncFooter();
-  syncNav();
+  syncPartials();
   const dir = findTreeOrFail();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。
   // （以前只有 build 会盖章，deploy 只读计数器，两边一不同步就永远等不到。）
   const version = Math.max(readVersion(BUILD_FILE), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
+
+  // —— 四道硬门槛：全过才往下走；失败时计数器没推进、副本没搭 ——
+  const msg = rest.join(" ").trim();
+  const badMsg = messageProblem(msg);
+  if (badMsg) fail("部署说明不合格：" + badMsg);
+
+  const dirty = spawnSync("git", ["status", "--porcelain"], { cwd: PUBLISH, encoding: "utf8" });
+  const badDirty = dirtyProblem(dirty.status === 0 ? dirty.stdout : "");
+  if (badDirty) fail(badDirty);
+
+  const testFiles = fs
+    .readdirSync(path.join(HERE, "tests"))
+    .filter((f) => f.endsWith(".test.mjs"))
+    .map((f) => path.join(HERE, "tests", f));
+  const tested = spawnSync(process.execPath, ["--test", ...testFiles], { cwd: PROJECT, encoding: "utf8" });
+  if (tested.status !== 0) {
+    const tail = String(tested.stdout || "")
+      .split("\n")
+      .filter((l) => /^ℹ (pass|fail)/.test(l))
+      .join("，");
+    fail("测试没过，先修好再发布" + (tail ? "（" + tail + "）" : "") + "：\n" + String(tested.stdout || "").slice(-1200));
+  }
+  ok("测试通过");
+
+  const siteFp = siteFingerprint(SOURCE);
+  if (readFingerprint(PROJECT) === siteFp) {
+    ok("站点页面没变，豁免 changelog");
+  } else {
+    const changelogFile = path.join(PROJECT, "CHANGELOG.md");
+    const badLog = changelogProblem(fs.existsSync(changelogFile) ? fs.readFileSync(changelogFile, "utf8") : "", version);
+    if (badLog) fail(badLog);
+    ok("CHANGELOG.md 有 v" + version + " 条目");
+  }
+
   writeVersion(BUILD_FILE, version);
   ok("版本 → v" + version + "（只在部署副本上盖章）");
   check(dir); // 源码先校一次：链接、语法、页脚同源这些跟版本号无关
@@ -436,8 +458,8 @@ if (verb === "build") {
   } catch (e) {
     fail("部署副本没搭成，未换位、未推送：\n" + e.message);
   }
-  const msg = rest.join(" ") || "deploy v" + version;
   publish(msg);
+  writeFingerprint(PROJECT, siteFp);
   const live = checkLive(version, dir);
   // 每次成功发布打一个版本标签，将来回滚能直接找到那一版
   if (live) {

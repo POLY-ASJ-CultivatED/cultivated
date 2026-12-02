@@ -120,11 +120,11 @@ test("导航缺页会被拦下", (t) => {
   assert.match(problems.find((p) => p.startsWith("navComplete")), /缺少 evidence\.html/);
 });
 
-test("页脚不与 _partials 同源会被拦下（用假项目目录验证接线）", (t) => {
+test("页脚/顶栏不与 _partials 同源会被拦下（用假项目目录验证接线）", (t) => {
   const f = fixture();
   t.after(() => f.cleanup());
   write(path.join(f.project, "site", "_partials", "footer.html"), "<footer>x</footer>");
   // 假项目里没有 tools/sync-footer.mjs，子进程必然失败 → 校验器应把它当问题报出来
   const problems = validate(f.dir, { project: f.project });
-  assert.deepEqual(names(problems), ["footerSynced"]);
+  assert.deepEqual(names(problems), ["partialsSynced"]);
 });
