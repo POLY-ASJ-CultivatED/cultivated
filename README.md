@@ -35,8 +35,7 @@
 | [mission.html](mission.html) | 任务 | 单个任务详情 |
 | [evidence.html](evidence.html) | 纸迹 | 证据条目与文件 |
 | [artifacts.html](artifacts.html) | 成果库 | 交付物索引 |
-| [story.html](story.html) | Our Climate · Full story | 完整叙事，英文为主 |
-| [story-our-climate.html](story-our-climate.html) | Our Climate · 完整故事 | 同一篇的中文入口 |
+| [story-our-climate.html](story-our-climate.html) | Our Climate · Full story | 完整叙事，英文为主，可切中文 |
 | [team.html](team.html) | 关于我们 | 团队和分工 |
 | [changelog.html](changelog.html) | 更新日志 | 每个版本改了什么 |
 | [feedback.html](feedback.html) | 提交反馈 | 访客留言 |

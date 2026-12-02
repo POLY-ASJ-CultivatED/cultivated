@@ -9,7 +9,8 @@
    发布前有四道硬门槛，任何一道不过都不动版本号、不搭副本：说明至少 6 个字且不能是 fix/更新 这类词；
    部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
    `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
-   写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
+   写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；
+   写之前先看该写哪个号：`node tools/ce.mjs changelog --next`；同一个版本号出现两次会被 `check` 直接拦下。给人看的摘要仍写在 `site/changelog.html`。
    发布前想看会动哪些文件：`node tools/ce.mjs pending`（忽略发布时补的版本号后缀，只列真改动）；
    版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前。
    部署仓库是生成物：推送被拒时 `deploy` 会自动对齐远端、按源目录整棵重建再推（不 merge），版本号也取远端已发的号 +1；
@@ -66,3 +67,8 @@ node tools/progress-read.mjs
   以及 pptx/pdf/xlsx/jpg/png/mp4/字体都在 `tools/sync-progress.mjs` 的 `SKIP_REL`/`SKIP_EXT` 里排除。
 - 大素材别往工作区根目录丢；确需留存就放 `视频素材/` 这类已被排除的目录。
 - 删任何文件前先跑 `grep` 确认没被 html/js/css 引用，并核对 `realpath`；判断不了就先问。
+
+## 输出纪律（省 token，也省来回重跑）
+
+- 单条命令最多打印 40 行（`| head -40`），完整内容写 `/tmp/*.log` 再 grep；输出被截断后重查是最常见的浪费。
+- 需要「每页长什么样」的事实：`node tools/page-facts.mjs`（title / h1 / hero 壳 / 面包屑 / 入链 / 是否 JS 渲染），别手搓一次性正则。

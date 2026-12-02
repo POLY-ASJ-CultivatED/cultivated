@@ -237,9 +237,50 @@ function check(dir, opts = {}) {
 // 组员上传的东西只存在于发布仓库：源目录里 uploads/ 只是占位，每次发布都要保住。
 const KEEP = ["uploads", "files/preview/up"];
 
+function snapshotMtimes(dir) {
+  const map = new Map();
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (!["node_modules", ".git", "uploads"].includes(e.name)) walk(p);
+      } else if (!["index.json"].includes(e.name) || !p.includes("/uploads/")) {
+        map.set(path.relative(dir, p), fs.statSync(p).mtimeMs);
+      }
+    }
+  })(dir);
+  return map;
+}
+
+// 发布期间源码被别的会话改动 → 直接中止，避免把半截改动发上线/挂到别人的提交里
+function concurrentChangeProblem(before, after) {
+  const changed = [];
+  for (const [rel, ms] of after) if (before.get(rel) !== ms) changed.push(rel);
+  for (const rel of before.keys()) if (!after.has(rel)) changed.push(rel + "（删除）");
+  if (!changed.length) return null;
+  return (
+    "发布期间源码被改动（可能另一个会话在同一棵树上工作）：\n  - " +
+    changed.slice(0, 8).join("\n  - ") +
+    (changed.length > 8 ? "\n  ...共 " + changed.length + " 个文件" : "") +
+    "\n  等对方停下、确认改动归属后重新发布（这次没有换树，线上原样）。"
+  );
+}
+
+function recentChangeSummary(dir, minutes = 15) {
+  const cutoff = Date.now() - minutes * 60 * 1000;
+  const recent = [];
+  for (const [rel, ms] of snapshotMtimes(dir)) if (ms > cutoff && /.(html|css|js|json|md)$/.test(rel)) recent.push(rel);
+  if (!recent.length) return null;
+  return "注意：本次将带上 " + recent.length + " 个最近 " + minutes + " 分钟内改动过的文件（若不是你改的，先确认为什么）：\n  - " +
+    recent.slice(0, 8).join("\n  - ") + (recent.length > 8 ? "\n  ... 共 " + recent.length + " 个" : "");
+}
+
 function copyTree(version) {
   // 不再「先删光再全量拷」：先在旁边把整棵树搭好，搭成了才换位。
   // 中途断掉（盘满、被杀、上传目录读不了）时，发布树还是完整的上一个版本。
+  const beforeMtimes = snapshotMtimes(SOURCE);
+  const recentNote = recentChangeSummary(SOURCE);
+  if (recentNote) console.log("  " + recentNote.replace(/\n/g, "\n  "));
   materializeTree({
     source: SOURCE,
     dest: PUBLISH,
@@ -297,6 +338,8 @@ function copyTree(version) {
       installHook();
     }
   });
+  const race = concurrentChangeProblem(beforeMtimes, snapshotMtimes(SOURCE));
+  if (race) throw new Error(race);
 }
 
 function writeCi() {
