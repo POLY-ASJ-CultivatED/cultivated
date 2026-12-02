@@ -7,10 +7,13 @@ const DEST = path.join(PROJECT, "progress-repo");
 const MSG = process.argv[2] || "sync: 归档更新";
 
 const SKIP_DIR = new Set(["node_modules", "__pycache__", ".git", ".github", ".wrangler", ".netlify", ".cache"]);
-const SKIP_EXT = new Set([".pyc", ".zip", ".log", ".tmp", ".swp"]);
+// 归档只镜像代码与文档：素材、成片、生成物、依赖都在别处有源，不进归档（2026-12 瘦身）
+const SKIP_REL = ["site/files", "视频素材", "paper-deck", "deck_teaser", "netlify/node_modules"];
+const SKIP_EXT = new Set([".pyc", ".zip", ".log", ".tmp", ".swp", ".pptx", ".pdf", ".xlsx", ".jpg", ".jpeg", ".png", ".mp4", ".webm", ".woff", ".woff2", ".ttf"]);
 const SKIP_NAME = /(^|\/)(\.env|\.DS_Store|.*token.*|.*secret.*|hosts\.yml)$/i;
 
 function skip(rel) {
+  if (SKIP_REL.some((p) => rel === p || rel.startsWith(p + "/"))) return true;
   const parts = rel.split("/");
   if (parts.some((p) => SKIP_DIR.has(p))) return true;
   const base = parts[parts.length - 1];

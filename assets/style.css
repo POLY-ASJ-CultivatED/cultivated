@@ -91,7 +91,7 @@
    （落点差 153px）。现在只保留作用于目标元素的 scroll-margin-top，
    scroll-padding-top 显式归零（规则在 :root 之后，不能写在这里，否则被
    CSS 嵌套解析成 ":root html"，永远不匹配）。*/
---anchor-offset: calc(var(--head-h) + 10px + var(--rail-h) + var(--fade-h) + var(--sp-4));
+--anchor-offset: calc(var(--head-h) + var(--rail-h) + var(--fade-h) + var(--sp-4));
 
   /* ---- 尺度 token（2026-12 补齐：此前全站只写 var() 兜底，从未定义）---- */
   /* 字号：六档，数值即原有兜底值，声明后视觉零变化 */
@@ -1797,7 +1797,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 /* 证据页：三组分组标题 + 吸顶目录条（顶栏下面的次顶栏，横向滑动定位） */
 /* 次顶栏已取消：容器透明，只做吸顶定位，胶囊自己悬浮 */
 .toc-rail {
-  position: sticky; top: calc(var(--head-h) + 10px); z-index: 18;
+  position: sticky; top: var(--head-h); z-index: 18;
   background: transparent;
   border: 0;
   padding: 0;

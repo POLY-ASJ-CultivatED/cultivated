@@ -13,7 +13,7 @@ window.CE.missionDetail = {
     who: "Kellie · Shawn",
     lede: "k1155",
     handbook: {
-      en: "Reduce your climate change footprint",
+      en: "k1270",
       zh: "k1270",
       where: "k1271"
     },
@@ -69,7 +69,7 @@ window.CE.missionDetail = {
     who: "Leo · Andrew",
     lede: "k1167",
     handbook: {
-      en: "Learn how to make your own recycled paper",
+      en: "k1275",
       zh: "k1275",
       where: "k1276"
     },
@@ -119,7 +119,7 @@ window.CE.missionDetail = {
     who: "Nathalie · Sunny",
     lede: "k1186",
     handbook: {
-      en: "Find out how much paper and card is used in your school, how much goes in the bin and how much is recycled. What is the percentage reduction you have achieved?",
+      en: "k1280",
       zh: "k1280",
       where: "k1281"
     },
@@ -157,7 +157,7 @@ window.CE.missionDetail = {
     who: "Dora · Ann",
     lede: "k1195",
     handbook: {
-      en: "3R: Reduce, Reuse, Recycle. Find out what can be recycled in your community and make sorting signs.",
+      en: "k1285",
       zh: "k1285",
       where: "k1286"
     },

@@ -11,6 +11,14 @@
     var i = window.CE && window.CE.i18n;
     return i ? i.t(key) : key;
   }
+  /* 登录组件没加载时 t() 只会回显键名，这三条提示自己选语言 */
+  function bi(zh, en) {
+    var l = "en";
+    try {
+      l = (window.CE && window.CE.i18n && window.CE.i18n.lang()) || localStorage.getItem("ce-lang") || document.documentElement.lang || "en";
+    } catch (e) {}
+    return String(l).indexOf("zh") === 0 ? zh : en;
+  }
   function applyStatic() {
     var eyebrow = document.querySelector(".ce-admin-eyebrow");
     var heading = document.querySelector(".ce-admin-head h1");
@@ -178,7 +186,7 @@
       if (window.CE.works && window.CE.works.reload) window.CE.works.reload();
     } catch (e) {
       btn.disabled = false;
-      alert(e.message || "操作失败");
+      alert(e.message || bi("操作失败", "The action failed"));
     }
   }
 
@@ -192,14 +200,14 @@
       await load();
     } catch (e) {
       btn.disabled = false;
-      alert(e.message || "操作失败");
+      alert(e.message || bi("操作失败", "The action failed"));
     }
   }
 
   function boot() {
     root = document.getElementById("admin-root");
     if (!auth()) {
-      root.innerHTML = '<p class="ce-empty">登录组件没加载成功，请刷新页面。</p>';
+      root.innerHTML = '<p class="ce-empty">' + bi("登录组件没加载成功，请刷新页面。", "The login component did not load. Refresh the page.") + '</p>';
       return;
     }
     paint();

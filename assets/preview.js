@@ -171,7 +171,7 @@
   if (evIdx !== null) {
     var ev = (D.evidenceFiles || [])[parseInt(evIdx || "0", 10)];
     if (!ev) {
-      main.innerHTML = '<div class="pv-loading">没有找到这份记录</div>';
+      main.innerHTML = '<div class="pv-loading">' + esc(lang === "zh" ? "没有找到这份记录" : "Record not found") + '</div>';
       return;
     }
     document.title = t(ev.title) + " · CultivatED";
@@ -399,7 +399,7 @@
 
   function fallbackImages() {
     var f = p.fallback || { dir: p.dir, count: p.count };
-    if (!f || !f.dir) { main.innerHTML = '<div class="pv-loading">PDF 打不开</div>'; return; }
+    if (!f || !f.dir) { main.innerHTML = '<div class="pv-loading">' + esc(lang === "zh" ? "PDF 打不开" : "PDF failed to open") + '</div>'; return; }
     var html = "";
     for (var i = 1; i <= f.count; i++) {
       html += '<div class="pv-page" data-index="' + (i - 1) + '" style="width:' + baseWidth() + 'px"><img src="' +

@@ -76,7 +76,7 @@
       submit.style.minWidth = submit.offsetWidth + "px"
       submit.setAttribute("aria-busy", "true")
       submit.disabled = true
-      showResult("", text("正在发送…", "Sending…"))
+      showResult("", text("正在发送", "Sending"))
       fetch("https://cultivated-upload.netlify.app/api/feedback", {
         method: "POST",
         headers: { "content-type": "application/json" },

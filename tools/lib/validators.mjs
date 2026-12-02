@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import vm from "node:vm";
 import { analyze as analyzeI18n } from "./i18n.mjs";
+import {
+  badPhrases, badText, fallbackText, htmlFallbacks, isCopyLiteral, scriptLiterals,
+} from "./copy-rules.mjs";
 import { collectProject, excessOverBaseline } from "./design-guard.mjs";
 import { renderTokenTables, replaceBlock } from "./design-doc.mjs";
 import path from "node:path";
@@ -112,41 +115,53 @@ const validators = [
     } catch (e) {
       return "assets/content.js 不是合法 JSON：" + e.message;
     }
-    // 界面固定词、栏目名、专有名词：豁免
-    const EXEMPT = [
-      "Our Climate", "Our Food", "Our World", "CULTIVATED",
-      "关于我们", "About us", "对我们反馈", "Feedback",
-      "Mission", "Level", "ASJ", "Alipay", "Leo", "Andrew", "GitHub", "Netlify",
-      "QR", "CSV", "PPTX", "PPT", "PDF", "ISBN",
-      "我们的理解", "我们的计划", "我们的",
-    ];
-    const BAD = [
-      ["zh-对比句", /不是[^。！？；\n<>"]{0,30}(?:而是|，是|是)/],
-      ["zh-第一人称", /我们|咱们|(?<!们)我(?![国午])/],
-      ["zh-不止", /不只是|不仅仅是|不光是|不止是|不靠/],
-      ["zh-破折号", /——|(?<![\w\d])[—–](?![\w\d])/],
-      ["zh-省略号", /…|\.\.\./],
-      ["zh-含糊", /等等|之类的|或者类似|比如说|什么的/],
-      ["en-对比句", /\bnot\b[^.;:!?\n<>"]{0,60}?\bbut\b/i],
-      ["en-否定副词", /\bnot (?:just|only|merely|a|the)\b/i],
-      ["en-第一人称", /\b(I|we|We|my|My|me|Me|us|Us|our|Our)\b/],
-      ["en-破折号", /(?<![\w\d])[—–](?![\w\d])/],
-      ["en-省略号", /…|\.\.\./],
-      ["en-含糊", /\betc\b|and so on|kind of|sort of|rather than/i],
-    ];
+    // 规则与豁免词只有一份：lib/copy-rules.mjs。
+    // 三个扫描面：词表（硬拦）；HTML data-i18n 兜底（违规硬拦、漂移只警告）；页面脚本内嵌文案（硬拦）。
     const hits = [];
     for (const [k, v] of Object.entries(dict)) {
-      const joined = v.zh + " " + v.en;
-      if (EXEMPT.some((e) => joined.includes(e))) continue;
-      for (const [name, re] of BAD) {
-        for (const lang of ["zh", "en"]) {
-          const m = v[lang].match(re);
-          if (m) hits.push(name + " " + k + "." + lang + " «" + m[0] + "»");
+      for (const h of badPhrases(v.zh, v.en, k)) {
+        hits.push(h.name + " " + k + "." + h.lang + " «" + h.match + "»");
+      }
+    }
+
+    // 兜底：无 JS 或慢网时用户看到的就是它，属于用户可见文案。
+    const drift = [];
+    for (const rel of pages(dir)) {
+      const html = fs.readFileSync(path.join(dir, rel), "utf8");
+      for (const fb of htmlFallbacks(html)) {
+        if (!fb.text) continue;
+        const v = dict[fb.key];
+        if (!v) continue; // 缺键由 i18nHealthy 报，不重复
+        for (const h of badText(fb.text)) {
+          hits.push(rel + ":" + fb.line + " " + fb.key + " " + h.name + " «" + h.match + "»");
+        }
+        if (fb.text !== fallbackText(v.zh) && fb.text !== fallbackText(v.en)) {
+          drift.push(rel + ":" + fb.line + " " + fb.key);
         }
       }
     }
+
+    // 脚本内嵌文案：剥掉注释再提字符串；文件名/URL/标识符/纯符号不算文案。
+    const assetDir = path.join(dir, "assets");
+    if (fs.existsSync(assetDir)) {
+      for (const name of fs.readdirSync(assetDir).sort()) {
+        if (!name.endsWith(".js") || name === "content.js") continue;
+        const src = fs.readFileSync(path.join(assetDir, name), "utf8");
+        for (const lit of scriptLiterals(src)) {
+          if (!isCopyLiteral(lit.text)) continue;
+          for (const h of badText(lit.text)) {
+            hits.push("assets/" + name + ":" + lit.line + " " + h.name + " «" + h.match + "»");
+          }
+        }
+      }
+    }
+
+    if (drift.length) {
+      console.warn("  · 文案兜底有 " + drift.length + " 处与词表不一致（无 JS 时会显示旧句，只警告）：" +
+        drift.slice(0, 6).join("、") + (drift.length > 6 ? " 等" : ""));
+    }
     if (!hits.length) return null;
-    return hits.length + " 处禁用句式：" + hits.slice(0, 8).join("；");
+    return hits.length + " 处禁用句式：" + hits.slice(0, 8).join("；") + (hits.length > 8 ? " 等" : "");
   },
 
   function navComplete(dir) {

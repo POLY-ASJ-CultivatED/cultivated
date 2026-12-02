@@ -3,7 +3,7 @@
 // 用法：node tools/check-copy.mjs [基准文件]
 // 基准缺省时用 /tmp/content.v163.backup.js，没有则只查禁用句式。
 import { readFileSync, existsSync } from 'node:fs';
-import { BAD, EXEMPT, nums } from './lib/copy-rules.mjs';
+import { badPhrases, nums } from './lib/copy-rules.mjs';
 
 const CUR = 'site/assets/content.js';
 const BASE = process.argv[2] || 'tools/copy-baseline.js';
@@ -43,16 +43,11 @@ if (hasBase) {
   console.log('（无基准文件，只查禁用句式）');
 }
 
-// 2. 禁用句式
+// 2. 禁用句式（规则与豁免词在 lib/copy-rules.mjs，和发布门槛同一份）
 const hits = [];
 for (const [k, v] of Object.entries(cur)) {
-  const joined = v.zh + ' ' + v.en;
-  if (EXEMPT.some((e) => joined.includes(e))) continue;
-  for (const [name, re] of BAD) {
-    for (const lang of ['zh', 'en']) {
-      const m = v[lang].match(re);
-      if (m) hits.push(`${name} ${k}.${lang}  «${m[0]}»  ${v[lang].slice(0, 60)}`);
-    }
+  for (const h of badPhrases(v.zh, v.en, k)) {
+    hits.push(`${h.name} ${k}.${h.lang}  «${h.match}»  ${v[h.lang].slice(0, 60)}`);
   }
 }
 problems += hits.length;

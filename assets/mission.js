@@ -74,7 +74,7 @@
 
       if (m.handbook) {
         var hb = el("div");
-        hb.appendChild(el("blockquote", "mx-quote", m.handbook.en));
+        hb.appendChild(el("blockquote", "mx-quote", pick(m.handbook.en, "en")));
         hb.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
         hb.appendChild(el("p", "mx-source", pick(m.handbook.where, l)));
         addSec("01", "k1260", hb);
@@ -164,7 +164,7 @@
         grid.innerHTML = "";
         grid.appendChild(el("p", "mx-empty", l === "zh"
           ? "成品还没整理出来。数据出来后会补在这一块，不留空图占位。"
-          : "Outputs are not ready yet. When the data lands it will go here — no placeholder graphics."));
+          : "Outputs are not ready yet. When the data lands it will go here. No placeholder graphics."));
         grid.style.display = "block";
       }
     }
