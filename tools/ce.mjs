@@ -25,7 +25,7 @@ const PROJECT = path.resolve(HERE, "..");
 const SOURCE = path.join(PROJECT, "site");
 const PUBLISH = "/root/workspace/cultivated-site";
 const LIVE = "https://poly-asj-cultivated.github.io/cultivated";
-const LOCAL = "http://127.0.0.1:8899/site";
+const LOCAL = process.env.CE_SHOOT_BASE || "http://127.0.0.1:8899/site";
 const BUILD_FILE = path.join(HERE, ".build-number");
 // 页面名单改成自动扫描：site 下所有 .html（含 artifacts/ 等子目录）都算一页。
 // 2026-12-02 踩过坑——手写名单只登记 7 个，artifacts/ 子页和漏登记的根页面没盖章，

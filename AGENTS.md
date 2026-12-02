@@ -10,6 +10,10 @@
    部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
    `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
    写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
+   改完页面顺手拿视觉证据：`node tools/ce.mjs shoot --baseline` 建基线、`shoot --diff` 比对（有变化就退出 1），
+   本地服务端口不一样时用 `CE_SHOOT_BASE=http://127.0.0.1:<端口>/site` 指路。
+   现在 `check` 还会硬拦两类以前靠人记的事：任务详情四段（原文/理解/计划/成果）缺一段、
+   `assets/data.js` 或 `assets/missions-data.js` 里引用的图片 PDF 不存在——都是直接失败，不是提醒。
 3. **改样式前先读 `DESIGN-SYSTEM.md`**：颜色/字号/间距/圆角/动效只能取 token 档位，
    `node tools/check-design.mjs` 会拦写死值；改完 `--sync-doc` 同步文档表格。
 4. **PPT 有两条独立流水线**（改 PPT 前看 `DECKS.md`）：
@@ -30,6 +34,9 @@ node tools/progress-read.mjs
 - 输出 `CHANGED` → 私有归档仓库的 `progress.md` 变了，**先把打印出来的内容读完**再动手；需要全文时读
   `/sdcard/CultivatED/progress-repo/progress.md`。
 - 退出码 `2` → 网络或凭据问题，不代表「没变化」；一句话说明即可，不要吞掉。
+
+这条已经从「靠记住」变成「机器拦」：`build` / `check` / `deploy` 一开头都会自动跑一次（`--quiet`），
+归档变了会直接打印一大段提示；网络挂了只提示一行、绝不阻断发布。CI 副本里没有 `progress-repo/`，会自动跳过。
 
 **每次 `deploy` 必须把进度写进私有仓库**：`node tools/ce.mjs deploy "..."` 已内置归档同步
 （`tools/sync-progress.mjs` → `tools/gen_progress.py` 生成 `progress.md`，推到
