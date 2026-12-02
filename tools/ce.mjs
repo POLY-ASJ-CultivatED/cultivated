@@ -253,6 +253,18 @@ const validators = [
   }
 ];
 
+// 本地等待：不依赖系统 sleep 命令，node 自带就能等
+function pause(ms) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    try {
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.min(200, Math.max(1, end - Date.now())));
+    } catch {
+      break;
+    }
+  }
+}
+
 function check(dir) {
   const problems = [];
   // 孤儿资源先报：就算版本/链接有问题也让人看到哪些资源没人用
@@ -500,7 +512,7 @@ function publish(message) {
       continue;
     }
     console.log("… 推送第 " + i + " 次失败，8 秒后重试");
-    execFileSync("sleep", ["8"]);
+    pause(8000);
   }
   if (!pushed) fail("推送失败：4 次都没成功（若提示 conflict，说明远端有冲突提交）");
   // 退出码 0 不等于真的上去了：再问一次远端到底有没有这个提交
@@ -517,7 +529,7 @@ function publish(message) {
     }
     console.log("… 远端还没看到这次提交，重推（" + i + "/3）");
     spawnSync("git", ["push", "origin", "main"], { cwd: PUBLISH, timeout: 300000 });
-    execFileSync("sleep", ["10"]);
+    pause(10000);
   }
   fail("推送未被远端确认，别当成功");
 }
@@ -552,7 +564,7 @@ function waitLive(version, dir) {
       return true;
     }
     console.log("… 等 CDN（" + i + "/12）");
-    execFileSync("sleep", ["10"]);
+    pause(10000);
   }
   console.error("✗ 线上 12 次轮询仍未看到版本 " + version);
   return false;
