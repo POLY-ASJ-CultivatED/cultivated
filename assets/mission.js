@@ -11,8 +11,11 @@
 
   function pick(obj, l) {
     if (obj == null) return "";
-    if (typeof obj === "string") return obj;
-    var C=window.CE_CONTENT||{}; if (typeof obj === "string" && C[obj]) return C[obj][l]||C[obj].en||""; return obj[l] || obj.en || obj.zh || "";
+    var C = window.CE_CONTENT || {};
+    if (typeof obj === "string") {
+      return C[obj] ? (C[obj][l] || C[obj].en || C[obj].zh || "") : obj;
+    }
+    return obj[l] || obj.en || obj.zh || "";
   }
 
   function el(tag, cls, text) {
@@ -55,16 +58,81 @@
       st.className = "status " + (m.status === "done" ? "is-done" : "is-wip");
     }
 
-    // 正文小节
+    // 正文：手册原文 / 理解 / 计划 / 成果
     var wrap = document.querySelector("#m-sections");
     if (wrap) {
       wrap.innerHTML = "";
-      (m.sections || []).forEach(function (s) {
+      var addSec = function (num, titleKey, node) {
         var box = el("div", "mx-sec");
-        box.appendChild(el("h2", null, pick(s.h, l)));
-        box.appendChild(el("p", null, pick(s.p, l)));
+        var head = el("div", "mx-sechead");
+        head.appendChild(el("span", "mx-num", num));
+        head.appendChild(el("h2", null, pick(titleKey, l)));
+        box.appendChild(head);
+        box.appendChild(node);
         wrap.appendChild(box);
-      });
+      };
+
+      if (m.handbook) {
+        var hb = el("div");
+        hb.appendChild(el("blockquote", "mx-quote", m.handbook.en));
+        hb.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
+        hb.appendChild(el("p", "mx-source", pick(m.handbook.where, l)));
+        addSec("01", "k1260", hb);
+      }
+
+      if (m.understanding) {
+        addSec("02", "k1261", el("p", "prose", pick(m.understanding, l)));
+      }
+
+      if (m.plan) {
+        var pl = el("div");
+        pl.appendChild(el("p", "prose", pick(m.plan.text, l)));
+        if (m.plan.chart) {
+          var ch = el("div", "mx-chart");
+          var max = Math.max.apply(null, m.plan.chart.values);
+          m.plan.chart.values.forEach(function (v, i) {
+            var row = el("div", "mx-bar-row");
+            row.appendChild(el("span", "mx-bar-lab", pick(m.plan.chart.categories[i], l)));
+            var track = el("span", "mx-bar-track");
+            var fill = el("span", "mx-bar-fill");
+            fill.style.width = (max ? Math.round((v / max) * 100) : 0) + "%";
+            track.appendChild(fill);
+            row.appendChild(track);
+            row.appendChild(el("span", "mx-bar-val", String(v)));
+            ch.appendChild(row);
+          });
+          if (m.plan.chart.caption) ch.appendChild(el("p", "mx-figcap", pick(m.plan.chart.caption, l)));
+          pl.appendChild(ch);
+        }
+        if (m.plan.steps) {
+          var ol = el("ol", "mx-steps");
+          m.plan.steps.forEach(function (k) { ol.appendChild(el("li", null, pick(k, l))); });
+          pl.appendChild(ol);
+        }
+        addSec("03", "k1262", pl);
+      }
+
+      if (m.results) {
+        var rs = el("div");
+        rs.appendChild(el("p", "prose", pick(m.results.note, l)));
+        var lk = el("div", "mx-links");
+        (m.results.links || []).forEach(function (x) {
+          var a = el("a", "act", pick(x.label, l));
+          a.href = x.href;
+          lk.appendChild(a);
+        });
+        rs.appendChild(lk);
+        addSec("04", "k1263", rs);
+      }
+
+      if (!m.handbook) {
+        (m.sections || []).forEach(function (s) {
+          var box = el("div", "mx-sec");
+          box.appendChild(el("h2", null, pick(s.h, l)));
+          box.appendChild(el("p", null, pick(s.p, l)));
+          wrap.appendChild(box);
+        });
+      }
     }
 
     // 成果

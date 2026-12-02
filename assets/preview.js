@@ -30,8 +30,12 @@
 
   function t(v) {
     if (v == null) return "";
-    if (typeof v === "string") return v;
-    var C=window.CE_CONTENT||{}; if (typeof v === "string" && C[v]) return C[v][lang]||C[v].en||""; return v[lang] || v.zh || v.en || "";
+    var C = window.CE_CONTENT || {};
+    if (typeof v === "string") {
+      if (C[v]) { var k = C[v]; return k[lang] || k.en || ""; }
+      return v;
+    }
+    return v[lang] || v.zh || v.en || "";
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   var ASSET_V = "?v=68";

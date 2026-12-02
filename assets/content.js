@@ -1,5 +1,5 @@
 /* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。 */
-window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
+window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
 "k0001": {
 "zh": "主导航",
 "en": "Main navigation"
@@ -5023,5 +5023,125 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1256": {
 "zh": "v119 到 v142",
 "en": "v119 to v142"
+},
+"k1260": {
+"zh": "手册原文",
+"en": "What the handbook says"
+},
+"k1261": {
+"zh": "我们的理解",
+"en": "How it was read"
+},
+"k1262": {
+"zh": "我们的计划",
+"en": "The plan"
+},
+"k1263": {
+"zh": "最终成果",
+"en": "What came out"
+},
+"k1264": {
+"zh": "原文",
+"en": "Original"
+},
+"k1265": {
+"zh": "译文",
+"en": "Translation"
+},
+"k1266": {
+"zh": "出处",
+"en": "Source"
+},
+"k1267": {
+"zh": "去纸迹查原始记录 →",
+"en": "Check the raw records on the Paper Trail →"
+},
+"k1268": {
+"zh": "看作品库里的成果 →",
+"en": "See the works in the library →"
+},
+"k1269": {
+"zh": "这一项还没留成品，先看记录。",
+"en": "No artifact yet for this mission; the records are linked above."
+},
+"k1270": {
+"zh": "减少你的气候变化足迹",
+"en": "Reduce your climate change footprint"
+},
+"k1271": {
+"zh": "Our Climate 入门必做第 2 项 · PDF 页 8",
+"en": "Our Climate must-do 2 · PDF p.8"
+},
+"k1272": {
+"zh": "手册只要求减少足迹，没规定怎么记。这里的读法是先记账再谈减少：每天的交通、餐食、用电逐条记下来，否则复盘时说不清数字从哪来。",
+"en": "The handbook asks for a smaller footprint and does not say how to record one. The reading here is to keep books before claiming cuts: travel, meals and power logged day by day, so a later review can point at its source."
+},
+"k1273": {
+"zh": "逐日记账，月底做一次对照，找出可以替换的项，再拍板要改哪几件。",
+"en": "Log each day, compare at month end, find what can be swapped, then decide which items to change."
+},
+"k1274": {
+"zh": "账本已累到 106 条交通记录、两次月度对照；60 次骑行的订单页面逐张留存。",
+"en": "The ledger holds 106 transport rows and two monthly comparisons; order pages for 60 rides are kept one by one."
+},
+"k1275": {
+"zh": "学习亲手制作再生纸",
+"en": "Learn how to make your own recycled paper"
+},
+"k1276": {
+"zh": "Our Climate · 保护森林 · PDF 页 10 · L1",
+"en": "Our Climate · Protect forests · PDF p.10 · L1"
+},
+"k1277": {
+"zh": "手册只写「学做」，没规定流程和成品数量。这里的读法是把它拆成六个步骤，每步留一张照片，证明纸是亲手做出来的。",
+"en": "The handbook says learn to make it and sets no process or output count. The reading here is to split it into six steps, each with a photograph, so the sheet can be traced to hands."
+},
+"k1278": {
+"zh": "收纸、浸泡、打浆、稀释冲洗、抄纸压水、晾干揭纸；做完再排一次双语说明。",
+"en": "Collect, soak, blend, dilute and rinse, form and press, dry and peel; then lay out a bilingual write-up."
+},
+"k1279": {
+"zh": "七张过程照片和一份八页双语幻灯片，纸样是成品。",
+"en": "Seven process photographs and an eight-slide bilingual deck; the paper itself is the output."
+},
+"k1280": {
+"zh": "调查学校用掉多少纸张和纸板，其中多少进了垃圾桶、多少被回收；你实现了多少百分比的减少？",
+"en": "Find out how much paper and card is used in your school, how much goes in the bin and how much is recycled. What is the percentage reduction you have achieved?"
+},
+"k1281": {
+"zh": "Our Climate · 保护森林 · PDF 页 10 · L2–3",
+"en": "Our Climate · Protect forests · PDF p.10 · L2–3"
+},
+"k1282": {
+"zh": "手册问的是「减少了多少百分比」。只报用量答不上这个问题，必须有前后两次对照。",
+"en": "The handbook asks for a percentage reduction. A single measurement cannot answer it; two readings are needed."
+},
+"k1283": {
+"zh": "先数一周，找出重复打印那一段，提出双面默认，一周后在同样的地点复测。",
+"en": "Count one week, find the duplicate-printing block, propose double-sided as the default, then re-measure the same locations a week later."
+},
+"k1284": {
+"zh": "一周用量已数完，复测和百分比还没做，页面上照实标着待补。",
+"en": "A week of use is counted. The re-measurement and the percentage are not done, and the page marks them as pending."
+},
+"k1285": {
+"zh": "3R · Reduce, Reuse, Recycle；调查社区里哪些垃圾能回收、画分类标识",
+"en": "3R · Reduce, Reuse, Recycle; find out what can be recycled in the community and make sorting signs"
+},
+"k1286": {
+"zh": "Our Climate · 3R · PDF 页 9 · L2–3；同一件事在 Our World 的 Take action 里也算。",
+"en": "Our Climate · 3R · PDF p.9 · L2–3; the same work also counts under Our World Take action."
+},
+"k1287": {
+"zh": "手册把回收分在两处写。这里的读法是先按 Climate 的 3R 做，Our World 那部分等第三阶段再算，不重复计功。",
+"en": "The handbook files recycling under two phases. The reading here is to work on Climate 3R first and leave the Our World side for the third phase, without counting it twice."
+},
+"k1288": {
+"zh": "采访管回收的老师，也采访每天来投递的同学，找出「投进去却没被回收」是哪一步。",
+"en": "Interview the teacher who runs the point and the students who use it daily, to find where dropped-in stops short of recycled."
+},
+"k1289": {
+"zh": "访谈记录在案，逐字稿还没整理，回收去向也缺一份实地拍照。",
+"en": "Interview notes are on file. Transcripts are not written up, and a dated photo of where the material goes is still missing."
 }
 };

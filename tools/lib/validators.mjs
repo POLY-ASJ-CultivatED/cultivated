@@ -101,6 +101,7 @@ const validators = [
       "关于我们", "About us", "对我们反馈", "Feedback",
       "Mission", "Level", "ASJ", "Alipay", "Leo", "Andrew", "GitHub", "Netlify",
       "QR", "CSV", "PPTX", "PPT", "PDF", "ISBN",
+      "我们的理解", "我们的计划", "我们的",
     ];
     const BAD = [
       ["zh-对比句", /不是[^。！？；\n<>"]{0,30}(?:而是|，是|是)/],

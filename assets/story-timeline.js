@@ -12,8 +12,12 @@
   }
   function tr(obj) {
     if (!obj) return "";
-    if (typeof obj === "string") return obj;
-    var C=window.CE_CONTENT||{}; if (typeof obj === "string" && C[obj]) return C[obj][lang()==="zh"?"zh":"en"]||C[obj].en||""; return lang() === "zh" ? (obj.zh || obj.en || "") : (obj.en || obj.zh || "");
+    var C = window.CE_CONTENT || {};
+    if (typeof obj === "string") {
+      if (C[obj]) { var k = C[obj]; return k[lang() === "zh" ? "zh" : "en"] || k.en || ""; }
+      return obj;
+    }
+    return lang() === "zh" ? (obj.zh || obj.en || "") : (obj.en || obj.zh || "");
   }
   // 数据里的日期有三种写法：2026.11.29 / 11.02–11.20 / 12 月粗剪
   function dayKey(raw) {

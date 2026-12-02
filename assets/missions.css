@@ -278,7 +278,7 @@
 .pm-title { font-size: var(--fs-body); }
 .pm-desc { font-size: var(--fs-caption); line-height: 1.6; color: var(--muted); }
 
-.pm-links { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-1); }
+.pm-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-1); }
 .pm-link { font-size: var(--fs-caption); color: var(--accent); text-decoration: none; }
 .pm-link:hover { text-decoration: underline; }
 
@@ -291,4 +291,48 @@
   font-size: var(--fs-meta);
   color: var(--muted);
   max-width: 70ch;
+}
+
+/* 只给读屏器的文字 */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 任务详情四段 */
+.mx-sechead { display: flex; align-items: baseline; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.mx-num { font: 600 12px/1 var(--mono, monospace); color: var(--accent); letter-spacing: .08em; }
+.mx-sechead h2 { margin: 0; font-size: 1.05rem; }
+
+.mx-quote {
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--accent);
+  background: var(--paper-2, #f7f5f0);
+  font-family: var(--serif, Georgia), serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.mx-quote-zh { margin: 0 0 var(--sp-1); color: var(--ink-quiet); }
+.mx-source { margin: 0; font-size: .8rem; color: var(--ink-quiet); letter-spacing: .02em; }
+
+.mx-chart { display: grid; gap: 6px; margin: var(--sp-3) 0 var(--sp-2); }
+.mx-bar-row { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr auto; align-items: center; gap: var(--sp-2); }
+.mx-bar-lab { font-size: .82rem; color: var(--ink-quiet); }
+.mx-bar-track { height: 8px; border-radius: 99px; background: var(--line, #e5e1d8); overflow: hidden; }
+.mx-bar-fill { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.mx-bar-val { font: 600 .82rem/1 var(--mono, monospace); color: var(--ink); }
+.mx-figcap { margin: var(--sp-1) 0 0; font-size: .76rem; color: var(--ink-quiet); }
+
+.mx-steps { margin: var(--sp-2) 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.mx-links { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-3); }
+
+@media (max-width: 520px) {
+  .mx-bar-row { grid-template-columns: minmax(0, 6.5rem) 1fr auto; }
+  .mx-bar-lab { font-size: .76rem; }
 }

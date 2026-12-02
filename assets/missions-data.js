@@ -12,6 +12,27 @@ window.CE.missionDetail = {
     subtitle: "k1154",
     who: "Kellie · Shawn",
     lede: "k1155",
+    handbook: {
+      en: "Reduce your climate change footprint",
+      zh: "k1270",
+      where: "k1271"
+    },
+    understanding: "k1272",
+    plan: { text: "k1273", chart: {
+      kind: "bar", unit: "trips",
+      categories: [
+        { zh: "10 月 打车", en: "Oct taxi" },
+        { zh: "11 月 打车", en: "Nov taxi" },
+        { zh: "10 月 地铁与骑行", en: "Oct metro & bike" },
+        { zh: "11 月 地铁与骑行", en: "Nov metro & bike" }
+      ],
+      values: [24, 6, 17, 57],
+      caption: "k1038"
+    } },
+    results: { note: "k1274", links: [
+      { href: "evidence.html", label: "k1267" },
+      { href: "artifacts.html", label: "k1268" }
+    ] },
     sections: [
       {
         h: "k1156",
@@ -47,6 +68,17 @@ window.CE.missionDetail = {
     subtitle: "k1166",
     who: "Leo · Andrew",
     lede: "k1167",
+    handbook: {
+      en: "Learn how to make your own recycled paper",
+      zh: "k1275",
+      where: "k1276"
+    },
+    understanding: "k1277",
+    plan: { text: "k1278", steps: ["k1171"] },
+    results: { note: "k1279", links: [
+      { href: "evidence.html", label: "k1267" },
+      { href: "artifacts.html", label: "k1268" }
+    ] },
     sections: [
       {
         h: "k1168",
@@ -86,6 +118,17 @@ window.CE.missionDetail = {
     subtitle: "k1185",
     who: "Nathalie · Sunny",
     lede: "k1186",
+    handbook: {
+      en: "Find out how much paper and card is used in your school, how much goes in the bin and how much is recycled. What is the percentage reduction you have achieved?",
+      zh: "k1280",
+      where: "k1281"
+    },
+    understanding: "k1282",
+    plan: { text: "k1283" },
+    results: { note: "k1284", links: [
+      { href: "evidence.html", label: "k1267" },
+      { href: "artifacts.html", label: "k1268" }
+    ] },
     sections: [
       {
         h: "k1187",
@@ -113,6 +156,17 @@ window.CE.missionDetail = {
     subtitle: "k1194",
     who: "Dora · Ann",
     lede: "k1195",
+    handbook: {
+      en: "3R: Reduce, Reuse, Recycle. Find out what can be recycled in your community and make sorting signs.",
+      zh: "k1285",
+      where: "k1286"
+    },
+    understanding: "k1287",
+    plan: { text: "k1288" },
+    results: { note: "k1289", links: [
+      { href: "evidence.html", label: "k1267" },
+      { href: "artifacts.html", label: "k1268" }
+    ] },
     sections: [
       {
         h: "k1196",
