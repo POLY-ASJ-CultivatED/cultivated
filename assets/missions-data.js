@@ -45,7 +45,7 @@ window.CE.missionDetail = {
       }
     ],
     links: [
-      { href: "evidence.html", label: { zh: "看证据库 →", en: "Open the evidence library →" } },
+      { href: "evidence.html", label: { zh: "看纸迹 →", en: "Open the Paper Trail →" } },
       { href: "story-our-climate.html", label: { zh: "读完整故事 →", en: "Read the full story →" } }
     ]
   },
