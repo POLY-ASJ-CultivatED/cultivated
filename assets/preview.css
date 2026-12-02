@@ -1,8 +1,8 @@
 :root { --pv-bar-h: 56px; }
 .pv-body {
   margin: 0;
-  background: #17161a;
-  color: #f2efe8;
+  background: var(--ink);
+  color: var(--surface-2);
   min-height: 100vh;
 }
 .pv-bar {
@@ -23,7 +23,7 @@
   align-items: center;
   min-height: 44px;
   gap: var(--sp-2);
-  color: #f2efe8;
+  color: var(--surface-2);
   text-decoration: none;
   font-size: var(--fs-body, 15px);
   opacity: 0.82;
@@ -45,7 +45,7 @@
   font: inherit;
   font-size: var(--fs-meta, 13px);
   line-height: var(--lh-tight);
-  color: #f2efe8;
+  color: var(--surface-2);
   background: rgba(242, 239, 232, 0.07);
   border: 1px solid rgba(242, 239, 232, 0.2);
   border-radius: 999px;
@@ -73,14 +73,14 @@
   opacity: 0.6;
 }
 .pv-page {
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
   border-radius: 4px;
   overflow: hidden;
   flex: none;
 }
 .pv-page canvas, .pv-page img { display: block; width: 100%; height: auto; }
-.pv-page img { background: #fff; }
+.pv-page img { background: var(--surface); }
 .pv-media-img { max-width: min(100%, 1100px); border-radius: 4px; }
 .pv-media-video { width: min(100%, 1100px); border-radius: 4px; background: #000; }
 .pv-count {
@@ -110,22 +110,22 @@
   background: linear-gradient(to top, rgba(23, 22, 26, 0.96), rgba(23, 22, 26, 0));
   pointer-events: none;
 }
-.pv-foot a { color: #f2efe8; opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: var(--sp-3); } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
+.pv-foot a { color: var(--surface-2); opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: var(--sp-3); } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
 
 .pv-clips { position: static; padding: var(--sp-3) 0 0; background: none; pointer-events: auto; }
 .pv-clip {
   min-width: 44px; min-height: 44px; padding: 0 var(--sp-4);
   border: 1px solid rgba(242,239,232,.24); border-radius: 999px;
-  background: rgba(242,239,232,.06); color: #f2efe8;
+  background: rgba(242,239,232,.06); color: var(--surface-2);
   font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
   transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
 }
-.pv-clip.on { color: #17161a; background: #f2efe8; border-color: #f2efe8; }
+.pv-clip.on { color: var(--ink); background: var(--surface-2); border-color: var(--surface-2); }
 .pv-clip:active { transform: scale(.97); }
-.pv-clip:focus-visible { outline: 2px solid #f2efe8; outline-offset: 3px; }
+.pv-clip:focus-visible { outline: 2px solid var(--surface-2); outline-offset: 3px; }
 /* 深色条上的键盘焦点：浅色描边才看得见 */
 .pv-body a:focus-visible, .pv-body button:focus-visible {
-  outline: 2px solid #f2efe8;
+  outline: 2px solid var(--surface-2);
   outline-offset: 2px;
 }
 @media (min-width: 900px) {
@@ -149,13 +149,13 @@
   min-width: 56px;
   padding: var(--sp-1, 4px) var(--sp-3, 12px);
   border-radius: 9999px;
-  color: #cfc8b8;
+  color: var(--line-strong);
   font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
   text-decoration: none;
   transition: background-color var(--m-surface, 150ms) ease, color var(--m-surface, 150ms) ease;
 }
-.pv-loc a[aria-current="true"] { background: #f2efe8; color: #1f1e1d; }
-.pv-loc a:focus-visible { outline: 2px solid #f2efe8; outline-offset: 2px; }
+.pv-loc a[aria-current="true"] { background: var(--surface-2); color: var(--ink); }
+.pv-loc a:focus-visible { outline: 2px solid var(--surface-2); outline-offset: 2px; }
 @media (max-width: 560px) {
   .pv-loc a { min-height: 44px; min-width: 48px; padding: var(--sp-1) var(--sp-3); }
 }
@@ -170,6 +170,6 @@
   }
   .pv-body *, .pv-bar * {
     transition-property: color, background-color, border-color, opacity !important;
-    transition-duration: 120ms !important;
+    transition-duration: var(--m-feedback) !important;
   }
 }

@@ -276,9 +276,9 @@ html.ce-motion {
   outline-offset: 3px;
 }
 .ce-motion .pv-btn[aria-pressed="true"] {
-  color: #17161a;
-  background: #f2efe8;
-  border-color: #f2efe8;
+  color: var(--ink);
+  background: var(--surface-2);
+  border-color: var(--surface-2);
 }
 
 html.lang-vt::view-transition-old(root),
