@@ -43,12 +43,19 @@
 
 ## 并发会话与工作树（2026-12 立）
 
-**每个会话开工前先 `git worktree add ../ce-<名字> -b session/<名字>`，在这个独立工作树里改；改完提交，最后开 PR。不要在 `/sdcard/CultivatED` 这棵主树里跟别的会话抢同一批文件。**
+**每个会话开工前先 `git worktree add ../ce-<名字> -b session/<名字> origin/source`，在这个独立工作树里改；改完提交、push、开 PR 到 `source`。不要在 `/sdcard/CultivatED` 这棵主树里跟别的会话抢同一批文件。**
+
+源码就在托管站点的那个仓库：`POLY-ASJ-CultivatED/cultivated`（origin）。两条分支分工：
+
+- `source`：源码主线（`site/` 源文件、`tools/`、`docs/`、配置），**所有 PR 都提到这里**；
+- `main`：`deploy` 推上去的线上产物，GitHub Pages 从这里发布，**不要手改 main**。
+
+其余规矩：
 
 - 主树只做三件事：跑 `deploy`、合并分支、看线上。两个会话同时在主树里改，会出现「刚写好的属性被整页重写吞掉」这类事故，2026-12 真实踩过两次。
 - 开工先 `node tools/ce.mjs status`：看构建号、CHANGELOG 顶、发布 tag、部署锁、还有没有别的会话在跑；有锁或有人在跑就先说清楚再动手。
 - 会读-改-写仓库级文件的命令（`deploy`、`changelog --renumber`、`sync-fallback --write`）共用 `tools/.deploy.lock`，撞上会拿到明确提示；不要手动删锁，先看 `status`。
-- 收尾：`git add -A && git commit`，push 分支并开 PR；远端还没配就先留在本地分支、说明改了什么，别绕过去直接改主树。
+- 收尾：`git add -A && git commit`，`git push -u origin session/<名字>`，然后 `gh pr create --base source`；合并后删掉分支和工作树。别绕过去直接改主树或 main。
 - 流程细节（worktree 命令、PR 步骤、锁的行为、冲突处理）在 `docs/并发工作流.md`。
 
 ## 每次被触发先做这件事（开机检查）
