@@ -12,6 +12,7 @@
 
 import ast
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +32,54 @@ def funcs(path):
             body = ast.Module(body=node.body, type_ignores=[])
             out[node.name] = ast.dump(body, annotate_fields=True)
     return out
+
+
+# —— token 守卫：稿子里不许写死颜色与字号 ——
+RGB_LITERAL = re.compile(r"\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)")
+RGBA_LITERAL = re.compile(r"(?:fill|outline|color)\s*=\s*\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)")
+SIZE_LITERAL = re.compile(r"\b(?:sans|serif|mono)\(\s*\d+\s*\)|\bfontsize\s*=\s*\d+|\bsize\s*=\s*\d+")
+
+
+def token_problems(path):
+    """稿子里写死的颜色/字号：应改成 deck_tokens.py 里的 token。"""
+    if not os.path.exists(path):
+        return []
+    out = []
+    for i, line in enumerate(open(path, encoding="utf-8"), 1):
+        code = line.split("#", 1)[0]
+        if "deck_tokens" in code:
+            continue
+        for m in RGBA_LITERAL.finditer(code):
+            out.append((i, "颜色写死 " + m.group(0).strip(), "改用 deck_tokens 的色板名"))
+        for m in RGB_LITERAL.finditer(code):
+            nums = [int(x) for x in re.findall(r"\d+", m.group(0))][:3]
+            if any(n > 255 for n in nums):
+                continue  # 坐标，不是颜色
+            out.append((i, "颜色写死 " + m.group(0).strip("(,) "), "改用 deck_tokens 的色板名"))
+        for m in SIZE_LITERAL.finditer(code):
+            out.append((i, "字号写死 " + m.group(0), "改用 TYPE[\"档位\"]"))
+    return out
+
+
+def token_check():
+    files = [("英文", EN), ("中文", ZH)]
+    total = 0
+    for label, path in files:
+        if not os.path.exists(path):
+            continue
+        src = open(path, encoding="utf-8").read()
+        if "from deck_tokens import" not in src:
+            print("✗ " + label + "稿没有引用 deck_tokens.py")
+            total += 1
+        problems = token_problems(path)
+        for line, what, fix in problems[:20]:
+            print("  " + label + " " + os.path.basename(path) + ":" + str(line) + " " + what + " → " + fix)
+        total += len(problems)
+    if total:
+        print("✗ 演示稿里有 " + str(total) + " 处写死的设计值（见上）")
+        return False
+    print("✓ 演示稿 token 检查通过：颜色与字号都取自 deck_tokens.py")
+    return True
 
 
 def main():
@@ -61,7 +110,7 @@ def main():
         return 1
 
     print("✓ deck 原语一致：" + str(len(GUARDED)) + " 个受保护原语两边相同")
-    return 0
+    return 0 if token_check() else 1
 
 
 if __name__ == "__main__":
