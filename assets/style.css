@@ -237,8 +237,11 @@ a:focus-visible, button:focus-visible {
   user-select: none;
   -webkit-user-select: none;
 }
+.nav-tabs[data-active="0"] { --active: 0; }
 .nav-tabs[data-active="1"] { --active: 1; }
 .nav-tabs[data-active="2"] { --active: 2; }
+.nav-tabs[data-active="3"] { --active: 3; }
+.nav-tabs[data-active="none"] .nav-indicator { opacity: 0; }
 .nav-indicator {
   position: absolute;
   top: 4px;
@@ -927,6 +930,26 @@ section { padding: var(--sp-56) 0; }
   color: var(--muted);
 }
 .page-head .eyebrow { color: var(--accent); }
+
+/* ===== 第一屏 hero（合同见 DESIGN-SYSTEM.md §8「第一屏」）=====
+   骨架：section.page-hero > .wrap.page-head，右栏可选（page-head--split）。
+   顶部间距封顶 --sp-6：不再叠加各页自带外壳的 padding。 */
+.page-hero { padding: 0 0 var(--sp-7); }
+.page-hero > .page-head { padding-top: var(--sp-6); }
+/* 迁移期：旧壳（phase-hero）靠下方 section 的负 margin 抵消自己的大 padding，
+   新壳自带底部留白，这条补偿一律归零。 */
+.page-hero + .phase-top { margin-top: 0; }
+.page-hero .btn { margin-top: var(--sp-5); }
+.page-head--split { display: grid; gap: var(--sp-7); align-items: start; }
+.page-head-main { min-width: 0; }
+.page-head-side { min-width: 0; }
+.page-head-side .note { margin-top: 0; }
+@media (min-width: 900px) {
+  .page-head--split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--sp-8);
+  }
+}
 .story-link {
   display: inline-flex;
   align-items: center;
