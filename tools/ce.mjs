@@ -22,7 +22,25 @@ const PUBLISH = "/root/workspace/cultivated-site";
 const LIVE = "https://poly-asj-cultivated.github.io/cultivated";
 const LOCAL = "http://127.0.0.1:8899/site";
 const BUILD_FILE = path.join(HERE, ".build-number");
-const PAGES = ["index.html", "story.html", "evidence.html", "works.html", "team.html", "feedback.html", "preview.html"];
+// 页面名单改成自动扫描：site 下所有 .html（含 artifacts/ 等子目录）都算一页。
+// 2026-12-02 踩过坑——手写名单只登记 7 个，artifacts/ 子页和漏登记的根页面没盖章，
+// 全站资源版本号一度新旧混杂（149 和 150 并存）。
+const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets"];
+function pages(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (!PAGE_SKIP.includes(e.name)) walk(p);
+      } else if (e.name.endsWith(".html")) {
+        out.push(path.relative(dir, p).split(path.sep).join("/"));
+      }
+    }
+  })(dir);
+  return out.sort();
+}
 // 只存在本机、永远不随站点上线的素材（整棵拷贝会误公开，2026-11-30 实测踩到）
 const LOCAL_ONLY = [
   "assets/pdfjs/build/pdf.worker.mjs",                      // 旧版 pdf.js worker，已被 lib/ 替代
@@ -33,6 +51,71 @@ const LOCAL_ONLY = [
 ];
 function isLocalOnly(rel) {
   return LOCAL_ONLY.some((p) => rel === p || rel.startsWith(p + "/"));
+}
+
+/* ------------------------------------------------------------------ */
+/* 并发锁与运行日志                                                     */
+/* ------------------------------------------------------------------ */
+const LOCK_FILE = path.join(HERE, ".deploy.lock");
+const LOG_FILE = path.join(HERE, ".deploy.log");
+
+// 两个会话同时 deploy 会互相踩（往同一棵部署树写文件、抢 git 索引），2026-11 真实踩到过
+function acquireLock() {
+  if (fs.existsSync(LOCK_FILE)) {
+    const raw = fs.readFileSync(LOCK_FILE, "utf8").trim();
+    const [pidRaw, atRaw] = raw.split(/\s+/);
+    const pid = Number(pidRaw);
+    const age = Date.now() - Number(atRaw || 0);
+    let alive = false;
+    try {
+      if (pid > 0 && pid !== process.pid) {
+        process.kill(pid, 0);
+        alive = true;
+      }
+    } catch {
+      alive = false;
+    }
+    if (alive && age < 2 * 60 * 60 * 1000) {
+      fail("另一个部署正在跑（PID " + pid + "）：等它结束，或确认它已经没了再删掉 " + LOCK_FILE);
+    }
+    console.log("… 接管过期锁（PID " + pid + " 已不在）");
+  }
+  fs.writeFileSync(LOCK_FILE, process.pid + " " + Date.now());
+}
+
+function releaseLock() {
+  try {
+    if (!fs.existsSync(LOCK_FILE)) return;
+    const pid = Number(fs.readFileSync(LOCK_FILE, "utf8").trim().split(/\s+/)[0]);
+    if (pid === process.pid) fs.rmSync(LOCK_FILE, { force: true });
+  } catch {
+    /* 锁清不掉不影响结果 */
+  }
+}
+process.on("exit", releaseLock);
+
+// 输出同时落盘：出问题时能回看，不用再靠手动重定向
+function startLog() {
+  try {
+    if (fs.existsSync(LOG_FILE) && fs.statSync(LOG_FILE).size > 512 * 1024) {
+      fs.renameSync(LOG_FILE, LOG_FILE + ".1");
+    }
+    const stream = fs.createWriteStream(LOG_FILE, { flags: "a" });
+    const stamp = () => new Date().toISOString().replace("T", " ").slice(0, 19);
+    const wrap = (fn) => (...args) => {
+      try {
+        stream.write(stamp() + "  " + args.map((a) => String(a)).join(" ") + "\n");
+      } catch {
+        /* 写不进日志也不能影响部署 */
+      }
+      return fn(...args);
+    };
+    console.log = wrap(console.log.bind(console));
+    console.error = wrap(console.error.bind(console));
+    console.log("===== ce.mjs " + process.argv.slice(2).join(" ") + " =====");
+  } catch {
+    /* 日志系统失败静默降级 */
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -70,7 +153,7 @@ function writeVersion(n) {
 
 function stampVersion(dir, n) {
   let touched = 0;
-  for (const page of PAGES) {
+  for (const page of pages(dir)) {
     const file = path.join(dir, page);
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file, "utf8");
@@ -85,7 +168,7 @@ function stampVersion(dir, n) {
 
 function versionOf(dir) {
   const found = new Set();
-  for (const page of PAGES) {
+  for (const page of pages(dir)) {
     const file = path.join(dir, page);
     if (!fs.existsSync(file)) continue;
     const html = fs.readFileSync(file, "utf8");
@@ -172,6 +255,13 @@ const validators = [
 
 function check(dir) {
   const problems = [];
+  // 孤儿资源先报：就算版本/链接有问题也让人看到哪些资源没人用
+  const orphans = orphanAssets(dir);
+  if (orphans.length) {
+    console.log("⚠ 没人引用的资源 " + orphans.length + " 个（不拦部署，确认没用就删掉）：");
+    for (const o of orphans.slice(0, 12)) console.log("  - " + o);
+    if (orphans.length > 12) console.log("  … 另外 " + (orphans.length - 12) + " 个");
+  }
   for (const v of validators) {
     let r;
     try {
@@ -186,7 +276,38 @@ function check(dir) {
     for (const p of problems) console.error("  - " + p);
     process.exit(1);
   }
-  ok("check 通过：版本一致 / 链接完整 / JS 语法 / CSS 配平 / 文案无残留");
+  ok("check 通过：版本一致 / 链接完整 / JS 语法 / CSS 配平 / 文案无残留" + (orphans.length ? "（孤儿资源 " + orphans.length + " 个已提示）" : ""));
+}
+
+// 扫 assets/ 下有没有文件从未被任何 HTML/CSS/JS 提到过
+function orphanAssets(dir) {
+  const assetsDir = path.join(dir, "assets");
+  if (!fs.existsSync(assetsDir)) return [];
+  const corpus = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) {
+        if (!["uploads", "node_modules", ".git"].includes(e.name)) walk(p);
+      } else if (/\.(html|css|js|mjs|json|svg|xml|txt)$/.test(e.name)) {
+        try {
+          corpus.push(fs.readFileSync(p, "utf8"));
+        } catch {
+          /* 读不动就跳过 */
+        }
+      }
+    }
+  })(dir);
+  const text = corpus.join("\n");
+  const orphans = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (!text.includes(e.name)) orphans.push(path.relative(dir, p).split(path.sep).join("/"));
+    }
+  })(assetsDir);
+  return orphans.sort();
 }
 
 /* ------------------------------------------------------------------ */
@@ -372,8 +493,9 @@ function publish(message) {
       spawnSync("git", ["fetch", "origin"], { cwd: PUBLISH, timeout: 300000 });
       const rb = spawnSync("git", ["rebase", "origin/main"], { cwd: PUBLISH, timeout: 300000 });
       if (rb.status !== 0) {
+        printConflictDetail();
         spawnSync("git", ["rebase", "--abort"], { cwd: PUBLISH });
-        fail("远端与本地冲突，无法自动合并：请先到部署仓库手动处理，再重新 deploy");
+        fail("远端与本地冲突，无法自动合并：明细见上，去部署仓库处理后再 deploy");
       }
       continue;
     }
@@ -398,6 +520,22 @@ function publish(message) {
     execFileSync("sleep", ["10"]);
   }
   fail("推送未被远端确认，别当成功");
+}
+
+// 冲突时把「远端多了什么、哪些文件打起来」打出来，别只丢一句「去手动处理」
+function printConflictDetail() {
+  const q = (args) => String(spawnSync("git", args, { cwd: PUBLISH, encoding: "utf8" }).stdout || "").trim();
+  const conflicted = q(["diff", "--name-only", "--diff-filter=U"]);
+  const remoteCommits = q(["log", "--oneline", "-10", "HEAD..origin/main"]);
+  const remoteFiles = q(["diff", "--name-status", "HEAD...origin/main"]);
+  const indent = (l) => "    " + l;
+  console.error("✗ 冲突明细");
+  console.error("  远端比本地多的提交：");
+  console.error(remoteCommits ? remoteCommits.split("\n").map(indent).join("\n") : "    （读不到，可能正处在 rebase 中途）");
+  console.error("  远端带来的文件改动（最多 20 条）：");
+  console.error(remoteFiles ? remoteFiles.split("\n").slice(0, 20).map(indent).join("\n") : "    （读不到）");
+  console.error("  本次冲突文件：");
+  console.error(conflicted ? conflicted.split("\n").map(indent).join("\n") : "    （git 没报冲突文件，更像对齐失败而不是内容冲突）");
 }
 
 function waitLive(version, dir) {
@@ -480,6 +618,8 @@ if (verb === "build") {
 } else if (verb === "check") {
   check(tree());
 } else if (verb === "deploy") {
+  startLog();
+  acquireLock();
   const dir = tree();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。
@@ -493,6 +633,17 @@ if (verb === "build") {
   const msg = rest.join(" ") || "deploy v" + version;
   publish(msg);
   const live = waitLive(version, dir);
+  // 每次成功发布打一个版本标签，将来回滚能直接找到那一版
+  if (live) {
+    const tag = "v" + version;
+    const exists = String(spawnSync("git", ["tag", "-l", tag], { cwd: PUBLISH, encoding: "utf8" }).stdout || "").trim();
+    if (!exists) {
+      spawnSync("git", ["tag", "-a", tag, "-m", msg], { cwd: PUBLISH });
+      const tp = spawnSync("git", ["push", "origin", tag], { cwd: PUBLISH, timeout: 300000 });
+      if (tp.status === 0) ok("已打版本标签 " + tag);
+      else console.log("标签推送失败（不影响发布）：" + String(tp.stderr || "").trim().slice(0, 200));
+    }
+  }
   // 同步到私有归档仓库（失败不影响站点发布）
   try {
     const r = spawnSync("node", [path.join(PROJECT, "tools", "sync-progress.mjs"), msg], {
