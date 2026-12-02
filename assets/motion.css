@@ -563,14 +563,14 @@ body.story-intro .wrap {
 }
 
 /* #3 输入框聚焦：下边线由中间向两侧展开，聚焦位置一眼可见 */
-.input, .textarea {
+:is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea):not([tabindex="-1"]) {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 50% 100%;
   background-size: 0% 2px;
   transition: background-size var(--m-surface) var(--m-ease-settle);
 }
-.input:focus, .textarea:focus { background-size: 100% 2px; }
+:is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea):not([tabindex="-1"]):focus { background-size: 100% 2px; }
 
 /* #4 提交中：宽度锁定 + 内嵌 spinner，避免连点与文字跳动 */
 .feedback-submit[aria-busy="true"] { pointer-events: none; opacity: .9; }
@@ -648,15 +648,15 @@ details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease
 .work-card:focus-visible::after { opacity: 1; transform: translateX(0); }
 
 /* #10 账本行刚更新过：底色闪一下再退回，说明"这条是新的" */
-.row.is-fresh { animation: ce-fresh var(--m-settle) var(--m-ease-settle) both; }
+.row.is-fresh { animation: ce-fresh var(--m-surface) var(--m-ease-settle) both; }
 @keyframes ce-fresh {
   0%   { background-color: color-mix(in srgb, currentColor 12%, transparent); }
   100% { background-color: transparent; }
 }
 
 /* #11 后台行增删：入场淡入上移、出场淡出 */
-.ce-admin-item { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
-.ce-admin-item.is-leaving { animation: ce-fade-out var(--m-exit) var(--m-ease-settle) both; }
+.ce-admin-row { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
+.ce-admin-row.is-leaving { animation: ce-fade-out var(--m-exit) var(--m-ease-settle) both; }
 @keyframes ce-fade-out {
   from { opacity: 1; transform: translateY(0); }
   to   { opacity: 0; transform: translateY(calc(-1 * var(--m-nudge))); }
@@ -664,13 +664,15 @@ details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease
 
 /* #12 卡片 → 详情页：同一张卡在详情页接力出现 */
 @view-transition { navigation: auto; }
-.work-card.ce-morph { view-transition-name: ce-card; }
+.work-card.ce-morph, .mx-card.ce-morph { view-transition-name: ce-card; }
+.mx-hero { view-transition-name: ce-card; }
 
 /* 所有动画与位移在减少动效偏好下关闭，只保留颜色变化 */
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn-ghost, .submit-trigger, .feedback-submit, .pv-btn, .chip, .lang,
   .entry, .mx-card, .pm-card, .work-card, .pv-back,
-  .input, .textarea, summary::after, .work-card::after {
+  :is(.feedback-form input[type="text"], .feedback-form input[type="email"], .feedback-form textarea, .input, .textarea),
+  summary::after, .work-card::after {
     transition: none !important;
   }
   .btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
@@ -680,7 +682,7 @@ details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease
     transform: none !important;
   }
   .form-status:not(:empty), details[open] > :not(summary),
-  .row.is-fresh, .ce-admin-item, .ce-admin-item.is-leaving {
+  .row.is-fresh, .ce-admin-row, .ce-admin-row.is-leaving {
     animation: none !important;
   }
   .feedback-submit[aria-busy="true"]::after { animation: none !important; border-inline-end-color: currentColor; }

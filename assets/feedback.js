@@ -69,6 +69,8 @@
         return
       }
 
+      submit.style.minWidth = submit.offsetWidth + "px"
+      submit.setAttribute("aria-busy", "true")
       submit.disabled = true
       showResult("", text("正在发送…", "Sending…"))
       fetch("https://cultivated-upload.netlify.app/api/feedback", {
@@ -98,6 +100,8 @@
       }).catch(function (err) {
         showResult("err", String(err.message || text("网络不行，反馈内容已保留。", "Network failed. Your feedback is still here.")))
       }).finally(function () {
+        submit.removeAttribute("aria-busy")
+        submit.style.minWidth = ""
         submit.disabled = false
       })
     })

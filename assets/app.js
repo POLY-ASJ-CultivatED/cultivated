@@ -548,13 +548,40 @@
     grid.addEventListener("click", function (ev) {
       if (!window.CSS || !CSS.supports || !CSS.supports("view-transition-name", "x")) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var a = ev.target.closest && ev.target.closest('a[href^="preview.html"]');
+      var link = ev.target.closest && ev.target.closest("a");
+      if (!link) return;
+      var wcard = link.closest(".work-card, .mx-card");
+      if (wcard) { wcard.classList.add("ce-morph"); }
+      var a = ev.target.closest('a[href^="preview.html"]');
       if (!a) return;
       var card = a.closest(".card");
       var img = card && card.querySelector(".cover img");
       if (!img) return;
       img.style.viewTransitionName = "detail-cover";
     });
+  }
+
+  /* 账本数据变了，就把更新过的行闪一下：只闪一次，下次访问不再闪 */
+  function markFreshRows(host, data) {
+    try {
+      if (!host || !data || !data.length) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var KEY = "ce-ledger-sig";
+      var sig = JSON.stringify(data).slice(0, 20000);
+      var prev = localStorage.getItem(KEY);
+      localStorage.setItem(KEY, sig);
+      if (!prev || prev === sig) return;
+      var prevRows = [];
+      try { prevRows = JSON.parse(prev); } catch (e) {}
+      var seen = {};
+      prevRows.forEach(function (r) { seen[r.name + "|" + r.amount] = 1; });
+      Array.prototype.forEach.call(host.querySelectorAll(".row"), function (el, i) {
+        var r = data[i];
+        if (!r || seen[r.name + "|" + r.amount]) return;
+        el.classList.add("is-fresh");
+        setTimeout(function () { el.classList.remove("is-fresh"); }, 900);
+      });
+    } catch (e) {}
   }
 
   function transportRow(r) {
@@ -571,6 +598,7 @@
     var rows = mount("transport-rows");
     if (rows && D.transport) {
       rows.innerHTML = D.transport.rows.map(transportRow).join("");
+      markFreshRows(rows, D.transport.rows);
       var aside = mount("transport-aside");
       if (aside) {
         aside.innerHTML = D.transport.aside.map(transportRow).join("");
