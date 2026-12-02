@@ -24,8 +24,8 @@
   }
 
   var STATUS = {
-    done: "k1202",
-    wip: "k1203",
+    done: "k0083",
+    wip: "k0022",
     todo: "k1204"
   };
 
@@ -387,7 +387,7 @@
   /* 上传条目 → 作品卡。字段对齐 cardHtml 的期望，避免两套渲染 */
   function uploadToWork(it) {
     var label = {
-      image: "k1210",
+      image: "k1207",
       pdf: "PDF",
       video: "k1211",
       deck: "PPTX", doc: "DOCX", sheet: "XLSX", slides: "KEY",
@@ -459,7 +459,7 @@
       acts += '<span class="act go">' + esc(t(T.open)) + " →</span>";
     }
     if (w.preview && w.preview.kind === "pdf") {
-      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t("k1214")) + "</a>";
+      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t("k0534")) + "</a>";
     }
     if (w.downloads) {
       acts += w.downloads

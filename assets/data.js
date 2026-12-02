@@ -12,8 +12,8 @@ window.CE_DATA = {
   /* 首页顶部四个数字 */
   stats: [
     { value: "57", label: "k1038" },
-    { value: "6,504", label: "k1039" },
-    { value: "-69%", aux: true, label: "k1040" },
+    { value: "6,504", label: "k0841" },
+    { value: "-69%", aux: true, label: "k0566" },
     { value: "12.18", label: "k1041" }
   ],
 
@@ -22,11 +22,11 @@ window.CE_DATA = {
     { name: "Kellie", role: "k1042", tag: "MAIN" },
     { name: "Shawn", role: "k1043", tag: "MAIN" },
     { name: "Leo", role: "k1044", tag: "M9" },
-    { name: "Andrew", role: "k1045", tag: "M9" },
+    { name: "Andrew", role: "k1044", tag: "M9" },
     { name: "Nathalie", role: "k1046", tag: "M10" },
-    { name: "Sunny", role: "k1047", tag: "M10" },
+    { name: "Sunny", role: "k1046", tag: "M10" },
     { name: "Dora", role: "k1048", tag: "M14" },
-    { name: "Ann", role: "k1049", tag: "M14" }
+    { name: "Ann", role: "k1048", tag: "M14" }
   ],
 
   /* 时间线 */
@@ -55,9 +55,9 @@ window.CE_DATA = {
 
   /* 徽章三阶段：日期只用来决定打开成果库时默认落到哪一阶段 */
   badgePhases: [
-    { id: "climate", from: "2026-01-01", name: "k1062" },
-    { id: "food", from: "2026-12-01", name: "k1063" },
-    { id: "world", from: "", name: "k1064" }
+    { id: "climate", from: "2026-01-01", name: "k0016" },
+    { id: "food", from: "2026-12-01", name: "k0021" },
+    { id: "world", from: "", name: "k0026" }
   ],
 
   /* 作品存放地 —— 加新作品就往下复制一行 */
@@ -75,21 +75,21 @@ window.CE_DATA = {
       id: "E02",
       title: "k1068",
       span: "k1069",
-      note: "k1070",
+      note: "k1067",
       dir: "files/evidence/transport/e02", count: 1
     },
     {
       id: "E03",
       title: "k1071",
       span: "k1072",
-      note: "k1073",
+      note: "k1067",
       dir: "files/evidence/transport/e03", count: 1
     },
     {
       id: "E04",
       title: "k1074",
       span: "k1075",
-      note: "k1076",
+      note: "k1067",
       dir: "files/evidence/transport/e04", count: 1
     }
   ],
@@ -122,8 +122,8 @@ window.CE_DATA = {
             fallback: { dir: "files/preview/leo-andrew-paper-en", count: 8 }
           },
           downloads: [
-            { label: "k1082", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
-            { label: "k1083", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
+            { label: "k1079", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx?v=68" },
+            { label: "k1080", href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pdf?v=68" }
           ],
           cover: "assets/img/paper-leo-andrew-en.jpg"
         },
@@ -135,8 +135,8 @@ window.CE_DATA = {
             fallback: { dir: "files/preview/leo-andrew-paper-zh", count: 8 }
           },
           downloads: [
-            { label: "k1085", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx?v=68" },
-            { label: "k1086", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pdf?v=68" }
+            { label: "k1079", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx?v=68" },
+            { label: "k1080", href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pdf?v=68" }
           ],
           cover: "assets/img/paper-leo-andrew-zh.jpg"
         }
@@ -156,41 +156,41 @@ window.CE_DATA = {
         fallback: { dir: "files/preview/trailer-en", count: 6 }
       },
       downloads: [
-        { label: "k1089", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
-        { label: "k1090", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
+        { label: "k1079", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
+        { label: "k1080", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
       ],
       cover: "assets/img/deck-en.jpg",
       locales: [
         {
-          code: "en", label: "k1091", slides: 6,
+          code: "en", label: "k1081", slides: 6,
           preview: {
             kind: "pdf",
             src: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68",
             fallback: { dir: "files/preview/trailer-en", count: 6 }
           },
           downloads: [
-            { label: "k1092", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
-            { label: "k1093", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
+            { label: "k1079", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pptx?v=68" },
+            { label: "k1080", href: "files/OurWorld-MainMission-Trailer-2026.11.29.pdf?v=68" }
           ],
           cover: "assets/img/deck-en.jpg"
         },
         {
-          code: "zh", label: "k1094", slides: 7,
+          code: "zh", label: "k1084", slides: 7,
           preview: {
             kind: "pdf",
             src: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68",
             fallback: { dir: "files/preview/trailer-cn", count: 7 }
           },
           downloads: [
-            { label: "k1095", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx?v=68" },
-            { label: "k1096", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68" }
+            { label: "k1079", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pptx?v=68" },
+            { label: "k1080", href: "files/OurWorld-MainMission-Trailer-CN-2026.11.29.pdf?v=68" }
           ],
           cover: "assets/img/deck-cn.jpg"
         }
       ]
     },
     {
-      title: "k1097",
+      title: "k0904",
       slug: "vertical-film",
       phase: "climate",
       desc: "k1098",
@@ -223,7 +223,7 @@ window.CE_DATA = {
       href: "", cover: ""
     },
     {
-      title: "k1107",
+      title: "k0909",
       slug: "ourworld-proposal",
       phase: "climate",
       desc: "k1108",
@@ -284,7 +284,7 @@ window.CE_DATA = {
   evidence: [
     { item: "k1126", status: "done", note: "k1127" },
     { item: "k1128", status: "done", note: "17:43 · 11.09–11.11" },
-    { item: "k1129", status: "done", note: "k1130" },
+    { item: "k0537", status: "done", note: "k1130" },
     { item: "k1131", status: "todo", note: "k1132" },
     { item: "k1133", status: "todo", note: "k1134" },
     { item: "k1135", status: "todo", note: "k1136" },
@@ -296,19 +296,19 @@ window.CE_DATA = {
   /* 四项任务 —— 团队页用 */
   missions: [
     {
-      code: "M9", title: "k1141",
+      code: "M9", title: "k0084",
       who: "Leo · Andrew", status: "done",
       what: "k1142",
       gap: "k1143"
     },
     {
-      code: "M10", title: "k1144",
+      code: "M10", title: "k0091",
       who: "Nathalie · Sunny", status: "done",
       what: "k1145",
       gap: "k1146"
     },
     {
-      code: "M14", title: "k1147",
+      code: "M14", title: "k0097",
       who: "Dora · Ann", status: "wip",
       what: "k1148",
       gap: "k1149"

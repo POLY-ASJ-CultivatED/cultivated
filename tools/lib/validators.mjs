@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { analyze as analyzeI18n } from "./i18n.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pages, versionOf } from "./site-model.mjs";
@@ -142,6 +143,19 @@ const validators = [
     return null;
   },
 
+  // 文案表：页面引用不存在的键会渲染成空白，必须拦；死词与重复只提醒
+  function i18nHealthy(dir) {
+    const contentFile = path.join(dir, "assets", "content.js");
+    if (!fs.existsSync(contentFile)) return null;
+    const a = analyzeI18n(dir);
+    if (a.dead.length) console.warn("  · 文案表有 " + a.dead.length + " 条死词没人引用：" + a.dead.slice(0, 5).join(", "));
+    if (a.dupGroups.length) console.warn("  · 文案表有 " + a.dupGroups.length + " 组重复文案（同一句存了多份）");
+    if (a.missing.length) {
+      return "页面引用了不存在的文案键（会显示空白）：" + a.missing.slice(0, 10).join(", ") +
+        (a.missing.length > 10 ? " 等 " + a.missing.length + " 个" : "");
+    }
+    return null;
+  },
   // 页脚与顶栏都只有 _partials 一份来源：谁单独改了某页，这里就拦下
   function partialsSynced(dir, ctx = {}) {
     const project = ctx.project;

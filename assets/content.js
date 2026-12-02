@@ -1,5 +1,6 @@
-/* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。 */
-window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = {
+/* CultivatED 中央文案表：所有中英文案的唯一来源。键由 k0001 递增，勿手工改键。
+ * 整理规则见 tools/lib/i18n.mjs：同一句文案只留一个键，重复的并过来；没人引用的删掉。 */
+window.CE_CONTENT = {
 "k0001": {
 "zh": "主导航",
 "en": "Main navigation"
@@ -11,30 +12,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0003": {
 "zh": "纸迹",
 "en": "Paper Trail"
-},
-"k0004": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0005": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0006": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0007": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0008": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0009": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0010": {
 "zh": "做出来的作品",
@@ -96,10 +73,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "2026.12 起 · 暂无成品",
 "en": "From Dec 2026 · no works yet"
 },
-"k0025": {
-"zh": "进去看 →",
-"en": "Open →"
-},
 "k0026": {
 "zh": "Our World",
 "en": "Our World"
@@ -136,149 +109,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "11.29 阶段提交要四项证据齐全；12.18 交书面方案。缺的那几件，成果库里挂着「还没开始」。",
 "en": "The 29 Nov milestone needs all four evidence sets; the written proposal is due 18 Dec. Anything missing shows as not started."
 },
-"k0035": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0036": {
-"zh": "站点",
-"en": "Site"
-},
-"k0037": {
-"zh": "首页",
-"en": "Home"
-},
-"k0038": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0039": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0040": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0041": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0042": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0043": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0044": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0045": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0046": {
-"zh": "关于",
-"en": "About"
-},
-"k0047": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0048": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0049": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0050": {
-"zh": "代码",
-"en": "Code"
-},
-"k0051": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0052": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0053": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0054": {
 "zh": "成果库 · CultivatED",
 "en": "Artifacts · CultivatED"
-},
-"k0055": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0056": {
-"zh": "首页",
-"en": "Home"
-},
-"k0057": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0058": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0059": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0060": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0061": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0062": {
-"zh": "首页",
-"en": "Home"
-},
-"k0063": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0064": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0065": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0066": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0067": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0068": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0069": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
-},
-"k0070": {
-"zh": "Our Climate",
-"en": "Our Climate"
 },
 "k0071": {
 "zh": "11 月打底的部分已封存：每一笔低碳出行、每一张纸都记成能查的数字。",
@@ -308,10 +141,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "主任务",
 "en": "Main mission"
 },
-"k0078": {
-"zh": "进行中",
-"en": "In progress"
-},
 "k0079": {
 "zh": "减碳足迹",
 "en": "Low-carbon footprint"
@@ -340,10 +169,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "废纸打浆抄成新纸，六步走完一个循环。",
 "en": "Waste paper pulped and pulled into new sheets: six steps, one loop."
 },
-"k0086": {
-"zh": "做法与成果",
-"en": "How it was done"
-},
 "k0087": {
 "zh": "下载 PPT",
 "en": "Download deck"
@@ -351,14 +176,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0088": {
 "zh": "暂无图片",
 "en": "No image yet"
-},
-"k0089": {
-"zh": "可选任务",
-"en": "Optional"
-},
-"k0090": {
-"zh": "已完成",
-"en": "Done"
 },
 "k0091": {
 "zh": "校园纸张调查",
@@ -368,22 +185,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "数一周校园用纸，找出最该减的那一块。",
 "en": "A week of campus paper counted to find the block worth cutting."
 },
-"k0093": {
-"zh": "做法与成果",
-"en": "How it was done"
-},
-"k0094": {
-"zh": "暂无图片",
-"en": "No image yet"
-},
-"k0095": {
-"zh": "可选任务",
-"en": "Optional"
-},
-"k0096": {
-"zh": "进行中",
-"en": "In progress"
-},
 "k0097": {
 "zh": "社区回收物",
 "en": "Community recycling"
@@ -392,161 +193,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "采访管回收的老师与每天投递的同学。",
 "en": "Interviews with the recycling teacher and the students who use the point."
 },
-"k0099": {
-"zh": "做法与成果",
-"en": "How it was done"
-},
-"k0100": {
-"zh": "组员入口 · 提交你的作品",
-"en": "Member entry · submit your work"
-},
-"k0101": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0102": {
-"zh": "站点",
-"en": "Site"
-},
-"k0103": {
-"zh": "首页",
-"en": "Home"
-},
-"k0104": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0105": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0106": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0107": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0108": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0109": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0110": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0111": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0112": {
-"zh": "关于",
-"en": "About"
-},
-"k0113": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0114": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0115": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0116": {
-"zh": "代码",
-"en": "Code"
-},
-"k0117": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0118": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0119": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0120": {
 "zh": "Our Climate · CultivatED",
 "en": "Our Climate · CultivatED"
 },
-"k0121": {
-"zh": "首页",
-"en": "Home"
-},
-"k0122": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0123": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0124": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0125": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0126": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0127": {
-"zh": "首页",
-"en": "Home"
-},
-"k0128": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0129": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0130": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0131": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0132": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0133": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0134": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
-},
-"k0135": {
-"zh": "Our Food",
-"en": "Our Food"
-},
 "k0136": {
 "zh": "这一阶段从 12 月开始：把食物选择做成能查的行动。三项自选的数字留空。",
 "en": "This phase starts in December: food choices become checkable actions. Numbers for the three chosen actions stay blank."
-},
-"k0137": {
-"zh": "看完整故事",
-"en": "Read the full story"
 },
 "k0138": {
 "zh": "三项自选：",
@@ -555,10 +208,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0139": {
 "zh": "无垃圾午餐＋自带水杯餐具（已做）；过度包装＋购物清单；本地市场调查。数字先留空，不补数、不猜数。",
 "en": "Lunch without waste plus a reusable bottle and cutlery (already done); less packaging plus a shopping list; a local market survey. Numbers stay blank; none are filled in or guessed."
-},
-"k0140": {
-"zh": "这个阶段的四个任务",
-"en": "Four missions in this phase"
 },
 "k0141": {
 "zh": "这一阶段四个位置都还空着：等与老师商讨后再填。",
@@ -580,209 +229,21 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
 "en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
 },
-"k0146": {
-"zh": "待定",
-"en": "TBC"
-},
 "k0147": {
 "zh": "可选任务 · 待定",
 "en": "Optional mission · TBC"
-},
-"k0148": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0149": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
-"k0150": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0151": {
-"zh": "可选任务 · 待定",
-"en": "Optional mission · TBC"
-},
-"k0152": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0153": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
-"k0154": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0155": {
-"zh": "可选任务 · 待定",
-"en": "Optional mission · TBC"
-},
-"k0156": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0157": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
 },
 "k0158": {
 "zh": "进行中 · 暂无成品。数字先留空，不补数、不猜数。",
 "en": "In progress · no finished works yet. Numbers stay blank."
 },
-"k0159": {
-"zh": "组员入口 · 提交你的作品",
-"en": "Member entry · submit your work"
-},
-"k0160": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0161": {
-"zh": "站点",
-"en": "Site"
-},
-"k0162": {
-"zh": "首页",
-"en": "Home"
-},
-"k0163": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0164": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0165": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0166": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0167": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0168": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0169": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0170": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0171": {
-"zh": "关于",
-"en": "About"
-},
-"k0172": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0173": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0174": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0175": {
-"zh": "代码",
-"en": "Code"
-},
-"k0176": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0177": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0178": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0179": {
 "zh": "Our Food · CultivatED",
 "en": "Our Food · CultivatED"
 },
-"k0180": {
-"zh": "首页",
-"en": "Home"
-},
-"k0181": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0182": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0183": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0184": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0185": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0186": {
-"zh": "首页",
-"en": "Home"
-},
-"k0187": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0188": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0189": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0190": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0191": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0192": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0193": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
-},
-"k0194": {
-"zh": "Our World",
-"en": "Our World"
-},
 "k0195": {
 "zh": "这一阶段还没开始：先把四个位置留好，任务与做法等与老师商讨之后再填。",
 "en": "This phase has not started: the four slots are reserved, and missions will be filled in after talking with the teacher."
-},
-"k0196": {
-"zh": "看完整故事",
-"en": "Read the full story"
 },
 "k0197": {
 "zh": "现在能确定的是：",
@@ -792,78 +253,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "这一阶段属于 Our World，任务是社区与回收方向；具体四个任务还没定，所以不写名字、不填数字。",
 "en": "The phase belongs to Our World, aimed at community and recycling; the four specific missions are undecided, so no names and no numbers are written in."
 },
-"k0199": {
-"zh": "这个阶段的四个任务",
-"en": "Four missions in this phase"
-},
-"k0200": {
-"zh": "这一阶段四个位置都还空着：等与老师商讨后再填。",
-"en": "All four slots are open: they will be filled after talking with the teacher."
-},
-"k0201": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0202": {
-"zh": "主任务 · 待定",
-"en": "Main mission · TBC"
-},
-"k0203": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0204": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
-"k0205": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0206": {
-"zh": "可选任务 · 待定",
-"en": "Optional mission · TBC"
-},
-"k0207": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0208": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
-"k0209": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0210": {
-"zh": "可选任务 · 待定",
-"en": "Optional mission · TBC"
-},
-"k0211": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0212": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
-"k0213": {
-"zh": "待定",
-"en": "TBC"
-},
-"k0214": {
-"zh": "可选任务 · 待定",
-"en": "Optional mission · TBC"
-},
-"k0215": {
-"zh": "这个位置还没定",
-"en": "Slot not decided yet"
-},
-"k0216": {
-"zh": "阶段开始后与老师商讨再填入，不先占一个名字。",
-"en": "To be agreed with the teacher when the phase starts; no name is pencilled in for now."
-},
 "k0217": {
 "zh": "这个阶段的作品",
 "en": "Works from this phase"
@@ -872,141 +261,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "阶段还没开始，暂时没有作品。开始之后，这里会按任务逐件加入。",
 "en": "The phase has not started, so there are no works yet. Once it does, they will be added mission by mission."
 },
-"k0219": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0220": {
-"zh": "站点",
-"en": "Site"
-},
-"k0221": {
-"zh": "首页",
-"en": "Home"
-},
-"k0222": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0223": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0224": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0225": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0226": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0227": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0228": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0229": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0230": {
-"zh": "关于",
-"en": "About"
-},
-"k0231": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0232": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0233": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0234": {
-"zh": "代码",
-"en": "Code"
-},
-"k0235": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0236": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0237": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0238": {
 "zh": "Our World · CultivatED",
 "en": "Our World · CultivatED"
-},
-"k0239": {
-"zh": "首页",
-"en": "Home"
-},
-"k0240": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0241": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0242": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0243": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0244": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0245": {
-"zh": "首页",
-"en": "Home"
-},
-"k0246": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0247": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0248": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0249": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0250": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0251": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0252": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0253": {
 "zh": "Our Food：把食物选择做成行动",
@@ -1059,10 +316,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0265": {
 "zh": "查自来水能不能直饮",
 "en": "Check whether tap water is safe to drink"
-},
-"k0266": {
-"zh": "规则已定",
-"en": "fixed by the handbook"
 },
 "k0267": {
 "zh": "手册规定每个板块先做一个入门必做，再自选三个。上面两条是手册规则。",
@@ -1144,10 +397,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "入门必做 · 规则已定",
 "en": "Must-do · rules set"
 },
-"k0287": {
-"zh": "2 项",
-"en": "2 items"
-},
 "k0288": {
 "zh": "条形按真实件数画，不写百分比。",
 "en": "Bars follow real counts; no percentages are shown."
@@ -1224,10 +473,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "本地食材不加回来，只写手册出处",
 "en": "Local food not added back; handbook citation only"
 },
-"k0307": {
-"zh": "不做",
-"en": "skipped"
-},
 "k0308": {
 "zh": "Food 要交什么",
 "en": "What Food hands in"
@@ -1235,10 +480,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0309": {
 "zh": "12.18 书面方案里的 Food 一节",
 "en": "The Food section of the 18 Dec proposal"
-},
-"k0310": {
-"zh": "进行中",
-"en": "In progress"
 },
 "k0311": {
 "zh": "成果库里的 Our Food 作品位",
@@ -1288,142 +529,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "回 Our Food 阶段页看作品 →",
 "en": "Back to the Our Food phase page →"
 },
-"k0323": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0324": {
-"zh": "站点",
-"en": "Site"
-},
-"k0325": {
-"zh": "首页",
-"en": "Home"
-},
-"k0326": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0327": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0328": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0329": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0330": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0331": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0332": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0333": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0334": {
-"zh": "关于",
-"en": "About"
-},
-"k0335": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0336": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0337": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0338": {
-"zh": "代码",
-"en": "Code"
-},
-"k0339": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0340": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0341": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
-"k0342": {
-"zh": "Our Food · CultivatED",
-"en": "Our Food · CultivatED"
-},
-"k0343": {
-"zh": "首页",
-"en": "Home"
-},
-"k0344": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0345": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0346": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0347": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0348": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0349": {
-"zh": "首页",
-"en": "Home"
-},
-"k0350": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0351": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0352": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0353": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0354": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0355": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0356": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
-},
 "k0357": {
 "zh": "Our World：还没开始，先把位置留好",
 "en": "Our World: not started, the place is kept ready"
@@ -1455,10 +560,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0364": {
 "zh": "最后把成果寄给 FAO",
 "en": "Then send the results to FAO"
-},
-"k0365": {
-"zh": "还没做",
-"en": "not yet"
 },
 "k0366": {
 "zh": "每个板块：入门必做 1 个 + 按年龄自选 3 个",
@@ -1568,10 +669,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "完成板块",
 "en": "Phases completed"
 },
-"k0393": {
-"zh": "条形按真实件数画，不写百分比。",
-"en": "Bars follow real counts; no percentages are shown."
-},
 "k0394": {
 "zh": "为什么现在只能是灰位",
 "en": "Why it stays a grey slot"
@@ -1608,25 +705,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "展示材料：海报、视频、讲稿",
 "en": "Show material: poster, film, script"
 },
-"k0403": {
-"zh": "还没到",
-"en": "later"
-},
 "k0404": {
 "zh": "每人的反思和颁奖礼记录",
 "en": "Reflections and the awards ceremony"
 },
-"k0405": {
-"zh": "还没到",
-"en": "later"
-},
 "k0406": {
 "zh": "寄给 FAO 的成果包",
 "en": "Results package sent to FAO"
-},
-"k0407": {
-"zh": "还没到",
-"en": "later"
 },
 "k0408": {
 "zh": "Our World 排在什么时候",
@@ -1651,118 +736,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0413": {
 "zh": "回成果库看三阶段 →",
 "en": "Back to the three phases →"
-},
-"k0414": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0415": {
-"zh": "站点",
-"en": "Site"
-},
-"k0416": {
-"zh": "首页",
-"en": "Home"
-},
-"k0417": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0418": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0419": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0420": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0421": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0422": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0423": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0424": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0425": {
-"zh": "关于",
-"en": "About"
-},
-"k0426": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0427": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0428": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0429": {
-"zh": "代码",
-"en": "Code"
-},
-"k0430": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0431": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0432": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
-"k0433": {
-"zh": "Our World · CultivatED",
-"en": "Our World · CultivatED"
-},
-"k0434": {
-"zh": "首页",
-"en": "Home"
-},
-"k0435": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0436": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0437": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0438": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0439": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0440": {
-"zh": "首页",
-"en": "Home"
-},
-"k0441": {
-"zh": "纸迹",
-"en": "Paper Trail"
 },
 "k0442": {
 "zh": "成果库",
@@ -1980,137 +953,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "关于我们与代码结构 →",
 "en": "About us and the code layout →"
 },
-"k0496": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0497": {
-"zh": "站点",
-"en": "Site"
-},
-"k0498": {
-"zh": "首页",
-"en": "Home"
-},
-"k0499": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0500": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0501": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0502": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0503": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0504": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0505": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0506": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0507": {
-"zh": "关于",
-"en": "About"
-},
-"k0508": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0509": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0510": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0511": {
-"zh": "代码",
-"en": "Code"
-},
-"k0512": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0513": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0514": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0515": {
 "zh": "更新日志 · CultivatED",
 "en": "Changelog · CultivatED"
-},
-"k0516": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0517": {
-"zh": "首页",
-"en": "Home"
-},
-"k0518": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0519": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0520": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0521": {
-"zh": "首页",
-"en": "Home"
-},
-"k0522": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0523": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0524": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0525": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0526": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0527": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0528": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0529": {
 "zh": "别人能自己查的那种",
@@ -2135,10 +980,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0534": {
 "zh": "原始记录",
 "en": "Raw records"
-},
-"k0535": {
-"zh": "Our Food",
-"en": "Our Food"
 },
 "k0536": {
 "zh": "钱：两个月摆在一起看，打车少了 69%",
@@ -2312,10 +1153,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Our Food：三项自选，数字先留空",
 "en": "Our Food: three chosen actions, numbers still blank"
 },
-"k0579": {
-"zh": "三项自选：",
-"en": "Three chosen actions: "
-},
 "k0580": {
 "zh": "无垃圾午餐＋自带水杯餐具（已做，不用重做）；过度包装＋购物清单；本地市场调查。数字先留空，不补数、不猜数；光盘行动挂靠在这里，但不写成手册要求。",
 "en": "Lunch without waste plus a reusable bottle and cutlery (already done); less packaging plus a shopping list; a local market survey. Numbers stay blank; the clean-plate action sits here without being called a handbook requirement."
@@ -2324,145 +1161,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "去 Our Food 阶段页看故事和作品 →",
 "en": "Open the Our Food phase page →"
 },
-"k0582": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0583": {
-"zh": "站点",
-"en": "Site"
-},
-"k0584": {
-"zh": "首页",
-"en": "Home"
-},
-"k0585": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0586": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0587": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0588": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0589": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0590": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0591": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0592": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0593": {
-"zh": "关于",
-"en": "About"
-},
-"k0594": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0595": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0596": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0597": {
-"zh": "代码",
-"en": "Code"
-},
-"k0598": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0599": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0600": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0601": {
 "zh": "纸迹 · CultivatED",
 "en": "Paper Trail · CultivatED"
-},
-"k0602": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0603": {
-"zh": "首页",
-"en": "Home"
-},
-"k0604": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0605": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0606": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0607": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0608": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0609": {
-"zh": "首页",
-"en": "Home"
-},
-"k0610": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0611": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0612": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0613": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0614": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0615": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0616": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0617": {
 "zh": "对我们反馈",
@@ -2508,125 +1209,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "私下信息保存 90 天后自动删除。请不要填写密码、验证码或不想公开的敏感内容。",
 "en": "Private details are deleted automatically after 90 days. Do not include passwords, verification codes or sensitive information."
 },
-"k0628": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0629": {
-"zh": "站点",
-"en": "Site"
-},
-"k0630": {
-"zh": "首页",
-"en": "Home"
-},
-"k0631": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0632": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0633": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0634": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0635": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0636": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0637": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0638": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0639": {
-"zh": "关于",
-"en": "About"
-},
-"k0640": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0641": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0642": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0643": {
-"zh": "代码",
-"en": "Code"
-},
-"k0644": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0645": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0646": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0647": {
 "zh": "提交反馈 · CultivatED",
 "en": "Send feedback · CultivatED"
-},
-"k0648": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0649": {
-"zh": "首页",
-"en": "Home"
-},
-"k0650": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0651": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0652": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0653": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0654": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0655": {
-"zh": "首页",
-"en": "Home"
-},
-"k0656": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0657": {
-"zh": "成果库",
-"en": "Artifacts"
 },
 "k0658": {
 "zh": "提交",
@@ -2635,10 +1220,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0659": {
 "zh": "提交反馈",
 "en": "Send feedback"
-},
-"k0660": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
 },
 "k0661": {
 "zh": "提交作品",
@@ -2708,33 +1289,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "徽章三大板块：Our Climate、Our Food、Our World。点进去看每个阶段的故事和作品。",
 "en": "Three badge phases: Our Climate, Our Food and Our World. Each opens into its own story and works."
 },
-"k0678": {
-"zh": "已封存",
-"en": "Archived"
-},
 "k0679": {
 "zh": "11 月打底：交通、纸张、回收，数字写清楚。",
 "en": "November foundation: transport, paper and recycling, with the numbers written down."
 },
-"k0680": {
-"zh": "进去看 →",
-"en": "Open →"
-},
-"k0681": {
-"zh": "进行中",
-"en": "In progress"
-},
 "k0682": {
 "zh": "12 月转入：三项自选已定，数字留空。",
 "en": "From December: three actions chosen, numbers left blank."
-},
-"k0683": {
-"zh": "进去看 →",
-"en": "Open →"
-},
-"k0684": {
-"zh": "未开始",
-"en": "Not started"
 },
 "k0685": {
 "zh": "手册第三板块，还没开始。",
@@ -2744,29 +1305,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "从这里进去",
 "en": "Choose a section"
 },
-"k0687": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
 "k0688": {
 "zh": "账本逐笔、交通记录、材料清单。没留证据的，写明没留。",
 "en": "Ledger rows, transport records and the materials list. Absent proof is marked as absent."
 },
-"k0689": {
-"zh": "进去看 →",
-"en": "Open →"
-},
-"k0690": {
-"zh": "成果库",
-"en": "Artifacts"
-},
 "k0691": {
 "zh": "海报、视频、PPT、书面方案。做好和没做的都在这儿，状态一眼可见。",
 "en": "Poster, film, decks and written proposal. Finished items and outstanding ones sit together, each with its status."
-},
-"k0692": {
-"zh": "进去看 →",
-"en": "Open →"
 },
 "k0693": {
 "zh": "关于我们",
@@ -2776,10 +1321,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "八个人怎么分工，四项任务各做到哪一步，以及到明年六月的四个阶段。",
 "en": "How the eight people divide the work, how far each of the four missions has got, and the four phases running to June next year."
 },
-"k0695": {
-"zh": "进去看 →",
-"en": "Open →"
-},
 "k0696": {
 "zh": "用可核对的账本，讲清一个学校的碳足迹。",
 "en": "One school's carbon footprint, kept in a checkable ledger."
@@ -2787,22 +1328,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0697": {
 "zh": "站点",
 "en": "Site"
-},
-"k0698": {
-"zh": "首页",
-"en": "Home"
-},
-"k0699": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0700": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0701": {
-"zh": "完整故事",
-"en": "Full story"
 },
 "k0702": {
 "zh": "任务",
@@ -2812,33 +1337,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "四个任务总览",
 "en": "All missions"
 },
-"k0704": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0705": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0706": {
-"zh": "Our World",
-"en": "Our World"
-},
 "k0707": {
 "zh": "关于",
 "en": "About"
 },
-"k0708": {
-"zh": "关于我们",
-"en": "About us"
-},
 "k0709": {
 "zh": "更新日志",
 "en": "Changelog"
-},
-"k0710": {
-"zh": "提交作品",
-"en": "Submit work"
 },
 "k0711": {
 "zh": "代码",
@@ -2860,54 +1365,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "把减碳做成看得见的证据",
 "en": "Carbon cuts, made checkable"
 },
-"k0716": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0717": {
-"zh": "首页",
-"en": "Home"
-},
-"k0718": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0719": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0720": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0721": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0722": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0723": {
-"zh": "首页",
-"en": "Home"
-},
-"k0724": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0725": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0726": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0727": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
-},
 "k0728": {
 "zh": "成品与记录",
 "en": "Outputs and records"
@@ -2916,121 +1373,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "← 回任务列表",
 "en": "← Back to missions"
 },
-"k0730": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0731": {
-"zh": "站点",
-"en": "Site"
-},
-"k0732": {
-"zh": "首页",
-"en": "Home"
-},
-"k0733": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0734": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0735": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0736": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0737": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0738": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0739": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0740": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0741": {
-"zh": "关于",
-"en": "About"
-},
-"k0742": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0743": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0744": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0745": {
-"zh": "代码",
-"en": "Code"
-},
-"k0746": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0747": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0748": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0749": {
 "zh": "任务 · CultivatED",
 "en": "Mission · CultivatED"
-},
-"k0750": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0751": {
-"zh": "首页",
-"en": "Home"
-},
-"k0752": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0753": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0754": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0755": {
-"zh": "首页",
-"en": "Home"
-},
-"k0756": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0757": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0758": {
-"zh": "完整故事",
-"en": "Full story"
 },
 "k0759": {
 "zh": "四个任务，一个主任务",
@@ -3040,10 +1385,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "每个任务都在回答同一个问题：学校这一小块地方，能减掉多少碳。主任务记账，三个可选任务各管一个环节：纸、用纸习惯、社区回收。",
 "en": "Every mission answers one question: how much carbon can a small part of a school cut. The main mission keeps the ledger; three optional missions cover paper, paper habits and community recycling."
 },
-"k0761": {
-"zh": "主任务",
-"en": "Main mission"
-},
 "k0762": {
 "zh": "全员参与 · 贯穿三个阶段",
 "en": "Everyone · runs across all three phases"
@@ -3052,21 +1393,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Kellie · Shawn",
 "en": "Kellie · Shawn"
 },
-"k0764": {
-"zh": "进行中",
-"en": "In progress"
-},
-"k0765": {
-"zh": "减碳足迹",
-"en": "Low-carbon footprint"
-},
 "k0766": {
 "zh": "把每一天的交通、餐食与用电记成账本，让减排这件事有数字可查。",
 "en": "A daily ledger of travel, meals and electricity, so the carbon argument has numbers behind it."
-},
-"k0767": {
-"zh": "Our Climate",
-"en": "Our Climate"
 },
 "k0768": {
 "zh": "阶段一",
@@ -3076,21 +1405,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Leo · Andrew",
 "en": "Leo · Andrew"
 },
-"k0770": {
-"zh": "已完成",
-"en": "Done"
-},
-"k0771": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
-},
 "k0772": {
 "zh": "废纸 → 纸浆 → 新纸，六步亲手走完一个循环，七张实拍记录。",
 "en": "Waste paper to pulp to new paper, a six-step loop done by hand, documented in seven photographs."
-},
-"k0773": {
-"zh": "Our Food",
-"en": "Our Food"
 },
 "k0774": {
 "zh": "阶段二",
@@ -3100,21 +1417,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Nathalie · Sunny",
 "en": "Nathalie · Sunny"
 },
-"k0776": {
-"zh": "已完成",
-"en": "Done"
-},
-"k0777": {
-"zh": "校园纸张调查",
-"en": "Campus paper survey"
-},
 "k0778": {
 "zh": "数一周校园用纸，发现最该减的是重复的一次性打印；学生的作业不必动。",
 "en": "A week of paper counted, revealing that duplicate single-use printing is what should go; homework can stay."
-},
-"k0779": {
-"zh": "Our World",
-"en": "Our World"
 },
 "k0780": {
 "zh": "阶段三",
@@ -3124,14 +1429,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Dora · Ann",
 "en": "Dora · Ann"
 },
-"k0782": {
-"zh": "进行中",
-"en": "In progress"
-},
-"k0783": {
-"zh": "社区回收物",
-"en": "Community recycling"
-},
 "k0784": {
 "zh": "采访社区里管回收的老师与每天投递的同学，找出「投进去却没被回收」的那一步。",
 "en": "Interviews with the teacher running the recycling point and the students who use it, finding where \"dropped in\" stops short of \"recycled\"."
@@ -3140,109 +1437,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "← 回成果库",
 "en": "← Back to artifacts"
 },
-"k0786": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0787": {
-"zh": "站点",
-"en": "Site"
-},
-"k0788": {
-"zh": "首页",
-"en": "Home"
-},
-"k0789": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0790": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0791": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0792": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0793": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0794": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0795": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0796": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0797": {
-"zh": "关于",
-"en": "About"
-},
-"k0798": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0799": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0800": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0801": {
-"zh": "代码",
-"en": "Code"
-},
-"k0802": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0803": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0804": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0805": {
 "zh": "任务 · CultivatED",
 "en": "Missions · CultivatED"
-},
-"k0806": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0807": {
-"zh": "首页",
-"en": "Home"
-},
-"k0808": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0809": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0810": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0811": {
-"zh": "成果库",
-"en": "Artifacts"
 },
 "k0812": {
 "zh": "正在加载",
@@ -3251,38 +1448,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k0813": {
 "zh": "预览 · CultivatED",
 "en": "Preview · CultivatED"
-},
-"k0814": {
-"zh": "首页",
-"en": "Home"
-},
-"k0815": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0816": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0817": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0818": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0819": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0820": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0821": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0822": {
 "zh": "减碳记录成可核查的证据",
@@ -3320,25 +1485,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Kellie 和 Shawn。对外交海报、视频、书面方案；自己那部分是上下学通勤整个换掉，骑车加地铁，账本逐月记。",
 "en": "Kellie and Shawn. They hand over the poster, film and written proposal; their own task was replacing the school run with bike plus metro, logged month by month."
 },
-"k0831": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
-},
 "k0832": {
 "zh": "Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。",
 "en": "Leo and Andrew. Collect, soak, pulp, pull and dry, documented in an 8-page bilingual deck. This is the handbook's make-your-own-paper activity."
 },
-"k0833": {
-"zh": "校园纸张调查",
-"en": "Campus paper survey"
-},
 "k0834": {
 "zh": "Nathalie 和 Sunny。数校园一周用多少纸，想找出能省的地方。还差手册问的「减少了百分之多少」。",
 "en": "Nathalie and Sunny. They count a week of campus paper use and look for what can be cut. Still missing the percentage reduction the handbook asks for."
-},
-"k0835": {
-"zh": "社区回收物",
-"en": "Community recycling"
 },
 "k0836": {
 "zh": "Dora 和 Ann。查社区回收站收什么、怎么分、最后去哪。现在缺带日期的现场照片。",
@@ -3364,53 +1517,21 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "步 / 天（11 月，App 估算）",
 "en": "steps a day, Nov (app estimate)"
 },
-"k0842": {
-"zh": "日常打车支出（9 → 11 月）",
-"en": "daily taxi spend, Sep → Nov"
-},
 "k0843": {
 "zh": "书面方案截止",
 "en": "written proposal due"
-},
-"k0844": {
-"zh": "10 月 · 打车",
-"en": "Oct · taxi"
-},
-"k0845": {
-"zh": "¥854.39 · 24 笔",
-"en": "¥854.39 · 24 trips"
-},
-"k0846": {
-"zh": "11 月 · 打车",
-"en": "Nov · taxi"
-},
-"k0847": {
-"zh": "¥151.46 · 6 笔",
-"en": "¥151.46 · 6 trips"
 },
 "k0848": {
 "zh": "10 月 · 地铁骑行",
 "en": "Oct · metro &amp; bikes"
 },
-"k0849": {
-"zh": "¥54.60 · 17 笔",
-"en": "¥54.60 · 17 rides"
-},
 "k0850": {
 "zh": "11 月 · 地铁骑行",
 "en": "Nov · metro &amp; bikes"
 },
-"k0851": {
-"zh": "¥200.10 · 57 笔",
-"en": "¥200.10 · 57 rides"
-},
 "k0852": {
 "zh": "灰 = 10 月",
 "en": "Grey = October"
-},
-"k0853": {
-"zh": "陶土色 = 11 月",
-"en": "Clay = November"
 },
 "k0854": {
 "zh": "账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，等老师或组员拍板。",
@@ -3488,10 +1609,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "全组复核，每笔都能在截图里找到；日期、金额、时间戳不改。",
 "en": "The group checks that every row appears in the crops; dates, amounts and timestamps stay untouched."
 },
-"k0873": {
-"zh": "写",
-"en": "Write"
-},
 "k0874": {
 "zh": "能算的进总账，不能算的单列；口径冲突并列写出来，不合并。",
 "en": "What counts goes into the total; what does not is listed separately. Conflicting bases are written side by side."
@@ -3548,17 +1665,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "还缺：14 天打卡的每日计数",
 "en": "Still missing: the daily counts for the 14-day check-in"
 },
-"k0888": {
-"zh": "待补",
-"en": "missing"
-},
 "k0889": {
 "zh": "还缺：纸张调查的减少百分比",
 "en": "Still missing: the paper survey percentage reduction"
-},
-"k0890": {
-"zh": "待补",
-"en": "missing"
 },
 "k0891": {
 "zh": "标出来，是为了免去评委替组员猜哪句站得住。",
@@ -3704,10 +1813,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "主任务 L3",
 "en": "Main mission L3"
 },
-"k0927": {
-"zh": "减碳足迹",
-"en": "Low-carbon footprint"
-},
 "k0928": {
 "zh": "Kellie 与 Shawn：把交通、餐食、用电逐笔记下来，任何数字都能顺着条目核对。",
 "en": "Kellie and Shawn log travel, meals and power line by line, so any figure can be traced back."
@@ -3720,49 +1825,25 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "可选 M9",
 "en": "Optional M9"
 },
-"k0931": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
-},
 "k0932": {
 "zh": "Leo 与 Andrew：把废纸打成浆再抄成纸，六步走完一个循环，材料没出校园。",
 "en": "Leo and Andrew pulp waste paper and pull new sheets: six steps, with the material never leaving campus."
-},
-"k0933": {
-"zh": "看这个任务 →",
-"en": "See this mission →"
 },
 "k0934": {
 "zh": "可选 M10",
 "en": "Optional M10"
 },
-"k0935": {
-"zh": "校园纸张调查",
-"en": "Campus paper survey"
-},
 "k0936": {
 "zh": "Nathalie 与 Sunny 数了一周用纸：结论是重复的一次性打印最该减；学生写字的部分不必动。",
 "en": "Nathalie and Sunny counted a week of paper: duplicate single-use printing is what should go; handwriting can stay."
-},
-"k0937": {
-"zh": "看这个任务 →",
-"en": "See this mission →"
 },
 "k0938": {
 "zh": "可选 M14",
 "en": "Optional M14"
 },
-"k0939": {
-"zh": "社区回收物",
-"en": "Community recycling"
-},
 "k0940": {
 "zh": "Dora 与 Ann 采访管回收的老师与每天投递的同学，找出「投进去却没被回收」的那一步。",
 "en": "Dora and Ann interview the recycling teacher and the daily users to find where dropped-in stops short of recycled."
-},
-"k0941": {
-"zh": "看这个任务 →",
-"en": "See this mission →"
 },
 "k0942": {
 "zh": "无需相信，可以自己查",
@@ -3792,10 +1873,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "想看代码怎么算的：仓库是公开的，数据与页面都在里面。",
 "en": "For how the numbers are computed: the repository is public, data and pages included."
 },
-"k0949": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
 "k0950": {
 "zh": "还没做完的部分，也写在这里",
 "en": "What is still unfinished, written down too"
@@ -3820,149 +1897,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "A1 海报与竖屏视频还在定稿，12 月交。",
 "en": "The A1 poster and the vertical film are still being finalised, due in December."
 },
-"k0956": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k0957": {
-"zh": "站点",
-"en": "Site"
-},
-"k0958": {
-"zh": "首页",
-"en": "Home"
-},
-"k0959": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0960": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0961": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k0962": {
-"zh": "任务",
-"en": "Missions"
-},
-"k0963": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k0964": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k0965": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k0966": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k0967": {
-"zh": "关于",
-"en": "About"
-},
-"k0968": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k0969": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k0970": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0971": {
-"zh": "代码",
-"en": "Code"
-},
-"k0972": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k0973": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k0974": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k0975": {
 "zh": "Our Climate · 完整故事 · CultivatED",
 "en": "Our Climate · Full story · CultivatED"
 },
-"k0976": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k0977": {
-"zh": "首页",
-"en": "Home"
-},
-"k0978": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0979": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0980": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0981": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0982": {
-"zh": "提交作品",
-"en": "Submit work"
-},
 "k0983": {
 "zh": "完整故事按阶段分开了，这里是 Our Climate 那一篇。",
 "en": "Full stories are now split by phase; this is the Our Climate one."
-},
-"k0984": {
-"zh": "首页",
-"en": "Home"
-},
-"k0985": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k0986": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k0987": {
-"zh": "提交",
-"en": "Submit"
-},
-"k0988": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k0989": {
-"zh": "对我们反馈",
-"en": "Feedback for our team"
-},
-"k0990": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k0991": {
-"zh": "上传 PPTX、PDF、图片或视频",
-"en": "Upload PPTX, PDF, images or video"
 },
 "k0992": {
 "zh": "八个人，四项任务",
@@ -4032,113 +1973,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "注：GitHub 是海外网站，国内直连通常打不开；要看代码需要代理。",
 "en": "Note: GitHub is hosted overseas; direct access from mainland China usually fails. A proxy is needed to read the code."
 },
-"k1009": {
-"zh": "用可核对的账本，讲清一个学校的碳足迹。",
-"en": "A checkable ledger of one school's carbon footprint."
-},
-"k1010": {
-"zh": "站点",
-"en": "Site"
-},
-"k1011": {
-"zh": "首页",
-"en": "Home"
-},
-"k1012": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k1013": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k1014": {
-"zh": "完整故事",
-"en": "Full story"
-},
-"k1015": {
-"zh": "任务",
-"en": "Missions"
-},
-"k1016": {
-"zh": "四个任务总览",
-"en": "All missions"
-},
-"k1017": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k1018": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k1019": {
-"zh": "Our World",
-"en": "Our World"
-},
-"k1020": {
-"zh": "关于",
-"en": "About"
-},
-"k1021": {
-"zh": "关于我们",
-"en": "About us"
-},
-"k1022": {
-"zh": "更新日志",
-"en": "Changelog"
-},
-"k1023": {
-"zh": "提交作品",
-"en": "Submit work"
-},
-"k1024": {
-"zh": "代码",
-"en": "Code"
-},
-"k1025": {
-"zh": "GitHub 仓库 ↗",
-"en": "GitHub repository ↗"
-},
-"k1026": {
-"zh": "CultivatED · Our World 主任务 · ASJ 琶洲校区 · 2026",
-"en": "CultivatED · Our World Main Mission · ASJ Panyu campus · 2026"
-},
-"k1027": {
-"zh": "GitHub 是海外网站，国内直连大概率打不开。",
-"en": "GitHub is hosted overseas and is usually unreachable from mainland China without a proxy."
-},
 "k1028": {
 "zh": "关于我们 · CultivatED",
 "en": "About us · CultivatED"
-},
-"k1029": {
-"zh": "主导航",
-"en": "Main navigation"
-},
-"k1030": {
-"zh": "首页",
-"en": "Home"
-},
-"k1031": {
-"zh": "纸迹",
-"en": "Paper Trail"
-},
-"k1032": {
-"zh": "成果库",
-"en": "Artifacts"
-},
-"k1033": {
-"zh": "提交",
-"en": "Submit"
-},
-"k1034": {
-"zh": "提交反馈",
-"en": "Send feedback"
-},
-"k1035": {
-"zh": "提交作品",
-"en": "Submit work"
 },
 "k1036": {
 "zh": "这一页已改名为成果库。",
@@ -4151,14 +1988,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1038": {
 "zh": "次骑行（9–11 月，合计 73.10 元）",
 "en": "rides, Sep–Nov (¥73.10 in total)"
-},
-"k1039": {
-"zh": "步 / 天（11 月，App 估算）",
-"en": "steps a day, Nov (app estimate)"
-},
-"k1040": {
-"zh": "日常打车支出（9 → 11 月）",
-"en": "daily taxi spend, Sep → Nov"
 },
 "k1041": {
 "zh": "Our World 书面方案截止",
@@ -4176,23 +2005,11 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "Mission 9 · 手工再生纸",
 "en": "Mission 9 · recycled paper"
 },
-"k1045": {
-"zh": "Mission 9 · 手工再生纸",
-"en": "Mission 9 · recycled paper"
-},
 "k1046": {
 "zh": "Mission 10 · 校园纸张调查",
 "en": "Mission 10 · campus paper survey"
 },
-"k1047": {
-"zh": "Mission 10 · 校园纸张调查",
-"en": "Mission 10 · campus paper survey"
-},
 "k1048": {
-"zh": "Mission 14 · 社区回收",
-"en": "Mission 14 · community recycling"
-},
-"k1049": {
 "zh": "Mission 14 · 社区回收",
 "en": "Mission 14 · community recycling"
 },
@@ -4244,18 +2061,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "英文讲稿与分段彩排，面向跨校来宾展示并答问。",
 "en": "English script, rehearsals by section, then the showcase and Q&A with visiting schools."
 },
-"k1062": {
-"zh": "Our Climate",
-"en": "Our Climate"
-},
-"k1063": {
-"zh": "Our Food",
-"en": "Our Food"
-},
-"k1064": {
-"zh": "Our World",
-"en": "Our World"
-},
 "k1065": {
 "zh": "交通记录 · 第 1 段",
 "en": "Transport records · part 1"
@@ -4276,10 +2081,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "11 月 → 10 月",
 "en": "Nov → Oct 2026"
 },
-"k1070": {
-"zh": "仅保留交通相关条目；非交通交易已移除，日期与金额未改。",
-"en": "Transport entries only; non-transport transactions removed. Dates and amounts unchanged."
-},
 "k1071": {
 "zh": "交通记录 · 第 3 段",
 "en": "Transport records · part 3"
@@ -4288,10 +2089,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "10 月 → 9 月",
 "en": "Oct → Sep 2026"
 },
-"k1073": {
-"zh": "仅保留交通相关条目；非交通交易已移除，日期与金额未改。",
-"en": "Transport entries only; non-transport transactions removed. Dates and amounts unchanged."
-},
 "k1074": {
 "zh": "交通记录 · 第 4 段",
 "en": "Transport records · part 4"
@@ -4299,10 +2096,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1075": {
 "zh": "9 月 → 9.01",
 "en": "Sep → 1 Sep 2026"
-},
-"k1076": {
-"zh": "仅保留交通相关条目；非交通交易已移除，日期与金额未改。",
-"en": "Transport entries only; non-transport transactions removed. Dates and amounts unchanged."
 },
 "k1077": {
 "zh": "再生纸 · 从废纸到纸浆",
@@ -4324,25 +2117,9 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "English",
 "en": "English"
 },
-"k1082": {
-"zh": "PPTX 原文件",
-"en": "PPTX"
-},
-"k1083": {
-"zh": "PDF（可搜索）",
-"en": "PDF (searchable)"
-},
 "k1084": {
 "zh": "中文",
 "en": "Chinese"
-},
-"k1085": {
-"zh": "PPTX 原文件",
-"en": "PPTX"
-},
-"k1086": {
-"zh": "PDF（可搜索）",
-"en": "PDF (searchable)"
 },
 "k1087": {
 "zh": "主任务汇报",
@@ -4351,42 +2128,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1088": {
 "zh": "一份汇报，两个语言版本。点进去后可以随时切换：英文 6 页给评审，中文 7 页给同学和中文老师。",
 "en": "One deck, two languages. Open it and switch any time between the 6-slide English copy for reviewers and the 7-slide Chinese copy for classmates."
-},
-"k1089": {
-"zh": "PPTX 原文件",
-"en": "PPTX"
-},
-"k1090": {
-"zh": "PDF（可搜索）",
-"en": "PDF (searchable)"
-},
-"k1091": {
-"zh": "English",
-"en": "English"
-},
-"k1092": {
-"zh": "PPTX 原文件",
-"en": "PPTX"
-},
-"k1093": {
-"zh": "PDF（可搜索）",
-"en": "PDF (searchable)"
-},
-"k1094": {
-"zh": "中文",
-"en": "Chinese"
-},
-"k1095": {
-"zh": "PPTX 原文件",
-"en": "PPTX"
-},
-"k1096": {
-"zh": "PDF（可搜索）",
-"en": "PDF (searchable)"
-},
-"k1097": {
-"zh": "60–90 秒竖屏视频",
-"en": "60–90 second vertical film"
 },
 "k1098": {
 "zh": "六段分镜已写完，素材 17 分 43 秒，够剪。等粗剪。",
@@ -4423,10 +2164,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1106": {
 "zh": "11.29",
 "en": "11.29"
-},
-"k1107": {
-"zh": "Our World 书面方案",
-"en": "Our World written proposal"
 },
 "k1108": {
 "zh": "最终交上去的那一份，选题在 12 月锁死。",
@@ -4512,10 +2249,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "三段自拍素材",
 "en": "Three self-shot clips"
 },
-"k1129": {
-"zh": "11 月出行账本",
-"en": "November transport ledger"
-},
 "k1130": {
 "zh": "22 笔 · 见上表",
 "en": "22 rows · table above"
@@ -4560,10 +2293,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "还缺：汇总表",
 "en": "Pending: summary sheet"
 },
-"k1141": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
-},
 "k1142": {
 "zh": "把废纸打成浆、抄成纸，做成能用的纸品",
 "en": "Waste paper pulped into sheets and turned into usable paper"
@@ -4572,10 +2301,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "成品已出（幻灯片六步流程）；现场实拍仍缺，页面暂用幻灯片配图并已标明",
 "en": "Deck shipped with the six-step cycle; on-site photographs are still missing, so the page uses deck images and says so"
 },
-"k1144": {
-"zh": "校园纸张调查",
-"en": "Campus paper survey"
-},
 "k1145": {
 "zh": "数清校园一周用纸量，找出可减的环节",
 "en": "A week of campus paper counted, to find the parts that can be cut"
@@ -4583,10 +2308,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1146": {
 "zh": "调查已完成；分地点明细与复测数据仍缺，补到时再填进页面",
 "en": "Survey done; the per-location breakdown and the re-measurement are still missing, to be filled in when they arrive"
-},
-"k1147": {
-"zh": "社区回收物",
-"en": "Community recycling"
 },
 "k1148": {
 "zh": "查社区回收站收哪些、怎么投、最后去哪",
@@ -4607,10 +2328,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1152": {
 "zh": "交通记录已补齐（9.1–11.28）；30 天打卡的原始记录、真实困难与反思仍缺",
 "en": "Transport records are in place (1 Sep–28 Nov); the raw 30-day log, the real obstacles and a reflection are still missing"
-},
-"k1153": {
-"zh": "减碳足迹",
-"en": "Low-carbon footprint"
 },
 "k1154": {
 "zh": "本组主任务：把日常的碳排一笔笔记下来",
@@ -4655,10 +2372,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1164": {
 "zh": "读完整故事 →",
 "en": "Read the full story →"
-},
-"k1165": {
-"zh": "手工再生纸",
-"en": "Handmade recycled paper"
 },
 "k1166": {
 "zh": "废纸 → 纸浆 → 新纸：一个能亲手走完的循环",
@@ -4732,10 +2445,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "下载完整幻灯片（中文）",
 "en": "Download the full deck (ZH)"
 },
-"k1184": {
-"zh": "校园纸张调查",
-"en": "Campus paper survey"
-},
 "k1185": {
 "zh": "数清一周用纸量，找出真正能减的环节",
 "en": "A week of paper use counted, to find the parts that can really be cut"
@@ -4767,10 +2476,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1192": {
 "zh": "把「双面默认」提给学校，并在一周后复测同一批地点。复测数据待补。",
 "en": "Proposing double-sided as the default to the school, then re-measuring the same locations a week later. The re-measurement is still pending."
-},
-"k1193": {
-"zh": "社区回收物",
-"en": "Community recycling"
 },
 "k1194": {
 "zh": "查清社区回收站收什么、怎么投、最后去哪",
@@ -4804,14 +2509,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "采访原文与逐字稿：待补。等整理完会把问答贴在这里。",
 "en": "Interview transcripts: pending. Once written up, the questions and answers will be posted here."
 },
-"k1202": {
-"zh": "已完成",
-"en": "Done"
-},
-"k1203": {
-"zh": "进行中",
-"en": "In progress"
-},
 "k1204": {
 "zh": "还没开始",
 "en": "Not started"
@@ -4836,10 +2533,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "全部",
 "en": "All"
 },
-"k1210": {
-"zh": "图片",
-"en": "Image"
-},
 "k1211": {
 "zh": "视频",
 "en": "Video"
@@ -4851,10 +2544,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1213": {
 "zh": "下载",
 "en": "Download"
-},
-"k1214": {
-"zh": "原始记录",
-"en": "Raw records"
 },
 "k1215": {
 "zh": "站长后台 · CultivatED",
@@ -4896,10 +2585,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "加载中",
 "en": "Loading"
 },
-"k1225": {
-"zh": "下载",
-"en": "Download"
-},
 "k1226": {
 "zh": "作品库",
 "en": "Artifacts"
@@ -4920,33 +2605,13 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "样式统一走 token",
 "en": "Styles run on tokens"
 },
-"k1231": {
-"zh": "颜色和动效时长统一成一套变量，以后调一处，全站跟着变。",
-"en": "Colours and motion durations now come from one set of variables, so a change applies everywhere at once."
-},
 "k1232": {
 "zh": "完整故事的卡片能整张点",
 "en": "Story cards are fully clickable"
 },
-"k1233": {
-"zh": "Full story 里四张任务卡整张都能点开详情，不用瞄准卡片里的那行小字。",
-"en": "All four mission cards in the full story open their detail page when tapped anywhere, including the small text link."
-},
 "k1234": {
 "zh": "页脚和顶栏收成单一来源",
 "en": "One source for header and footer"
-},
-"k1235": {
-"zh": "顶栏与页脚各只保留一份模板，改一处全站同步，不会再出现某一页漏改。",
-"en": "The header and footer each have a single template; one edit updates every page, so no page is left out."
-},
-"k1236": {
-"zh": "部署前会先自检",
-"en": "Deployments check themselves first"
-},
-"k1237": {
-"zh": "每次上线前自动检查版本号、链接和脚本语法；检查没过就不发布，线上确认生效才算完成。",
-"en": "Before each release the version, links and script syntax are checked; a failed check stops the release, and the run only counts as done once the live site confirms it."
 },
 "k1238": {
 "zh": "v148 到 v156",
@@ -5040,18 +2705,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "zh": "最终成果",
 "en": "What came out"
 },
-"k1264": {
-"zh": "原文",
-"en": "Original"
-},
-"k1265": {
-"zh": "译文",
-"en": "Translation"
-},
-"k1266": {
-"zh": "出处",
-"en": "Source"
-},
 "k1267": {
 "zh": "去纸迹查原始记录 →",
 "en": "Check the raw records on the Paper Trail →"
@@ -5059,10 +2712,6 @@ window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = window.CE_CONTENT = 
 "k1268": {
 "zh": "看作品库里的成果 →",
 "en": "See the works in the library →"
-},
-"k1269": {
-"zh": "这一项还没留成品，先看记录。",
-"en": "No artifact yet for this mission; the records are linked above."
 },
 "k1270": {
 "zh": "减少你的气候变化足迹",
