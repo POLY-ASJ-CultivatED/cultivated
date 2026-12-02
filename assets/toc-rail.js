@@ -24,7 +24,7 @@
   var tops = [];
   var active = null;
   var frame = 0;
-  var lockUntil = 0;
+  var pinned = null;
   var lastH = 0;
 
   function measure() {
@@ -72,11 +72,15 @@
     if (!tops.length) return;
     /* 图片懒加载撑高页面后，旧的位置全部作废，重量一遍 */
     if (document.documentElement.scrollHeight !== lastH) { measure(); return; }
-    /* 刚点过胶囊：别让滚动监听把高亮抢回上一节 */
-    if (Date.now() < lockUntil) return;
     var y = (window.pageYOffset || document.documentElement.scrollTop || 0) + line();
     var pick = stops[0];
     for (var i = 0; i < stops.length; i++) if (tops[i] <= y) pick = stops[i];
+    /* 点了胶囊：滚动途中高亮就留在点中的那节，等画面真走到它（和自然判断一致）再交还。
+       这里没有任何计时器，平滑滚动多慢都不会被抢回去。 */
+    if (pinned) {
+      if (pick === pinned) pinned = null;
+      else { activate(pinned.link); return; }
+    }
     activate(pick.link);
   }
 
@@ -87,12 +91,24 @@
 
   stops.forEach(function (s) {
     s.link.addEventListener("click", function () {
-      lockUntil = Date.now() + 1000;
+      pinned = s;
       activate(s.link);
     });
   });
 
+  /* 人一动手（滚轮 / 触屏 / 键盘）就松手，别跟用户抢高亮 */
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { pinned = null; }, { passive: true });
+  });
+
   window.addEventListener("scroll", schedule, { passive: true });
+
+  /* 图片加载、字体替换这类「没滚动但页面变高了」的情况也要重算，不能等下一次滚动 */
+  if (window.ResizeObserver) {
+    try {
+      new ResizeObserver(schedule).observe(document.body);
+    } catch (e) {}
+  }
   window.addEventListener("resize", measure, { passive: true });
   window.addEventListener("orientationchange", measure, { passive: true });
   window.addEventListener("load", measure);

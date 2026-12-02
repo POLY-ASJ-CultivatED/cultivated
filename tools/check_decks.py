@@ -38,6 +38,8 @@ def funcs(path):
 RGB_LITERAL = re.compile(r"\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)")
 RGBA_LITERAL = re.compile(r"(?:fill|outline|color)\s*=\s*\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)")
 SIZE_LITERAL = re.compile(r"\b(?:sans|serif|mono)\(\s*\d+\s*\)|\bfontsize\s*=\s*\d+|\bsize\s*=\s*\d+")
+HEX_LITERAL = re.compile(r'"#[0-9a-fA-F]{3,8}"')
+PT_LITERAL = re.compile(r"\bPt\(\s*[1-9][0-9.]*\s*\)")
 
 
 def token_problems(path):
@@ -56,13 +58,17 @@ def token_problems(path):
             if any(n > 255 for n in nums):
                 continue  # 坐标，不是颜色
             out.append((i, "颜色写死 " + m.group(0).strip("(,) "), "改用 deck_tokens 的色板名"))
+        for m in HEX_LITERAL.finditer(code):
+            out.append((i, "颜色写死 " + m.group(0), "改用 hx(LIGHT[...]) 或色板 token"))
+        for m in PT_LITERAL.finditer(code):
+            out.append((i, "字号写死 " + m.group(0), "字号走 token 刻度"))
         for m in SIZE_LITERAL.finditer(code):
             out.append((i, "字号写死 " + m.group(0), "改用 TYPE[\"档位\"]"))
     return out
 
 
 def token_check():
-    files = [("英文", EN), ("中文", ZH)]
+    files = [("英文", EN), ("中文", ZH), ("再生纸", os.path.join(HERE, "..", "paper-deck", "build_deck.py"))]
     total = 0
     for label, path in files:
         if not os.path.exists(path):

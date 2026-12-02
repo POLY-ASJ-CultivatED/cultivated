@@ -292,10 +292,11 @@ html.reader-vt::view-transition-old(root),
 html.reader-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
-html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 80ms) var(--ease-out) both; }
-html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-surface, 150ms) var(--ease-out) both; }
-html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-instant, 80ms) var(--ease-out) both; }
-html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 200ms) var(--ease-out) both; }
+/* 与卡片进详情页的转场对齐：同为 --m-move + --m-ease-settle，切换手感一致 */
+html.lang-vt::view-transition-old(root) { animation: ce-vt-out var(--m-move) var(--m-ease-settle) both; }
+html.lang-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) var(--m-ease-settle) both; }
+html.reader-vt::view-transition-old(root) { animation: ce-vt-out var(--m-move) var(--m-ease-settle) both; }
+html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) var(--m-ease-settle) both; }
 @keyframes ce-vt-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes ce-vt-in { from { opacity: 0; } to { opacity: 1; } }
 

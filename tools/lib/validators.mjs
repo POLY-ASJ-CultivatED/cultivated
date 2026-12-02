@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import vm from "node:vm";
 import { analyze as analyzeI18n } from "./i18n.mjs";
 import { collectProject, excessOverBaseline } from "./design-guard.mjs";
 import { renderTokenTables, replaceBlock } from "./design-doc.mjs";
@@ -11,6 +12,19 @@ import { pages, versionOf } from "./site-model.mjs";
  *   有问题 → 描述字符串；没问题 → null。
  * 校验器不打印、不退出，收集与退出交给调用方（ce.mjs）。
  */
+
+// 数据文件是普通 JS（键不带引号、带注释），不是 JSON。
+// 在沙箱里跑一遍、把 window.CE.missionDetail 取出来，比正则可靠得多。
+function readDataModule(source) {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    String(source) + "\n;window.__readDataModule = (window.CE || {}).missionDetail;",
+    sandbox,
+    { timeout: 2000 }
+  );
+  return sandbox.window.__readDataModule;
+}
 
 const validators = [
   function versionsAgree(dir, ctx = {}) {
@@ -206,6 +220,50 @@ const validators = [
     });
     if (r.status !== 0) return (r.stderr || r.stdout || "").trim().split("\n").slice(0, 12).join("\n    ");
     return null;
+  },
+
+  // 任务详情页固定四段：01 原文 / 02 理解 / 03 计划 / 04 成果。
+  // 页面是「有字段才渲染」，缺一段不会报错、只会悄悄少一块，所以在这里硬拦。
+  function missionSectionsComplete(dir) {
+    const file = path.join(dir, "assets", "missions-data.js");
+    if (!fs.existsSync(file)) return null;
+    const raw = fs.readFileSync(file, "utf8");
+    let data;
+    try {
+      data = readDataModule(raw);
+    } catch (e) {
+      return "assets/missions-data.js 读不出 missionDetail：" + e.message.slice(0, 120);
+    }
+    if (!data) return "assets/missions-data.js 里没有 window.CE.missionDetail";
+    const holes = [];
+    for (const [id, m] of Object.entries(data)) {
+      const miss = [];
+      if (!m.handbook || !m.handbook.en || !m.handbook.zh) miss.push("01 原文");
+      if (!m.understanding) miss.push("02 理解");
+      if (!m.plan || (!m.plan.text && !m.plan.steps)) miss.push("03 计划");
+      else if (m.plan.chart && m.plan.chart.values.length !== m.plan.chart.categories.length)
+        miss.push("03 图表分类与数值不等长");
+      if (!m.results) miss.push("04 成果");
+      if (miss.length) holes.push(id + " 缺 " + miss.join("、"));
+    }
+    return holes.length ? "任务详情四段不全：" + holes.join("；") : null;
+  },
+
+  // 图片、PDF 这类引用常写在 data.js 里，HTML 链接检查扫不到；这里补一刀
+  function dataRefsExist(dir) {
+    const assets = path.join(dir, "assets");
+    if (!fs.existsSync(assets)) return null;
+    const missing = [];
+    for (const name of ["data.js", "missions-data.js"]) {
+      const file = path.join(assets, name);
+      if (!fs.existsSync(file)) continue;
+      const text = fs.readFileSync(file, "utf8");
+      for (const m of text.matchAll(/"((?:assets|files|uploads|img)\/[^"]*)"/g)) {
+        const ref = m[1].split("?")[0].split("#")[0];
+        if (ref && !fs.existsSync(path.join(dir, ref))) missing.push(name + " → " + ref);
+      }
+    }
+    return missing.length ? "数据文件引用了不存在的文件：" + missing.slice(0, 8).join("；") : null;
   }
 ];
 

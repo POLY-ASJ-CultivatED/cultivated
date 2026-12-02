@@ -12,6 +12,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { publish as publishTree, waitLive as waitForLive, printConflictDetail } from "./lib/publish.mjs";
 import { materializeTree } from "./lib/deploy-tree.mjs";
@@ -133,6 +134,26 @@ function syncPartials() {
 /* 校验器集合（check 只是把它们跑一遍）                                   */
 /* ------------------------------------------------------------------ */
 
+// 开机检查：私有归档的 progress.md 变了就大声提醒。
+// 以前这条只写在 AGENTS.md 里靠记性，现在 build/check/deploy 都会先跑一次：
+// 网络或凭据出问题只提示一行，绝不让构建/发布失败。
+function bootCheck() {
+  const script = path.join(HERE, "progress-read.mjs");
+  if (!fs.existsSync(script)) return;
+  if (!fs.existsSync(path.join(PROJECT, "progress-repo", ".git"))) return; // CI 副本没有归档仓库
+  const r = spawnSync(process.execPath, [script, "--quiet"], { cwd: PROJECT, encoding: "utf8", timeout: 60000 });
+  const out = String(r.stdout || "").trim();
+  if (r.status === 2) {
+    const why = String(r.stderr || "").trim().split("\n")[0].replace(/^PROGRESS_READ_ERROR\s*/, "");
+    console.log("· 开机检查跳过：归档读不到（" + (why || "网络/凭据") + "）");
+    return;
+  }
+  if (/^CHANGED/m.test(out)) {
+    console.log("⚠ 归档 progress.md 变了，先把下面内容读完再继续：");
+    console.log(out);
+  }
+}
+
 // 本地等待：不依赖系统 sleep 命令，node 自带就能等
 function pause(ms) {
   const end = Date.now() + ms;
@@ -194,7 +215,15 @@ function copyTree(version) {
         fs.writeFileSync(path.join(stage, "uploads/index.json"), '{\n "items": []\n}\n');
       }
       // 工具与文档跟着走，让部署仓库自带检查能力（CI / hook 都要用）
-      fs.cpSync(path.join(PROJECT, "tools"), path.join(stage, "tools"), { recursive: true });
+      // 运行期产物（截图基线、部署日志、锁、进度缓存）不跟着走：它们是本机的，不是仓库的
+      const SKIP_TOOL = [".shots-baseline", ".deploy.log", ".deploy.lock", ".progress-seen.json"];
+      fs.cpSync(path.join(PROJECT, "tools"), path.join(stage, "tools"), {
+        recursive: true,
+        filter: (src) => {
+          const base = path.basename(src);
+          return !SKIP_TOOL.includes(base);
+        }
+      });
       // 上传通道的 Worker 源码跟着仓库走（部署 Cloudflare 时从这里读）
       if (fs.existsSync(path.join(PROJECT, "worker"))) {
         fs.cpSync(path.join(PROJECT, "worker"), path.join(stage, "worker"), {
@@ -354,7 +383,9 @@ function checkLive(version, dir) {
 /* ------------------------------------------------------------------ */
 /* 截图                                                                */
 /* ------------------------------------------------------------------ */
-async function shoot() {
+async function shoot(args = []) {
+  const wantBaseline = args.includes("--baseline");
+  const wantDiff = args.includes("--diff");
   let chromium;
   const candidates = [
     "playwright",
@@ -391,6 +422,36 @@ async function shoot() {
   }
   await browser.close();
   ok("截图在 " + out);
+
+  // 视觉回归：--baseline 建/更新基线，--diff 比对。页面变了就报错，
+  // 交付时把图给人看，比口头说「我改好了」靠谱。
+  const base = path.join(HERE, ".shots-baseline");
+  const digest = (f) => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex").slice(0, 16);
+  const files = fs.readdirSync(out).filter((f) => f.endsWith(".png")).sort();
+  if (wantBaseline) {
+    fs.rmSync(base, { recursive: true, force: true });
+    fs.mkdirSync(base, { recursive: true });
+    for (const f of files) fs.copyFileSync(path.join(out, f), path.join(base, f));
+    ok("视觉基线已更新：" + files.length + " 张 → tools/.shots-baseline");
+    return;
+  }
+  if (!wantDiff) return;
+  if (!fs.existsSync(base) || !fs.readdirSync(base).length) {
+    console.log("· 还没有视觉基线，先跑 node tools/ce.mjs shoot --baseline 建一份");
+    return;
+  }
+  const changed = [];
+  for (const f of files) {
+    const b = path.join(base, f);
+    if (!fs.existsSync(b)) changed.push(f + "（新增）");
+    else if (digest(b) !== digest(path.join(out, f))) changed.push(f);
+  }
+  if (changed.length) {
+    console.error("✗ 页面有 " + changed.length + " 处视觉变化（新图 " + out + "，基线 " + base + "）：");
+    for (const c of changed) console.error("  - " + c);
+    process.exit(1);
+  }
+  ok("视觉无变化：" + files.length + " 张与基线一致");
 }
 
 /* ------------------------------------------------------------------ */
@@ -399,6 +460,7 @@ async function shoot() {
 const [verb, ...rest] = process.argv.slice(2);
 
 if (verb === "build") {
+  bootCheck();
   syncPartials();
   const dir = findTreeOrFail();
   const next = readVersion(BUILD_FILE) + 1;
@@ -406,10 +468,12 @@ if (verb === "build") {
   ok("版本 → v" + next + "（源码不盖章，部署时只盖在副本上）");
   check(dir);
 } else if (verb === "check") {
+  bootCheck();
   check(findTreeOrFail());
 } else if (verb === "deploy") {
   startLog();
   acquireLock();
+  bootCheck();
   syncPartials();
   const dir = findTreeOrFail();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
@@ -485,7 +549,7 @@ if (verb === "build") {
   // 归档先写完，再退出失败码：进度不能因为线上还没刷出来就丢
   if (!live) fail("线上还没确认 v" + version + "，稍后手动核对，别当成功");
 } else if (verb === "shoot") {
-  await shoot();
+  await shoot(rest);
 } else {
   console.log(`用法：node tools/ce.mjs <build|check|deploy|shoot>`);
   process.exit(1);

@@ -128,3 +128,36 @@ test("页脚/顶栏不与 _partials 同源会被拦下（用假项目目录验�
   const problems = validate(f.dir, { project: f.project });
   assert.deepEqual(names(problems), ["partialsSynced"]);
 });
+
+test("任务详情缺一段会被拦下（四段结构）", (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+  write(
+    path.join(f.dir, "assets", "missions-data.js"),
+    'window.CE = window.CE || {};\nwindow.CE.missionDetail = {"l3":{"handbook":{"en":"a","zh":"b"},"understanding":"c"}};\n'
+  );
+  const problems = validate(f.dir, { project: f.project });
+  assert.ok(names(problems).includes("missionSectionsComplete"));
+  assert.match(problems.find((p) => p.startsWith("missionSectionsComplete")), /03 计划/);
+  assert.match(problems.find((p) => p.startsWith("missionSectionsComplete")), /04 成果/);
+});
+
+test("任务详情四段齐全时不报错", (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+  write(
+    path.join(f.dir, "assets", "missions-data.js"),
+    'window.CE = window.CE || {};\nwindow.CE.missionDetail = {"l3":{"handbook":{"en":"a","zh":"b"},"understanding":"c","plan":{"text":"d"},"results":{"links":[]}}};\n'
+  );
+  const problems = validate(f.dir, { project: f.project });
+  assert.ok(!names(problems).includes("missionSectionsComplete"));
+});
+
+test("数据文件引用了不存在的图会被拦下", (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+  write(path.join(f.dir, "assets", "data.js"), 'window.CE_DATA = { cover: "assets/img/gone.jpg" };\n');
+  const problems = validate(f.dir, { project: f.project });
+  assert.ok(names(problems).includes("dataRefsExist"));
+  assert.match(problems.find((p) => p.startsWith("dataRefsExist")), /gone\.jpg/);
+});

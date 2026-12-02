@@ -49,7 +49,7 @@ window.CE.missionDetail = {
     ],
     outputs: [
       {
-        img: "files/preview/ledger.png",
+        img: "assets/img/ledger.jpg",
         caption: "k1162"
       }
     ],
