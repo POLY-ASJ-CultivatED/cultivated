@@ -64,7 +64,8 @@
     rows.sort(function (a, b) { return a.key - b.key; });
 
     var W = Math.max(320, host.clientWidth || 720);
-    var labelW = Math.min(240, Math.max(140, Math.round(W * 0.3)));
+    // 窄屏（手机）标题列最多占 38%，把剩下的宽度留给轴线，否则四个日期标签会叠在一起
+    var labelW = Math.round(Math.min(240, Math.max(96, W * (W < 520 ? 0.38 : 0.3))));
     var rowH = 34;
     var padTop = 30;
     var padBottom = 14;
@@ -80,7 +81,10 @@
       return x0 + f * (x1 - x0);
     }
 
-    var ticks = [{ k: 1101, t: "11.01" }, { k: 1115, t: "11.15" }, { k: 1201, t: "12.01" }, { k: 1218, t: "12.18" }];
+    var span = x1 - x0;
+    var ticks = span < 260
+      ? [{ k: 1101, t: "11.01" }, { k: 1218, t: "12.18" }]  // 窄屏只留首尾，否则标签互相压住
+      : [{ k: 1101, t: "11.01" }, { k: 1115, t: "11.15" }, { k: 1201, t: "12.01" }, { k: 1218, t: "12.18" }];
     var svg = '<svg class="tl-svg" viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-hidden="true">';
 
     // 轴与刻度
@@ -94,12 +98,17 @@
     // 每件一行：左侧标题、右侧圆点与日期
     for (var r = 0; r < rows.length; r++) {
       var y = padTop + r * rowH + rowH / 2;
-      var ttl = rows[r].title.length > 26 ? rows[r].title.slice(0, 25) + "…" : rows[r].title;
+      var maxChars = Math.max(10, Math.floor((labelW - 8) / 7));
+      var ttl = rows[r].title.length > maxChars ? rows[r].title.slice(0, maxChars - 1) + "…" : rows[r].title;
       svg += '<line class="tl-rowline" x1="0" y1="' + (y + rowH / 2 - 2) + '" x2="' + (W - 6) + '" y2="' + (y + rowH / 2 - 2) + '"/>';
       svg += '<text class="tl-label" x="0" y="' + (y + 4) + '">' + esc(ttl) + "</text>";
       svg += '<line class="tl-stem" x1="' + xOf(rows[r].key) + '" y1="' + (y - 9) + '" x2="' + xOf(rows[r].key) + '" y2="' + (y + 9) + '"/>';
       svg += '<circle class="tl-dot ' + (STATUS[rows[r].status] || "is-todo") + '" cx="' + xOf(rows[r].key) + '" cy="' + y + '" r="5"/>';
-      svg += '<text class="tl-date" x="' + (xOf(rows[r].key) + 10) + '" y="' + (y + 4) + '">' + esc(rows[r].date) + "</text>";
+      var dx = xOf(rows[r].key);
+      var nearEnd = dx > W - 78;
+      var dlabel = W < 520 ? shortDate(rows[r].date) : rows[r].date;
+      svg += '<text class="tl-date" x="' + (nearEnd ? dx - 10 : dx + 10) + '" y="' + (y + 4) + '"' +
+        (nearEnd ? ' text-anchor="end"' : "") + ">" + esc(dlabel) + "</text>";
     }
     svg += "</svg>";
     host.innerHTML = svg;

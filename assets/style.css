@@ -1104,7 +1104,7 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
 .chart { display: grid; gap: var(--sp-4); margin-top: var(--sp-2); }
 .bar-row {
   display: grid;
-  grid-template-columns: 1fr 84px;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "label val" "bar bar";
   gap: var(--sp-2) var(--sp-3);
   align-items: center;
@@ -1117,6 +1117,7 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
 .bar-val {
   grid-area: val;
   text-align: right;
+  white-space: nowrap;
   font-family: var(--serif);
   font-size: var(--fs-body, 15px);
   font-variant-numeric: tabular-nums;
