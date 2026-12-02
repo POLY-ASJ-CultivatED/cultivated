@@ -566,12 +566,14 @@ if (verb === "build") {
     include: (rel) => {
       const top = rel.split("/")[0];
       if (top === "_partials") return false;
+      // 仓库首页 README 由另一条路径维护，发布不会刷新它，比了只会一直是假差异
+      if (top === "README.md") return false;
       return !isLocalOnly(rel);
     },
     ignoreCopyOnly: (rel) => {
       const top = rel.split("/")[0];
       if (["tools", "worker", "uploads", ".git", ".github", "node_modules"].includes(top)) return true;
-      if (rel === "AGENTS.md" || rel === "CODING_STANDARDS.md") return true;
+      if (rel === "AGENTS.md" || rel === "CODING_STANDARDS.md" || rel === "README.md") return true;
       return isLocalOnly(rel);
     }
   });
