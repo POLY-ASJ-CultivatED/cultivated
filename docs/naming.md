@@ -170,3 +170,18 @@
 
 - 没改任何页面文件。
 - 那几套 PPT 的代号（册 / 集 / 影）先搁着，等页面这边定了再说。
+
+## 改名清单（改一个页面的名字，这六处都要动）
+
+用户 2026-12 抓到的就是漏改：`evidence.html` 早就叫「纸迹 / Paper Trail」，
+可眉标和首页卡片还写着 EVIDENCE。名字改一半比不改更刺眼，按这张表走：
+
+1. 顶栏标签：`site/_partials/nav.html`，改完 `node tools/sync-shell.mjs` 灌回每个页面。
+2. 页脚/页内的链接文字：同样在 `nav.html` 或页面正文里，搜旧名确认一处不漏。
+3. `<title>` 和 `<meta name="description">`：浏览器标签页和分享卡看到的就是这个。
+4. 眉标 `.eyebrow`：页面顶部那行小字。
+5. 首页卡片 `.kicker` 与标题：`site/index.html` 里指向这个页面的卡片。
+6. 分享/OG 文案与 `assets/content.js` 里的词条（走 `node tools/i18n-set.mjs`，别手改）。
+
+最后 `node tools/ce.mjs check`：现在它会拦两类漏改——顶栏 `data-active` 与 `aria-current` 对不上、
+可见标签里残留 `EVIDENCE`（更新日志和 team 页里的历史叙述会放行）。

@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * CultivatED site tool — one entry, four verbs.
+ * CultivatED site tool — one entry, one verb at a time.
  *
  *   node tools/ce.mjs build          版本号 +1，写进所有 HTML 的资源引用
- *   node tools/ce.mjs check          版本一致 / 链接存在 / JS 语法 / CSS 配平 / 违禁文案
+ *   node tools/ce.mjs check          版本一致 / 链接存在 / JS 语法 / CSS 配平 / 违禁文案 / 顶栏高亮 / 旧标签
  *   node tools/ce.mjs deploy [msg]   build → check → 拷贝到部署树 → 提交 → 推送（带重试）→ 线上验证
  *   node tools/ce.mjs shoot          出 390 / 1440 截图（需要 playwright，没有就提示）
+ *   node tools/ce.mjs pending        看本地和部署树的真差异
+ *   node tools/ce.mjs changelog      --next 看下一版本 / --renumber 改号并修正顺序
+ *   node tools/ce.mjs status         看版本、锁、并行会话、发布副本状态
+ *   node tools/ce.mjs probe <页面>   看真实渲染：标题 / 当前 tab / 高亮位置 / 眉标 [--nojs]
  *
- * 接口只有这四个动词和退出码（0 通过，非 0 失败）。
+ * 接口就是这些动词和退出码（0 通过，非 0 失败）。
  * 内部实现：版本盖章、若干校验器、发布器、截图器，都可以随便换，调用方不需要知道。
  */
 import fs from "node:fs";
@@ -585,7 +589,7 @@ async function status() {
     }
   };
   const head = git(["log", "--oneline", "-1"]) || "（发布副本不可用）";
-  const tags = git(["tag", "-l"]).split("\n").filter(Boolean);
+  const tags = git(["tag", "-l"]).split("\n").filter((t) => /^v\d+$/.test(t));
   const latestTag = tags.sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))[0] || "（无）";
   let procs = [];
   try {
@@ -593,6 +597,7 @@ async function status() {
     procs = ps
       .split("\n")
       .filter((l) => /ce\.mjs|sync-fallback|i18n-set|apply-manifest/.test(l))
+      .filter((l) => !/ce\.mjs status/.test(l))
       .map((l) => l.trim())
       .slice(0, 5);
   } catch {
@@ -600,6 +605,9 @@ async function status() {
   }
   console.log("构建号        v" + buildNo);
   console.log("CHANGELOG 顶  v" + top);
+  if (top !== "?" && top !== String(buildNo) && top !== String(buildNo + 1)) {
+    console.log("              ↑ 和构建号差得有点多，可能有会话改了号没部署，先看下文的和锁");
+  }
   console.log("已发布 tag    " + latestTag);
   console.log("发布副本 HEAD " + head);
   console.log(
@@ -631,7 +639,11 @@ async function probe(args) {
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: !nojs });
     const page = await ctx.newPage();
-    await page.goto(url, { waitUntil: "load" });
+    try {
+      await page.goto(url, { waitUntil: "load" });
+    } catch (e) {
+      fail("打不开 " + url + "：" + String(e.message).split("\n")[0] + "（确认页面路径或本地服务有没有起）");
+    }
     await page.waitForTimeout(nojs ? 250 : 900);
     const info = await page.evaluate(() => {
       const ind = document.querySelector(".nav-indicator");

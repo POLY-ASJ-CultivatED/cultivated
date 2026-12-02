@@ -296,8 +296,13 @@ const validators = [
       if (!open) continue;
       const attr = open[1].match(/data-active="([^"]*)"/);
       if (!attr) return page + " 的 nav-tabs 没有 data-active（无 JS 时高亮会停在首页）";
+      // tab 前面还夹着 <div class="nav-indicator">，拿第一个 </div> 当结束会一个 tab 都读不到；
+      // 用「最后一个 nav-tab 之后的 </div>」才能把整排 tab 读进来。
       const blockStart = open.index + open[0].length;
-      const block = html.slice(blockStart, html.indexOf("</div>", blockStart));
+      const tail = html.slice(blockStart);
+      const lastTabAt = tail.lastIndexOf('<a class="nav-tab"');
+      const closeAt = tail.indexOf("</div>", lastTabAt >= 0 ? lastTabAt : 0);
+      const block = closeAt >= 0 ? tail.slice(0, closeAt) : tail;
       const tabs = [...block.matchAll(/<a class="nav-tab"[^>]*>/g)];
       const cur = tabs.findIndex((m) => m[0].includes('aria-current="page"'));
       const expected = cur >= 0 ? String(cur) : "none";

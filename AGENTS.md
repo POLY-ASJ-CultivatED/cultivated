@@ -12,7 +12,9 @@
    写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；
    写之前先看该写哪个号：`node tools/ce.mjs changelog --next`；同一个版本号出现两次会被 `check` 直接拦下。给人看的摘要仍写在 `site/changelog.html`。
    发布前想看会动哪些文件：`node tools/ce.mjs pending`（忽略发布时补的版本号后缀，只列真改动）；
-   版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前。
+   开工前想看全局状态：`node tools/ce.mjs status`（版本、锁、并行会话、发布副本）；想看某页真实渲染：
+   `node tools/ce.mjs probe evidence.html [--nojs]`（标题、当前 tab、高亮块位置、眉标文本，`--nojs` 关脚本）。
+   版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前（重复条目会被去掉）。
    部署仓库是生成物：推送被拒时 `deploy` 会自动对齐远端、按源目录整棵重建再推（不 merge），版本号也取远端已发的号 +1；
    真要手动救，别 rebase，`git -C /root/workspace/cultivated-site reset --hard origin/main` 后重跑 deploy。
    **部署只发 `site/`**；仓库根目录的工具、文档、`deck_tokens.py` 不上线，别用发布来验证工具改动。
@@ -38,6 +40,16 @@
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；
 证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://poly-asj-cultivated.github.io/cultivated/`）。
+
+## 并发会话与工作树（2026-12 立）
+
+**每个会话开工前先 `git worktree add ../ce-<名字> -b session/<名字>`，在这个独立工作树里改；改完提交，最后开 PR。不要在 `/sdcard/CultivatED` 这棵主树里跟别的会话抢同一批文件。**
+
+- 主树只做三件事：跑 `deploy`、合并分支、看线上。两个会话同时在主树里改，会出现「刚写好的属性被整页重写吞掉」这类事故，2026-12 真实踩过两次。
+- 开工先 `node tools/ce.mjs status`：看构建号、CHANGELOG 顶、发布 tag、部署锁、还有没有别的会话在跑；有锁或有人在跑就先说清楚再动手。
+- 会读-改-写仓库级文件的命令（`deploy`、`changelog --renumber`、`sync-fallback --write`）共用 `tools/.deploy.lock`，撞上会拿到明确提示；不要手动删锁，先看 `status`。
+- 收尾：`git add -A && git commit`，push 分支并开 PR；远端还没配就先留在本地分支、说明改了什么，别绕过去直接改主树。
+- 流程细节（worktree 命令、PR 步骤、锁的行为、冲突处理）在 `docs/并发工作流.md`。
 
 ## 每次被触发先做这件事（开机检查）
 

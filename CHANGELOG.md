@@ -6,14 +6,15 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
-## v${NEXT#v} — 2026-12-03
+## v208 — 2026-12-03
 
 再删一个遗留跳转壳。
 
 - 删除 `site/works.html`（369 字节的老链接跳转壳：noindex + meta refresh 到 artifacts.html，canonical 也指向 artifacts.html，无实际内容）
 - `tools/ce.mjs` 的 `shoot` 截图页列表把 works.html 换成 artifacts.html（否则会拍到 404）
 - `site/README.md` 页面表与本地预览说明同步
-- `ce check` 通过
+- 修 `navHighlightInHtml` 取块 bug：tab 前的 `<div class="nav-indicator">` 让校验只截到指示块、一个 tab 都读不到，导致真实站点与用例全红（`index.html 的 data-active=2，但 aria-current 在第 0 个 tab`）；改为以「最后一个 nav-tab 之后的 `</div>`」为界
+- `ce check` 通过（测试 91 个全过）
 
 ## v207 — 2026-12-03
 
