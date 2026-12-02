@@ -56,6 +56,7 @@
 - 开工先 `node tools/ce.mjs status`：看构建号、CHANGELOG 顶、发布 tag、部署锁、还有没有别的会话在跑；有锁或有人在跑就先说清楚再动手。
 - 会读-改-写仓库级文件的命令（`deploy`、`changelog --renumber`、`sync-fallback --write`）共用 `tools/.deploy.lock`，撞上会拿到明确提示；不要手动删锁，先看 `status`。
 - 收尾：`git add -A && git commit`，`git push -u origin session/<名字>`，然后 `gh pr create --base source`；合并后删掉分支和工作树。别绕过去直接改主树或 main。
+- **一次 PR 最好至少覆盖 5 个版本**（v<起>…v<止>）：小改动先在自己分支上连续部署、验证，攒够一批再开 PR，别一版一个 PR；不足 5 个版本就在描述里写一句原因（比如线上紧急修）。
 - 流程细节（worktree 命令、PR 步骤、锁的行为、冲突处理）在 `docs/并发工作流.md`。
 
 ## 每次被触发先做这件事（开机检查）
