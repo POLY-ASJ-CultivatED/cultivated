@@ -62,6 +62,10 @@ export function syncNav({ siteDir = path.join(PROJECT, "site"), partialsDir, wri
       for (const tab of TABS) {
         nav = nav.replace("{{CUR_" + tab + "}}", tab === active ? ' aria-current="page"' : "");
       }
+      // 高亮块的初始位置也写进 HTML：app.js 没跑、跑得慢或被缓存卡住时，
+      // 白色高亮块不会默认停在第一个 tab（首页）。没有对应 tab 的页面用 none，样式里隐藏。
+      const activeIndex = active ? TABS.indexOf(active) : -1;
+      nav = nav.replace("{{ACTIVE_INDEX}}", activeIndex >= 0 ? String(activeIndex) : "none");
       return { html: before.replace(navBlock[0], nav) };
     }
   });

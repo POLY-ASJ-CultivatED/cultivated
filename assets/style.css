@@ -1870,10 +1870,6 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .grp-h { font-family: var(--serif); font-weight: 400; font-size: var(--fs-head, 28px); line-height: var(--lh-snug); margin: 0; max-width: 22ch; text-wrap: pretty; }
 
 /* 完整版页 */
-.hero-story { padding-top: var(--sp-44); }
-.hero-story .kicker { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .16em; color: var(--accent); margin: 0 0 var(--sp-4); }
-.hero-story h1 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-d2); line-height: var(--lh-tight); margin: 0 0 var(--sp-20); max-width: 20ch; text-wrap: pretty; }
-.hero-story .lead { color: var(--muted); max-width: 46ch; margin: 0 0 var(--sp-28); }
 .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-20); margin-top: var(--sp-28); }
 .phase { border-top: 1px solid var(--line-strong); padding-top: var(--sp-4); }
 .ph-when { font-family: var(--mono); font-size: var(--fs-caption, 12px); color: var(--faint); margin: 0 0 var(--sp-2); }
@@ -2017,8 +2013,6 @@ a.work-card:active { transform: none; }
   font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
 }
 .phase-switch button:hover { border-color: var(--ink); }
-.phase-hero .note { max-width: 62ch; }
-.phase-hero .btn { margin-top: var(--sp-20); }
 @media (max-width: 680px) {
   /* 登录控件：窄屏只留图标与徽标，命中区仍是 44px */
   .site-head .acct-btn { min-height: 44px; min-width: 44px; padding: 0 var(--sp-2); gap: var(--sp-1); justify-content: center; }
