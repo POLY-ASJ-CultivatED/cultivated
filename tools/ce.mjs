@@ -25,7 +25,7 @@ const BUILD_FILE = path.join(HERE, ".build-number");
 // 页面名单改成自动扫描：site 下所有 .html（含 artifacts/ 等子目录）都算一页。
 // 2026-12-02 踩过坑——手写名单只登记 7 个，artifacts/ 子页和漏登记的根页面没盖章，
 // 全站资源版本号一度新旧混杂（149 和 150 并存）。
-const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets"];
+const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets", "_partials"];
 function pages(dir) {
   const out = [];
   if (!fs.existsSync(dir)) return out;
@@ -166,6 +166,17 @@ function stampVersion(dir, n) {
   return touched;
 }
 
+// 构建/部署前先把全站页脚刷成 site/_partials/footer.html 的版本
+function syncFooter() {
+  const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-footer.mjs")], {
+    cwd: PROJECT,
+    encoding: "utf8"
+  });
+  if (r.status !== 0) fail("页脚同步失败：\n" + (r.stderr || r.stdout || ""));
+  const first = (r.stdout || "").trim().split("\n")[0];
+  if (first) console.log("  " + first);
+}
+
 function versionOf(dir) {
   const found = new Set();
   for (const page of pages(dir)) {
@@ -190,15 +201,23 @@ const validators = [
 
   function localLinksExist(dir) {
     const missing = [];
-    const files = fs.readdirSync(dir).filter((f) => f.endsWith(".html"));
-    for (const page of files) {
-      const html = fs.readFileSync(path.join(dir, page), "utf8");
+    // 子目录页面（artifacts/ 等）以前从没被扫过，坏链一直活着：这里按 pages() 全量走
+    for (const page of pages(dir)) {
+      const file = path.join(dir, page);
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, "utf8");
+      // 带 <base href="../"> 的页面，base 先相对页面目录求解，再拼链接（不能直接 base+ref）
+      const baseM = html.match(/<base\s[^>]*href="([^"]*)"/i);
+      const base = baseM ? baseM[1] : "";
+      const pageDir = path.posix.dirname(page) === "." ? "" : path.posix.dirname(page);
+      const baseDir = base ? path.posix.normalize(path.posix.join(pageDir || ".", base)) : pageDir;
       for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
         const ref = m[1];
         if (/^(https?:|mailto:|tel:|data:|#|javascript:)/.test(ref)) continue;
         const clean = ref.split("?")[0].split("#")[0];
         if (!clean) continue;
-        if (!fs.existsSync(path.join(dir, clean))) missing.push(page + " → " + ref);
+        const target = path.posix.normalize(path.posix.join(baseDir || ".", clean));
+        if (!fs.existsSync(path.join(dir, target))) missing.push(page + " → " + ref);
       }
     }
     return missing.length ? "引用了不存在的文件：\n    " + missing.slice(0, 8).join("\n    ") : null;
@@ -245,10 +264,21 @@ const validators = [
   function navComplete(dir) {
     const file = path.join(dir, "index.html");
     const html = fs.readFileSync(file, "utf8");
-    for (const must of ["index.html", "evidence.html", "works.html"]) {
+    for (const must of ["index.html", "evidence.html", "artifacts.html"]) {
       if (!html.includes('href="' + must + '"')) return "index.html 导航缺少 " + must;
     }
     if (!html.includes('class="about-link" href="team.html"')) return "index.html 页脚缺少 About us 入口";
+    return null;
+  },
+
+  // 页脚只有 site/_partials/footer.html 一份来源：谁单独改了某页页脚，这里就拦下
+  function footerSynced() {
+    if (!fs.existsSync(path.join(PROJECT, "site", "_partials", "footer.html"))) return null;
+    const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-footer.mjs"), "--check"], {
+      cwd: PROJECT,
+      encoding: "utf8"
+    });
+    if (r.status !== 0) return (r.stderr || r.stdout || "").trim().split("\n").slice(0, 12).join("\n    ");
     return null;
   }
 ];
@@ -348,6 +378,7 @@ function copyTree() {
     recursive: true,
     filter: (src) => {
       const rel = path.relative(SOURCE, src).split(path.sep).join("/");
+      if (rel === "_partials" || rel.startsWith("_partials/")) return false; // 页脚模板只服务构建，不上线
       return rel === "" || !isLocalOnly(rel);
     }
   });
@@ -618,6 +649,7 @@ async function shoot() {
 const [verb, ...rest] = process.argv.slice(2);
 
 if (verb === "build") {
+  syncFooter();
   const dir = tree();
   const next = readVersion() + 1;
   writeVersion(next);
@@ -632,6 +664,7 @@ if (verb === "build") {
 } else if (verb === "deploy") {
   startLog();
   acquireLock();
+  syncFooter();
   const dir = tree();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。

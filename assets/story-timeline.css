@@ -12,7 +12,7 @@
   max-width: 62ch;
   font-family: var(--serif, Georgia, serif);
   font-size: var(--fs-lead);
-  line-height: 1.45;
+  line-height: var(--lh-body);
   color: var(--ink);
 }
 

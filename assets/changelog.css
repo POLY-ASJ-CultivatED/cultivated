@@ -39,7 +39,7 @@
   margin: 0 0 var(--sp-4);
   max-width: 68ch;
   font-size: var(--fs-meta);
-  line-height: 1.65;
+  line-height: var(--lh-loose);
   color: var(--muted);
 }
 
@@ -57,7 +57,7 @@
   padding: var(--sp-3) 0;
   border-bottom: 1px solid var(--line);
   font-size: var(--fs-body);
-  line-height: 1.6;
+  line-height: var(--lh-body);
 }
 
 .cl-list li b {
@@ -89,7 +89,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-meta);
-  line-height: 1.6;
+  line-height: var(--lh-body);
 }
 
 .cl-merged th,

@@ -944,7 +944,7 @@ section { padding: var(--sp-56) 0; }
 .site-foot .about-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--sp-44);
   margin-top: var(--sp-1, 4px);
   color: var(--accent);
   font-size: var(--fs-meta, 13px);
@@ -1893,6 +1893,17 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .work-card .body { display:flex; flex-direction:column; gap:var(--sp-2, 8px); padding:var(--sp-4, 16px); flex:1; }
 .work-card h3, .change-card h3 { margin: 0; font-family:var(--serif); font-size: var(--fs-lead, 17px); font-weight:500; }
 .work-card p, .change-card p, .flow-step p, .story-timeline p { margin: 0; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color:var(--muted); }
+/* 任务卡整卡可点（a.work-card）：悬停/按下给反馈，键盘焦点走全局 a:focus-visible */
+a.work-card { cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
+a.work-card .act { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  a.work-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  a.work-card:hover h3 { color: var(--accent); }
+}
+a.work-card:active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  a.work-card, a.work-card:hover, a.work-card:active { transition: none; transform: none; }
+}
 .icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .metric-row { display:grid; grid-template-columns:repeat(2,1fr); gap: var(--sp-3); }
 .metric { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding: var(--sp-20); }
@@ -2029,7 +2040,7 @@ a[href*=".pptx"], a[href*=".pdf"] {
   background: var(--surface, transparent);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: var(--fs-caption);
-  line-height: 1.75;
+  line-height: var(--lh-loose);
   color: var(--ink);
   white-space: pre;
 }
@@ -2037,7 +2048,7 @@ a[href*=".pptx"], a[href*=".pdf"] {
 .fineprint {
   margin-top: var(--sp-2);
   font-size: var(--fs-caption) !important;
-  line-height: 1.6 !important;
+  line-height: var(--lh-body) !important;
   color: var(--muted) !important;
 }
 
@@ -2049,7 +2060,7 @@ a[href*=".pptx"], a[href*=".pdf"] {
   gap: var(--sp-5);
   align-items: start;
 }
-.foot-brand .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.foot-brand .brand { display: inline-flex; align-items: center; gap: var(--sp-2); text-decoration: none; color: var(--ink); }
 .foot-brand p { margin: var(--sp-2) 0 0; max-width: 30ch; font-size: var(--fs-caption); line-height: 1.6; color: var(--muted); }
 .foot-col { display: grid; gap: var(--sp-2); align-content: start; }
 .foot-col h4 { margin: 0 0 var(--sp-1); font-family: var(--sans); font-size: var(--fs-caption); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -2168,7 +2179,7 @@ html { scroll-padding-top: 0; }
   .foot-col a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--sp-44);
     padding-block: 11px;
   }
 }
