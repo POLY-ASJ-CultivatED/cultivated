@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * 顶栏同步：11 个「完整顶栏」页面的 header 收成 site/_partials/nav.html 单一来源。
+ * 顶栏同步：14 个公开页面的 header 收成 site/_partials/nav.html 单一来源。
  *
- * 为什么只收这 11 页：全站顶栏其实有 5 种形态——完整（提交菜单 + 语言开关）、
- * 只有导航（changelog / mission / missions）、极简存根（admin / preview）、
- * 以及 story / works 故意没有顶栏。一份模板铺全站会改掉这些页的定位。
+ * 为什么收这些页面：全站顶栏还有 3 种形态不归这里管——极简存根（admin / preview）、
+ * 以及 story / works 故意没有顶栏。一份模板铺全站会改掉这些页的定位，所以不碰它们。
+ * 顶部真正的内容入口统一为四个：首页 / 纸迹 / 成果库 / 任务。
  *
  * 每页只变「当前项高亮」这一处：aria-current 由页面路径决定。
  * 未列入 TARGETS 的页面完全不动。
@@ -16,12 +16,15 @@ import path from "node:path";
 import { applyBlocks, runCli } from "./lib/partial-sync.mjs";
 
 const PROJECT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const TABS = ["index", "evidence", "artifacts"];
+const TABS = ["index", "evidence", "artifacts", "missions"];
 
 export const TARGETS = [
   "index.html",
   "evidence.html",
   "artifacts.html",
+  "missions.html",
+  "mission.html",
+  "changelog.html",
   "feedback.html",
   "team.html",
   "story-our-climate.html",
@@ -32,9 +35,10 @@ export const TARGETS = [
   "artifacts/story-world.html"
 ];
 
-// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」
+// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」，任务详情算「任务」
 export function activeTab(page) {
   if (page.startsWith("artifacts/") || page === "story-our-climate.html") return "artifacts";
+  if (page === "mission.html") return "missions";
   const base = path.posix.basename(page).replace(/\.html$/, "");
   return TABS.includes(base) ? base : "";
 }

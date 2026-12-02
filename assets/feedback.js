@@ -57,6 +57,32 @@
       setPlaceholders()
     })
 
+    // 失败分三类说人话：连不上 / 没通过校验或发得太频繁 / 服务器出错。
+    // 不把后端的英文原话甩给用户；也不在其实没发出去时说“内容已保留”这种话。
+    function failureMessage(err) {
+      var status = Number(err && err.status) || 0
+      if (!status) return text(
+        "网络连接失败，这次没发出去。你写的内容还在输入框里，检查网络后再点一次发送。",
+        "Couldn't reach the server, so nothing was sent. Your text is still in the box. Check your connection and press send again."
+      )
+      if (status === 429) return text(
+        "发得太频繁了，这次没发出去。等 10 分钟再点发送，内容还在输入框里。",
+        "Too many attempts, so nothing was sent. Wait 10 minutes, then press send again. Your text is still in the box."
+      )
+      if (status === 413) return text(
+        "这条反馈太长，没发出去。删到 3000 字以内再点发送，内容还在输入框里。",
+        "This feedback is too long, so nothing was sent. Trim it under 3000 characters, then press send again. Your text is still in the box."
+      )
+      if (status >= 500) return text(
+        "服务器出错了，这次没发出去。你写的内容还在输入框里，过一会儿再点一次发送。",
+        "The server had a problem, so nothing was sent. Your text is still in the box. Try sending again in a bit."
+      )
+      return text(
+        "提交没通过，这次没发出去。内容还在输入框里，改一下再发送。",
+        "The submission was rejected, so nothing was sent. Your text is still in the box. Adjust it and send again."
+      )
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault()
       var body = String(message.value || "").trim()
@@ -90,7 +116,11 @@
         })
       }).then(function (res) {
         return res.json().catch(function () { return {} }).then(function (data) {
-          if (!res.ok) throw new Error(data.error || text("发送失败，请稍后再试。", "Could not send. Please try again."))
+          if (!res.ok) {
+            var err = new Error("HTTP " + res.status)
+            err.status = res.status
+            throw err
+          }
           return data
         })
       }).then(function (data) {
@@ -102,7 +132,7 @@
         langField.value = currentLang()
         updateCount()
       }).catch(function (err) {
-        showResult("err", String(err.message || text("网络不行，反馈内容已保留。", "Network failed. Your feedback is still here.")))
+        showResult("err", failureMessage(err))
       }).finally(function () {
         submit.removeAttribute("aria-busy")
         submit.style.minWidth = ""

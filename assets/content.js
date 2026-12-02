@@ -1450,8 +1450,8 @@ window.CE_CONTENT = {
 "en": "Preview · CultivatED"
 },
 "k0822": {
-"zh": "把减碳做成可核对的证据",
-"en": "Carbon cuts recorded as checkable evidence"
+"zh": "这半年，一步一步做出来的",
+"en": "Six months, made one step at a time"
 },
 "k0823": {
 "zh": "这一页比汇报稿更细：谁做了什么、数字怎么来的、哪里还没做到。每个数字都能点回纸迹查原件。",
@@ -2868,5 +2868,50 @@ window.CE_CONTENT = {
 "k1308": {
 "zh": "市场调查已定；无垃圾午餐与包装清单等小组讨论后定。",
 "en": "The market survey is settled; the zero-waste lunch and packaging list wait for the group."
+}
+,
+"k1309": {
+"zh": "填写反馈",
+"en": "Send feedback"
+}
+,
+"k1320": {
+"zh": "读到这儿，往哪走都行",
+"en": "Where to go from here"
+}
+,
+"k1321": {
+"zh": "三条路，不用再滚回页脚。",
+"en": "Three ways on. No need to scroll back to the footer."
+}
+,
+"k1322": {
+"zh": "看纸迹",
+"en": "See the paper trail"
+}
+,
+"k1323": {
+"zh": "每一笔记账的原始截图，可以自己核对。",
+"en": "The raw screenshots behind every line. Check them yourself."
+}
+,
+"k1324": {
+"zh": "看成果",
+"en": "See the work"
+}
+,
+"k1325": {
+"zh": "四件做出来的东西。",
+"en": "Four things actually made."
+}
+,
+"k1326": {
+"zh": "说哪里不对",
+"en": "Say what is wrong"
+}
+,
+"k1327": {
+"zh": "直接甩过来，改。",
+"en": "Send it over. It gets fixed."
 }
 };

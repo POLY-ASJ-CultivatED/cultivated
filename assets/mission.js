@@ -25,19 +25,84 @@
     return n;
   }
 
-  function id() {
+  // 面包屑第二段跟当前任务名走；编号无效时整段去掉，只留「任务」。
+  function setCrumb(txt) {
+    var tail = document.querySelector("#crumb-tail");
+    if (!tail) return;
+    tail.hidden = !txt;
+    tail.textContent = txt || "";
+  }
+
+  // 兜底页：?m= 缺失、编号不存在、或数据没加载出来时，明确说“没找到”，
+  // 而不是悄悄拿 m9 顶上——那样链接错了用户也看不出来。
+  function showMissing(l) {
+    var zh = l === "zh";
+    document.title = (zh ? "没找到这个任务" : "Mission not found") + " · CultivatED";
+
+    // 静态托管没法按参数发不同的 meta，只能在无效参数时补一条 noindex。
+    if (!document.querySelector('meta[name="robots"]')) {
+      var meta = document.createElement("meta");
+      meta.name = "robots";
+      meta.content = "noindex";
+      document.head.appendChild(meta);
+    }
+
+    var set = function (sel, txt) {
+      var n = document.querySelector(sel);
+      if (n) n.textContent = txt;
+    };
+    set("#m-code", zh ? "任务" : "Mission");
+    set("#m-title", zh ? "没找到这个任务" : "Mission not found");
+    set("#crumb-name", zh ? "没找到这个任务" : "Mission not found");
+    set("#m-sub", zh
+      ? "链接里的编号可能写错了，或者这个任务已经下线。"
+      : "The link may be wrong, or this mission is no longer available.");
+    set("#m-lede", "");
+    setCrumb("");
+
+    var top = document.querySelector(".mx-card-top");
+    if (top) top.hidden = true;
+
+    var wrap = document.querySelector("#m-sections");
+    if (wrap) {
+      wrap.innerHTML = "";
+      wrap.appendChild(el("p", "mx-empty", zh
+        ? "没有找到这个编号对应的任务内容。可以去任务列表看看现在有哪些任务。"
+        : "There is no mission for this link. Go to the mission list to see what is available."));
+      var back = el("p", "mx-links");
+      var a = el("a", "act", zh ? "← 去看全部任务" : "← See all missions");
+      a.href = "missions.html";
+      back.appendChild(a);
+      wrap.appendChild(back);
+    }
+
+    var outWrap = document.querySelector("#m-outputs-wrap");
+    if (outWrap) outWrap.hidden = true;
+    var links = document.querySelector("#m-links");
+    if (links) links.textContent = "";
+  }
+
+  function requestedId() {
     var m = (location.search.match(/[?&]m=([\w-]+)/) || [])[1];
-    return m && CE.missionDetail[m] ? m : "m9";
+    return m && CE.missionDetail && CE.missionDetail[m] ? m : "";
   }
 
   function render() {
-    var data = CE.missionDetail;
-    if (!data) return;
-
-    var key = id();
-    var m = data[key];
     var l = lang();
+    var data = CE.missionDetail;
+    if (!data) {
+      showMissing(l);
+      return;
+    }
 
+    var key = requestedId();
+    if (!key) {
+      showMissing(l);
+      return;
+    }
+    var m = data[key];
+
+    setCrumb(pick(m.title, l));
     document.title = pick(m.title, l) + " · CultivatED";
 
     var set = function (sel, txt) {
@@ -47,6 +112,7 @@
 
     set("#m-code", m.tag === "MAIN" ? "MAIN MISSION" : "OPTIONAL MISSION · " + m.code);
     set("#m-title", pick(m.title, l));
+    set("#crumb-name", pick(m.title, l));
     set("#m-sub", pick(m.subtitle, l));
     set("#m-lede", pick(m.lede, l));
     set("#m-badge", m.code);
