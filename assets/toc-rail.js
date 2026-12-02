@@ -4,6 +4,16 @@
   if (!rail) return;
   var list = rail.querySelector(".toc-list");
   var links = Array.prototype.slice.call(rail.querySelectorAll(".toc-list a[data-toc-id]"));
+  var ind = null;
+  if (list && !list.querySelector(".toc-ind")) {
+    ind = document.createElement("span");
+    ind.className = "toc-ind";
+    ind.setAttribute("aria-hidden", "true");
+    ind.style.opacity = "0";
+    list.appendChild(ind);
+  } else if (list) {
+    ind = list.querySelector(".toc-ind");
+  }
   if (!list || !links.length) return;
 
   function blockOf(anchor) {
@@ -57,6 +67,7 @@
     if (!link) return;
     var moved = link !== active;
     active = link;
+    placeInd(link);
     /* 每次都重设一遍：别的脚本可能写进过高亮，这里负责清掉 */
     for (var i = 0; i < links.length; i++) {
       var on = links[i] === link;
@@ -65,6 +76,14 @@
       else links[i].removeAttribute("aria-current");
     }
     if (moved) center(link);
+  }
+
+  function placeInd(link) {
+    if (!ind) return;
+    if (!link) { ind.style.opacity = "0"; return; }
+    ind.style.opacity = "";
+    ind.style.transform = "translateY(" + link.offsetTop + "px)";
+    ind.style.blockSize = link.offsetHeight + "px";
   }
 
   function progress() {

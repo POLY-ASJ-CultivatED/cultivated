@@ -28,6 +28,10 @@
     function setInvalid(on) {
       if (on) {
         message.setAttribute("aria-invalid", "true")
+        try {
+          var bad = message.closest(".field") || message
+          bad.scrollIntoView({ block: "center", behavior: "smooth" })
+        } catch (e) {}
         message.setAttribute("aria-describedby", "feedback-count feedback-status")
       } else {
         message.removeAttribute("aria-invalid")

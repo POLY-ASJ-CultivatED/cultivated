@@ -270,12 +270,12 @@ window.CE_CONTENT = {
 "en": "Our Food: turning food choices into action"
 },
 "k0254": {
-"zh": "12 月从 Climate 转过来。三项自选已经定好，数字先留空，做了什么写什么。",
-"en": "The phase moves over from Climate in December. Three actions are chosen; numbers stay blank until records exist."
+"zh": "12 月从 Climate 转过来。市场调查已经定了，另两项等小组讨论。数字先留空，做了什么写什么。",
+"en": "The phase moves over from Climate in December. The market survey is settled; the other two wait for the group. Numbers stay blank until records exist."
 },
 "k0255": {
-"zh": "三项自选，一句话说清",
-"en": "Three actions, in plain words"
+"zh": "三项自选：一项已定，两项待议",
+"en": "Three actions: one settled, two under discussion"
 },
 "k0256": {
 "zh": "无垃圾午餐＋自带水杯餐具",
@@ -2808,5 +2808,65 @@ window.CE_CONTENT = {
 "k1293": {
 "zh": "同期",
 "en": "Same period"
+},
+"k1294": {
+"zh": "市场调查怎么记",
+"en": "How the market survey is recorded"
+},
+"k1295": {
+"zh": "一次调查占一行。去市场或超市时带这张清单，每样东西记一行；没记下的不算证据。",
+"en": "One row per record. Take this list to the market or supermarket and log each item; anything unrecorded is not evidence."
+},
+"k1296": {
+"zh": "日期",
+"en": "Date"
+},
+"k1297": {
+"zh": "必填",
+"en": "Required"
+},
+"k1298": {
+"zh": "地点",
+"en": "Place"
+},
+"k1299": {
+"zh": "商品",
+"en": "Item"
+},
+"k1300": {
+"zh": "产地",
+"en": "Origin"
+},
+"k1301": {
+"zh": "本地 / 进口",
+"en": "Local / imported"
+},
+"k1302": {
+"zh": "价格与包装",
+"en": "Price and packaging"
+},
+"k1303": {
+"zh": "照片编号",
+"en": "Photo ref"
+},
+"k1304": {
+"zh": "记录位",
+"en": "Record slot"
+},
+"k1305": {
+"zh": "待填",
+"en": "To fill"
+},
+"k1306": {
+"zh": "记录格先留空。真去看了、拍了照，再回来把每一格换掉；统计位只填真实件数。",
+"en": "The grid stays blank for now. Once you have visited and photographed, replace each cell; the totals take real counts only."
+},
+"k1307": {
+"zh": "统计：本地 ＿＿ 件，进口 ＿＿ 件，含过度包装 ＿＿ 件",
+"en": "Totals: local ＿＿ items, imported ＿＿ items, over-packaged ＿＿ items"
+},
+"k1308": {
+"zh": "市场调查已定；无垃圾午餐与包装清单等小组讨论后定。",
+"en": "The market survey is settled; the zero-waste lunch and packaging list wait for the group."
 }
 };

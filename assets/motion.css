@@ -698,3 +698,115 @@ details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease
   }
   .feedback-submit[aria-busy="true"]::after { animation: none !important; border-inline-end-color: currentColor; }
 }
+
+/* ==========================================================================
+   交互回执层 第二轮（v180）
+   与第一轮同一套约束：只用 --m-* token；位移/动画在 reduce 下关闭；hover 仅精细指针。
+   ========================================================================== */
+
+/* #1 锚点落点：跳过去后底色闪一次，说明"你在这" */
+[id]:target { scroll-margin-block-start: 96px; animation: ce-flash var(--m-enter) var(--m-ease-settle) both; }
+section.is-anchor-hit { animation: ce-flash var(--m-enter) var(--m-ease-settle) both; }
+@keyframes ce-flash {
+  0%   { background-color: color-mix(in srgb, currentColor 9%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* #2 账本行：横向读数字时锁定当前行 */
+@media (hover: hover) and (pointer: fine) {
+  .row { transition: background-color var(--m-feedback) var(--m-ease-settle); }
+  .row:hover { background-color: color-mix(in srgb, currentColor 5%, transparent); }
+}
+
+/* #3 灯箱开合：由暗到亮、由小到大，关闭时反向 */
+.lightbox {
+  opacity: 0;
+  transition: opacity var(--m-move) var(--m-ease-glide), display var(--m-move) allow-discrete;
+}
+.lightbox.open { opacity: 1; }
+@starting-style { .lightbox.open { opacity: 0; } }
+
+/* #4 图片加载失败：留一块可辨认的占位，不留白 */
+img.is-broken {
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+  border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  animation: ce-flash-in var(--m-surface) var(--m-ease-settle) both;
+}
+@keyframes ce-flash-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* #5 语言按钮：图标随语言转到另一面 */
+[data-lang-toggle] svg { transition: transform var(--m-move) var(--m-ease-settle); }
+[data-lang-toggle][data-lang-state="zh"] svg { transform: rotate(180deg); }
+
+/* #6 首屏文案：依次上来，像纸被放上去 */
+.hero-copy > * { animation: ce-rise-in var(--m-enter) var(--m-ease-settle) both; }
+.hero-copy > :nth-child(2) { animation-delay: var(--m-stagger); }
+.hero-copy > :nth-child(3) { animation-delay: calc(var(--m-stagger) * 2); }
+.hero-copy > :nth-child(n+4) { animation-delay: calc(var(--m-stagger) * 3); }
+
+/* #8 目录指示条：在项之间滑动，说明滚到哪一段 */
+.toc-list { position: relative; }
+.toc-ind {
+  position: absolute;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  opacity: .8;
+  transition: transform var(--m-move) var(--m-ease-glide), block-size var(--m-move) var(--m-ease-glide);
+  pointer-events: none;
+}
+
+/* #9 提交菜单：开时上来淡入，关时快速退场；chevron 跟着翻 */
+.submit-menu[popover] {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--m-nudge)));
+  transition: opacity var(--m-enter) var(--m-ease-settle),
+              transform var(--m-enter) var(--m-ease-settle),
+              display var(--m-enter) allow-discrete;
+}
+.submit-menu[popover]:popover-open { opacity: 1; transform: translateY(0); }
+@starting-style { .submit-menu[popover]:popover-open { opacity: 0; transform: translateY(calc(-1 * var(--m-nudge))); } }
+.submit-trigger::after {
+  content: "";
+  display: inline-block;
+  inline-size: .42em; block-size: .42em;
+  margin-inline-start: .45em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--m-move) var(--m-ease-settle);
+}
+.submit-trigger[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+
+/* #10 行动链接：整条轻微前移，方向感来自位移 */
+.act { display: inline-block; transition: transform var(--m-feedback) var(--m-ease-spring); }
+.act:hover { transform: translateX(var(--m-nudge)); }
+
+/* #11 表单标签：聚焦时上移缩小，键盘挡屏时也能看出在填哪栏 */
+.field > span {
+  display: inline-block;
+  transition: transform var(--m-move) var(--m-ease-glide), color var(--m-move) var(--m-ease-settle);
+}
+.field:focus-within > span,
+.field:has(input:not(:placeholder-shown)) > span,
+.field:has(textarea:not(:placeholder-shown)) > span {
+  transform: translateY(-2px) scale(.94);
+  transform-origin: left center;
+}
+
+/* #12 骨架屏交接：内容顶上来时淡入，不再硬切 */
+[data-skeleton] > *:not(.sk) { animation: ce-rise-in var(--m-surface) var(--m-ease-settle) both; }
+
+/* 第二轮同样遵守减少动效 */
+@media (prefers-reduced-motion: reduce) {
+  [id]:target, section.is-anchor-hit, .hero-copy > *, img.is-broken,
+  .submit-menu[popover], .submit-trigger::after, .act,
+  .field > span, [data-skeleton] > *:not(.sk), .toc-ind, .lightbox,
+  [data-lang-toggle] svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .lightbox { opacity: 1; }
+}

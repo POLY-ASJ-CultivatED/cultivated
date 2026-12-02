@@ -76,3 +76,29 @@
   window.CE_APPLY_I18N = applyContentI18n;
 
 })();
+
+/* 语言按钮状态同步与图片加载失败占位（第二轮动效） */
+(function () {
+  function syncLangState() {
+    var lang = localStorage.getItem("ce-lang") || document.documentElement.lang || "en";
+    var tag = String(lang).slice(0, 2) === "zh" ? "zh" : "en";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-toggle]"), function (b) {
+      if (b.getAttribute("data-lang-state") !== tag) b.setAttribute("data-lang-state", tag);
+    });
+  }
+  function boot() {
+    syncLangState();
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-lang-toggle]")) {
+        setTimeout(syncLangState, 80);
+      }
+    }, true);
+  }
+  /* 图片加载失败：留一块可辨认的占位，而不是一片空白 */
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "IMG" && !t.classList.contains("is-broken")) t.classList.add("is-broken");
+  }, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

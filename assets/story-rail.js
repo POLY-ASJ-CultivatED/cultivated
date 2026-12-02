@@ -65,6 +65,11 @@
         var top = sec.getBoundingClientRect().top +
           (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
         window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+        var sec = a.getAttribute("href") && document.querySelector(a.getAttribute("href"));
+        if (sec && !reduce) {
+          sec.classList.add("is-anchor-hit");
+          setTimeout(function () { sec.classList.remove("is-anchor-hit"); }, 900);
+        }
         try { history.pushState(null, "", "#" + sec.id); } catch (err) { /* 不支持时忽略 */ }
       });
     });

@@ -787,6 +787,13 @@ section { padding: var(--sp-56) 0; }
 }
 .note b { color: var(--accent-ink); font-weight: 600; }
 
+.sub-h {
+  margin: var(--sp-40) 0 var(--sp-8);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--fs-d3);
+  color: var(--ink);
+}
 .rows {
   display: grid;
   gap: 0;
