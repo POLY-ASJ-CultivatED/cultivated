@@ -17,7 +17,7 @@ import { spawnSync } from "node:child_process";
 import { publish as publishTree, waitLive as waitForLive, printConflictDetail } from "./lib/publish.mjs";
 import { materializeTree } from "./lib/deploy-tree.mjs";
 import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphanAssets, findTree } from "./lib/site-model.mjs";
-import { messageProblem, changelogProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
+import { messageProblem, changelogProblem, duplicateVersionProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
 import { validate } from "./lib/validators.mjs";
 import { diffTrees, summarize, toRel, collectFiles } from "./lib/pending.mjs";
 
@@ -193,12 +193,40 @@ function check(dir, opts = {}) {
     for (const o of orphans.slice(0, 12)) console.log("  - " + o);
     if (orphans.length > 12) console.log("  … 另外 " + (orphans.length - 12) + " 个");
   }
+  try {
+    const logPath = path.join(PROJECT, "CHANGELOG.md");
+    if (fs.existsSync(logPath)) {
+      const dup = duplicateVersionProblem(fs.readFileSync(logPath, "utf8"));
+      if (dup) { console.error("✗ " + dup); process.exit(1); }
+    }
+  } catch (e) {}
   const problems = validate(dir, { project: PROJECT });
   if (problems.length) {
     console.error("✗ check 失败（" + problems.length + " 项）");
     for (const p of problems) console.error("  - " + p);
     process.exit(1);
   }
+  // 页面行内兜底跟词表漂移了：给一行提示 + 修法，不拦发布
+  try {
+    const sf = spawnSync(process.execPath, ["tools/sync-fallback.mjs", "--check"], { cwd: PROJECT, encoding: "utf8", timeout: 30000 });
+    const line = String(sf.stdout || "").split("\n")[0];
+    if (sf.status !== 0 && /漂移/.test(line)) {
+      console.log("⚠ 页面兜底与词表不一致（不拦部署）：" + line + "，跑 node tools/sync-fallback.mjs --write 修。");
+    }
+  } catch {}
+  // 数字基线不拦发布，但别让它静默漂着：多数提示是分词/空格造成的假警报，看一眼再 --accept
+  try {
+    const cp = spawnSync(process.execPath, ["tools/check-copy.mjs"], {
+      cwd: PROJECT,
+      encoding: "utf8",
+      timeout: 30000,
+    });
+    const out = String((cp.stdout || "") + (cp.stderr || "")).trim();
+    if (cp.status !== 0) {
+      console.log("⚠ 数字基线有差异（不拦部署）：" + out.split("\n")[0]);
+      console.log("  确认是正常改动后跑 node tools/check-copy.mjs --accept 接受。");
+    }
+  } catch {}
   ok("check 通过：版本一致 / 链接完整 / JS 语法 / CSS 配平 / 文案无残留" + (orphans.length ? "（孤儿资源 " + orphans.length + " 个已提示）" : ""));
 }
 
@@ -369,14 +397,61 @@ function gitRun(args, opts = {}) {
   return { status: r.status ?? 1, stdout: r.stdout || "", stderr: r.stderr || "" };
 }
 
-function publish(message) {
+// 并发会话可能已经写好了编号更大的 CHANGELOG 条目：那个号不能再拿来用。
+function deployVersion() {
+  const build = readVersion(BUILD_FILE);
+  const remote = remoteVersion();
+  const top = changelogTopVersion();
+  // 已经写好的条目就是这次要发的版本（只要它比线上新），别自己再 +1 把它甩在后面
+  if (top > remote) return top;
+  // 否则本机计数器和远端取大的再 +1；本机计数器可能被失败的发版顶高，不能单独信它
+  return Math.max(build, remote) + 1;
+}
+
+function changelogTopVersion() {
+  try {
+    const text = fs.readFileSync(path.join(PROJECT, "CHANGELOG.md"), "utf8");
+    const hits = [...text.matchAll(/^## v(\d+) /gm)].map((m) => Number(m[1]));
+    return hits.length ? Math.max.apply(null, hits) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+// 多个会话/主机可能同时在发版：本机计数器推不出下一版，得看远端已经盖到几号。
+function remoteVersion() {
+  try {
+    const f = gitRun(["fetch", "origin"], { timeout: 8000 });
+    if (f.status !== 0) return 0;
+    const shown = gitRun(["show", "origin/main:index.html"], { timeout: 5000 });
+    if (shown.status !== 0) return 0;
+    const hits = [...String(shown.stdout || "").matchAll(/\?v=(\d+)/g)].map((m) => Number(m[1]));
+    return hits.length ? Math.max.apply(null, hits) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function publish(message, version) {
   return publishTree(message, {
     git: gitRun,
     pause,
     fail,
     ok,
     log: console.log,
-    onConflict: () => printConflictDetail({ git: gitRun })
+    onConflict: () => printConflictDetail({ git: gitRun }),
+    // 部署仓库是从源目录生成的产物：远端变了就对齐远端、整棵重建，绝不 merge
+    rebuild: () => {
+      const rs = gitRun(["reset", "--hard", "origin/main"]);
+      if (rs.status !== 0) throw new Error("reset 到远端失败：" + (rs.stderr || rs.stdout));
+      copyTree(version);
+      const add = gitRun(["add", "-A"]);
+      if (add.status !== 0) throw new Error("git add 失败：" + (add.stderr || add.stdout));
+      const c = gitRun(["commit", "-q", "-m", message]);
+      if (c.status !== 0 && !/nothing to commit|no changes/i.test(String((c.stdout||"") + (c.stderr||"")))) {
+        throw new Error("重建后提交失败：" + (c.stderr || c.stdout));
+      }
+    }
   });
 }
 
@@ -482,7 +557,7 @@ if (verb === "build") {
   bootCheck();
   syncPartials();
   const dir = findTreeOrFail();
-  const next = readVersion(BUILD_FILE) + 1;
+  const next = deployVersion();
   writeVersion(BUILD_FILE, next);
   ok("版本 → v" + next + "（源码不盖章，部署时只盖在副本上）");
   check(dir);
@@ -498,7 +573,7 @@ if (verb === "build") {
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。
   // （以前只有 build 会盖章，deploy 只读计数器，两边一不同步就永远等不到。）
-  const version = Math.max(readVersion(BUILD_FILE), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
+  const version = Math.max(deployVersion(), ...versionOf(dir).map(Number).filter((n) => n > 0));
 
   // —— 四道硬门槛：全过才往下走；失败时计数器没推进、副本没搭 ——
   const msg = rest.join(" ").trim();
@@ -536,7 +611,7 @@ if (verb === "build") {
   } catch (e) {
     fail("部署副本没搭成，未换位、未推送：\n" + e.message);
   }
-  publish(msg);
+  publish(msg, version);
   writeFingerprint(PROJECT, siteFp);
   const live = checkLive(version, dir);
   // 每次成功发布打一个版本标签，将来回滚能直接找到那一版
@@ -595,7 +670,7 @@ if (verb === "build") {
   // 并发会话共用一个计数器，经常撞号：这里负责看下一个版本号、把写好的条目改成正确编号。
   const file = path.join(PROJECT, "CHANGELOG.md");
   const flag = (rest[0] || "").trim();
-  const next = readVersion(BUILD_FILE) + 1;
+  const next = deployVersion();
   if (!flag || flag === "--next") {
     ok("下一个版本：v" + next);
     process.exit(0);
@@ -618,7 +693,9 @@ if (verb === "build") {
   const block = restOfFile.slice(0, blockEnd).trimEnd() + "\n\n";
   const renamed = block.replace(/^## v\d+ — \S+/, "## v" + next + " — " + today);
   const without = (text.slice(0, headingAt) + restOfFile.slice(blockEnd)).replace(/\n{3,}/g, "\n\n");
-  const splitAt = without.indexOf("## v");
+  // 说明句里可能写着字面的「## v」；只认行首、后面跟数字的版本标题
+  const headingMatch = without.match(/^## v\d+ /m);
+  const splitAt = headingMatch ? headingMatch.index : -1;
   const header = splitAt < 0 ? without.trimEnd() + "\n\n" : without.slice(0, splitAt);
   fs.writeFileSync(file, (header.replace(head || "", head || "") + renamed + (splitAt < 0 ? "" : without.slice(splitAt))).replace(/\n{3,}/g, "\n\n"));
   ok("v" + from + " 的条目已改为 v" + next + " 并移到最前");

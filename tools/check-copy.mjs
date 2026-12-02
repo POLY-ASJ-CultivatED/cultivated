@@ -2,11 +2,13 @@
 // 文案校验：数字不变 + 禁用句式清零
 // 用法：node tools/check-copy.mjs [基准文件]
 // 基准缺省时用 /tmp/content.v163.backup.js，没有则只查禁用句式。
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, copyFileSync } from 'node:fs';
 import { badPhrases, nums } from './lib/copy-rules.mjs';
 
+const ARGS = process.argv.slice(2);
+const ACCEPT = ARGS.includes('--accept');
 const CUR = 'site/assets/content.js';
-const BASE = process.argv[2] || 'tools/copy-baseline.js';
+const BASE = ARGS.find((a) => !a.startsWith('--')) || 'tools/copy-baseline.js';
 
 function load(file) {
   const s = readFileSync(file, 'utf8');
@@ -55,4 +57,9 @@ problems += hits.length;
 console.log(`条目 ${Object.keys(cur).length}｜问题 ${problems}`);
 if (report.length) { console.log('\n--- 数字/结构 ---'); report.slice(0, 60).forEach((r) => console.log('  ' + r)); }
 if (hits.length) { console.log('\n--- 禁用句式 ---'); hits.slice(0, 60).forEach((r) => console.log('  ' + r)); }
+if (ACCEPT) {
+  copyFileSync(CUR, BASE);
+  console.log('✓ 已接受当前文案为数字基线：' + BASE + '（之后只拦真变化）');
+  process.exit(0);
+}
 process.exit(problems ? 1 : 0);

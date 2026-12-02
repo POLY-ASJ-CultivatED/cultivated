@@ -44,13 +44,19 @@ export function publish(message, deps) {
     // 被远端拒绝（另一个会话/电脑端推过）时先对齐再推，别当成网络问题死等
     const msg = String((r.stderr || "") + (r.stdout || ""));
     if (/non-fast-forward|rejected|fetch first|behind/i.test(msg)) {
-      log("… 远端有新提交，先对齐再推（第 " + i + " 次）");
+      // 部署仓库是「从源目录生成的产物」：和远端分叉时不合并，直接对齐远端再重建。
+      // 以前这里做 rebase，一旦两个会话同时发版就必然冲突，人还得手动救火。
+      log("… 远端有新提交：产物不合并，按远端重建后再推（第 " + i + " 次）");
       git(["fetch", remote]);
-      const rb = git(["rebase", remote + "/" + branch]);
-      if (rb.status !== 0) {
+      if (typeof deps.rebuild !== "function") {
         onConflict();
-        git(["rebase", "--abort"]);
-        fail("远端与本地冲突，无法自动合并：明细见上，去部署仓库处理后再 deploy");
+        fail("远端与本地冲突：部署仓库是生成物，应该重建而不是 merge，但这次没有拿到重建回调");
+      }
+      try {
+        deps.rebuild();
+      } catch (e) {
+        onConflict();
+        fail("按远端重建失败（产物没有推上去）：" + (e && e.message ? e.message : e));
       }
       continue;
     }

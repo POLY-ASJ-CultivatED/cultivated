@@ -56,8 +56,9 @@ test("正常提交推送，并被远端确认", () => {
   assert.ok(messages.some((m) => m.includes("已推送并被远端确认")));
 });
 
-test("被远端拒绝时先 fetch + rebase 再推", () => {
+test("被远端拒绝时先 fetch，再按回调重建产物，然后重推（不 rebase）", () => {
   let pushTimes = 0;
+  let rebuilt = 0;
   const git = stubGit([
     [/^status --porcelain/, () => ({ stdout: "M a.html" })],
     [/^push/, () =>
@@ -67,19 +68,32 @@ test("被远端拒绝时先 fetch + rebase 再推", () => {
     [/^rev-parse HEAD/, () => ({ stdout: "fff\n" })],
     [/^ls-remote/, () => ({ stdout: "fff\trefs/heads/main\n" })]
   ]);
-  const r = publish("msg", { git, pause: () => {}, fail: throwFail, ...quiet });
+  const r = publish("msg", { git, pause: () => {}, fail: throwFail, rebuild: () => rebuilt++, ...quiet });
   assert.equal(r.pushed, true);
   assert.ok(git.calls.some((c) => c.join(" ") === "fetch origin"));
-  assert.ok(git.calls.some((c) => c.join(" ") === "rebase origin/main"));
+  assert.ok(!git.calls.some((c) => c.join(" ").startsWith("rebase")), "生成物不该 rebase");
+  assert.equal(rebuilt, 1, "应该按回调重建一次");
   assert.equal(pushTimes, 2);
 });
 
-test("rebase 冲突时打印明细、中止 rebase 并失败", () => {
+test("远端分叉又没有重建回调：打印明细并失败，不硬推", () => {
   let conflicted = 0;
   const git = stubGit([
     [/^status --porcelain/, () => ({ stdout: "M a.html" })],
-    [/^push/, () => ({ status: 1, stderr: "! [rejected] (fetch first)" })],
-    [/^rebase origin\/main/, () => ({ status: 1, stderr: "CONFLICT" })]
+    [/^push/, () => ({ status: 1, stderr: "! [rejected] (fetch first)" })]
+  ]);
+  assert.throws(
+    () => publish("msg", { git, pause: () => {}, fail: throwFail, onConflict: () => conflicted++, ...quiet }),
+    /冲突/
+  );
+  assert.equal(conflicted, 1);
+});
+
+test("重建过程出错：打印明细并失败", () => {
+  let conflicted = 0;
+  const git = stubGit([
+    [/^status --porcelain/, () => ({ stdout: "M a.html" })],
+    [/^push/, () => ({ status: 1, stderr: "! [rejected] (fetch first)" })]
   ]);
   assert.throws(
     () =>
@@ -88,12 +102,14 @@ test("rebase 冲突时打印明细、中止 rebase 并失败", () => {
         pause: () => {},
         fail: throwFail,
         onConflict: () => conflicted++,
+        rebuild: () => {
+          throw new Error("reset 失败");
+        },
         ...quiet
       }),
-    /冲突/
+    /重建失败/
   );
   assert.equal(conflicted, 1);
-  assert.ok(git.calls.some((c) => c.join(" ") === "rebase --abort"));
 });
 
 test("推送连续失败 4 次后放弃，不做假成功", () => {

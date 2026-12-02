@@ -34,7 +34,25 @@ export function today(date = new Date()) {
 }
 
 // CHANGELOG.md 认「## v168 — 2026-12-03」这种标题；v 可省
+export function duplicateVersionProblem(text) {
+  const counts = new Map();
+  for (const line of String(text || "").split("\n")) {
+    const m = line.match(/^##\s*v?(\d+)\b/);
+    if (!m) continue;
+    counts.set(m[1], (counts.get(m[1]) || 0) + 1);
+  }
+  const dup = [...counts].filter(([, n]) => n > 1).map(([v, n]) => "v" + v + " 出现 " + n + " 次");
+  if (!dup.length) return null;
+  return (
+    "CHANGELOG.md 版本号重复：" + dup.join("、") + "。\n" +
+    "  两个会话同时发版最容易撞。保留要发的那条，另一条改成别的号：\n" +
+    "  node tools/ce.mjs changelog --next 看下一个可用号"
+  );
+}
+
 export function changelogProblem(text, version) {
+  const dup = duplicateVersionProblem(text);
+  if (dup) return dup;
   const re = new RegExp("^##\\s*v?" + version + "\\b", "m");
   if (text && re.test(text)) return null;
   return (

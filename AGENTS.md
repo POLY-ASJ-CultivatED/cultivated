@@ -12,6 +12,8 @@
    写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
    发布前想看会动哪些文件：`node tools/ce.mjs pending`（忽略发布时补的版本号后缀，只列真改动）；
    版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前。
+   部署仓库是生成物：推送被拒时 `deploy` 会自动对齐远端、按源目录整棵重建再推（不 merge），版本号也取远端已发的号 +1；
+   真要手动救，别 rebase，`git -C /root/workspace/cultivated-site reset --hard origin/main` 后重跑 deploy。
    **部署只发 `site/`**；仓库根目录的工具、文档、`deck_tokens.py` 不上线，别用发布来验证工具改动。
    改完页面顺手拿视觉证据：`node tools/ce.mjs shoot --baseline` 建基线、`shoot --diff` 比对（有变化就退出 1），
    本地服务端口不一样时用 `CE_SHOOT_BASE=http://127.0.0.1:<端口>/site` 指路。
@@ -21,6 +23,10 @@
    `assets/data.js` 或 `assets/missions-data.js` 里引用的图片 PDF 不存在——都是直接失败，不是提醒。
    改词表别手改 `site/assets/content.js`（快三千行），用 `node tools/i18n-set.mjs k1294 --zh "…" --en "…"`，
    一次写中英两条，违反文案规则会当场拒绝。
+   文案的机器检查在 `tools/lib/validators.mjs` 的 `copyRules`：词表、页面行内兜底、`assets/*.js` 三个扫描面，违规直接失败；
+   写作规则在 `docs/writing-rules.md`，中英文的语感标准在 `.scratch/copy-audit/VOICE.md` 与 `EN-VOICE.md`。
+   页面兜底和词表漂移了：`node tools/sync-fallback.mjs --check` 只报告，`--write` 按词表中文改回去。
+   数字基线 `node tools/check-copy.mjs`，确认是真改动再 `--accept` 接受（误报多半来自分词和空格）。
 3. **改样式前先读 `DESIGN-SYSTEM.md`**：颜色/字号/间距/圆角/动效只能取 token 档位，
    `node tools/check-design.mjs` 会拦写死值；改完 `--sync-doc` 同步文档表格。
 4. **PPT 有三条流水线**（改 PPT 前看 `DECKS.md`）：
