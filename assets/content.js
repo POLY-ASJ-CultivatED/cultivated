@@ -982,8 +982,8 @@ window.CE_CONTENT = {
 "en": "Raw records"
 },
 "k0536": {
-"zh": "钱：两个月摆在一起看，交通总支出少了 61.3%",
-"en": "Money: two months side by side, total transport spending down 61.3%"
+"zh": "钱：两个月摆在一起看，打车少了 69%",
+"en": "Money: two months side by side, taxi down 69%"
 },
 "k0537": {
 "zh": "11 月出行账本",
@@ -1523,11 +1523,11 @@ window.CE_CONTENT = {
 },
 "k0848": {
 "zh": "10 月 · 地铁骑行",
-"en": "Oct · metro & bikes"
+"en": "Oct · metro &amp; bikes"
 },
 "k0850": {
 "zh": "11 月 · 地铁骑行",
-"en": "Nov · metro & bikes"
+"en": "Nov · metro &amp; bikes"
 },
 "k0852": {
 "zh": "灰 = 10 月",
@@ -1579,7 +1579,7 @@ window.CE_CONTENT = {
 },
 "k0865": {
 "zh": "海报定稿、视频成片、英文讲稿彩排，然后面对跨校来宾展示和答问。",
-"en": "Final poster, final cut, English script and rehearsals, then the cross-school showcase and Q&A."
+"en": "Final poster, final cut, English script and rehearsals, then the cross-school showcase and Q&amp;A."
 },
 "k0866": {
 "zh": "数字是怎么一步步做出来的",
@@ -2868,85 +2868,5 @@ window.CE_CONTENT = {
 "k1308": {
 "zh": "市场调查已定；无垃圾午餐与包装清单等小组讨论后定。",
 "en": "The market survey is settled; the zero-waste lunch and packaging list wait for the group."
-}
-,
-"k1310": {
-"zh": "打车（全部）",
-"en": "Taxi (all trips)"
-}
-,
-"k1311": {
-"zh": "24 → 6 笔",
-"en": "24 → 6 rides"
-}
-,
-"k1312": {
-"zh": "地铁 + 骑行",
-"en": "Metro and bike"
-}
-,
-"k1313": {
-"zh": "17 → 57 笔",
-"en": "17 → 57 rides"
-}
-,
-"k1314": {
-"zh": "交通合计",
-"en": "Transport total"
-}
-,
-"k1315": {
-"zh": "−¥557.43 · −61.3%",
-"en": "−¥557.43 · −61.3%"
-}
-,
-"k1316": {
-"zh": "只看日常打车（10–100 元）：10 月 ¥503 → 11 月 ¥151.46，约 −70%。",
-"en": "Daily taxi only (¥10–100): ¥503 in October → ¥151.46 in November, about −70%."
-}
-,
-"k1317": {
-"zh": "日均步数",
-"en": "Steps a day"
-}
-,
-"k1318": {
-"zh": "11 月连续 5 天达标",
-"en": "5 straight days on target in November"
-}
-,
-"k1319": {
-"zh": "步数总量",
-"en": "Total steps"
-}
-,
-"k1320": {
-"zh": "10 月达标 16 / 31 天",
-"en": "16 of 31 days on target in October"
-}
-,
-"k1321": {
-"zh": "红 = 增加",
-"en": "Red = up"
-}
-,
-"k1322": {
-"zh": "绿 = 减少",
-"en": "Green = down"
-}
-,
-"k1323": {
-"zh": "颜色只表示方向，不表示好坏。",
-"en": "Colour marks direction only, not good or bad."
-}
-,
-"k1324": {
-"zh": "交通总支出（10 → 11 月）",
-"en": "Total transport spending (Oct → Nov)"
-}
-,
-"k1325": {
-"zh": "步数总量（10 → 11 月）",
-"en": "Total steps (Oct → Nov)"
 }
 };
