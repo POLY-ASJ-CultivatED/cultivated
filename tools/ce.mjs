@@ -118,6 +118,16 @@ function findTreeOrFail() {
 /* ------------------------------------------------------------------ */
 
 // 构建/部署前先把全站页脚刷成 site/_partials/footer.html 的版本
+function syncNav() {
+  const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-shell.mjs")], {
+    cwd: PROJECT,
+    encoding: "utf8"
+  });
+  if (r.status !== 0) fail("顶栏同步失败：\n" + (r.stderr || r.stdout || ""));
+  const first = (r.stdout || "").trim().split("\n")[0];
+  if (first) console.log("  " + first);
+}
+
 function syncFooter() {
   const r = spawnSync(process.execPath, [path.join(PROJECT, "tools", "sync-footer.mjs")], {
     cwd: PROJECT,
@@ -400,6 +410,7 @@ const [verb, ...rest] = process.argv.slice(2);
 
 if (verb === "build") {
   syncFooter();
+  syncNav();
   const dir = findTreeOrFail();
   const next = readVersion(BUILD_FILE) + 1;
   writeVersion(BUILD_FILE, next);
@@ -411,6 +422,7 @@ if (verb === "build") {
   startLog();
   acquireLock();
   syncFooter();
+  syncNav();
   const dir = findTreeOrFail();
   // 每次部署都换一个新的资源版本号：既保证浏览器不吃旧的 CSS/JS 缓存，
   // 也让下面「线上到底生效没」有一个唯一可比对的标记。

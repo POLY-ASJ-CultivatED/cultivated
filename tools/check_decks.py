@@ -35,8 +35,9 @@ def funcs(path):
 
 def main():
     if not os.path.exists(EN):
-        print("✗ 找不到英文流水线：" + EN)
-        return 1
+        # 部署仓库里只有站点和工具，没有 PPT 源码：这种环境跳过，不算失败
+        print("跳过：这里没有 PPT 流水线（" + EN + "），本检查只在源仓库跑")
+        return 0
     if not os.path.exists(ZH):
         print("跳过：中文流水线不在本机（" + ZH + "），换机器时用 DECK_ZH 指过去")
         return 0

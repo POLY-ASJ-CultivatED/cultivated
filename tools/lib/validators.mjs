@@ -82,6 +82,55 @@ const validators = [
     return null;
   },
 
+  // 文案规则：禁用句式不得回到站点。规则见 docs/writing-rules.md
+  function copyRules(dir) {
+    const file = path.join(dir, "assets", "content.js");
+    if (!fs.existsSync(file)) return null;
+    const raw = fs.readFileSync(file, "utf8");
+    const i = raw.indexOf("{", raw.indexOf("window.CE_CONTENT"));
+    if (i < 0) return "assets/content.js 读不出词库";
+    let dict;
+    try {
+      dict = JSON.parse(raw.slice(i).trim().replace(/;$/, ""));
+    } catch (e) {
+      return "assets/content.js 不是合法 JSON：" + e.message;
+    }
+    // 界面固定词、栏目名、专有名词：豁免
+    const EXEMPT = [
+      "Our Climate", "Our Food", "Our World", "CULTIVATED",
+      "关于我们", "About us", "对我们反馈", "Feedback",
+      "Mission", "Level", "ASJ", "Alipay", "Leo", "Andrew", "GitHub", "Netlify",
+      "QR", "CSV", "PPTX", "PPT", "PDF", "ISBN",
+    ];
+    const BAD = [
+      ["zh-对比句", /不是[^。！？；\n<>"]{0,30}(?:而是|，是|是)/],
+      ["zh-第一人称", /我们|咱们|(?<!们)我(?![国午])/],
+      ["zh-不止", /不只是|不仅仅是|不光是|不止是|不靠/],
+      ["zh-破折号", /——|(?<![\w\d])[—–](?![\w\d])/],
+      ["zh-省略号", /…|\.\.\./],
+      ["zh-含糊", /等等|之类的|或者类似|比如说|什么的/],
+      ["en-对比句", /\bnot\b[^.;:!?\n<>"]{0,60}?\bbut\b/i],
+      ["en-否定副词", /\bnot (?:just|only|merely|a|the)\b/i],
+      ["en-第一人称", /\b(I|we|We|my|My|me|Me|us|Us|our|Our)\b/],
+      ["en-破折号", /(?<![\w\d])[—–](?![\w\d])/],
+      ["en-省略号", /…|\.\.\./],
+      ["en-含糊", /\betc\b|and so on|kind of|sort of|rather than/i],
+    ];
+    const hits = [];
+    for (const [k, v] of Object.entries(dict)) {
+      const joined = v.zh + " " + v.en;
+      if (EXEMPT.some((e) => joined.includes(e))) continue;
+      for (const [name, re] of BAD) {
+        for (const lang of ["zh", "en"]) {
+          const m = v[lang].match(re);
+          if (m) hits.push(name + " " + k + "." + lang + " «" + m[0] + "»");
+        }
+      }
+    }
+    if (!hits.length) return null;
+    return hits.length + " 处禁用句式：" + hits.slice(0, 8).join("；");
+  },
+
   function navComplete(dir) {
     const file = path.join(dir, "index.html");
     const html = fs.readFileSync(file, "utf8");
@@ -92,9 +141,21 @@ const validators = [
     return null;
   },
 
-  // 页脚只有 site/_partials/footer.html 一份来源：谁单独改了某页页脚，这里就拦下
-  function footerSynced(dir, ctx = {}) {
+  // 顶栏只有 site/_partials/nav.html 一份来源（只覆盖 11 个完整顶栏页）
+  function navSynced(dir, ctx = {}) {
     const project = ctx.project;
+    if (!project) return null;
+    if (!fs.existsSync(path.join(project, "site", "_partials", "nav.html"))) return null;
+    const r = spawnSync(process.execPath, [path.join(project, "tools", "sync-shell.mjs"), "--check"], {
+      cwd: project,
+      encoding: "utf8"
+    });
+    if (r.status !== 0) return (r.stderr || r.stdout || "").trim().split("\n").slice(0, 12).join("\n    ");
+    return null;
+  },
+
+  // 页脚只有 site/_partials/footer.html 一份来源：谁单独改了某页页脚，这里就拦下
+  function footerSynced(dir, ctx = {}) {    const project = ctx.project;
     if (!project) return null;
     if (!fs.existsSync(path.join(project, "site", "_partials", "footer.html"))) return null;
     const r = spawnSync(process.execPath, [path.join(project, "tools", "sync-footer.mjs"), "--check"], {
