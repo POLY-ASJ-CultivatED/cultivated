@@ -10,10 +10,13 @@ import { pages, versionOf } from "./site-model.mjs";
  */
 
 const validators = [
-  function versionsAgree(dir) {
+  function versionsAgree(dir, ctx = {}) {
     const vs = versionOf(dir);
-    if (vs.length === 0) return "页面里没有 ?v= 版本号（不需要就当通过）";
+    const need = ctx.requireVersion;
+    // 源码本来就不带版本号，没号不是问题；部署副本则要求「有且只有一个指定版本」
+    if (vs.length === 0) return need ? "副本里没有 ?v= 版本号（盖章没生效）" : null;
     if (vs.length > 1) return "版本号不一致：" + vs.join(" / ") + "（先跑 build）";
+    if (need && String(vs[0]) !== String(need)) return "版本号是 v" + vs[0] + "，应为 v" + need;
     return null;
   },
 

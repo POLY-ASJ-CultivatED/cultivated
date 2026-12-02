@@ -49,14 +49,20 @@ export function writeVersion(buildFile, n) {
   fs.writeFileSync(buildFile, String(n));
 }
 
-// 把 ?v=N 盖进所有页面，返回改了几个
+// 把 ?v=N 盖进所有页面的本地 css/js 引用。
+// 源码本身不带版本号（发布不再反写源码），所以这里是「追加」而不是「替换数字」；
+// 已经有旧号的（老页面、部署副本重跑）一律换成新号。
 export function stampVersion(dir, n) {
   let touched = 0;
   for (const page of pages(dir)) {
     const file = path.join(dir, page);
     if (!fs.existsSync(file)) continue;
     const before = fs.readFileSync(file, "utf8");
-    const after = before.replace(/(\?v=)\d+/g, "$1" + n);
+    const after = before.replace(/(\b(?:href|src)=")([^"]+)(")/g, (whole, pre, url, post) => {
+      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)) return whole; // 外链 / data: / 锚点不动
+      if (!/\.(?:css|js)(?:[?#].*)?$/i.test(url)) return whole; // 只管样式和脚本
+      return pre + url.split(/[?#]/)[0] + "?v=" + n + post;
+    });
     if (after !== before) {
       fs.writeFileSync(file, after);
       touched++;

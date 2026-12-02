@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { validate } from "../lib/validators.mjs";
+import { stampVersion } from "../lib/site-model.mjs";
 
 const write = (p, s) => {
   fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -21,12 +22,12 @@ function fixture() {
       '<a href="evidence.html">Evidence</a>',
       '<a href="artifacts.html">Artifacts</a>',
       '<a class="about-link" href="team.html">About us</a>',
-      '<link rel="stylesheet" href="assets/style.css?v=5">',
-      '<script src="assets/app.js?v=5"></script>'
+      '<link rel="stylesheet" href="assets/style.css">',
+      '<script src="assets/app.js"></script>'
     ].join("\n")
   );
   for (const p of ["evidence.html", "artifacts.html", "team.html"]) {
-    write(path.join(dir, p), '<link rel="stylesheet" href="assets/style.css?v=5">');
+    write(path.join(dir, p), '<link rel="stylesheet" href="assets/style.css">');
   }
   write(path.join(dir, "assets", "style.css"), "body { color: #333; }\n");
   write(path.join(dir, "assets", "app.js"), "export const a = 1;\n");
@@ -41,13 +42,28 @@ test("干净的站点一条问题都没有", (t) => {
   assert.deepEqual(validate(f.dir, { project: f.project }), []);
 });
 
-test("全站版本号不一致会被拦下", (t) => {
+test("源码不带版本号也算干净（版本只在部署副本上盖）", (t) => {
   const f = fixture();
   t.after(() => f.cleanup());
-  write(path.join(f.dir, "team.html"), '<link rel="stylesheet" href="assets/style.css?v=6">');
-  const problems = validate(f.dir, { project: f.project });
+  assert.deepEqual(validate(f.dir, { project: f.project }), []);
+});
+
+test("部署副本：必须带且只带本次发布的版本号", (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+
+  // 还没盖章 → 拦下
+  let problems = validate(f.dir, { project: f.project, requireVersion: 162 });
   assert.deepEqual(names(problems), ["versionsAgree"]);
-  assert.match(problems[0], /版本号不一致/);
+  assert.match(problems[0], /盖章没生效/);
+
+  // 盖成 162 → 通过
+  stampVersion(f.dir, 162);
+  assert.deepEqual(validate(f.dir, { project: f.project, requireVersion: 162 }), []);
+
+  // 要求别的号 → 拦下
+  problems = validate(f.dir, { project: f.project, requireVersion: 161 });
+  assert.match(problems[0], /应为 v161/);
 });
 
 test("引用了不存在的文件会被拦下", (t) => {
@@ -65,7 +81,7 @@ test("带 <base> 的子目录页面按 base 语义解析链接", (t) => {
   const sub = path.join(f.dir, "audit");
   write(
     path.join(sub, "report.html"),
-    ['<base href="../">', '<link rel="stylesheet" href="assets/style.css?v=5">'].join("\n")
+    ['<base href="../">', '<link rel="stylesheet" href="assets/style.css">'].join("\n")
   );
   assert.deepEqual(validate(f.dir, { project: f.project }), []);
 });

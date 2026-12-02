@@ -169,7 +169,7 @@ function check(dir) {
 // 组员上传的东西只存在于发布仓库：源目录里 uploads/ 只是占位，每次发布都要保住。
 const KEEP = ["uploads", "files/preview/up"];
 
-function copyTree() {
+function copyTree(version) {
   // 不再「先删光再全量拷」：先在旁边把整棵树搭好，搭成了才换位。
   // 中途断掉（盘满、被杀、上传目录读不了）时，发布树还是完整的上一个版本。
   materializeTree({
@@ -205,6 +205,14 @@ function copyTree() {
       for (const doc of ["AGENTS.md", "CODING_STANDARDS.md"]) {
         const f = path.join(PROJECT, doc);
         if (fs.existsSync(f)) fs.copyFileSync(f, path.join(stage, doc));
+      }
+      // 版本号只盖在这份副本上：源码从此不被发布动作反写。
+      stampVersion(stage, version);
+      // 副本再校一次——这才是要上线的东西，版本必须唯一且等于本次发布号。
+      // 校验不过就抛错，materializeTree 会清掉暂存目录、不换位，线上原样不动。
+      const problems = validate(stage, { project: PROJECT, requireVersion: version });
+      if (problems.length) {
+        throw new Error("部署副本校验失败（" + problems.length + " 项）：\n  - " + problems.join("\n  - "));
       }
     },
     // 换位之后才能做：这两个都会写进新树的目录里
@@ -395,12 +403,8 @@ if (verb === "build") {
   const dir = findTreeOrFail();
   const next = readVersion(BUILD_FILE) + 1;
   writeVersion(BUILD_FILE, next);
-  const touched = stampVersion(dir, next);
-  ok("版本 → v" + next + "（改了 " + touched + " 个页面）");
-  if (fs.existsSync(PUBLISH)) {
-    const also = stampVersion(PUBLISH, next);
-    if (also) console.log("  部署树同步 " + also + " 个页面");
-  }
+  ok("版本 → v" + next + "（源码不盖章，部署时只盖在副本上）");
+  check(dir);
 } else if (verb === "check") {
   check(findTreeOrFail());
 } else if (verb === "deploy") {
@@ -413,10 +417,13 @@ if (verb === "build") {
   // （以前只有 build 会盖章，deploy 只读计数器，两边一不同步就永远等不到。）
   const version = Math.max(readVersion(BUILD_FILE), 0, ...versionOf(dir).map(Number).filter((n) => n > 0)) + 1;
   writeVersion(BUILD_FILE, version);
-  const touched = stampVersion(dir, version);
-  ok("版本 → v" + version + "（盖章 " + touched + " 个页面）");
-  check(dir);
-  copyTree();
+  ok("版本 → v" + version + "（只在部署副本上盖章）");
+  check(dir); // 源码先校一次：链接、语法、页脚同源这些跟版本号无关
+  try {
+    copyTree(version);
+  } catch (e) {
+    fail("部署副本没搭成，未换位、未推送：\n" + e.message);
+  }
   const msg = rest.join(" ") || "deploy v" + version;
   publish(msg);
   const live = checkLive(version, dir);

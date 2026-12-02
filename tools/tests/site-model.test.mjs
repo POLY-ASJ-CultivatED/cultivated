@@ -32,15 +32,20 @@ test("扫描页面：跳过上传/资源/模板目录，子目录也算", (t) =>
   assert.deepEqual(pages(path.join(dir, "不存在")), []);
 });
 
-test("盖章：只改页面里的 ?v=N，返回改了几个", (t) => {
+test("盖章：给本地 css/js 追加版本号，外链和图片不动", (t) => {
   const dir = tmp();
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  write(path.join(dir, "a.html"), '<link href="style.css?v=3">');
+  write(
+    path.join(dir, "a.html"),
+    '<link href="style.css"><img src="logo.png"><a href="https://cdn.x/y.css">外链</a>'
+  );
   write(path.join(dir, "b.html"), '<script src="app.js?v=3"></script>');
-  write(path.join(dir, "assets", "style.css"), "body{}");
   const touched = stampVersion(dir, 7);
   assert.equal(touched, 2);
-  assert.equal(fs.readFileSync(path.join(dir, "a.html"), "utf8"), '<link href="style.css?v=7">');
+  assert.equal(
+    fs.readFileSync(path.join(dir, "a.html"), "utf8"),
+    '<link href="style.css?v=7"><img src="logo.png"><a href="https://cdn.x/y.css">外链</a>'
+  );
   assert.equal(fs.readFileSync(path.join(dir, "b.html"), "utf8"), '<script src="app.js?v=7"></script>');
 });
 
