@@ -72,10 +72,6 @@
 
 .mx-card p { margin: 0; font-size: var(--fs-meta); line-height: 1.65; color: var(--muted); }
 
-.mx-status { font-size: var(--fs-caption); }
-.mx-status.is-done { color: var(--accent); }
-.mx-status.is-wip { color: var(--muted); }
-
 .mx-hero { padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
 .mx-detail .mx-sub { font-size: var(--fs-lead); color: var(--muted); max-width: 60ch; margin: var(--sp-2) 0 0; }
 .mx-detail .mx-lede { font-size: var(--fs-body); line-height: 1.75; max-width: 68ch; margin: var(--sp-4) 0 0; }
@@ -131,36 +127,6 @@
 .phase-top { padding-top: 0; margin-top: calc(-1 * var(--sp-7)); padding-bottom: var(--sp-3); }
 .phase-missions { max-width: none; }
 
-.story-banner {
-  display: grid;
-  gap: var(--sp-1);
-  padding: var(--sp-4);
-  border: 1px solid var(--line);
-  border-radius: var(--r-container);
-  background: var(--surface, transparent);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color var(--m-move) ease, transform var(--m-move) ease;
-}
-
-.story-banner:hover { border-color: var(--accent); transform: translateY(-1px); }
-
-.sb-label {
-  font-size: var(--fs-caption);
-  letter-spacing: .06em;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.sb-title {
-  font-family: var(--serif);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-snug);
-  color: var(--ink);
-}
-
-.sb-go { font-size: var(--fs-meta); color: var(--accent); }
-
 .phase-missions { margin-top: var(--sp-5); }
 
 .phase-missions h2 {
@@ -213,13 +179,9 @@
   color: var(--ink);
 }
 
-.pm-go { font-size: var(--fs-caption); color: var(--accent); }
-
 @media (max-width: 560px) {
   .mx-card { padding: var(--sp-3); }
   .mx-grid { grid-template-columns: 1fr; }
-  .story-banner { padding: var(--sp-3); }
-  .sb-title { font-size: var(--fs-body); }
 }
 
 .mx-outnote { margin: 0 0 var(--sp-3); font-size: var(--fs-caption); line-height: 1.6; color: var(--muted); max-width: 70ch; }
@@ -255,9 +217,6 @@
 }
 
 .pm-tag { font-size: var(--fs-caption); color: var(--muted); }
-.pm-status { font-size: var(--fs-caption); margin-left: auto; }
-.pm-status.is-done { color: var(--accent); }
-.pm-status.is-wip { color: var(--muted); }
 
 .pm-title { font-size: var(--fs-body); }
 .pm-desc { font-size: var(--fs-caption); line-height: 1.6; color: var(--muted); }

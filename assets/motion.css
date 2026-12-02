@@ -140,11 +140,7 @@
 .ce-motion .pv-page img.img-in {
   filter: none;
   transform: none;
-}
-/* 头像这类小图不糊，直接淡入 */
-.ce-motion .avatar img,
-.ce-motion .member img,
-.ce-motion img[data-plain] {
+}.ce-motion .member img, .ce-motion img[data-plain] {
   filter: none;
   transform: none;
 }
@@ -171,7 +167,6 @@
 
 /* ---------------- 7. 导航选中胶囊（滑动） ---------------- */
 .nav { position: relative; }
-.nav-flip a[aria-current="page"] { border-color: transparent !important; }
 .nav-pill {
   position: absolute;
   top: 50%;
@@ -188,12 +183,6 @@
   z-index: 0;
 }
 .nav-pill.on { opacity: 1; }
-
-/* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
-.ce-motion body.lang-in .wrap,
-.ce-motion body.lang-in .pv-main {
-  animation: ce-lang-in var(--m-surface, 150ms) var(--ease-out) both;
-}
 @keyframes ce-lang-in {
   from { opacity: 0.35; }
   to { opacity: 1; }
@@ -223,10 +212,6 @@
 /* 页码数字滚动切换 */
 .pv-count {
   transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
-}
-.pv-count.roll {
-  opacity: 0.2;
-  transform: translateY(-3px);
 }
 
 /* ---------------- 10. 返回顶部 ---------------- */

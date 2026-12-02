@@ -30,3 +30,10 @@ node tools/progress-read.mjs
 `ShawnSun-debug/cultivated-progress`）。归档推送失败会打印原因，**不要当没发生**；
 同步脚本会先 `fetch + reset --hard origin/main` 与远端对齐（远端有 Actions 定时自动提交，
 不对齐必然 push 被拒）。
+
+## 体积纪律（2026-12 瘦身后）
+
+- 归档仓库只镜像**代码和文档**：`视频素材/`、`site/files/`、`paper-deck/`、`deck_teaser/`、`netlify/node_modules`
+  以及 pptx/pdf/xlsx/jpg/png/mp4/字体都在 `tools/sync-progress.mjs` 的 `SKIP_REL`/`SKIP_EXT` 里排除。
+- 大素材别往工作区根目录丢；确需留存就放 `视频素材/` 这类已被排除的目录。
+- 删任何文件前先跑 `grep` 确认没被 html/js/css 引用，并核对 `realpath`；判断不了就先问。
