@@ -4,8 +4,8 @@
 :root {
   --ce-ink: #17170f;
   --ce-paper: #faf9f5;
-  --ce-line: rgba(23, 23, 15, 0.14);
-  --ce-line-input: rgba(23, 23, 15, 0.55);   /* 输入框边框：对白底 4.6:1 */
+  --ce-line: color-mix(in srgb, var(--ce-ink) 14%, transparent);
+  --ce-line-input: color-mix(in srgb, var(--ce-ink) 55%, transparent);   /* 输入框边框：对白底 4.6:1 */
   --ce-lime: #c9f531;
   --ce-clay: #ab5230;
   --ce-mute: #6d6a5e;
@@ -30,7 +30,7 @@ body.ce-locked { overflow: hidden; }
   line-height: var(--lh-tight);
   cursor: pointer;
   transition: background var(--m-move, 200ms) ease, border-color var(--m-move, 200ms) ease, transform var(--m-move, 200ms) ease;
-} @media (hover: hover) and (pointer: fine) { .acct-btn:hover { background: rgba(23, 23, 15, 0.05); border-color: rgba(23, 23, 15, 0.28); } }
+} @media (hover: hover) and (pointer: fine) { .acct-btn:hover { background: color-mix(in srgb, var(--ce-ink) 5%, transparent); border-color: color-mix(in srgb, var(--ce-ink) 28%, transparent); } }
 
 .acct-btn:active { transform: scale(0.98); }
 .acct-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -50,7 +50,7 @@ body.ce-locked { overflow: hidden; }
 }
 .acct-badge.admin { background: var(--ce-ink); color: var(--ce-lime); }
 .acct-badge.teacher { background: var(--ce-lime); color: var(--ink); }
-.acct-badge.member { background: rgba(23, 23, 15, 0.12); color: var(--ink); }
+.acct-badge.member { background: color-mix(in srgb, var(--ce-ink) 12%, transparent); color: var(--ink); }
 
 .acct-menu {
   position: absolute;
@@ -62,7 +62,7 @@ body.ce-locked { overflow: hidden; }
   border: 1px solid var(--ce-line);
   border-radius: 12px;
   background: var(--ce-paper);
-  box-shadow: 0 16px 40px rgba(23, 23, 15, 0.16);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--ce-ink) 16%, transparent);
   display: grid;
   gap: var(--sp-1);
 }
@@ -79,17 +79,17 @@ body.ce-locked { overflow: hidden; }
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-3);
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--r-control);
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-} @media (hover: hover) and (pointer: fine) { .acct-menu a:hover, .acct-menu button:hover { background: rgba(23, 23, 15, 0.06); } }
+} @media (hover: hover) and (pointer: fine) { .acct-menu a:hover, .acct-menu button:hover { background: color-mix(in srgb, var(--ce-ink) 6%, transparent); } }
 
 .acct-menu b { font-size: var(--fs-meta, 13px); font-weight: 600; }
 .acct-menu small { font-size: var(--fs-caption, 12px); color: var(--ce-mute); line-height: var(--lh-snug); }
-.acct-menu button[data-acct="logout"] { display: flex; align-items: center; gap: var(--sp-2, 8px); border-top: 1px solid var(--ce-line); border-radius: 0 0 9px 9px; margin-top: var(--sp-1, 4px); }
+.acct-menu button[data-acct="logout"] { display: flex; align-items: center; gap: var(--sp-2, 8px); border-top: 1px solid var(--ce-line); border-radius: 0 0 var(--r-control) var(--r-control); margin-top: var(--sp-1, 4px); }
 .acct-menu button[data-acct="logout"] svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- 登录对话框 ---------- */
@@ -100,7 +100,7 @@ body.ce-locked { overflow: hidden; }
   display: grid;
   place-items: center;
   padding: var(--sp-20);
-  background: rgba(23, 23, 15, 0.42);
+  background: color-mix(in srgb, var(--ce-ink) 42%, transparent);
   backdrop-filter: blur(3px);
   animation: ce-fade var(--m-move, 200ms) ease;
 }
@@ -110,7 +110,7 @@ body.ce-locked { overflow: hidden; }
   padding: var(--sp-28) var(--sp-5) var(--sp-20);
   border-radius: 18px;
   background: var(--ce-paper);
-  box-shadow: 0 30px 80px rgba(23, 23, 15, 0.28);
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--ce-ink) 28%, transparent);
 }
 .ce-modal-card h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-title, 22px); letter-spacing: -0.01em; }
 .ce-modal-lead { margin: 0 0 var(--sp-4); font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color: var(--ce-mute); }
@@ -118,7 +118,7 @@ body.ce-locked { overflow: hidden; }
   position: absolute; top: 12px; right: 12px;
   width: 30px; height: 30px; border: 0; border-radius: 50%;
   background: transparent; color: inherit; font-size: var(--fs-title, 22px); line-height: var(--lh-tight); cursor: pointer;
-} @media (hover: hover) and (pointer: fine) { .ce-modal-x:hover { background: rgba(23, 23, 15, 0.07); } }
+} @media (hover: hover) and (pointer: fine) { .ce-modal-x:hover { background: color-mix(in srgb, var(--ce-ink) 7%, transparent); } }
 
 .ce-modal-form { display: flex; gap: var(--sp-2, 8px); }
 .ce-input, .ce-textarea {
@@ -131,7 +131,7 @@ body.ce-locked { overflow: hidden; }
   font: inherit;
   font-size: var(--fs-body, 15px);
 }
-.ce-input:focus, .ce-textarea:focus { outline: 2px solid rgba(201, 245, 49, 0.75); outline-offset: 1px; }
+.ce-input:focus, .ce-textarea:focus { outline: 2px solid color-mix(in srgb, var(--ce-lime) 75%, transparent); outline-offset: 1px; }
 .ce-textarea { resize: vertical; min-height: 74px; line-height: var(--lh-body); }
 .ce-submit {
   flex: 0 0 auto;
@@ -188,13 +188,13 @@ body.ce-locked { overflow: hidden; }
   padding: var(--sp-1) var(--sp-2);
   border: 1px solid var(--ce-line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
   font-size: var(--fs-caption, 12px);
   color: var(--ce-mute);
   transition: border-color var(--m-surface, 150ms) ease, color var(--m-surface, 150ms) ease, background var(--m-surface, 150ms) ease;
 }
 .ce-chip b { color: var(--ce-ink); font-weight: 700; }
-.ce-chip.is-issue { border-color: rgba(194, 96, 60, 0.4); color: var(--ce-clay); }
+.ce-chip.is-issue { border-color: color-mix(in srgb, var(--clay) 40%, transparent); color: var(--ce-clay); }
 .ce-chip.is-issue b { color: var(--ce-clay); }
 
 /* 登录按钮全站统一 44px 命中高度（视觉尺寸不变） */
@@ -203,14 +203,14 @@ body.ce-locked { overflow: hidden; }
 /* chip 视觉保持紧凑，命中区扩到 44px 高，方便手指点 */
 .ce-chip { position: relative; }
 .ce-chip::after { content: ""; position: absolute; inset: -10px -6px; }
-.ce-chip.is-cta { border-style: dashed; color: var(--ce-ink); } @media (hover: hover) and (pointer: fine) { .ce-bar:hover .ce-chip { border-color: rgba(23, 23, 15, 0.34); color: var(--ce-ink); } }
+.ce-chip.is-cta { border-style: dashed; color: var(--ce-ink); } @media (hover: hover) and (pointer: fine) { .ce-bar:hover .ce-chip { border-color: color-mix(in srgb, var(--ce-ink) 34%, transparent); color: var(--ce-ink); } }
  @media (hover: hover) and (pointer: fine) { .ce-bar:hover .ce-chip.is-cta { background: var(--ce-lime); border-color: var(--ce-lime); } }
 
 
 /* ---------- 抽屉 ---------- */
 .ce-drawer { position: fixed; inset: 0; z-index: 280; display: flex; justify-content: flex-end; }
 .ce-drawer[hidden] { display: none; }
-.ce-drawer-scrim { position: absolute; inset: 0; background: rgba(23, 23, 15, 0.34); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 200ms) ease; }
+.ce-drawer-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ce-ink) 34%, transparent); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 200ms) ease; }
 .ce-drawer-panel {
   position: relative;
   width: min(460px, 100%);
@@ -218,8 +218,8 @@ body.ce-locked { overflow: hidden; }
   display: flex;
   flex-direction: column;
   background: var(--ce-paper);
-  box-shadow: -24px 0 60px rgba(23, 23, 15, 0.2);
-  animation: ce-slide var(--m-move, 200ms) cubic-bezier(0.22, 0.8, 0.3, 1);
+  box-shadow: -24px 0 60px color-mix(in srgb, var(--ce-ink) 20%, transparent);
+  animation: ce-slide var(--m-move, 200ms) var(--m-ease-glide);
 }
 .ce-drawer-head {
   display: flex;
@@ -236,7 +236,7 @@ body.ce-locked { overflow: hidden; }
   width: 30px; height: 30px;
   border: 0; border-radius: 50%;
   background: transparent; color: inherit; font-size: var(--fs-title, 22px); line-height: var(--lh-tight); cursor: pointer;
-} @media (hover: hover) and (pointer: fine) { .ce-drawer-x:hover { background: rgba(23, 23, 15, 0.07); } }
+} @media (hover: hover) and (pointer: fine) { .ce-drawer-x:hover { background: color-mix(in srgb, var(--ce-ink) 7%, transparent); } }
 
 
 .ce-tabs { display: flex; gap: var(--sp-1, 4px); padding: var(--sp-3) var(--sp-20) 0; }
@@ -266,16 +266,16 @@ body.ce-locked { overflow: hidden; }
 .ce-note-head time { margin-left: auto; font-size: var(--fs-caption, 12px); color: var(--ce-mute); }
 .ce-note p { margin: 0; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); white-space: pre-wrap; word-break: break-word; }
 .ce-note p a { color: var(--ce-clay); }
-.ce-state { padding: var(--sp-1) var(--sp-2); border-radius: 4px; font-size: var(--fs-caption, 12px); font-weight: 600; background: rgba(201, 245, 49, 0.5); color: var(--ink); }
-.ce-state.closed { background: rgba(23, 23, 15, 0.1); color: var(--ce-mute); }
+.ce-state { padding: var(--sp-1) var(--sp-2); border-radius: 4px; font-size: var(--fs-caption, 12px); font-weight: 600; background: color-mix(in srgb, var(--ce-lime) 50%, transparent); color: var(--ink); }
+.ce-state.closed { background: color-mix(in srgb, var(--ce-ink) 10%, transparent); color: var(--ce-mute); }
 .ce-empty { margin: var(--sp-1) 0; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color: var(--ce-mute); }
 .ce-repo { margin: var(--sp-2) 0 0; font-size: var(--fs-caption, 12px); color: var(--ce-mute); }
 .ce-repo a { color: var(--ce-clay); }
 .ce-gate { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--ce-line); border-radius: 12px; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color: var(--ce-mute); }
 .ce-link { border: 0; padding: 0; background: none; color: var(--ce-clay); font: inherit; font-size: var(--fs-meta, 13px); text-decoration: underline; cursor: pointer; }
 
-.ce-compose { flex: 0 0 auto; padding: var(--sp-4) var(--sp-20) var(--sp-20); border-top: 1px solid var(--ce-line); background: rgba(255, 255, 255, 0.5); display: grid; gap: var(--sp-2, 8px); }
-.ce-seg { display: inline-flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: 999px; background: rgba(23, 23, 15, 0.07); width: fit-content; }
+.ce-compose { flex: 0 0 auto; padding: var(--sp-4) var(--sp-20) var(--sp-20); border-top: 1px solid var(--ce-line); background: color-mix(in srgb, var(--surface) 50%, transparent); display: grid; gap: var(--sp-2, 8px); }
+.ce-seg { display: inline-flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: 999px; background: color-mix(in srgb, var(--ce-ink) 7%, transparent); width: fit-content; }
 .ce-seg button {
   padding: var(--sp-1) var(--sp-3);
   border: 0;
@@ -286,7 +286,7 @@ body.ce-locked { overflow: hidden; }
   font-size: var(--fs-meta, 13px);
   cursor: pointer;
 }
-.ce-seg button.is-on { background: var(--surface); color: var(--ce-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(23, 23, 15, 0.12); }
+.ce-seg button.is-on { background: var(--surface); color: var(--ce-ink); font-weight: 600; box-shadow: 0 1px 3px color-mix(in srgb, var(--ce-ink) 12%, transparent); }
 .ce-compose-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
 .ce-issue-flag { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption, 12px); color: var(--ce-mute); }
 .ce-msg { margin: 0; min-height: 15px; font-size: var(--fs-meta, 13px); color: var(--ce-mute); }
@@ -316,13 +316,13 @@ body.ce-locked { overflow: hidden; }
 }
 .ce-health-row.is-ok .ce-health-mark { background: var(--ce-lime); color: var(--ink); }
 .ce-health-row.is-bad .ce-health-mark { background: var(--ce-clay); color: var(--surface); }
-.ce-health-row.is-warn .ce-health-mark { background: rgba(23, 23, 15, 0.16); color: var(--ink); }
+.ce-health-row.is-warn .ce-health-mark { background: color-mix(in srgb, var(--ce-ink) 16%, transparent); color: var(--ink); }
 .ce-health-text { display: grid; gap: var(--sp-1); min-width: 0; }
 .ce-health-text b { font-size: var(--fs-meta, 13px); font-weight: 600; }
 .ce-health-text small { font-size: var(--fs-caption, 12px); line-height: var(--lh-body); color: var(--ce-mute); word-break: break-word; }
 .ce-health-verdict { margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-3); border-radius: 12px; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); }
-.ce-health-verdict.is-ok { background: rgba(201, 245, 49, 0.35); color: var(--ink); }
-.ce-health-verdict.is-bad { background: rgba(194, 96, 60, 0.12); color: var(--accent-ink); }
+.ce-health-verdict.is-ok { background: color-mix(in srgb, var(--ce-lime) 35%, transparent); color: var(--ink); }
+.ce-health-verdict.is-bad { background: color-mix(in srgb, var(--clay) 12%, transparent); color: var(--accent-ink); }
 .ce-health-foot { margin: var(--sp-2) 0 0; font-size: var(--fs-caption, 12px); color: var(--ce-mute); }
 
 @media (max-width: 720px) {
@@ -378,10 +378,10 @@ body.ce-locked { overflow: hidden; }
   border-radius: 4px;
   font-size: var(--fs-caption, 12px);
   font-weight: 600;
-  background: rgba(201, 245, 49, 0.45);
+  background: color-mix(in srgb, var(--ce-lime) 45%, transparent);
   color: var(--ink);
 }
-.ce-admin-tag.is-off { background: rgba(23, 23, 15, 0.1); color: var(--ce-mute); }
+.ce-admin-tag.is-off { background: color-mix(in srgb, var(--ce-ink) 10%, transparent); color: var(--ce-mute); }
 .ce-admin-tag.is-wip { background: var(--accent-soft); color: var(--muted); }
 
 .ce-admin-tools { margin: 0 0 var(--sp-3); display: flex; gap: var(--sp-2, 8px); flex-wrap: wrap; align-items: center; }
@@ -396,9 +396,9 @@ body.ce-locked { overflow: hidden; }
   font: inherit;
   font-size: var(--fs-meta, 13px);
   cursor: pointer;
-} @media (hover: hover) and (pointer: fine) { .ce-admin-btn:hover { border-color: rgba(23, 23, 15, 0.34); } }
+} @media (hover: hover) and (pointer: fine) { .ce-admin-btn:hover { border-color: color-mix(in srgb, var(--ce-ink) 34%, transparent); } }
 
-.ce-admin-btn.is-danger { border-color: rgba(194, 96, 60, 0.45); color: var(--ce-clay); } @media (hover: hover) and (pointer: fine) { .ce-admin-btn.is-danger:hover { background: rgba(194, 96, 60, 0.08); } }
+.ce-admin-btn.is-danger { border-color: color-mix(in srgb, var(--clay) 45%, transparent); color: var(--ce-clay); } @media (hover: hover) and (pointer: fine) { .ce-admin-btn.is-danger:hover { background: color-mix(in srgb, var(--clay) 8%, transparent); } }
 
 .ce-admin-btn:disabled { opacity: 0.5; cursor: default; }
 .ce-admin-link { font-size: var(--fs-caption, 12px); color: var(--ce-clay); }

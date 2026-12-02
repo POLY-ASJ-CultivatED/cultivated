@@ -6,13 +6,18 @@
 
 /* ---------------- 令牌 ---------------- */
 :root {
+  /* 高速出场：用于大面积位移的收尾 */
+  --m-ease-expo: cubic-bezier(.23, 1, .32, 1);
+
+  /* 环境动效：骨架屏微光与极慢环境位移 */
+  --m-shimmer: 1.6s;
+  --m-ambient: 8s;
+  --m-instant: 1ms;
+
   --d-fast: 140ms;
   --d-base: 220ms;
   --d-slow: 420ms;
   --d-page: 300ms;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --stagger: 45ms;
   --rise: 14px;
 
@@ -92,7 +97,7 @@
   }
   .ce-motion .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(31, 30, 29, 0.10);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 10%, transparent);
   }
   .ce-motion .card .cover img,
   .ce-motion .card img.thumb {
@@ -157,9 +162,9 @@
 /* ---------------- 6. 骨架屏（等待态） ---------------- */
 .sk {
   background: linear-gradient(90deg,
-    rgba(31, 30, 29, 0.06) 25%,
-    rgba(31, 30, 29, 0.11) 37%,
-    rgba(31, 30, 29, 0.06) 63%);
+    color-mix(in srgb, var(--ink) 6%, transparent) 25%,
+    color-mix(in srgb, var(--ink) 11%, transparent) 37%,
+    color-mix(in srgb, var(--ink) 6%, transparent) 63%);
   background-size: 400% 100%;
   animation: sk-shimmer 1.6s ease-in-out infinite;
   border-radius: 4px;
@@ -211,7 +216,7 @@
   transition: background-color var(--d-base) var(--ease-out);
 }
 .ce-motion .pv-bar.stuck {
-  box-shadow: 0 6px 22px rgba(31, 30, 29, 0.10);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .ce-motion .pv-page {
   animation: pv-page var(--d-slow) var(--ease-out) both;
@@ -384,7 +389,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
 
 ::view-transition-group(detail-cover) {
   animation-duration: var(--m-open, 250ms);
-  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  animation-timing-function: var(--m-ease-expo);
 }
 ::view-transition-old(detail-cover) { animation-duration: var(--m-surface, 150ms); }
 ::view-transition-new(detail-cover) { animation-duration: var(--m-move, 200ms); }
@@ -432,7 +437,7 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move, 20
   .card:hover,
   .ev-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 34px rgba(31, 30, 29, .10);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--ink) 10%, transparent);
   }
   .card:hover img,
   .ev-card:hover img {
@@ -526,5 +531,157 @@ body.story-intro main,
 body.story-intro .hero,
 body.story-intro > section:first-of-type,
 body.story-intro .wrap {
-  animation: ce-story-in .8s cubic-bezier(.2, .7, .2, 1) both;
+  animation: ce-story-in .8s var(--m-ease-glide) both;
+}
+
+/* ==========================================================================
+   交互回执层（v173）
+   规则：只用既有 --m-* token；一切位移/缩放/动画都在 prefers-reduced-motion 下关闭；
+   hover 效果只在 hover:hover 设备启用，触屏不触发。
+   ========================================================================== */
+
+/* #1 按压回执：所有可点元素按下去有回执，抬起用 spring 回弹 */
+.btn, .btn-ghost, .submit-trigger, .feedback-submit, .pv-btn, .chip, .lang,
+.entry, .mx-card, .pm-card, .work-card {
+  transition:
+    transform var(--m-feedback) var(--m-ease-spring),
+    background-color var(--m-feedback) var(--m-ease-settle),
+    border-color var(--m-feedback) var(--m-ease-settle),
+    color var(--m-feedback) var(--m-ease-settle);
+}
+.btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
+.pv-btn:active, .chip:active, .lang:active {
+  transform: scale(var(--m-scale-surface));
+  transition-duration: var(--m-instant);
+}
+
+/* #2 表单结果提示：插入时会推挤版面，改为淡入上移 */
+.form-status:not(:empty) { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
+@keyframes ce-rise-in {
+  from { opacity: 0; transform: translateY(var(--m-rise)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* #3 输入框聚焦：下边线由中间向两侧展开，聚焦位置一眼可见 */
+.input, .textarea {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 0% 2px;
+  transition: background-size var(--m-surface) var(--m-ease-settle);
+}
+.input:focus, .textarea:focus { background-size: 100% 2px; }
+
+/* #4 提交中：宽度锁定 + 内嵌 spinner，避免连点与文字跳动 */
+.feedback-submit[aria-busy="true"] { pointer-events: none; opacity: .9; }
+.feedback-submit[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  inline-size: .7em; block-size: .7em;
+  margin-inline-start: .5em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.1em;
+  animation: ce-spin .8s linear infinite;
+}
+@keyframes ce-spin { to { transform: rotate(360deg); } }
+
+/* #5 正文内链：下划线拉开一点距离，比换色更轻 */
+:is(p, li, dd, figcaption) a:not([class]) {
+  text-underline-offset: 2px;
+  transition: text-underline-offset var(--m-feedback) var(--m-ease-settle),
+              text-decoration-thickness var(--m-feedback) var(--m-ease-settle);
+}
+
+/* #6 卡片族统一抬升：三套卡片手感一致 */
+@media (hover: hover) {
+  .entry:hover, .mx-card:hover, .pm-card:hover, .work-card:hover {
+    transform: translateY(calc(-1 * var(--m-nudge)));
+  }
+  :is(p, li, dd, figcaption) a:not([class]):hover { text-underline-offset: 4px; }
+  .about-link:hover { text-underline-offset: 4px; }
+}
+
+/* #7 箭头族：返回链接左移，方向感明确 */
+.pv-back { transition: transform var(--m-move) var(--m-ease-spring); }
+@media (hover: hover) { .pv-back:hover { transform: translateX(calc(-1 * var(--m-nudge))); } }
+.pv-back:active { transform: translateX(calc(-1 * var(--m-nudge))) scale(var(--m-scale-surface)); }
+
+/* #8 折叠块：chevron 旋转 + 内容展开，状态一眼可读 */
+summary { cursor: pointer; list-style: none; padding-inline-end: 1.4em; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: .25em;
+  inset-block-start: 50%;
+  inline-size: .42em; block-size: .42em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform var(--m-move) var(--m-ease-settle);
+}
+details[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+details[open] > :not(summary) { animation: ce-rise-in var(--m-open) var(--m-ease-enter) both; }
+
+/* #9 故事卡角标：悬停/聚焦时角标滑入，明确"可点进去" */
+.work-card { position: relative; }
+.work-card::after {
+  content: "→";
+  position: absolute;
+  inset-block-end: .7em;
+  inset-inline-end: .8em;
+  inline-size: 1.7em; block-size: 1.7em;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, Canvas 88%, transparent);
+  color: CanvasText;
+  font-size: .85em;
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--m-nudge)));
+  transition: opacity var(--m-feedback) var(--m-ease-settle),
+              transform var(--m-move) var(--m-ease-spring);
+  pointer-events: none;
+}
+@media (hover: hover) { .work-card:hover::after { opacity: 1; transform: translateX(0); } }
+.work-card:focus-visible::after { opacity: 1; transform: translateX(0); }
+
+/* #10 账本行刚更新过：底色闪一下再退回，说明"这条是新的" */
+.row.is-fresh { animation: ce-fresh var(--m-settle) var(--m-ease-settle) both; }
+@keyframes ce-fresh {
+  0%   { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+  100% { background-color: transparent; }
+}
+
+/* #11 后台行增删：入场淡入上移、出场淡出 */
+.ce-admin-item { animation: ce-rise-in var(--m-enter) var(--m-ease-enter) both; }
+.ce-admin-item.is-leaving { animation: ce-fade-out var(--m-exit) var(--m-ease-settle) both; }
+@keyframes ce-fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(calc(-1 * var(--m-nudge))); }
+}
+
+/* #12 卡片 → 详情页：同一张卡在详情页接力出现 */
+@view-transition { navigation: auto; }
+.work-card.ce-morph { view-transition-name: ce-card; }
+
+/* 所有动画与位移在减少动效偏好下关闭，只保留颜色变化 */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-ghost, .submit-trigger, .feedback-submit, .pv-btn, .chip, .lang,
+  .entry, .mx-card, .pm-card, .work-card, .pv-back,
+  .input, .textarea, summary::after, .work-card::after {
+    transition: none !important;
+  }
+  .btn:active, .btn-ghost:active, .submit-trigger:active, .feedback-submit:active,
+  .pv-btn:active, .chip:active, .lang:active,
+  .entry:hover, .mx-card:hover, .pm-card:hover, .work-card:hover,
+  .pv-back:hover, .pv-back:active {
+    transform: none !important;
+  }
+  .form-status:not(:empty), details[open] > :not(summary),
+  .row.is-fresh, .ce-admin-item, .ce-admin-item.is-leaving {
+    animation: none !important;
+  }
+  .feedback-submit[aria-busy="true"]::after { animation: none !important; border-inline-end-color: currentColor; }
 }

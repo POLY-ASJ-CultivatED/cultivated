@@ -1,4 +1,10 @@
-:root { --pv-bar-h: 56px; }
+:root {
+  --pv-bar-h: 56px;
+  --pv-ink: #17161a;
+  --pv-line: #f2efe8;
+  --pv-deep: #161412;
+  --pv-void: #0e0d0c;
+}
 .pv-body {
   margin: 0;
   background: var(--ink);
@@ -14,9 +20,9 @@
   align-items: center;
   gap: var(--sp-3, 12px);
   padding: 0 var(--sp-4);
-  background: rgba(23, 22, 26, 0.94);
+  background: color-mix(in srgb, var(--pv-ink) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(242, 239, 232, 0.12);
+  border-bottom: 1px solid color-mix(in srgb, var(--pv-line) 12%, transparent);
 }
 .pv-back {
   display: inline-flex;
@@ -46,8 +52,8 @@
   font-size: var(--fs-meta, 13px);
   line-height: var(--lh-tight);
   color: var(--surface-2);
-  background: rgba(242, 239, 232, 0.07);
-  border: 1px solid rgba(242, 239, 232, 0.2);
+  background: color-mix(in srgb, var(--pv-line) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pv-line) 20%, transparent);
   border-radius: 999px;
   min-width: 44px;
   min-height: 44px;
@@ -58,7 +64,7 @@
   text-decoration: none;
   cursor: pointer;
 }
-.pv-btn:active { background: rgba(242, 239, 232, 0.16); }
+.pv-btn:active { background: color-mix(in srgb, var(--pv-line) 16%, transparent); }
 .pv-main {
   padding: var(--sp-4) var(--sp-3) 90px;
   display: flex;
@@ -74,7 +80,7 @@
 }
 .pv-page {
   background: var(--surface);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 30px color-mix(in srgb, var(--media-void) 45%, transparent);
   border-radius: 4px;
   overflow: hidden;
   flex: none;
@@ -92,8 +98,8 @@
   font-variant-numeric: tabular-nums;
   padding: var(--sp-2) var(--sp-3);
   border-radius: 999px;
-  background: rgba(23, 22, 26, 0.92);
-  border: 1px solid rgba(242, 239, 232, 0.18);
+  background: color-mix(in srgb, var(--pv-ink) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pv-line) 18%, transparent);
   backdrop-filter: blur(8px);
   pointer-events: none;
 }
@@ -107,7 +113,7 @@
   justify-content: center;
   padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
   font-size: var(--fs-meta, 13px);
-  background: linear-gradient(to top, rgba(23, 22, 26, 0.96), rgba(23, 22, 26, 0));
+  background: linear-gradient(to top, color-mix(in srgb, var(--pv-ink) 96%, transparent), color-mix(in srgb, var(--pv-ink) 0%, transparent));
   pointer-events: none;
 }
 .pv-foot a { color: var(--surface-2); opacity: 0.7; text-decoration: none; pointer-events: auto; border-bottom: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: var(--sp-3); } @media (hover: hover) and (pointer: fine) { .pv-foot a:hover { opacity: 1; } }
@@ -115,8 +121,8 @@
 .pv-clips { position: static; padding: var(--sp-3) 0 0; background: none; pointer-events: auto; }
 .pv-clip {
   min-width: 44px; min-height: 44px; padding: 0 var(--sp-4);
-  border: 1px solid rgba(242,239,232,.24); border-radius: 999px;
-  background: rgba(242,239,232,.06); color: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--pv-line) 24%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--pv-line) 6%, transparent); color: var(--surface-2);
   font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
   transition: color var(--m-surface, 150ms) var(--ease-out), background-color var(--m-surface, 150ms) var(--ease-out), border-color var(--m-surface, 150ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
 }
@@ -138,8 +144,8 @@
   align-items: center;
   gap: var(--sp-1);
   padding: var(--sp-1);
-  border: 1px solid rgba(242, 239, 232, .28);
-  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--pv-line) 28%, transparent);
+  border-radius: var(--r-pill);
 }
 .pv-loc a {
   display: inline-flex;
@@ -148,7 +154,7 @@
   min-height: 36px;
   min-width: 56px;
   padding: var(--sp-1, 4px) var(--sp-3, 12px);
-  border-radius: 9999px;
+  border-radius: var(--r-pill);
   color: var(--line-strong);
   font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
   text-decoration: none;
@@ -164,7 +170,7 @@
 /* 减少动态：只去掉位移动画与连续滚动，保留颜色/透明度反馈（全站统一口径，见 motion.css） */
 @media (prefers-reduced-motion: reduce) {
   .pv-body, .pv-body *, .pv-bar, .pv-bar * {
-    animation-duration: 1ms !important;
+    animation-duration: var(--m-instant) !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }

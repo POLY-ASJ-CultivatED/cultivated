@@ -42,6 +42,12 @@
 }
 
 :root {
+  /* 微间距：图标与文字之间、细线两侧 */
+  --sp-0-5: 2px;
+  --sp-1-5: 6px;
+  /* 视频/灯箱衬底：唯一允许的纯黑，其余地方不用 */
+  --media-void: #000;
+
   --bg: #faf9f5;
   --paper: #faf9f5;   /* 灯箱里用到的浅色，与 --bg 同值 */
   --surface: #ffffff;
@@ -225,7 +231,7 @@ a:focus-visible, button:focus-visible {
   background: color-mix(in srgb, var(--surface) 58%, transparent);
   backdrop-filter: saturate(150%) blur(18px);
   -webkit-backdrop-filter: saturate(150%) blur(18px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 18px rgba(31, 30, 29, 0.04);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 70%, transparent), 0 4px 18px color-mix(in srgb, var(--ink) 4%, transparent);
   cursor: default;
   touch-action: pan-y;
   user-select: none;
@@ -241,7 +247,7 @@ a:focus-visible, button:focus-visible {
   width: 44px;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: 0 2px 8px rgba(31, 30, 29, 0.10), inset 0 0 0 1px rgba(31, 30, 29, 0.04);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 10%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ink) 4%, transparent);
   transform: translate3d(calc(var(--active, 0) * 100%), 0, 0);
   transition: transform var(--d-fast) var(--ease-out);
   pointer-events: none;
@@ -313,7 +319,7 @@ a:focus-visible, button:focus-visible {
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: saturate(150%) blur(22px);
   -webkit-backdrop-filter: saturate(150%) blur(22px);
-  box-shadow: 0 18px 50px rgba(31, 30, 29, 0.16);
+  box-shadow: 0 18px 50px color-mix(in srgb, var(--ink) 16%, transparent);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -383,7 +389,7 @@ a:focus-visible, button:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: 0 12px 36px rgba(31, 30, 29, 0.05);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--ink) 5%, transparent);
 }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4, 16px); }
 .field { position: relative; display: block; margin-bottom: var(--sp-20); }
@@ -403,7 +409,7 @@ a:focus-visible, button:focus-visible {
 .field input { min-height: 46px; padding: var(--sp-3) var(--sp-3); }
 .field textarea { min-height: 170px; padding: var(--sp-3, 12px); resize: vertical; }
 .field input:focus,
-.field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(31, 30, 29, 0.08); }
+.field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 8%, transparent); }
 .field input::placeholder,
 .field textarea::placeholder { color: var(--muted); opacity: 1; }
 .counter { position: absolute; right: 10px; bottom: 8px; padding: 0 var(--sp-1); background: var(--bg); color: var(--muted); font-size: var(--fs-caption, 12px); }
@@ -699,7 +705,7 @@ section { padding: var(--sp-56) 0; }
 } @media (hover: hover) and (pointer: fine) { .card:hover {
   border-color: var(--line-strong);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -24px rgba(31, 30, 29, 0.35);
+  box-shadow: 0 14px 30px -24px color-mix(in srgb, var(--ink) 35%, transparent);
 } }
 
 .card .cover {
@@ -1283,7 +1289,7 @@ body.lb-lock { overflow: hidden; }
 .lb-veil {
   position: absolute;
   inset: 0;
-  background: rgba(22, 20, 18, 0.86);
+  background: color-mix(in srgb, var(--pv-deep) 86%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -1317,8 +1323,8 @@ body.lb-lock { overflow: hidden; }
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 249, 245, 0.22);
-  background: rgba(250, 249, 245, 0.06);
+  border: 1px solid color-mix(in srgb, var(--ce-paper) 22%, transparent);
+  background: color-mix(in srgb, var(--ce-paper) 6%, transparent);
   color: var(--paper);
   font-size: var(--fs-body, 15px);
   line-height: var(--lh-tight);
@@ -1346,7 +1352,7 @@ body.lb-lock { overflow: hidden; }
   object-fit: contain;
   border-radius: var(--r-control);
   background: var(--surface);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 26px 60px color-mix(in srgb, var(--media-void) 50%, transparent);
 }
 .lb-media video { max-width: 100%; max-height: 100%; border-radius: var(--r-control); background: #000; }
 .lb-nav {
@@ -1354,21 +1360,21 @@ body.lb-lock { overflow: hidden; }
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 249, 245, 0.22);
-  background: rgba(250, 249, 245, 0.07);
+  border: 1px solid color-mix(in srgb, var(--ce-paper) 22%, transparent);
+  background: color-mix(in srgb, var(--ce-paper) 7%, transparent);
   color: var(--paper);
   font-size: var(--fs-lead, 17px);
   line-height: var(--lh-tight);
   cursor: pointer;
 }
-.lb-nav:active { background: rgba(250, 249, 245, 0.18); }
+.lb-nav:active { background: color-mix(in srgb, var(--ce-paper) 18%, transparent); }
 .lb-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3, 12px);
   padding: var(--sp-3) var(--sp-2) var(--sp-2);
-  color: rgba(250, 249, 245, 0.72);
+  color: color-mix(in srgb, var(--ce-paper) 72%, transparent);
   font-size: var(--fs-meta, 13px);
   font-family: var(--mono);
 }
@@ -1405,7 +1411,7 @@ body.lb-lock { overflow: hidden; }
   margin: 0 auto var(--sp-4);
   background: var(--surface);
   border-radius: var(--r-control);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--media-void) 45%, transparent);
   overflow: hidden;
   min-height: 90px;
 }
@@ -1413,9 +1419,9 @@ body.lb-lock { overflow: hidden; }
 .pdf-page img { display: block; width: 100%; height: auto; }
 
 /* pdf 占位骨架与标题可读性 */
-.pdf-page { background: rgba(250, 249, 245, 0.05); }
+.pdf-page { background: color-mix(in srgb, var(--ce-paper) 5%, transparent); }
 .lb-title { color: var(--bg); }
-.lb-top { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.lb-top { text-shadow: 0 1px 8px color-mix(in srgb, var(--media-void) 50%, transparent); }
 
 /* 官方 pdf.js 阅读器 */
 .lb-media .pdf-frame {
@@ -1431,7 +1437,7 @@ body.lb-lock { overflow: hidden; }
   font-family: var(--mono);
   color: var(--paper);
   background: transparent;
-  border: 1px solid rgba(250, 249, 245, 0.28);
+  border: 1px solid color-mix(in srgb, var(--ce-paper) 28%, transparent);
   border-radius: 999px;
   min-height: 44px;
   padding: var(--sp-1, 4px) var(--sp-3, 12px);
@@ -1449,8 +1455,8 @@ body.lb-lock { overflow: hidden; }
   font-size: var(--fs-meta, 13px);
   line-height: var(--lh-tight);
   color: var(--paper);
-  background: rgba(250, 249, 245, 0.08);
-  border: 1px solid rgba(250, 249, 245, 0.22);
+  background: color-mix(in srgb, var(--ce-paper) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ce-paper) 22%, transparent);
   border-radius: 999px;
   min-width: 44px;
   min-height: 44px;
@@ -1466,8 +1472,8 @@ body.lb-lock { overflow: hidden; }
   font-size: var(--fs-body, 15px);
   line-height: var(--lh-tight);
   color: var(--paper);
-  background: rgba(250, 249, 245, 0.08);
-  border: 1px solid rgba(250, 249, 245, 0.22);
+  background: color-mix(in srgb, var(--ce-paper) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ce-paper) 22%, transparent);
   border-radius: 999px;
   min-width: 44px;
   min-height: 44px;
@@ -1475,7 +1481,7 @@ body.lb-lock { overflow: hidden; }
   cursor: pointer;
 }
 .lightbox:fullscreen .lb-panel,
-.lb-panel:fullscreen { background: rgba(14, 13, 12, 0.98); }
+.lb-panel:fullscreen { background: color-mix(in srgb, var(--pv-void) 98%, transparent); }
 
 /* 作品卡：整卡点击层（卡片内还有下载链接，不能嵌套 a） */
 .card { position: relative; }
@@ -1502,18 +1508,18 @@ body.lb-lock { overflow: hidden; }
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  border: 1px solid var(--line, rgba(31,30,29,.14));
+  border: 1px solid var(--line, color-mix(in srgb, var(--ink) 14%, transparent));
   border-radius: var(--r-control);
   overflow: hidden;
   background: var(--paper, #faf9f5);
   transition: transform var(--m-move, 200ms) ease;
-} @media (hover: hover) and (pointer: fine) { .ev-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.08); } }
+} @media (hover: hover) and (pointer: fine) { .ev-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px color-mix(in srgb, var(--media-void) 8%, transparent); } }
 
 .ev-id {
   position: absolute; top: 10px; left: 10px; z-index: 2;
   font-size: var(--fs-caption, 12px); font-variant-numeric: tabular-nums;
   padding: var(--sp-1, 4px) var(--sp-2, 8px); border-radius: 999px;
-  background: rgba(31,30,29,.8); color: var(--bg);
+  background: color-mix(in srgb, var(--ink) 80%, transparent); color: var(--bg);
 }
 .ev-thumb { height: 180px; overflow: hidden; background: var(--surface-2); }
 .ev-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -1523,12 +1529,12 @@ body.lb-lock { overflow: hidden; }
 .ev-body p { margin: var(--sp-1) 0 0; font-size: var(--fs-meta, 13px); line-height: var(--lh-body); color: var(--muted); }
 
 /* 改变对比 */
-.shift { border-top: 1px solid var(--line, rgba(31,30,29,.14)); padding-top: var(--sp-28); }
+.shift { border-top: 1px solid var(--line, color-mix(in srgb, var(--ink) 14%, transparent)); padding-top: var(--sp-28); }
 .shift-head h2 { margin: var(--sp-2) 0 0; font-family: var(--serif, Georgia, serif); font-size: var(--fs-d1); line-height: var(--lh-snug); }
 .shift-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-5); }
 @media (min-width: 760px) { .shift-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-5); } }
-.shift-col { padding: var(--sp-20) var(--sp-20); border-radius: var(--r-control); background: rgba(31,30,29,.035); }
-.shift-col.after { background: rgba(194,96,60,.07); }
+.shift-col { padding: var(--sp-20) var(--sp-20); border-radius: var(--r-control); background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+.shift-col.after { background: color-mix(in srgb, var(--clay) 7%, transparent); }
 .shift-tag { display: inline-block; font-size: var(--fs-caption, 12px); letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-bottom: var(--sp-2, 8px); }
 .shift-col p { margin: 0; font-size: var(--fs-body, 15px); line-height: var(--lh-loose); }
 .shift-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-4); margin-top: var(--sp-5); }
@@ -1544,10 +1550,10 @@ body.lb-lock { overflow: hidden; }
 
 /* 步数证据 */
 .steps-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--sp-4, 16px); }
-.steps-target { font-size: var(--fs-meta, 13px); letter-spacing: .04em; padding: var(--sp-1) var(--sp-3); border-radius: 999px; background: rgba(31,30,29,.06); }
+.steps-target { font-size: var(--fs-meta, 13px); letter-spacing: .04em; padding: var(--sp-1) var(--sp-3); border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .steps-grid { display: grid; grid-template-columns: 1fr; gap: var(--sp-20); }
 @media (min-width: 720px) { .steps-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-5, 24px); } }
-.steps-card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-20); border: 1px solid var(--line, rgba(31,30,29,.14)); border-radius: var(--r-control); }
+.steps-card { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-20); border: 1px solid var(--line, color-mix(in srgb, var(--ink) 14%, transparent)); border-radius: var(--r-control); }
 .steps-month { font-size: var(--fs-meta, 13px); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .steps-avg { font-family: var(--serif, Georgia, serif); font-size: var(--fs-d2); font-weight: 600; line-height: var(--lh-tight); }
 .steps-avg i { font-style: normal; font-size: var(--fs-meta, 13px); font-family: inherit; color: var(--muted); margin-left: var(--sp-1, 4px); }
@@ -1559,19 +1565,19 @@ body.lb-lock { overflow: hidden; }
 .steps-shots a::after {
   content: attr(data-label); position: absolute; left: 8px; bottom: 8px;
   font-size: var(--fs-caption, 12px); padding: var(--sp-1) var(--sp-2); border-radius: 999px;
-  background: rgba(31,30,29,.8); color: var(--bg);
+  background: color-mix(in srgb, var(--ink) 80%, transparent); color: var(--bg);
 }
 .steps-note { margin: var(--sp-4) 0 0; font-size: var(--fs-caption, 12px); line-height: var(--lh-loose); color: var(--muted); }
 
 /* 骑行记录网格 */
 .bike-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
-.bike-cell { position: relative; display: block; aspect-ratio: 48 / 43.5; border: 1px solid var(--line, rgba(31,30,29,.12)); border-radius: var(--r-control); overflow: hidden; background: var(--surface-2); }
+.bike-cell { position: relative; display: block; aspect-ratio: 48 / 43.5; border: 1px solid var(--line, color-mix(in srgb, var(--ink) 12%, transparent)); border-radius: var(--r-control); overflow: hidden; background: var(--surface-2); }
 .bike-cell img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .bike-no {
   position: absolute; left: 6px; top: 6px;
   font-size: var(--fs-caption, 12px); font-variant-numeric: tabular-nums;
   padding: var(--sp-1) var(--sp-2); border-radius: 999px;
-  background: rgba(31,30,29,.8); color: var(--bg);
+  background: color-mix(in srgb, var(--ink) 80%, transparent); color: var(--bg);
 }
 @media (min-width: 760px) { .bike-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--sp-4); } }
 
@@ -1593,7 +1599,7 @@ body.lb-lock { overflow: hidden; }
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform var(--m-enter, 320ms) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+  transition-delay: calc(var(--i, 0) * var(--m-stagger));
 }
 .chart.in .bar i { transform: scaleX(1); }
 
@@ -1608,8 +1614,8 @@ body.lb-lock { overflow: hidden; }
 .to-top {
   position: fixed; right: 16px; bottom: 22px; z-index: 60;
   width: 44px; height: 44px; border-radius: 999px;
-  border: 1px solid var(--line, rgba(31,30,29,.16));
-  background: rgba(250, 249, 245, 0.94);
+  border: 1px solid var(--line, color-mix(in srgb, var(--ink) 16%, transparent));
+  background: color-mix(in srgb, var(--ce-paper) 94%, transparent);
   backdrop-filter: blur(8px);
   color: var(--ink, #1f1e1d); font-size: var(--fs-body, 15px); line-height: var(--lh-tight);
   cursor: pointer; opacity: 0; transform: translateY(10px);
@@ -1635,7 +1641,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .lang, .chip, .card, .ev-card, .steps-card, .bike-cell, .to-top, .pv-btn, .lb-zoom, .lb-fs {
   border: 2px solid var(--ink, #1f1e1d);
 }
-.card, .ev-card, .steps-card, .bike-cell { box-shadow: 0 1px 0 rgba(31,30,29,.06); } @media (hover: hover) and (pointer: fine) { .card:hover, .ev-card:hover, .steps-card:hover, .bike-cell:hover { box-shadow: 0 8px 26px rgba(31,30,29,.12); } }
+.card, .ev-card, .steps-card, .bike-cell { box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent); } @media (hover: hover) and (pointer: fine) { .card:hover, .ev-card:hover, .steps-card:hover, .bike-cell:hover { box-shadow: 0 8px 26px color-mix(in srgb, var(--ink) 12%, transparent); } }
 
 
 /* 跨页面切换动画（Chromium 126+） */
@@ -1657,7 +1663,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .card, .ev-card, .steps-card, .bike-cell, .to-top, .pv-btn, .lb-zoom, .lb-fs, .chip {
   border-width: 1px;
   border-style: solid;
-  border-color: var(--line, rgba(31, 30, 29, 0.14));
+  border-color: var(--line, color-mix(in srgb, var(--ink) 14%, transparent));
   box-shadow: none;
 }
 
@@ -1736,8 +1742,8 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   bottom: 10px;
   padding: var(--sp-1) var(--sp-2);
   border-radius: 999px;
-  background: rgba(250, 249, 245, 0.92);
-  border: 1px solid rgba(31, 30, 29, 0.18);
+  background: color-mix(in srgb, var(--ce-paper) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
   font-size: var(--fs-caption, 12px);
   letter-spacing: 0.04em;
   color: var(--ink);
@@ -1806,7 +1812,7 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 @media (hover: hover) and (pointer: fine) { .toc-list a:hover { border-color: var(--ink); } }
 
 .toc-list a.on,
-.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.toc-list a[aria-current="location"] { color: var(--bg); background: var(--ink); border-color: var(--ink); box-shadow: 0 1px 2px color-mix(in srgb, var(--media-void) 5%, transparent); }
 @media (max-width: 560px) {
   .toc-rail { padding: var(--sp-2, 8px) 0; }
   .toc-k { font-size: var(--fs-caption); letter-spacing: .12em; margin-bottom: 2px; }

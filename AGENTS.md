@@ -1,6 +1,6 @@
 # CultivatED 站点 · 给代理的导航
 
-改东西之前先读这三条，别的都不用记：
+改东西之前先读这四条，别的都不用记：
 
 1. **源目录**是 `/sdcard/CultivatED/site/`（唯一可编辑的地方）。
    部署仓库 `/root/workspace/cultivated-site/` 是**拷贝产物**，不要直接改，改了下次部署会被覆盖。
@@ -10,7 +10,9 @@
    部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
    `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
    写 `CHANGELOG.md` 时用 `## v<版本> — <日期>` 加几条要点；给人看的摘要仍写在 `site/changelog.html`。
-3. **PPT 有两条独立流水线**（改 PPT 前看 `DECKS.md`）：
+3. **改样式前先读 `DESIGN-SYSTEM.md`**：颜色/字号/间距/圆角/动效只能取 token 档位，
+   `node tools/check-design.mjs` 会拦写死值；改完 `--sync-doc` 同步文档表格。
+4. **PPT 有两条独立流水线**（改 PPT 前看 `DECKS.md`）：
    中文 `/root/workspace/asj/deck.py → render.py → build_pptx.py`；英文 `/sdcard/CultivatED/deck_en.py → build_en.py`。
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；

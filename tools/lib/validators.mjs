@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import { analyze as analyzeI18n } from "./i18n.mjs";
+import { collectProject, excessOverBaseline } from "./design-guard.mjs";
+import { renderTokenTables, replaceBlock } from "./design-doc.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pages, versionOf } from "./site-model.mjs";
@@ -153,6 +155,43 @@ const validators = [
     if (a.missing.length) {
       return "页面引用了不存在的文案键（会显示空白）：" + a.missing.slice(0, 10).join(", ") +
         (a.missing.length > 10 ? " 等 " + a.missing.length + " 个" : "");
+    }
+    return null;
+  },
+  // 设计值：写死颜色/时长/圆角/间距要报出来；基线删掉后（存量清零）改成硬拦
+  function designTokens(dir, ctx = {}) {
+    // 只在这套设计系统实际存在的仓库里执行；夹具与外部拷贝不误伤
+    const project0 = ctx.project;
+    if (!project0 || !fs.existsSync(path.join(project0, "DESIGN-SYSTEM.md"))) return null;
+    const { byFile, tokens } = collectProject(dir);
+    const total = Object.values(byFile).reduce((n, l) => n + l.length, 0);
+    const project = ctx.project;
+
+    // 文档里的 token 表必须与 CSS 实际定义一致（只在源码仓库里查）
+    if (project) {
+      const docFile = path.join(project, "DESIGN-SYSTEM.md");
+      if (fs.existsSync(docFile)) {
+        const doc = fs.readFileSync(docFile, "utf8");
+        try {
+          if (replaceBlock(doc, renderTokenTables(tokens)) !== doc) {
+            return "DESIGN-SYSTEM.md 的 token 表与 CSS 不一致，跑 node tools/check-design.mjs --sync-doc";
+          }
+        } catch (e) {
+          return "DESIGN-SYSTEM.md 的生成标记坏了：" + e.message;
+        }
+      }
+    }
+
+    const baselineFile = project && path.join(project, "tools", ".design-baseline.json");
+    const hasBaseline = !!(baselineFile && fs.existsSync(baselineFile));
+    if (!hasBaseline) {
+      if (!total) return null;
+      return "有 " + total + " 处写死的设计值（颜色/时长/圆角/间距），改取 token 档位，见 DESIGN-SYSTEM.md";
+    }
+    const excess = excessOverBaseline(byFile, JSON.parse(fs.readFileSync(baselineFile, "utf8")));
+    const extra = Object.values(excess).reduce((n, l) => n + l.length, 0);
+    if (extra) {
+      console.warn("  · 新增 " + extra + " 处写死的设计值（暂不拦，跑 node tools/check-design.mjs 看清单）");
     }
     return null;
   },

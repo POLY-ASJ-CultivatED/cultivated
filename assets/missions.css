@@ -265,7 +265,7 @@
 .pm-thumb.is-empty {
   display: grid;
   place-items: center;
-  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,.035) 10px 20px);
+  background: repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--media-void) 3.5%, transparent) 10px 20px);
   font-size: var(--fs-caption);
   color: var(--muted);
 }
@@ -324,8 +324,8 @@
 .mx-chart { display: grid; gap: 6px; margin: var(--sp-3) 0 var(--sp-2); }
 .mx-bar-row { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr auto; align-items: center; gap: var(--sp-2); }
 .mx-bar-lab { font-size: .82rem; color: var(--ink-quiet); }
-.mx-bar-track { height: 8px; border-radius: 99px; background: var(--line, #e5e1d8); overflow: hidden; }
-.mx-bar-fill { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.mx-bar-track { height: 8px; border-radius: var(--r-pill); background: var(--line, #e5e1d8); overflow: hidden; }
+.mx-bar-fill { display: block; height: 100%; border-radius: var(--r-pill); background: var(--accent); }
 .mx-bar-val { font: 600 .82rem/1 var(--mono, monospace); color: var(--ink); }
 .mx-figcap { margin: var(--sp-1) 0 0; font-size: .76rem; color: var(--ink-quiet); }
 
