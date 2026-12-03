@@ -112,7 +112,7 @@ window.CE.missionDetail = {
   m10: {
     code: "M10",
     tag: "OPTIONAL",
-    phase: "food",
+    phase: "climate",
     status: "done",
     title: "k0091",
     subtitle: "k1185",
@@ -150,7 +150,7 @@ window.CE.missionDetail = {
   m14: {
     code: "M14",
     tag: "OPTIONAL",
-    phase: "world",
+    phase: "climate",
     status: "wip",
     title: "k0097",
     subtitle: "k1194",
