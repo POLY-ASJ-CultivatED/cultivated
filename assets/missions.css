@@ -353,3 +353,42 @@
   .mx-bar-row { grid-template-columns: minmax(0, 6.5rem) 1fr auto; }
   .mx-bar-lab { font-size: .76rem; }
 }
+
+/* 阶段页下半屏：四个任务的完整记录 */
+.phase-detail { margin-top: var(--sp-6); }
+.pd-intro { margin-bottom: var(--sp-5); }
+.pd-intro h2 { margin: 0 0 var(--sp-2); font-size: 1.35rem; }
+.pd-intro .note { margin: 0; max-width: 68ch; }
+.pd-mission {
+  padding-top: var(--sp-5);
+  margin-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--anchor-offset);
+}
+.pd-mission:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.pd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); }
+.pd-code {
+  font: 600 11px/1 var(--mono, monospace);
+  letter-spacing: .08em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.pd-head h2 { margin: 0; font-size: 1.15rem; }
+.pd-who { font-size: var(--fs-meta); color: var(--muted); }
+.pd-lede {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  max-width: 68ch;
+}
+.pd-chart { margin-top: var(--sp-4); max-width: 68ch; }
+.pd-body .mx-sec:first-child { margin-top: var(--sp-4); }
+.pd-outs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}

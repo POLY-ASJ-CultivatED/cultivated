@@ -10,9 +10,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
 <base href="../">
-<link rel="stylesheet" href="assets/style.css?v=210">
-  <link rel="stylesheet" href="assets/missions.css?v=210">
-<link rel="stylesheet" href="assets/motion.css?v=210">
+<link rel="stylesheet" href="assets/style.css?v=211">
+  <link rel="stylesheet" href="assets/missions.css?v=211">
+<link rel="stylesheet" href="assets/motion.css?v=211">
 </head>
 <body>
 
@@ -76,7 +76,7 @@
       <p class="pm-note" data-i18n="k0076">一个主任务加三个可选任务；每个任务都有自己的做法记录与成品。</p>
       <div class="pm-grid is-four">
         <article class="pm-card is-main">
-          <a class="pm-hit" href="mission.html?m=l3"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
+          <a class="pm-hit" href="#m-l3"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
           <span class="pm-thumb"><img src="assets/img/ledger.jpg" alt="" loading="lazy" decoding="async"></span>
           <span class="pm-top"><span class="pm-code">L3</span><span class="pm-tag" data-i18n="k0077">主任务</span><span>Kellie · Shawn</span><span class="status is-wip"><span data-i18n="k0022">进行中</span></span></span>
           <strong class="pm-title" data-i18n="k0079">减碳足迹</strong>
@@ -84,7 +84,7 @@
           
         </article>
         <article class="pm-card">
-          <a class="pm-hit" href="mission.html?m=m9"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
+          <a class="pm-hit" href="#m-m9"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
           <span class="pm-thumb"><img src="assets/img/missions/m9-04.jpg" alt="" loading="lazy" decoding="async"></span>
           <span class="pm-top"><span class="pm-code">M9</span><span class="pm-tag" data-i18n="k0082">可选任务</span><span>Leo · Andrew</span><span class="status is-done"><span data-i18n="k0083">已完成</span></span></span>
           <strong class="pm-title" data-i18n="k0084">手工再生纸</strong>
@@ -92,7 +92,7 @@
           <span class="pm-links"><a class="pm-link" href="files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx" download><span data-i18n="k0087">下载 PPT</span> ↓</a></span>
         </article>
         <article class="pm-card">
-          <a class="pm-hit" href="mission.html?m=m10"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
+          <a class="pm-hit" href="#m-m10"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
           <span class="pm-thumb is-empty"><span data-i18n="k0088">暂无图片</span></span>
           <span class="pm-top"><span class="pm-code">M10</span><span class="pm-tag" data-i18n="k0082">可选任务</span><span>Nathalie · Sunny</span><span class="status is-done"><span data-i18n="k0083">已完成</span></span></span>
           <strong class="pm-title" data-i18n="k0091">校园纸张调查</strong>
@@ -100,7 +100,7 @@
           
         </article>
         <article class="pm-card">
-          <a class="pm-hit" href="mission.html?m=m14"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
+          <a class="pm-hit" href="#m-m14"><span class="sr-only" data-i18n="k0081">做法与成果</span></a>
           <span class="pm-thumb is-empty"><span data-i18n="k0088">暂无图片</span></span>
           <span class="pm-top"><span class="pm-code">M14</span><span class="pm-tag" data-i18n="k0082">可选任务</span><span>Dora · Ann</span><span class="status is-wip"><span data-i18n="k0022">进行中</span></span></span>
           <strong class="pm-title" data-i18n="k0097">社区回收物</strong>
@@ -112,6 +112,15 @@
   </div>
 </section>
 
+<section class="phase-detail">
+  <div class="wrap">
+    <div class="pd-intro">
+      <h2 data-i18n="k1357">四个任务的做法与记录</h2>
+      <p class="note" data-i18n="k1358">按编号排。点上面的卡片可以直接跳到这里；每节都写清做了哪几步、留下了什么数字。</p>
+    </div>
+    <div id="phase-details"></div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -167,13 +176,15 @@
   </div>
 </footer>
 <!-- FOOT:END -->
-<script src="assets/shared.js?v=210"></script>
-<script src="assets/content.js?v=210"></script>
-  <script src="assets/data.js?v=210"></script>
-  <script src="assets/catalogue.js?v=210"></script>
-<script src="assets/app.js?v=210"></script>
-<script src="assets/session.js?v=210"></script>
-<script src="assets/review.js?v=210"></script>
-<script src="assets/motion.js?v=210" defer></script>
+<script src="assets/shared.js?v=211"></script>
+<script src="assets/content.js?v=211"></script>
+  <script src="assets/data.js?v=211"></script>
+  <script src="assets/missions-data.js?v=211"></script>
+  <script src="assets/catalogue.js?v=211"></script>
+  <script src="assets/phase-details.js?v=211"></script>
+<script src="assets/app.js?v=211"></script>
+<script src="assets/session.js?v=211"></script>
+<script src="assets/review.js?v=211"></script>
+<script src="assets/motion.js?v=211" defer></script>
 </body>
 </html>
