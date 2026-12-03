@@ -28,8 +28,9 @@ export function lockStatus(toolsDir) {
       process.kill(pid, 0);
       alive = true;
     }
-  } catch {
-    alive = false;
+  } catch (e) {
+    // EPERM 是「进程在、但我们没权限发信号」，不能当成已死，否则会误接管别人的锁。
+    alive = e.code === "EPERM";
   }
   return { file, pid, at, ageMs: at ? Date.now() - at : 0, alive, raw };
 }

@@ -589,7 +589,7 @@ async function status() {
     }
   };
   const head = git(["log", "--oneline", "-1"]) || "（发布副本不可用）";
-  const tags = git(["tag", "-l"]).split("\n").filter(Boolean);
+  const tags = git(["tag", "-l"]).split("\n").filter((t) => /^v\d+$/.test(t));
   const latestTag = tags.sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)))[0] || "（无）";
   let procs = [];
   try {
@@ -597,6 +597,7 @@ async function status() {
     procs = ps
       .split("\n")
       .filter((l) => /ce\.mjs|sync-fallback|i18n-set|apply-manifest/.test(l))
+      .filter((l) => !/ce\.mjs status/.test(l))
       .map((l) => l.trim())
       .slice(0, 5);
   } catch {
@@ -604,6 +605,9 @@ async function status() {
   }
   console.log("构建号        v" + buildNo);
   console.log("CHANGELOG 顶  v" + top);
+  if (top !== "?" && top !== String(buildNo) && top !== String(buildNo + 1)) {
+    console.log("              ↑ 和构建号差得有点多，可能有会话改了号没部署，先看下文的和锁");
+  }
   console.log("已发布 tag    " + latestTag);
   console.log("发布副本 HEAD " + head);
   console.log(
@@ -635,7 +639,11 @@ async function probe(args) {
   try {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: !nojs });
     const page = await ctx.newPage();
-    await page.goto(url, { waitUntil: "load" });
+    try {
+      await page.goto(url, { waitUntil: "load" });
+    } catch (e) {
+      fail("打不开 " + url + "：" + String(e.message).split("\n")[0] + "（确认页面路径或本地服务有没有起）");
+    }
     await page.waitForTimeout(nojs ? 250 : 900);
     const info = await page.evaluate(() => {
       const ind = document.querySelector(".nav-indicator");
