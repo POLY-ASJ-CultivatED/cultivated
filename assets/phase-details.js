@@ -262,6 +262,21 @@
     }
   }
 
+  // 阶段页有 <base href="../">，裸片段链接会被解析到上一层目录；
+  // 卡片链接已写成全路径，这里再拦一次：同一页的锚点直接平滑滚过去，不整页刷新。
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="#m-"]') : null;
+    if (!a) return;
+    var target;
+    try { target = new URL(a.getAttribute("href"), document.baseURI); } catch (err) { return; }
+    if (target.pathname !== location.pathname) return;
+    var node = document.getElementById(target.hash.slice(1));
+    if (!node) return;
+    e.preventDefault();
+    node.scrollIntoView({ behavior: "smooth" });
+    if (history.replaceState) history.replaceState(null, "", target.href);
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", render);
   } else {
