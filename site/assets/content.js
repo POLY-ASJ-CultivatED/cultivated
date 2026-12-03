@@ -1378,16 +1378,12 @@ window.CE_CONTENT = {
 "en": "Mission · CultivatED"
 },
 "k0759": {
-"zh": "四个任务，一个主任务",
-"en": "Four missions, one main"
+"zh": "三个阶段，每个阶段四个任务",
+"en": "Three phases, four missions each"
 },
 "k0760": {
-"zh": "四个任务查的是同一件事：这所学校能减掉多少碳。主任务一笔一笔记账，三个可选任务各管一段：纸、用纸的习惯、社区回收。",
-"en": "All four missions ask how much carbon this school can cut. The main mission keeps the ledger, and the three optional missions each take one piece of the work, namely paper, paper habits and community recycling."
-},
-"k0762": {
-"zh": "全员参与 · 贯穿三个阶段",
-"en": "Everyone · all three phases"
+"zh": "每个阶段四个任务，查的都是同一件事：这所学校能减掉多少碳。主任务一笔一笔记账，三个可选任务各管一段：纸、用纸的习惯、社区回收。Our Climate 的四个位置已经定好；Our Food 和 Our World 的四个位置，等与老师商讨之后再填。",
+"en": "Every phase has four missions, and all of them ask how much carbon this school can cut. The main mission keeps the ledger, and the three optional ones each take one piece of the work: paper, paper habits and community recycling. Our Climate's four slots are set; the other two phases wait until students talk with the teacher."
 },
 "k0763": {
 "zh": "Kellie · Shawn",

@@ -8,8 +8,13 @@ import { fileURLToPath } from "node:url";
 
 const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "pr-sync.mjs");
 
+// 提交钩子里会带 GIT_DIR / GIT_INDEX_FILE 等变量，临时仓库不能继承，否则自己的 git
+// 命令会指到父仓库的 index 上（曾导致 hook 里必挂、单独跑却通过）。
+const CLEAN_ENV = { ...process.env };
+for (const key of Object.keys(CLEAN_ENV)) if (key.startsWith("GIT_")) delete CLEAN_ENV[key];
+
 function sh(cmd, args, cwd) {
-  const r = spawnSync(cmd, args, { cwd, encoding: "utf8" });
+  const r = spawnSync(cmd, args, { cwd, encoding: "utf8", env: CLEAN_ENV });
   if (r.status !== 0) throw new Error(cmd + " " + args.join(" ") + " 失败：\n" + (r.stderr || r.stdout));
   return (r.stdout || "").trim();
 }
@@ -52,7 +57,7 @@ function upstreamCommit(seed, file, text) {
 }
 
 function sync(wt, extra = []) {
-  return spawnSync(process.execPath, [SCRIPT, ...extra], { cwd: wt, encoding: "utf8" });
+  return spawnSync(process.execPath, [SCRIPT, ...extra], { cwd: wt, encoding: "utf8", env: CLEAN_ENV });
 }
 
 test("两边改不同文件：自动重放到最新主干，PR 只含本会话改动", () => {

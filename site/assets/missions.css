@@ -30,6 +30,15 @@
 }
 
 .mx-cards { display: grid; gap: var(--sp-3); }
+.mx-cards.is-four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+.mx-note {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 70ch;
+}
 
 .mx-card {
   display: grid;
@@ -62,6 +71,14 @@
 }
 
 .mx-main .mx-code { background: var(--accent); color: var(--surface); border-color: transparent; }
+
+.mx-card.is-tbc {
+  border-style: dashed;
+  background: transparent;
+}
+.mx-card.is-tbc:hover { border-color: var(--line); transform: none; }
+.mx-card.is-tbc h3 { color: var(--muted); }
+.mx-card.is-tbc .mx-code { color: var(--muted); }
 
 .mx-card h3 {
   margin: 0;

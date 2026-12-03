@@ -6,6 +6,26 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## v210 — 2026-12-03
+
+任务归属彻底统一到 Our Climate。
+
+- `site/assets/missions-data.js`：m10、m14 的 `phase` 从 `"food"` / `"world"` 改为 `"climate"`，与任务总览页和 Our Climate 阶段页一致（该字段不参与渲染，属数据一致性修正）
+- 核对结果：`site/artifacts/our-climate.html` 本来就有 L3 / M9 / M10 / M14 四张任务卡，`our-food.html` 与 `our-world.html` 各是四张待定卡，`data.js` 的 works 七件作品全部 `phase: "climate"`；本版之后全站不再有 food / world 的任务归属残留
+- `story-world.html` 里「M14 横跨两块（Climate 的 3R 和 World 的 Take action）」是叙事说明，保留不动
+- `ce check` 通过（测试 15 个文件全过）
+
+## v209 — 2026-12-03
+
+任务总览页改成「每个阶段四个任务」的三组结构。
+
+- `site/missions.html`：删掉独立的「主任务」组，改为 Our Climate / Our Food / Our World 三组、每组四张卡；现有四个任务（L3 / M9 / M10 / M14）全部归入 Our Climate 组（1 主任务 + 3 可选任务），Our Food 与 Our World 各留 4 张待定卡（1 张主任务 · 待定 + 3 张可选任务 · 待定）
+- 待定卡复用阶段页现成的文案键 k0142 / k0143 / k0144 / k0145 / k0147，说明行复用 k0141（Food）与 k0195（World），写法与 artifacts/our-food.html、artifacts/our-world.html 一致
+- 新增样式：`.mx-cards.is-four`（桌面四列、手机单列）、`.mx-card.is-tbc`（虚线、灰标题、不响应 hover）、`.mx-note`（组头下的说明行）
+- `site/assets/content.js`：k0759 改为「三个阶段，每个阶段四个任务」/ "Three phases, four missions each"，k0760 说明同步改写；删除失去引用的 k0762（原「全员参与 · 贯穿三个阶段」）
+- `site/missions.html` 的 meta description 同步改为「三个阶段，每个阶段四个任务」
+- 核对：390 / 1440 宽中英截图各一张；`ce check` 通过（测试 13 个文件全过，`check-copy` 基线已接受 k0762 移除）
+
 ## v208 — 2026-12-03
 
 再删一个遗留跳转壳。
