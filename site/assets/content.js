@@ -2945,14 +2945,6 @@ window.CE_CONTENT = {
 "zh": "12 月 18 日交书面方案，把 11 月账本和另外三个任务的结果并到一起。",
 "en": "The written proposal is due 18 December. It will bring the November ledger together with the other three missions."
 },
-"k1357": {
-"zh": "四个任务的做法与记录",
-"en": "How each mission was done"
-},
-"k1358": {
-"zh": "按编号排。点上面的卡片可以直接跳到这里；每节都写清做了哪几步、留下了什么数字。",
-"en": "In number order. Tap a card above to jump here. Each record lists the steps taken and the numbers they produced."
-},
 "k1359": {
 "zh": "六步流程",
 "en": "Six steps"
@@ -3020,5 +3012,13 @@ window.CE_CONTENT = {
 "k1375": {
 "zh": "要补的是抄纸和晾干两步的现场照片；拍到就换上，对应说明一起删。",
 "en": "Two steps still need photos taken on site: forming and drying. Each one gets swapped in, and its note goes with it."
+},
+"k0728": {
+"zh": "成品与记录",
+"en": "Outputs and records"
+},
+"k0749": {
+"zh": "任务 · CultivatED",
+"en": "Mission · CultivatED"
 }
 };

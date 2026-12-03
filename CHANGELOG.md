@@ -6,6 +6,17 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## v215 — 2026-12-03
+
+任务详情恢复成独立页面，阶段页卡片点进去跳转。
+
+- 恢复 `site/mission.html` 与 `site/assets/mission.js`，详情内容用新写的完整版（L3 八节、M9 七节，含数字卡、对比图、证据图），不再塞在阶段页下半屏
+- `site/artifacts/our-climate.html`：撤掉 `.phase-detail` 区块与 `missions-data.js` / `phase-details.js` 引用，四张任务卡改回 `href="mission.html?m=*"`
+- `site/story-our-climate.html` 的八处任务卡入口改回 `mission.html?m=*`
+- 删除 `site/assets/phase-details.js`；`tools/sync-shell.mjs` 把 mission.html 加回模板清单，点亮「成果库」这一格
+- 文案：恢复 k0728（成品与记录）与 k0749（任务页标题），删除失去引用的 k1357 / k1358
+- 核对：`mission.html?m=l3` 渲染 8 节 + 4 张数字卡 + 8 根对比条；`?m=m9` 渲染 7 节 + 4 张数字卡 + 7 张配图；阶段页点卡跳到 `mission.html?m=l3`；顶栏保持三格；`ce check` 全过
+
 ## v214 — 2026-12-03
 
 导航里的「任务」页退役，四个任务只在阶段页里看。
