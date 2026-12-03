@@ -34,8 +34,8 @@ window.CE_CONTENT = {
 "en": "Climate story →"
 },
 "k0015": {
-"zh": "四个任务的做法与成果 →",
-"en": "How the four missions were done →"
+"zh": "四个任务的做法与记录 →",
+"en": "How each mission was done →"
 },
 "k0016": {
 "zh": "Our Climate",
@@ -1333,10 +1333,6 @@ window.CE_CONTENT = {
 "zh": "任务",
 "en": "Missions"
 },
-"k0703": {
-"zh": "四个任务总览",
-"en": "All four missions"
-},
 "k0707": {
 "zh": "关于",
 "en": "About"
@@ -1364,66 +1360,6 @@ window.CE_CONTENT = {
 "k0715": {
 "zh": "把减碳做成可核对的证据",
 "en": "Carbon cuts, made checkable"
-},
-"k0759": {
-"zh": "三个阶段，每个阶段四个任务",
-"en": "Three phases, four missions each"
-},
-"k0760": {
-"zh": "每个阶段四个任务，查的都是同一件事：这所学校能减掉多少碳。主任务一笔一笔记账，三个可选任务各管一段：纸、用纸的习惯、社区回收。Our Climate 的四个位置已经定好；Our Food 和 Our World 的四个位置，等与老师商讨之后再填。",
-"en": "Every phase has four missions, and all of them ask how much carbon this school can cut. The main mission keeps the ledger, and the three optional ones each take one piece of the work: paper, paper habits and community recycling. Our Climate's four slots are set; the other two phases wait until students talk with the teacher."
-},
-"k0763": {
-"zh": "Kellie · Shawn",
-"en": "Kellie · Shawn"
-},
-"k0766": {
-"zh": "交通、餐食、用电一天天记进账本，每一项减排都有数字可查。",
-"en": "The group logs travel, meals and electricity day by day, so every emission cut has a number behind it."
-},
-"k0768": {
-"zh": "阶段一",
-"en": "Phase one"
-},
-"k0769": {
-"zh": "Leo · Andrew",
-"en": "Leo · Andrew"
-},
-"k0772": {
-"zh": "废纸 → 纸浆 → 新纸，六步亲手走完一个循环，七张过程照片。",
-"en": "The team turns waste paper into pulp and then back into new paper over six steps done by hand, and it keeps seven process photos."
-},
-"k0774": {
-"zh": "阶段二",
-"en": "Phase two"
-},
-"k0775": {
-"zh": "Nathalie · Sunny",
-"en": "Nathalie · Sunny"
-},
-"k0778": {
-"zh": "数了一周校园用纸，最该减的是重复的一次性打印；作业不用动。",
-"en": "The students counted a week of campus paper use, and they found the biggest saving is duplicate single-use printing. Homework stays."
-},
-"k0780": {
-"zh": "阶段三",
-"en": "Phase three"
-},
-"k0781": {
-"zh": "Dora · Ann",
-"en": "Dora · Ann"
-},
-"k0784": {
-"zh": "问了社区管回收的老师和每天来投递的同学：东西投进去，卡在哪一步才没被回收。",
-"en": "The group interviewed the teacher who runs the community recycling point and the students who drop things off every day, to find out where an item goes in and never comes out recycled."
-},
-"k0785": {
-"zh": "← 回成果库",
-"en": "← Back to artifacts"
-},
-"k0805": {
-"zh": "任务 · CultivatED",
-"en": "Missions · CultivatED"
 },
 "k0812": {
 "zh": "正在加载",
@@ -1885,10 +1821,6 @@ window.CE_CONTENT = {
 "zh": "Our Climate · 完整故事 · CultivatED",
 "en": "Our Climate · Full story · CultivatED"
 },
-"k0983": {
-"zh": "完整故事按阶段分开了，这里是 Our Climate 那一篇。",
-"en": "The full stories are now split by phase, and this is the Our Climate one."
-},
 "k0992": {
 "zh": "八个人，四项任务",
 "en": "Eight people, four missions"
@@ -1960,10 +1892,6 @@ window.CE_CONTENT = {
 "k1028": {
 "zh": "关于我们 · CultivatED",
 "en": "About us · CultivatED"
-},
-"k1036": {
-"zh": "这一页已改名为成果库，正在跳转。",
-"en": "This page is now called Artifacts, so it is redirecting."
 },
 "k1037": {
 "zh": "中文",
@@ -3024,5 +2952,73 @@ window.CE_CONTENT = {
 "k1358": {
 "zh": "按编号排。点上面的卡片可以直接跳到这里；每节都写清做了哪几步、留下了什么数字。",
 "en": "In number order. Tap a card above to jump here. Each record lists the steps taken and the numbers they produced."
+},
+"k1359": {
+"zh": "六步流程",
+"en": "Six steps"
+},
+"k1360": {
+"zh": "① 收纸：挑干净的废纸，去掉胶带、塑料膜和订书钉，撕成小块。",
+"en": "① Collect. Pick clean waste paper, pull off tape, plastic film and staples, tear it into small pieces."
+},
+"k1361": {
+"zh": "② 浸泡：整张浸进水里，揉软，撕一角看纤维散没散。",
+"en": "② Soak. Keep it under water, rub it soft, then tear a corner to see whether the fibres have opened."
+},
+"k1362": {
+"zh": "③ 打浆：先放纸再加水，水比纸略多一点，打到看不见整块。",
+"en": "③ Blend. Paper goes in first, then slightly more water. Blend until no whole pieces are left."
+},
+"k1363": {
+"zh": "④ 稀释冲洗：太稀抄不起来就补纸浆，顺手把杂质冲掉。",
+"en": "④ Dilute and rinse. If the pulp is too thin to lift, add more and rinse the debris out."
+},
+"k1364": {
+"zh": "⑤ 抄纸压水：纸浆铺在网框上，水漏走、纤维留下，轻压挤掉余水。",
+"en": "⑤ Form and press. Spread the pulp on a screen, let the water run through, press gently."
+},
+"k1365": {
+"zh": "⑥ 晾干揭纸：平放晾到彻底干，再慢慢揭下来，修边。",
+"en": "⑥ Dry and peel. Leave it flat until fully dry, peel it off slowly, trim the edges."
+},
+"k1366": {
+"zh": "做出来的东西",
+"en": "What came out"
+},
+"k1367": {
+"zh": "从收纸到晾干",
+"en": "collect to dry"
+},
+"k1368": {
+"zh": "过程照片",
+"en": "process photos"
+},
+"k1369": {
+"zh": "双语幻灯片",
+"en": "bilingual slides"
+},
+"k1370": {
+"zh": "中英各一份",
+"en": "one in each language"
+},
+"k1371": {
+"zh": "试错",
+"en": "Trial and error"
+},
+"k1372": {
+"zh": "第一次抄出来的纸一碰就碎，浆太稀；补了浆才立住。也试过用勺子搅浆，不如用手。",
+"en": "The first sheet fell apart at a touch; the pulp was too thin. More pulp made it hold. Stirring with a spoon worked worse than stirring by hand."
+},
+"k1373": {
+"zh": "六步里前四步有现场照片，抄纸和晾干用的是幻灯片里的示意图。补到实拍会一张张换掉。",
+"en": "Four of the six steps have photos taken on site. Forming and drying are diagrams in the deck, and each real photo will replace a diagram as it arrives."
+},
+"k1374": {
+"zh": "接下来",
+"en": "Next"
+},
+"k1375": {
+"zh": "要补的是抄纸和晾干两步的现场照片；拍到就换上，对应说明一起删。",
+"en": "Two steps still need photos taken on site: forming and drying. Each one gets swapped in, and its note goes with it."
 }
 };
