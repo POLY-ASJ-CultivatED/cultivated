@@ -399,6 +399,7 @@
   width: 18px;
   height: 18px;
   flex: none;
+  align-self: center;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -412,19 +413,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-5);
+  gap: var(--sp-4) var(--sp-5);
   margin-top: var(--sp-4);
 }
 .mx-donut {
-  width: 168px;
-  height: 168px;
+  width: min(168px, 44vw);
+  height: min(168px, 44vw);
   border-radius: 50%;
   position: relative;
   flex: none;
 }
 .mx-donut-hole {
   position: absolute;
-  inset: 26px;
+  inset: 15.5%;
   background: var(--surface);
   border-radius: 50%;
   display: flex;
@@ -437,16 +438,18 @@
 .mx-donut-hole b { font-size: 1.1rem; color: var(--ink); }
 .mx-donut-hole span { font-size: 11px; color: var(--muted); }
 
-.mx-legend { display: grid; gap: 6px; margin: 0; }
+.mx-legend { display: grid; gap: 6px; margin: 0; min-width: 0; }
 .mx-legend-row {
   margin: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   font-size: var(--fs-meta);
   color: var(--ink-soft);
 }
-.mx-legend-row b { color: var(--ink); font-weight: 600; margin-left: auto; }
+.mx-legend-row span { min-width: 0; overflow-wrap: anywhere; }
+.mx-legend-row b { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .mx-legend .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .mx-legend .swatch.a { background: var(--accent); }
 .mx-legend .swatch.b { background: var(--muted); }
@@ -462,3 +465,9 @@
 .mx-stack i.a { background: var(--accent); }
 .mx-stack i.b { background: var(--muted); }
 .mx-stack-wrap .mx-legend { margin-top: var(--sp-3); }
+
+/* 任务详情里的数字卡：窄屏不让大号数字把卡片撑破 */
+.mx-sec .metric-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mx-sec .metric { min-width: 0; }
+.mx-sec .metric b { font-size: clamp(20px, 6vw, 28px); overflow-wrap: anywhere; }
+.mx-sec .metric span { overflow-wrap: anywhere; }

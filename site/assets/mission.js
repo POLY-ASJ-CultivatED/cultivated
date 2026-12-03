@@ -436,6 +436,11 @@
         links.appendChild(a);
       });
     }
+
+    // 图表是渲染后才进 DOM 的，让动效脚本重新扫一遍，条形才会长出来
+    if (window.CE_MOTION && typeof window.CE_MOTION.rescan === "function") {
+      window.CE_MOTION.rescan();
+    }
   }
 
   if (document.readyState === "loading") {
