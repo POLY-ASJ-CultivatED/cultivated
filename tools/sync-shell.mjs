@@ -22,6 +22,7 @@ export const TARGETS = [
   "index.html",
   "evidence.html",
   "artifacts.html",
+  "mission.html",
   "changelog.html",
   "feedback.html",
   "team.html",
