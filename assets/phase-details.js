@@ -44,7 +44,7 @@
     var row = el("div", "metric-row");
     items.forEach(function (mt) {
       var card = el("div", "metric");
-      card.appendChild(el("b", null, mt.v));
+      card.appendChild(el("b", null, pick(mt.v, l)));
       card.appendChild(el("span", null, pick(mt.label, l)));
       row.appendChild(card);
     });
@@ -109,13 +109,22 @@
 
       if (sec.type === "handbook" && m.handbook) {
         s.appendChild(el("blockquote", "mx-quote", pick(m.handbook.en, "en")));
-        s.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
+        // 手册原文本身是英文，英文页不再重复一行；中文页才补译文
+        if (l === "zh") s.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
         s.appendChild(el("p", "mx-source", pick(m.handbook.where, l)));
       }
 
       (sec.p || []).forEach(function (k) {
         s.appendChild(el("p", "prose", pick(k, l)));
       });
+
+      if (sec.steps) {
+        var ol = el("ol", "mx-steps");
+        (sec.steps || []).forEach(function (k) {
+          ol.appendChild(el("li", null, pick(k, l)));
+        });
+        s.appendChild(ol);
+      }
 
       if (sec.metrics) s.appendChild(metricRow(sec.metrics, l));
 
@@ -142,7 +151,7 @@
       var s1 = el("div", "mx-sec");
       s1.appendChild(secHead("01", pick("k1260", l)));
       s1.appendChild(el("blockquote", "mx-quote", pick(m.handbook.en, "en")));
-      s1.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
+      if (l === "zh") s1.appendChild(el("p", "mx-quote-zh", pick(m.handbook.zh, l)));
       s1.appendChild(el("p", "mx-source", pick(m.handbook.where, l)));
       box.appendChild(s1);
     }
@@ -236,8 +245,9 @@
 
       art.appendChild(m.detail ? renderDetail(m, l) : renderLegacy(m, l));
 
-      // 完整版里证据图已经放在各节，不再重复铺一遍成品墙
-      if (!m.detail) {
+      // 完整版里证据图已经放在各节，就不再重复铺成品墙；
+      // 过程照片本身就是核心证据的任务（M9）用 outputsAfterDetail 保留
+      if (!m.detail || m.outputsAfterDetail) {
         var outs = renderOutputs(m, l);
         if (outs) art.appendChild(outs);
       }
