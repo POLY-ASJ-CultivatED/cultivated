@@ -16,14 +16,12 @@ import path from "node:path";
 import { applyBlocks, runCli } from "./lib/partial-sync.mjs";
 
 const PROJECT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const TABS = ["index", "evidence", "artifacts", "missions"];
+const TABS = ["index", "evidence", "artifacts"];
 
 export const TARGETS = [
   "index.html",
   "evidence.html",
   "artifacts.html",
-  "missions.html",
-  "mission.html",
   "changelog.html",
   "feedback.html",
   "team.html",
@@ -35,10 +33,9 @@ export const TARGETS = [
   "artifacts/story-world.html"
 ];
 
-// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」，任务详情算「任务」
+// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」
 export function activeTab(page) {
   if (page.startsWith("artifacts/") || page === "story-our-climate.html") return "artifacts";
-  if (page === "mission.html") return "missions";
   const base = path.posix.basename(page).replace(/\.html$/, "");
   return TABS.includes(base) ? base : "";
 }

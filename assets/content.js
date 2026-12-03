@@ -34,8 +34,8 @@ window.CE_CONTENT = {
 "en": "Climate story →"
 },
 "k0015": {
-"zh": "四个任务的做法与成果 →",
-"en": "How the four missions were done →"
+"zh": "四个任务的做法与记录 →",
+"en": "How each mission was done →"
 },
 "k0016": {
 "zh": "Our Climate",
@@ -1333,10 +1333,6 @@ window.CE_CONTENT = {
 "zh": "任务",
 "en": "Missions"
 },
-"k0703": {
-"zh": "四个任务总览",
-"en": "All four missions"
-},
 "k0707": {
 "zh": "关于",
 "en": "About"
@@ -1364,66 +1360,6 @@ window.CE_CONTENT = {
 "k0715": {
 "zh": "把减碳做成可核对的证据",
 "en": "Carbon cuts, made checkable"
-},
-"k0759": {
-"zh": "三个阶段，每个阶段四个任务",
-"en": "Three phases, four missions each"
-},
-"k0760": {
-"zh": "每个阶段四个任务，查的都是同一件事：这所学校能减掉多少碳。主任务一笔一笔记账，三个可选任务各管一段：纸、用纸的习惯、社区回收。Our Climate 的四个位置已经定好；Our Food 和 Our World 的四个位置，等与老师商讨之后再填。",
-"en": "Every phase has four missions, and all of them ask how much carbon this school can cut. The main mission keeps the ledger, and the three optional ones each take one piece of the work: paper, paper habits and community recycling. Our Climate's four slots are set; the other two phases wait until students talk with the teacher."
-},
-"k0763": {
-"zh": "Kellie · Shawn",
-"en": "Kellie · Shawn"
-},
-"k0766": {
-"zh": "交通、餐食、用电一天天记进账本，每一项减排都有数字可查。",
-"en": "The group logs travel, meals and electricity day by day, so every emission cut has a number behind it."
-},
-"k0768": {
-"zh": "阶段一",
-"en": "Phase one"
-},
-"k0769": {
-"zh": "Leo · Andrew",
-"en": "Leo · Andrew"
-},
-"k0772": {
-"zh": "废纸 → 纸浆 → 新纸，六步亲手走完一个循环，七张过程照片。",
-"en": "The team turns waste paper into pulp and then back into new paper over six steps done by hand, and it keeps seven process photos."
-},
-"k0774": {
-"zh": "阶段二",
-"en": "Phase two"
-},
-"k0775": {
-"zh": "Nathalie · Sunny",
-"en": "Nathalie · Sunny"
-},
-"k0778": {
-"zh": "数了一周校园用纸，最该减的是重复的一次性打印；作业不用动。",
-"en": "The students counted a week of campus paper use, and they found the biggest saving is duplicate single-use printing. Homework stays."
-},
-"k0780": {
-"zh": "阶段三",
-"en": "Phase three"
-},
-"k0781": {
-"zh": "Dora · Ann",
-"en": "Dora · Ann"
-},
-"k0784": {
-"zh": "问了社区管回收的老师和每天来投递的同学：东西投进去，卡在哪一步才没被回收。",
-"en": "The group interviewed the teacher who runs the community recycling point and the students who drop things off every day, to find out where an item goes in and never comes out recycled."
-},
-"k0785": {
-"zh": "← 回成果库",
-"en": "← Back to artifacts"
-},
-"k0805": {
-"zh": "任务 · CultivatED",
-"en": "Missions · CultivatED"
 },
 "k0812": {
 "zh": "正在加载",
@@ -1885,10 +1821,6 @@ window.CE_CONTENT = {
 "zh": "Our Climate · 完整故事 · CultivatED",
 "en": "Our Climate · Full story · CultivatED"
 },
-"k0983": {
-"zh": "完整故事按阶段分开了，这里是 Our Climate 那一篇。",
-"en": "The full stories are now split by phase, and this is the Our Climate one."
-},
 "k0992": {
 "zh": "八个人，四项任务",
 "en": "Eight people, four missions"
@@ -1960,10 +1892,6 @@ window.CE_CONTENT = {
 "k1028": {
 "zh": "关于我们 · CultivatED",
 "en": "About us · CultivatED"
-},
-"k1036": {
-"zh": "这一页已改名为成果库，正在跳转。",
-"en": "This page is now called Artifacts, so it is redirecting."
 },
 "k1037": {
 "zh": "中文",
