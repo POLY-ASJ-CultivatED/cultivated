@@ -986,7 +986,7 @@ section { padding: var(--sp-56) 0; }
   align-items: center;
   min-height: var(--sp-44);
   margin-top: var(--sp-1, 4px);
-  color: var(--accent);
+  color: var(--ink);
   font-size: var(--fs-meta, 13px);
   text-decoration: none;
 } @media (hover: hover) and (pointer: fine) { .site-foot .about-link:hover { text-decoration: underline; } }
