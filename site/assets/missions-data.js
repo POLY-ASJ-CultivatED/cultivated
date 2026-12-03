@@ -159,6 +159,33 @@ window.CE.missionDetail = {
     links: [
       { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
       { href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx", label: "k1183" }
+    ],
+    outputsAfterDetail: true,
+    detail: [
+      { no: "01", type: "handbook", h: "k1260" },
+      { no: "02", h: "k1261", p: ["k1277"] },
+      {
+        no: "03", h: "k1359", p: [],
+        steps: ["k1360", "k1361", "k1362", "k1363", "k1364", "k1365"]
+      },
+      {
+        no: "04", h: "k1366", p: ["k1279"],
+        metrics: [
+          { v: { zh: "6 步", en: "6 steps" }, label: "k1367" },
+          { v: { zh: "7 张", en: "7" }, label: "k1368" },
+          { v: { zh: "8 页", en: "8" }, label: "k1369" },
+          { v: { zh: "2 版", en: "2" }, label: "k1370" }
+        ]
+      },
+      { no: "05", h: "k1371", p: ["k1372"], note: "k1373" },
+      { no: "06", h: "k1168", p: ["k1169"] },
+      {
+        no: "07", h: "k1374", p: ["k1375"], links: [
+          { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
+          { href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx", label: "k1183" },
+          { href: "evidence.html", label: "k1267" }
+        ]
+      }
     ]
   },
 

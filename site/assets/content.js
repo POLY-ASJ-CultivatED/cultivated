@@ -3024,5 +3024,73 @@ window.CE_CONTENT = {
 "k1358": {
 "zh": "按编号排。点上面的卡片可以直接跳到这里；每节都写清做了哪几步、留下了什么数字。",
 "en": "In number order. Tap a card above to jump here. Each record lists the steps taken and the numbers they produced."
+},
+"k1359": {
+"zh": "六步流程",
+"en": "Six steps"
+},
+"k1360": {
+"zh": "① 收纸：挑干净的废纸，去掉胶带、塑料膜和订书钉，撕成小块。",
+"en": "① Collect. Pick clean waste paper, pull off tape, plastic film and staples, tear it into small pieces."
+},
+"k1361": {
+"zh": "② 浸泡：整张浸进水里，揉软，撕一角看纤维散没散。",
+"en": "② Soak. Keep it under water, rub it soft, then tear a corner to see whether the fibres have opened."
+},
+"k1362": {
+"zh": "③ 打浆：先放纸再加水，水比纸略多一点，打到看不见整块。",
+"en": "③ Blend. Paper goes in first, then slightly more water. Blend until no whole pieces are left."
+},
+"k1363": {
+"zh": "④ 稀释冲洗：太稀抄不起来就补纸浆，顺手把杂质冲掉。",
+"en": "④ Dilute and rinse. If the pulp is too thin to lift, add more and rinse the debris out."
+},
+"k1364": {
+"zh": "⑤ 抄纸压水：纸浆铺在网框上，水漏走、纤维留下，轻压挤掉余水。",
+"en": "⑤ Form and press. Spread the pulp on a screen, let the water run through, press gently."
+},
+"k1365": {
+"zh": "⑥ 晾干揭纸：平放晾到彻底干，再慢慢揭下来，修边。",
+"en": "⑥ Dry and peel. Leave it flat until fully dry, peel it off slowly, trim the edges."
+},
+"k1366": {
+"zh": "做出来的东西",
+"en": "What came out"
+},
+"k1367": {
+"zh": "从收纸到晾干",
+"en": "collect to dry"
+},
+"k1368": {
+"zh": "过程照片",
+"en": "process photos"
+},
+"k1369": {
+"zh": "双语幻灯片",
+"en": "bilingual slides"
+},
+"k1370": {
+"zh": "中英各一份",
+"en": "one in each language"
+},
+"k1371": {
+"zh": "试错",
+"en": "Trial and error"
+},
+"k1372": {
+"zh": "第一次抄出来的纸一碰就碎，浆太稀；补了浆才立住。也试过用勺子搅浆，不如用手。",
+"en": "The first sheet fell apart at a touch; the pulp was too thin. More pulp made it hold. Stirring with a spoon worked worse than stirring by hand."
+},
+"k1373": {
+"zh": "六步里前四步有现场照片，抄纸和晾干用的是幻灯片里的示意图。补到实拍会一张张换掉。",
+"en": "Four of the six steps have photos taken on site. Forming and drying are diagrams in the deck, and each real photo will replace a diagram as it arrives."
+},
+"k1374": {
+"zh": "接下来",
+"en": "Next"
+},
+"k1375": {
+"zh": "要补的是抄纸和晾干两步的现场照片；拍到就换上，对应说明一起删。",
+"en": "Two steps still need photos taken on site: forming and drying. Each one gets swapped in, and its note goes with it."
 }
 };
