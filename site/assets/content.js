@@ -3020,5 +3020,49 @@ window.CE_CONTENT = {
 "k0749": {
 "zh": "任务 · CultivatED",
 "en": "Mission · CultivatED"
+},
+"k1376": {
+"zh": "来源是支付宝记账本：按时间和商户一笔笔归类，首页金额和每天小计对得上。跟交通无关的交易不公开。",
+"en": "The source is the Alipay ledger: rows sorted by time and merchant, and the page totals match the daily subtotals. Transactions unrelated to transport stay private."
+},
+"k1377": {
+"zh": "记了多少",
+"en": "How much was logged"
+},
+"k1378": {
+"zh": "天，11 月 2 日到 20 日",
+"en": "days, 2 to 20 November"
+},
+"k1379": {
+"zh": "条交通记录",
+"en": "transport rows"
+},
+"k1380": {
+"zh": "次月度对照",
+"en": "monthly comparisons"
+},
+"k1381": {
+"zh": "张骑行订单页面",
+"en": "ride order pages"
+},
+"k1382": {
+"zh": "钱都去哪了",
+"en": "Where the money went"
+},
+"k1383": {
+"zh": "怎么核对",
+"en": "How to check it"
+},
+"k1384": {
+"zh": "账本截图、逐笔记录和月度合计都在证据页，来源和口径写在一起。",
+"en": "The screenshot, the row-by-row records and the monthly totals are on the evidence page, with their sources and method in one place."
+},
+"k1385": {
+"zh": "11 月交通",
+"en": "November transport"
+},
+"k1386": {
+"zh": "按金额分。低碳单笔金额小，所以占的份额比笔数少得多。",
+"en": "Split by money. A low-carbon ride costs little, so its share of the total is far smaller than its share of rows."
 }
 };

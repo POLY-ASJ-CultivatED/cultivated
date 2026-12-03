@@ -60,13 +60,22 @@ window.CE.missionDetail = {
     // 详情页的完整版：分节 + 数字卡 + 图表 + 证据图。内容与数字都取自已有核定记录，
     // 缺的地方写「待补」，不编。
     detail: [
-      { no: "01", type: "handbook", h: "k1260" },
-      { no: "02", h: "k1261", p: ["k1272"] },
+      { no: "01", type: "handbook", h: "k1260", ic: "book" },
+      { no: "02", h: "k1261", p: ["k1272"], ic: "bulb" },
       {
-        no: "03", h: "k1331", p: ["k1332", "k1333", "k1334"]
+        no: "03", h: "k1331", p: ["k1332", "k1376"], ic: "table"
       },
       {
-        no: "04", h: "k1335", p: ["k1336"],
+        no: "04", h: "k1377", p: ["k1333"], note: "k1334", ic: "calendar",
+        metrics: [
+          { v: { zh: "19 天", en: "19" }, label: "k1378" },
+          { v: { zh: "106 条", en: "106" }, label: "k1379" },
+          { v: { zh: "2 次", en: "2" }, label: "k1380" },
+          { v: { zh: "60 张", en: "60" }, label: "k1381" }
+        ]
+      },
+      {
+        no: "05", h: "k1335", p: ["k1336"], ic: "coin",
         metrics: [
           { v: "¥211.66", label: "k1337" },
           { v: "¥60.20", label: "k1338" },
@@ -75,7 +84,7 @@ window.CE.missionDetail = {
         ]
       },
       {
-        no: "05", h: "k1341", p: ["k1342"],
+        no: "06", h: "k1341", p: ["k1342"], ic: "chart",
         charts: [
           {
             rows: [
@@ -99,14 +108,39 @@ window.CE.missionDetail = {
         ]
       },
       {
-        no: "06", h: "k1349", p: ["k1350"],
+        no: "07", h: "k1382", ic: "pie",
+        donut: {
+          segments: [{ pct: 28.4, tone: "a" }, { pct: 71.6, tone: "b" }],
+          center: "¥211.66",
+          centerLabel: "k1385",
+          legend: [
+            { label: "k1338", value: "¥60.20 · 28%", tone: "a" },
+            { label: "k1339", value: "¥151.46 · 72%", tone: "b" }
+          ]
+        },
+        stack: {
+          segments: [{ pct: 72.7, tone: "a" }, { pct: 27.3, tone: "b" }],
+          legend: [
+            { label: "k1338", value: "73%", tone: "a" },
+            { label: "k1339", value: "27%", tone: "b" }
+          ]
+        },
+        note: "k1386"
+      },
+      {
+        no: "08", h: "k1349", p: ["k1350"], ic: "clock",
         figure: { img: "assets/img/ledger.jpg", caption: "k1351" }
       },
-      { no: "07", h: "k1352", p: ["k1353"], note: "k1354" },
+      { no: "09", h: "k1352", p: ["k1353"], note: "k1354", ic: "alert" },
       {
-        no: "08", h: "k1355", p: ["k1356"], links: [
+        no: "10", h: "k1383", p: ["k1384"], ic: "check", links: [
           { href: "evidence.html", label: "k1163" },
           { href: "story-our-climate.html", label: "k1164" }
+        ]
+      },
+      {
+        no: "11", h: "k1355", p: ["k1356"], ic: "arrow", links: [
+          { href: "evidence.html", label: "k1163" }
         ]
       }
     ]
