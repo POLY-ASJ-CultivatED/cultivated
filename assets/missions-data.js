@@ -196,14 +196,14 @@ window.CE.missionDetail = {
     ],
     outputsAfterDetail: true,
     detail: [
-      { no: "01", type: "handbook", h: "k1260" },
-      { no: "02", h: "k1261", p: ["k1277"] },
+      { no: "01", type: "handbook", h: "k1260", ic: "book" },
+      { no: "02", h: "k1261", p: ["k1277"], ic: "bulb" },
       {
-        no: "03", h: "k1359", p: [],
+        no: "03", h: "k1359", p: [], ic: "list",
         steps: ["k1360", "k1361", "k1362", "k1363", "k1364", "k1365"]
       },
       {
-        no: "04", h: "k1366", p: ["k1279"],
+        no: "04", h: "k1366", p: ["k1279"], ic: "doc",
         metrics: [
           { v: { zh: "6 步", en: "6 steps" }, label: "k1367" },
           { v: { zh: "7 张", en: "7" }, label: "k1368" },
@@ -211,10 +211,10 @@ window.CE.missionDetail = {
           { v: { zh: "2 版", en: "2" }, label: "k1370" }
         ]
       },
-      { no: "05", h: "k1371", p: ["k1372"], note: "k1373" },
-      { no: "06", h: "k1168", p: ["k1169"] },
+      { no: "05", h: "k1371", p: ["k1372"], note: "k1373", ic: "alert" },
+      { no: "06", h: "k1168", p: ["k1169"], ic: "bulb" },
       {
-        no: "07", h: "k1374", p: ["k1375"], links: [
+        no: "07", h: "k1374", p: ["k1375"], ic: "arrow", links: [
           { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
           { href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx", label: "k1183" },
           { href: "evidence.html", label: "k1267" }
@@ -243,18 +243,16 @@ window.CE.missionDetail = {
       { href: "evidence.html", label: "k1267" },
       { href: "artifacts.html", label: "k1268" }
     ] },
-    sections: [
+    detail: [
+      { no: "01", type: "handbook", h: "k1260", ic: "book" },
+      { no: "02", h: "k1261", p: ["k1282"], ic: "bulb" },
+      { no: "03", h: "k1187", p: ["k1188"], ic: "table" },
+      { no: "04", h: "k1189", p: ["k1190"], ic: "alert" },
       {
-        h: "k1187",
-        p: "k1188"
-      },
-      {
-        h: "k1189",
-        p: "k1190"
-      },
-      {
-        h: "k1191",
-        p: "k1192"
+        no: "05", h: "k1191", p: ["k1192"], note: "k1284", ic: "arrow", links: [
+          { href: "evidence.html", label: "k1267" },
+          { href: "artifacts.html", label: "k1268" }
+        ]
       }
     ],
     outputs: [],
@@ -281,18 +279,16 @@ window.CE.missionDetail = {
       { href: "evidence.html", label: "k1267" },
       { href: "artifacts.html", label: "k1268" }
     ] },
-    sections: [
+    detail: [
+      { no: "01", type: "handbook", h: "k1260", ic: "book" },
+      { no: "02", h: "k1261", p: ["k1287"], ic: "bulb" },
+      { no: "03", h: "k1196", p: ["k1197"], ic: "users" },
+      { no: "04", h: "k1198", p: ["k1199"], ic: "alert" },
       {
-        h: "k1196",
-        p: "k1197"
-      },
-      {
-        h: "k1198",
-        p: "k1199"
-      },
-      {
-        h: "k1200",
-        p: "k1201"
+        no: "05", h: "k1200", p: ["k1201"], note: "k1289", ic: "doc", links: [
+          { href: "evidence.html", label: "k1267" },
+          { href: "artifacts.html", label: "k1268" }
+        ]
       }
     ],
     outputs: [],

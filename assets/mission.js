@@ -149,7 +149,9 @@
     alert: "M12 4 2 20h20zM12 10v5M12 17.5v.5",
     check: "M4 12l5 5L20 6",
     arrow: "M4 12h15M13 6l6 6-6 6",
-    doc: "M6 3h8l4 4v14H6zM14 3v5h4"
+    doc: "M6 3h8l4 4v14H6zM14 3v5h4",
+    list: "M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01",
+    users: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M16 15c3 0 5 2 5 5"
   };
 
   function icon(name) {
