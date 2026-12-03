@@ -56,6 +56,59 @@ window.CE.missionDetail = {
     links: [
       { href: "evidence.html", label: "k1163" },
       { href: "story-our-climate.html", label: "k1164" }
+    ],
+    // 详情页的完整版：分节 + 数字卡 + 图表 + 证据图。内容与数字都取自已有核定记录，
+    // 缺的地方写「待补」，不编。
+    detail: [
+      { no: "01", type: "handbook", h: "k1260" },
+      { no: "02", h: "k1261", p: ["k1272"] },
+      {
+        no: "03", h: "k1331", p: ["k1332", "k1333", "k1334"]
+      },
+      {
+        no: "04", h: "k1335", p: ["k1336"],
+        metrics: [
+          { v: "¥211.66", label: "k1337" },
+          { v: "¥60.20", label: "k1338" },
+          { v: "¥151.46", label: "k1339" },
+          { v: "¥788.51", label: "k1340" }
+        ]
+      },
+      {
+        no: "05", h: "k1341", p: ["k1342"],
+        charts: [
+          {
+            rows: [
+              { label: "k0545", val: "k0546", pct: 100, ghost: true },
+              { label: "k0547", val: "k0548", pct: 17.7 },
+              { label: "k0848", val: "k0550", pct: 6.4, ghost: true },
+              { label: "k0850", val: "k0552", pct: 23.4 }
+            ],
+            legend: ["k0852", "k0554"],
+            caption: "k1343"
+          },
+          {
+            rows: [
+              { label: "k0545", val: "k1344", pct: 42.1, ghost: true },
+              { label: "k0547", val: "k1345", pct: 10.5 },
+              { label: "k0848", val: "k1346", pct: 29.8, ghost: true },
+              { label: "k0850", val: "k1347", pct: 100 }
+            ],
+            caption: "k1348"
+          }
+        ]
+      },
+      {
+        no: "06", h: "k1349", p: ["k1350"],
+        figure: { img: "assets/img/ledger.jpg", caption: "k1351" }
+      },
+      { no: "07", h: "k1352", p: ["k1353"], note: "k1354" },
+      {
+        no: "08", h: "k1355", p: ["k1356"], links: [
+          { href: "evidence.html", label: "k1163" },
+          { href: "story-our-climate.html", label: "k1164" }
+        ]
+      }
     ]
   },
 

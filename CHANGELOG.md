@@ -6,6 +6,19 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## v211 — 2026-12-03
+
+任务详情并入阶段页，阶段页下半屏直接铺开四个任务的做法与记录。
+
+- 退役独立任务页：`site/mission.html` 改成跳转壳，`site/assets/mission.js` 删除；旧链接带 `?m=` 打开时自动跳到 `artifacts/our-climate.html#m-<id>`
+- `site/artifacts/our-climate.html` 下半屏新增「四个任务的做法与记录」：四个任务按编号依次铺开，点上面四张卡直接滚到对应段落（靠 `scroll-margin-top` 让出吸顶导航的高度）
+- 新脚本 `site/assets/phase-details.js`：有 `detail` 的任务（L3）走完整版（01 手册原文 / 02 理解 / 03 账本怎么记 / 04 十一月账本三张数字卡 / 05 两张对比图 / 06 11 月 20 日的账本截图 / 07 三套数未并 / 08 接下来）；M9 / M10 / M14 仍用原来的四段结构，不硬套
+- `site/assets/missions-data.js`：L3 增加声明式 `detail` 字段，数字全部沿用已有核定值（¥211.66 / 低碳 16 笔 ¥60.20 / 打车 6 笔 ¥151.46 / 10 月 ¥788.51 / 打车 24→6 笔 / 地铁骑行 17→57 次 / ¥854.39→¥151.46 / ¥54.60→¥200.10）
+- `site/assets/content.js`：新增 L3 详情文案 k1331–k1356、详情区说明 k1357–k1358；删掉随任务页退役的 k0728 / k0729 / k0749
+- 链接统一：`missions.html` 四张卡与 `story-our-climate.html` 八处入口都改指 `artifacts/our-climate.html#m-*`
+- 样式：`missions.css` 新增 `.phase-detail` / `.pd-mission` / `.pd-head` / `.pd-chart` / `.pd-outs`，手机上成品图两列
+- 核对：390 / 1440 宽截图；锚点跳转实测（`#m-m9` 落点距顶部 96px）；页面无 JS 报错；`ce check` 全过
+
 ## v210 — 2026-12-03
 
 任务归属彻底统一到 Our Climate。

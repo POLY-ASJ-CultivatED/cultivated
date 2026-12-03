@@ -1365,18 +1365,6 @@ window.CE_CONTENT = {
 "zh": "把减碳做成可核对的证据",
 "en": "Carbon cuts, made checkable"
 },
-"k0728": {
-"zh": "成品与记录",
-"en": "Outputs and records"
-},
-"k0729": {
-"zh": "← 回任务列表",
-"en": "← Back to missions"
-},
-"k0749": {
-"zh": "任务 · CultivatED",
-"en": "Mission · CultivatED"
-},
 "k0759": {
 "zh": "三个阶段，每个阶段四个任务",
 "en": "Three phases, four missions each"
@@ -2924,5 +2912,117 @@ window.CE_CONTENT = {
 "k1330": {
 "zh": "阶段 03 · 还没开始",
 "en": "PHASE 03 · NOT STARTED"
+},
+"k1331": {
+"zh": "账本怎么记",
+"en": "How the ledger works"
+},
+"k1332": {
+"zh": "每笔出行都记进账本：日期、时间、方式、金额。打车和地铁骑行分开列，月底各算各的。",
+"en": "Every trip goes in: date, time, mode and amount. Taxi rows and metro-and-bike rows keep separate columns, and each gets its own monthly total."
+},
+"k1333": {
+"zh": "账本在手机上，一条一条连着订单页面。到 11 月底，里面有 106 条交通记录和两次月度对照。",
+"en": "The ledger lives on a phone and every row links to its order page. By late November it held 106 transport rows and two monthly comparisons."
+},
+"k1334": {
+"zh": "四步走：逐笔记账、月底对照、挑出能替代的项、拍板改哪几件。",
+"en": "Four steps: log each trip, compare at month end, list what can be swapped, decide which items to change."
+},
+"k1335": {
+"zh": "11 月的账本",
+"en": "The November ledger"
+},
+"k1336": {
+"zh": "11 月核定下来是 22 笔交通，共 ¥211.66。16 笔低碳占 ¥60.20；6 笔打车 ¥151.46，单列，不算进低碳。10 月同一口径是 ¥788.51。",
+"en": "November checks out at 22 transport rows for ¥211.66. Sixteen low-carbon rows make ¥60.20. The six taxi rows make ¥151.46 and stay outside the low-carbon count. October on the same basis comes to ¥788.51."
+},
+"k1337": {
+"zh": "11 月交通总支出（22 笔）",
+"en": "November transport total, 22 rows"
+},
+"k1338": {
+"zh": "其中低碳 16 笔",
+"en": "Low-carbon rows: 16"
+},
+"k1339": {
+"zh": "打车 6 笔，单列不计低碳",
+"en": "Taxi: 6 rows, kept outside"
+},
+"k1340": {
+"zh": "10 月对照（同一口径）",
+"en": "October, same basis"
+},
+"k1341": {
+"zh": "少打车，多骑车",
+"en": "Fewer taxis, more bikes"
+},
+"k1342": {
+"zh": "打车从 10 月 24 笔降到 11 月 6 笔，地铁和骑行从 17 笔涨到 57 次。钱上差得更明显：打车 ¥854.39 掉到 ¥151.46，地铁骑行 ¥54.60 涨到 ¥200.10。",
+"en": "Taxi rows went from 24 in October to 6 in November, and metro-and-bike trips from 17 to 57. The money moves further: taxi spend fell from ¥854.39 to ¥151.46, while metro and bike rose from ¥54.60 to ¥200.10."
+},
+"k1343": {
+"zh": "金额对比：灰是 10 月，陶土色是 11 月。",
+"en": "Money first: grey is October, clay is November."
+},
+"k1344": {
+"zh": "24 笔",
+"en": "24 rows"
+},
+"k1345": {
+"zh": "6 笔",
+"en": "6 rows"
+},
+"k1346": {
+"zh": "17 笔",
+"en": "17 rows"
+},
+"k1347": {
+"zh": "57 次",
+"en": "57 trips"
+},
+"k1348": {
+"zh": "同样看笔数：打车单价高，钱掉得比笔数快。",
+"en": "Same four groups by row count: a taxi row costs more, so the money falls faster than the rows."
+},
+"k1349": {
+"zh": "11 月 20 日这一天",
+"en": "One day in the ledger"
+},
+"k1350": {
+"zh": "这天花了 ¥17.70，交通一笔 ¥1.80，16:06 哈啰出行。11 月这样的低碳出行一共 16 笔。",
+"en": "The day came to ¥17.70. Transport was one row of ¥1.80 at 16:06, a HelloBike ride. November had 16 low-carbon rows like it."
+},
+"k1351": {
+"zh": "账本截图：2026 年 11 月，交通总支出 ¥211.66。",
+"en": "Ledger screenshot: November 2026, ¥211.66 on transport."
+},
+"k1352": {
+"zh": "三套数还没并成一套",
+"en": "Three counts, still apart"
+},
+"k1353": {
+"zh": "账本、PPT、故事页各数各的，三套并排摆着，等拍板。打车不算低碳是一开始定的规矩，之后没改。",
+"en": "The ledger, the deck and the story page count in their own ways, and all three sit side by side until someone decides. Taxi rides staying out of the low-carbon count was set at the start and has not changed."
+},
+"k1354": {
+"zh": "差异在怎么数：账本按订单页面一笔笔算，故事页用核定过的月度总计，PPT 又是另一套。",
+"en": "The difference is how they count: the ledger goes row by row from order pages, the story page uses the checked monthly total, and the deck has a third way."
+},
+"k1355": {
+"zh": "接下来",
+"en": "Next"
+},
+"k1356": {
+"zh": "12 月 18 日交书面方案，把 11 月账本和另外三个任务的结果并到一起。",
+"en": "The written proposal is due 18 December. It will bring the November ledger together with the other three missions."
+},
+"k1357": {
+"zh": "四个任务的做法与记录",
+"en": "How each mission was done"
+},
+"k1358": {
+"zh": "按编号排。点上面的卡片可以直接跳到这里；每节都写清做了哪几步、留下了什么数字。",
+"en": "In number order. Tap a card above to jump here. Each record lists the steps taken and the numbers they produced."
 }
 };
