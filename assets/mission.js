@@ -136,11 +136,97 @@
     return wrap;
   }
 
+  // 小节图标：只用线条，跟着正文字色走
+  var ICONS = {
+    book: "M4 5c0-1 1-2 2-2h5v16H6c-1 0-2 1-2 2V5zM20 5c0-1-1-2-2-2h-5v16h5c1 0 2 1 2 2V5z",
+    bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
+    table: "M3 5h18v14H3zM3 10h18M9 10v9M15 10v9",
+    calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 9l4 4 4-4M12 13v5",
+    chart: "M4 20V10M10 20V4M16 20v-8M22 20H2",
+    pie: "M12 3a9 9 0 1 0 9 9h-9z",
+    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+    alert: "M12 4 2 20h20zM12 10v5M12 17.5v.5",
+    check: "M4 12l5 5L20 6",
+    arrow: "M4 12h15M13 6l6 6-6 6",
+    doc: "M6 3h8l4 4v14H6zM14 3v5h4"
+  };
+
+  function icon(name) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "icon mx-ic");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", ICONS[name] || ICONS.doc);
+    svg.appendChild(path);
+    return svg;
+  }
+
+  // 环形：分段占比，中间压一个总数
+  function donutBlock(d, l) {
+    var box = el("div", "mx-donut-wrap");
+    var ring = el("div", "mx-donut");
+    var stops = [];
+    var at = 0;
+    (d.segments || []).forEach(function (s) {
+      var color = s.tone === "b" ? "var(--muted)" : "var(--accent)";
+      stops.push(color + " " + at + "% " + (at + s.pct) + "%");
+      at += s.pct;
+    });
+    ring.style.background = "conic-gradient(" + stops.join(", ") + ")";
+    var hole = el("div", "mx-donut-hole");
+    if (d.center) hole.appendChild(el("b", null, d.center));
+    if (d.centerLabel) hole.appendChild(el("span", null, pick(d.centerLabel, l)));
+    ring.appendChild(hole);
+    box.appendChild(ring);
+    if (d.legend) {
+      var lg = el("div", "mx-legend");
+      d.legend.forEach(function (row) {
+        var line = el("p", "mx-legend-row");
+        line.appendChild(el("i", "swatch " + (row.tone === "b" ? "b" : "a")));
+        line.appendChild(el("span", null, pick(row.label, l)));
+        if (row.value) line.appendChild(el("b", null, row.value));
+        lg.appendChild(line);
+      });
+      box.appendChild(lg);
+    }
+    if (d.caption) box.appendChild(el("p", "note", pick(d.caption, l)));
+    return box;
+  }
+
+  // 堆叠条：一条里分几段，用来比构成
+  function stackBlock(d, l) {
+    var box = el("div", "mx-stack-wrap");
+    var bar = el("div", "mx-stack");
+    (d.segments || []).forEach(function (s) {
+      var seg = el("i", s.tone === "b" ? "b" : "a");
+      seg.style.width = Math.max(2, s.pct) + "%";
+      seg.title = s.value || "";
+      bar.appendChild(seg);
+    });
+    box.appendChild(bar);
+    if (d.legend) {
+      var lg = el("div", "mx-legend");
+      d.legend.forEach(function (row) {
+        var line = el("p", "mx-legend-row");
+        line.appendChild(el("i", "swatch " + (row.tone === "b" ? "b" : "a")));
+        line.appendChild(el("span", null, pick(row.label, l)));
+        if (row.value) line.appendChild(el("b", null, row.value));
+        lg.appendChild(line);
+      });
+      box.appendChild(lg);
+    }
+    if (d.caption) box.appendChild(el("p", "note", pick(d.caption, l)));
+    return box;
+  }
+
   function renderDetail(wrap, m, l) {
     (m.detail || []).forEach(function (sec) {
       var s = el("div", "mx-sec");
       var head = el("div", "mx-sechead");
       head.appendChild(el("span", "mx-num", sec.no));
+      if (sec.ic) head.appendChild(icon(sec.ic));
       head.appendChild(el("h2", null, pick(sec.h, l)));
       s.appendChild(head);
 
@@ -165,6 +251,9 @@
       (sec.charts || []).forEach(function (c) {
         s.appendChild(chartBlock(c, l));
       });
+
+      if (sec.donut) s.appendChild(donutBlock(sec.donut, l));
+      if (sec.stack) s.appendChild(stackBlock(sec.stack, l));
 
       if (sec.figure) {
         var fig = el("figure", "figure");
