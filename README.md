@@ -100,7 +100,7 @@
 
 ## 我们怎么实现的
 
-<img src="site/assets/readme/system.svg" alt="流程图：content.js、data.js、missions-data.js 进入 site/ 源目录，经 ce.mjs check 的四道门槛，由 deploy 整棵拷到部署仓库并推送到 GitHub Pages 的 main 分支，线上版本 v223" width="100%">
+<img src="site/assets/readme/system.svg" alt="流程图：content.js、data.js、missions-data.js 进入 site/ 源目录，经 ce.mjs check 的四道门槛，由 deploy 整棵拷到部署仓库并推送到 GitHub Pages 的 main 分支，线上版本号每次发布加一" width="100%">
 
 *一次改动怎么走到线上：内容进源目录，四道门槛过后整棵换树，Pages 只认 main。*
 
@@ -128,9 +128,9 @@ node tools/i18n-set.mjs k1294 --zh "中文" --en "English"
 
 ### 版本号：自己走，缓存不背锅
 
-每发一版，`deploy` 把 `tools/.build-number` 加一，把全站资源引用补上 `?v=223` 这样的参数。GitHub Pages 的缓存很犟，这套参数是目前唯一让访客刷新就见新版本、且不用清缓存的办法。
+每发一版，`deploy` 把 `tools/.build-number` 加一，把全站资源引用补上 `?v=<构建号>` 这样的参数。GitHub Pages 的缓存很犟，这套参数是目前唯一让访客刷新就见新版本、且不用清缓存的办法。
 
-版本号是发布系统的单一事实来源：线上现在构建号 v223，`CHANGELOG.md` 用语义化版本记（现 0.8.2），两边对得上。
+构建号是发布系统的单一事实来源，当前值就在 `tools/.build-number` 里；`CHANGELOG.md` 另用语义化版本记，两边对得上。
 
 ### 发布：一条命令，四道门槛
 

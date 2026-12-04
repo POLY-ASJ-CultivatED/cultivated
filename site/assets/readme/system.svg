@@ -1,87 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" role="img" aria-labelledby="t2 d2">
-  <title id="t2">How a change reaches the live site</title>
-  <desc id="d2">流程图：site/ 源目录经 ce.mjs check 四道门槛后，由 deploy 整棵拷贝到部署仓库并推送，GitHub Pages 从 main 发布到线上；词表 content.js 通过 i18n-set 改文案，data.js 与 missions-data.js 提供内容。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" width="800" height="272" role="img" aria-labelledby="t d">
+  <title id="t">How a change reaches the live site</title>
+  <desc id="d">四栏流程图：content.js、data.js、missions-data.js 三份内容进入 site/ 源目录，经 ce.mjs check 的四项门槛（说明至少 6 个字、部署副本干净、测试全过、CHANGELOG 有条目），再整棵换进部署仓库并推送，GitHub Pages 从 main 发布，线上为最新构建。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#6f6a61"/>
+    </marker>
+    <marker id="arrow-clay" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#c2603c"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 L2,4 z" fill="#47765a"/>
+    </marker>
+  </defs>
   <style>
-    .bg{fill:#faf9f5}
+    .paper{fill:#faf9f5}
     .box{fill:#ffffff;stroke:#e3ded2;stroke-width:1}
-    .rule{stroke:#cfc8b8;stroke-width:1}
+    .box-content{fill:#f6f4ee;stroke:#ddd6c6}
+    .box-src{fill:#f7efe9;stroke:#d9b3a1}
+    .box-gate{fill:#faf1e2;stroke:#dcb99a}
+    .box-live{fill:#eef3ee;stroke:#a9c1b1}
+    .rule{stroke:#e3ded2;stroke-width:1}
     .ink{fill:#1f1e1d}
     .quiet{fill:#6f6a61}
-    .accent{fill:#a94e2c}
-    .t{font-family:ui-sans-serif,-apple-system,'Segoe UI',sans-serif;font-size:14px}
-    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em}
-    .small{font-family:ui-sans-serif,-apple-system,'Segoe UI',sans-serif;font-size:11.5px}
+    .muted{fill:#9a948a}
+    .clay{fill:#a94e2c}
+    .green{fill:#3f6b50}
+    text{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif}
+    .title{font-size:16px;font-weight:600}
+    .stage{font-size:10px;letter-spacing:.14em}
+    .h{font-size:12px;font-weight:600}
+    .body{font-size:10px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
     @media (prefers-color-scheme: dark){
-      .bg{fill:#161514}
+      .paper{fill:#161514}
       .box{fill:#1e1c1a;stroke:#3a3733}
-      .rule{stroke:#4a4641}
+      .box-content{fill:#211f1d;stroke:#3f3b36}
+      .box-src{fill:#2a2019;stroke:#5c4436}
+      .box-gate{fill:#2a2220;stroke:#6b4a36}
+      .box-live{fill:#1b2420;stroke:#3f5c4b}
+      .rule{stroke:#3a3733}
       .ink{fill:#f1ede4}
       .quiet{fill:#a29b8f}
-      .accent{fill:#e0865c}
+      .muted{fill:#7f7970}
+      .clay{fill:#e0865c}
+      .green{fill:#8fbd9f}
+      #arrow path{fill:#a29b8f}
+      #arrow-clay path{fill:#e0865c}
+      #arrow-green path{fill:#8fbd9f}
     }
   </style>
-  <rect class="bg" x="0" y="0" width="1120" height="300" rx="12"/>
 
-  <!-- three inputs -->
-  <text class="mono quiet" x="48" y="44">CONTENT</text>
-  <rect class="box" x="48" y="58" width="196" height="52" rx="8"/>
-  <text class="mono ink" x="60" y="80">content.js</text>
-  <text class="small quiet" x="60" y="98">3,000+ lines, zh + en keys</text>
+  <rect class="paper" x="0" y="0" width="800" height="272" rx="10"/>
 
-  <rect class="box" x="48" y="122" width="196" height="52" rx="8"/>
-  <text class="mono ink" x="60" y="144">data.js</text>
-  <text class="small quiet" x="60" y="162">works, missions, team, phases</text>
+  <text class="ink title" x="399" y="32" text-anchor="middle">How a change reaches the live site</text>
 
-  <rect class="box" x="48" y="186" width="196" height="52" rx="8"/>
-  <text class="mono ink" x="60" y="208">missions-data.js</text>
-  <text class="small quiet" x="60" y="226">detail pages, charts, numbers</text>
+  <!-- stage labels: y=56 -->
+  <text class="quiet stage" x="24" y="56">CONTENT</text>
+  <text class="quiet stage" x="204" y="56">SOURCE</text>
+  <text class="quiet stage" x="384" y="56">GATES</text>
+  <text class="quiet stage" x="584" y="56">PUBLISH</text>
 
-  <!-- source -->
-  <text class="mono quiet" x="330" y="44">SOURCE</text>
-  <rect class="box" x="330" y="58" width="180" height="180" rx="8"/>
-  <text class="mono ink" x="344" y="88">site/</text>
-  <text class="small quiet" x="344" y="108">15 pages</text>
-  <text class="small quiet" x="344" y="126">one style.css</text>
-  <text class="small quiet" x="344" y="144">plain JS, relative paths</text>
-  <text class="small quiet" x="344" y="176">&#8595; _partials/ sync</text>
-  <text class="small quiet" x="344" y="194">&#8595; ?v= build number</text>
+  <!-- CONTENT: x=24..174, three boxes 44px tall at y=68/122/176 -->
+  <rect class="box box-content" x="24" y="68" width="150" height="44" rx="6"/>
+  <text class="mono ink" x="36" y="86">content.js</text>
+  <text class="quiet body" x="36" y="102">3,000+ lines, zh + en keys</text>
 
-  <!-- gates -->
-  <text class="mono quiet" x="596" y="44">GATES</text>
-  <rect class="box" x="596" y="58" width="196" height="180" rx="8"/>
-  <text class="mono ink" x="610" y="86">ce.mjs check</text>
-  <text class="small quiet" x="610" y="112">01 message &#8805; 6 chars</text>
-  <text class="small quiet" x="610" y="134">02 deploy copy clean</text>
-  <text class="small quiet" x="610" y="156">03 tests all pass</text>
-  <text class="small quiet" x="610" y="178">04 CHANGELOG entry</text>
-  <line class="rule" x1="610" y1="196" x2="778" y2="196"/>
-  <text class="small quiet" x="610" y="218">all four, or no version bump</text>
+  <rect class="box box-content" x="24" y="122" width="150" height="44" rx="6"/>
+  <text class="mono ink" x="36" y="140">data.js</text>
+  <text class="quiet body" x="36" y="156">works, missions, team</text>
 
-  <!-- deploy -->
-  <text class="mono quiet" x="864" y="44">PUBLISH</text>
-  <rect class="box" x="864" y="58" width="208" height="180" rx="8"/>
-  <text class="mono ink" x="878" y="86">deploy repo</text>
-  <text class="small quiet" x="878" y="108">whole tree replaced</text>
-  <text class="small quiet" x="878" y="126">commit + push</text>
-  <text class="small quiet" x="878" y="150">GitHub Pages &#8594; main</text>
-  <text class="small quiet" x="878" y="168">live in ~1&#8211;3 min</text>
-  <line class="rule" x1="878" y1="186" x2="1058" y2="186"/>
-  <text class="mono accent" x="878" y="212">v223 LIVE</text>
+  <rect class="box box-content" x="24" y="176" width="150" height="44" rx="6"/>
+  <text class="mono ink" x="36" y="194">missions-data.js</text>
+  <text class="quiet body" x="36" y="210">detail copy and numbers</text>
 
-  <!-- arrows -->
-  <g class="rule" fill="none" stroke-width="1.4">
-    <path d="M244 84 L330 84"/>
-    <path d="M244 148 L330 148"/>
-    <path d="M244 212 L330 212"/>
-    <path d="M510 148 L596 148"/>
-    <path d="M792 148 L864 148"/>
-  </g>
-  <g class="quiet">
-    <path d="M324 80 L330 84 L324 88 Z" fill="#6f6a61"/>
-    <path d="M590 144 L596 148 L590 152 Z" fill="#6f6a61"/>
-    <path d="M858 144 L864 148 L858 152 Z" fill="#6f6a61"/>
-  </g>
+  <!-- arrows content -> source: 174+5=179 to 204-11=193 -->
+  <path d="M179,90 L193,90" marker-end="url(#arrow)" stroke="#6f6a61" stroke-width="1.2" fill="none"/>
+  <path d="M179,144 L193,144" marker-end="url(#arrow)" stroke="#6f6a61" stroke-width="1.2" fill="none"/>
+  <path d="M179,198 L193,198" marker-end="url(#arrow)" stroke="#6f6a61" stroke-width="1.2" fill="none"/>
 
-  <!-- footer note -->
-  <text class="mono quiet" x="48" y="272">No build step, no npm install, no framework. Every rule above is a script, not a habit.</text>
+  <!-- SOURCE: x=204..354, y=68..220 -->
+  <rect class="box box-src" x="204" y="68" width="150" height="152" rx="8"/>
+  <text class="h ink" x="216" y="90">site/</text>
+  <text class="quiet body" x="216" y="110">15 HTML pages</text>
+  <text class="quiet body" x="216" y="126">one style.css</text>
+  <text class="quiet body" x="216" y="142">plain JS, relative paths</text>
+  <text class="quiet body" x="216" y="158">no build, no npm</text>
+  <line class="rule" x1="216" y1="170" x2="342" y2="170"/>
+  <text class="muted body" x="216" y="186">partials sync nav/footer</text>
+  <text class="muted body" x="216" y="202">?v=build no. on assets</text>
+
+  <!-- arrow source -> gates: 354+5=359 to 384-11=373 -->
+  <path d="M359,144 L373,144" marker-end="url(#arrow-clay)" stroke="#c2603c" stroke-width="1.2" fill="none"/>
+
+  <!-- GATES: x=384..554, y=68..220 -->
+  <rect class="box box-gate" x="384" y="68" width="170" height="152" rx="8"/>
+  <text class="h ink" x="396" y="90">ce.mjs check</text>
+  <text class="quiet body" x="396" y="110">01  message 6+ chars</text>
+  <text class="quiet body" x="396" y="128">02  deploy copy clean</text>
+  <text class="quiet body" x="396" y="146">03  tests all pass</text>
+  <text class="quiet body" x="396" y="164">04  CHANGELOG entry</text>
+  <line class="rule" x1="396" y1="176" x2="542" y2="176"/>
+  <text class="clay body" x="396" y="192">all four, or nothing moves</text>
+  <text class="muted body" x="396" y="208">no version bump, no copy</text>
+
+  <!-- arrow gates -> publish: 554+5=559 to 584-11=573 -->
+  <path d="M559,144 L573,144" marker-end="url(#arrow-green)" stroke="#47765a" stroke-width="1.2" fill="none"/>
+
+  <!-- PUBLISH: x=584..774, y=68..220 -->
+  <rect class="box box-live" x="584" y="68" width="190" height="152" rx="8"/>
+  <text class="h ink" x="596" y="90">deploy repo</text>
+  <text class="quiet body" x="596" y="110">whole tree replaced</text>
+  <text class="quiet body" x="596" y="126">commit and push</text>
+  <line class="rule" x1="596" y1="138" x2="762" y2="138"/>
+  <text class="quiet body" x="596" y="154">GitHub Pages on main</text>
+  <text class="quiet body" x="596" y="170">live in 1-3 min</text>
+  <line class="rule" x1="596" y1="182" x2="762" y2="182"/>
+  <text class="green body" x="596" y="198">latest build LIVE</text>
+  <text class="muted body" x="596" y="214">tagged, archived</text>
+
+  <!-- footer note: baseline 246 -->
+  <text class="muted body" x="24" y="246">Every rule above is a script, not a habit. Nothing here needs a build step.</text>
 </svg>
