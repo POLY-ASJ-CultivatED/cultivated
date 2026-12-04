@@ -427,11 +427,11 @@ function gitRun(args, opts = {}) {
 function deployVersion() {
   const build = readVersion(BUILD_FILE);
   const remote = remoteVersion();
+  const next = Math.max(build, remote) + 1;
+  // 对外版本号是每三个构建共用一个（0.8.1 覆盖三个构建），没法从条目反推出唯一构建号。
+  // 这里只用它兜住并发会话：别人已经写了更新版本的条目时，别把号甩在后面。
   const top = changelogTopVersion();
-  // 已经写好的条目就是这次要发的版本（只要它比线上新），别自己再 +1 把它甩在后面
-  if (top > remote) return top;
-  // 否则本机计数器和远端取大的再 +1；本机计数器可能被失败的发版顶高，不能单独信它
-  return Math.max(build, remote) + 1;
+  return Math.max(next, top > remote ? top : 0);
 }
 
 function changelogTopVersion() {
