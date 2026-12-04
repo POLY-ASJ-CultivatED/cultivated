@@ -136,22 +136,60 @@
     return wrap;
   }
 
-  // 小节图标：只用线条，跟着正文字色走
+  // 小节图标：24 网格、1.6 描边、留 4px 边距；同一套几何，不混风格
+  // 每项是若干段 path：圆都用两段半圆，点缀用圆头短笔画（端点自带圆点）
   var ICONS = {
-    book: "M4 5c0-1 1-2 2-2h5v16H6c-1 0-2 1-2 2V5zM20 5c0-1-1-2-2-2h-5v16h5c1 0 2 1 2 2V5z",
-    bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
-    table: "M3 5h18v14H3zM3 10h18M9 10v9M15 10v9",
-    calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-    coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 9l4 4 4-4M12 13v5",
-    chart: "M4 20V10M10 20V4M16 20v-8M22 20H2",
-    pie: "M12 3a9 9 0 1 0 9 9h-9z",
-    clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
-    alert: "M12 4 2 20h20zM12 10v5M12 17.5v.5",
-    check: "M4 12l5 5L20 6",
-    arrow: "M4 12h15M13 6l6 6-6 6",
-    doc: "M6 3h8l4 4v14H6zM14 3v5h4",
-    list: "M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01",
-    users: "M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M16 15c3 0 5 2 5 5"
+    book: [
+      "M11 6.5C9 5.4 6.5 5 4 5v12c2.5 0 5 .4 7 1.5V6.5z",
+      "M13 6.5c2-1.1 4.5-1.5 7-1.5v12c-2.5 0-5 .4-7 1.5V6.5z"
+    ],
+    bulb: [
+      "M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 2v.1h4.8v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z",
+      "M9.5 18.5h5",
+      "M10.5 21h3"
+    ],
+    table: ["M4 5h16v14H4z", "M4 10h16", "M9.5 10v9", "M14.5 10v9"],
+    calendar: ["M4 6.5h16v13H4z", "M4 10.5h16", "M8 3.5v4", "M16 3.5v4"],
+    coin: [
+      "M12 4a8 8 0 0 1 0 16a8 8 0 0 1 0-16",
+      "M8.5 8l3.5 4 3.5-4",
+      "M12 12v4.5",
+      "M9.5 13h5"
+    ],
+    chart: ["M4 20h16", "M7 20V11", "M12 20V5.5", "M17 20V14.5"],
+    pie: ["M12 4a8 8 0 1 0 8 8h-8z"],
+    clock: ["M12 4a8 8 0 0 1 0 16a8 8 0 0 1 0-16", "M12 7.5v5l3.5 2"],
+    alert: ["M12 4.5L20 19.5H4z", "M12 10.5v4.5", "M12 17.4v.01"],
+    check: ["M4.5 12.5l5 4.5 9.5-10"],
+    arrow: ["M4.5 12h14.5", "M13 6.5l5.5 5.5-5.5 5.5"],
+    doc: ["M6 4h8l4 4v12H6z", "M14 4v4h4"],
+    list: ["M8 6h12", "M8 12h12", "M8 18h12", "M4 6h.01", "M4 12h.01", "M4 18h.01"],
+    users: [
+      "M9 11.5a3 3 0 0 1 0-6a3 3 0 0 1 0 6",
+      "M3 19.5c0-3.2 2.7-5 6-5s6 1.8 6 5",
+      "M16.5 11.5a3 3 0 0 1 0-6",
+      "M16.2 14.9c2.7.5 4.8 2.3 4.8 4.6"
+    ],
+    leaf: [
+      "M12 21c0-6.5 4-10.5 8-11.5-1 6.5-4 9.5-8 11.5z",
+      "M12 21c0-7-4-11-8-12 1 6.5 4 10.5 8 12z"
+    ],
+    cup: ["M7 5h10l-1.5 13.5h-7z", "M6.5 5h11", "M12 9v5"],
+    bolt: ["M13 3l-7.5 11h6l-1 7 7.5-11h-6z"],
+    pencil: ["M15 4.5l4 4-9.5 9.5H5.5v-4z", "M13 6.5l4 4"],
+    sun: [
+      "M12 8a4 4 0 0 1 0 8a4 4 0 0 1 0-8",
+      "M12 3v2", "M12 19v2", "M3 12h2", "M19 12h2",
+      "M6.2 6.2l1.4 1.4", "M16.4 16.4l1.4 1.4", "M17.8 6.2l-1.4 1.4", "M7.6 16.4l-1.4 1.4"
+    ],
+    trophy: [
+      "M7.5 4.5h9v6a4.5 4.5 0 0 1-9 0z",
+      "M7.5 7H5v2.5a3 3 0 0 0 3 3",
+      "M16.5 7H19v2.5a3 3 0 0 1-3 3",
+      "M12 15v4",
+      "M8.5 20h7"
+    ],
+    store: ["M4 9h16v10.5H4z", "M4 9l2-4.5h12l2 4.5", "M8.5 13.5h7"]
   };
 
   function icon(name) {
@@ -159,9 +197,12 @@
     svg.setAttribute("class", "icon mx-ic");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", ICONS[name] || ICONS.doc);
-    svg.appendChild(path);
+    var parts = ICONS[name] || ICONS.doc;
+    parts.forEach(function (d) {
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    });
     return svg;
   }
 
@@ -439,7 +480,10 @@
       });
     }
 
-    // 图表是渲染后才进 DOM 的，让动效脚本重新扫一遍，条形才会长出来
+    // 图表是渲染后才进 DOM 的，先按真实宽度画成 SVG，再让动效脚本扫一遍
+    if (window.CE_CHARTS && typeof window.CE_CHARTS.buildAll === "function") {
+      window.CE_CHARTS.buildAll();
+    }
     if (window.CE_MOTION && typeof window.CE_MOTION.rescan === "function") {
       window.CE_MOTION.rescan();
     }

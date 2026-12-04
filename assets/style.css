@@ -1137,7 +1137,47 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
 .hero-figure { margin-top: var(--sp-6); }
 
 /* ---------------- bar chart ---------------- */
-.chart { display: grid; gap: var(--sp-4); margin-top: var(--sp-2); }
+.chart { display: grid; gap: var(--sp-3); margin-top: var(--sp-2); }
+
+/* 原始数据行：视觉隐藏，屏幕阅读器和语言切换仍然读它 */
+.chart-src {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 图表本体：按容器像素宽画，文字不跟着缩放 */
+.c-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+.c-chart .c-label {
+  font-size: var(--fs-meta);
+  fill: var(--ink-quiet);
+}
+.c-chart .c-val {
+  font-family: var(--serif);
+  font-size: var(--fs-body);
+  fill: var(--ink);
+}
+.c-chart .c-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.c-chart .c-track { fill: var(--surface-2); }
+.c-chart .c-fill { fill: var(--accent); }
+.c-chart .c-fill-ghost { fill: var(--line-strong); }
+.c-chart .c-hatch {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
 .bar-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1189,7 +1229,11 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   height: 8px;
   border-radius: 0;
   margin-right: var(--sp-2);
-  background: var(--ink-soft);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--line-strong) 0 1px,
+    transparent 1px 3px
+  );
   vertical-align: 0;
 }
 .chart-legend span.now::before { background: var(--accent); }
@@ -1638,6 +1682,19 @@ body.lb-lock { overflow: hidden; }
   transition-delay: calc(var(--i, 0) * var(--m-stagger));
 }
 .chart.in .bar i { transform: scaleX(1); }
+
+/* SVG 条也照同样的节奏从零长出来，滚到跟前才长 */
+@keyframes ce-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.ce-motion .c-chart .c-fill {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.ce-motion .chart.in .c-fill {
+  animation: ce-grow var(--m-enter, 320ms) var(--m-ease-settle) both;
+}
 
 .card .cover img { transition: transform var(--m-move, 200ms) var(--m-ease-settle); } @media (hover: hover) and (pointer: fine) { .card:hover .cover img { transform: scale(1.05); } }
 

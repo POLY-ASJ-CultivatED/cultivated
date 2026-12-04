@@ -23,6 +23,7 @@ import { materializeTree } from "./lib/deploy-tree.mjs";
 import { isLocalOnly, readVersion, writeVersion, stampVersion, versionOf, orphanAssets, findTree } from "./lib/site-model.mjs";
 import { messageProblem, changelogProblem, duplicateVersionProblem, dirtyProblem, siteFingerprint, readFingerprint, writeFingerprint } from "./lib/release-gates.mjs";
 import { validate } from "./lib/validators.mjs";
+import { analyze as analyzeI18n } from "./lib/i18n.mjs";
 import { diffTrees, summarize, toRel, collectFiles } from "./lib/pending.mjs";
 import { acquireLock as lockAcquire, releaseLock as lockRelease, lockStatus } from "./lib/lock.mjs";
 import { renumber as renumberChangelog } from "./lib/changelog.mjs";
@@ -175,6 +176,7 @@ function check(dir, opts = {}) {
     console.log("⚠ 没人引用的资源 " + orphans.length + " 个（不拦部署，确认没用就删掉）：");
     for (const o of orphans.slice(0, 12)) console.log("  - " + o);
     if (orphans.length > 12) console.log("  … 另外 " + (orphans.length - 12) + " 个");
+    console.log("  清掉：node tools/ce.mjs tidy");
   }
   try {
     const logPath = path.join(PROJECT, "CHANGELOG.md");
@@ -696,7 +698,37 @@ if (verb === "build") {
   check(dir);
 } else if (verb === "check") {
   bootCheck();
-  check(findTreeOrFail(), { tests: true });
+  // --fast：跳过全量测试，平时改东西用它，发版前再跑一次不带 --fast 的
+  const fast = rest.includes("--fast");
+  check(findTreeOrFail(), { tests: !fast });
+  if (fast) console.log("（--fast：已跳过全量测试，发版前请再跑一次不带 --fast 的 check）");
+} else if (verb === "tidy") {
+  bootCheck();
+  const dir = findTreeOrFail();
+  // 只处理图片：脚本和样式可能被运行时或构建引用，check 的孤儿扫描也只认图片
+  const orphans = orphanAssets(dir).filter((rel) => /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(rel));
+  if (!orphans.length) {
+    console.log("✓ 没有没人引用的图片");
+  } else {
+    let removed = 0;
+    const skipped = [];
+    for (const rel of orphans) {
+      const abs = path.join(dir, rel);
+      if (!/^assets\/img\//.test(rel) || !fs.existsSync(abs)) { skipped.push(rel); continue; }
+      fs.unlinkSync(abs);
+      console.log("已删 " + rel);
+      removed++;
+    }
+    console.log("✓ 删掉 " + removed + " 个" + (skipped.length ? "，跳过 " + skipped.length + " 个（不在 assets/img/）：" + skipped.join("、") : ""));
+  }
+  // 死词只报告：删 key 会连带清空页面兜底，得人工看一眼再动
+  const i18n = analyzeI18n(dir);
+  if (i18n.dead.length) {
+    console.log("\n还有 " + i18n.dead.length + " 条死词（词表里有、没人引用）：" + i18n.dead.join(", "));
+    console.log("  先确认不是某页动态拼出来的键，再在 content.js 里删掉对应的行。");
+  } else {
+    console.log("✓ 没有死词");
+  }
 } else if (verb === "deploy") {
   startLog();
   acquireLock();
@@ -837,6 +869,6 @@ if (verb === "build") {
 } else if (verb === "shoot") {
   await shoot(rest);
 } else {
-  console.log(`用法：node tools/ce.mjs <build|check|deploy|status|probe|pending|changelog|shoot>`);
+  console.log(`用法：node tools/ce.mjs <build|check|deploy|status|probe|pending|changelog|shoot|tidy>`);
   process.exit(1);
 }

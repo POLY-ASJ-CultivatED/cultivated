@@ -862,8 +862,8 @@ window.CE_CONTENT = {
 "en": "¥200.10 · 57 rides"
 },
 "k0553": {
-"zh": "灰色 = 10 月",
-"en": "Grey = October"
+"zh": "斜线 = 10 月",
+"en": "Hatched = October"
 },
 "k0554": {
 "zh": "陶土色 = 11 月",
@@ -1255,15 +1255,15 @@ window.CE_CONTENT = {
 },
 "k0848": {
 "zh": "10 月 · 地铁骑行",
-"en": "Oct · metro &amp; bikes"
+"en": "Oct · metro & bikes"
 },
 "k0850": {
 "zh": "11 月 · 地铁骑行",
-"en": "Nov · metro &amp; bikes"
+"en": "Nov · metro & bikes"
 },
 "k0852": {
-"zh": "灰 = 10 月",
-"en": "Grey = October"
+"zh": "斜线 = 10 月",
+"en": "Hatched = October"
 },
 "k0854": {
 "zh": "账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。",

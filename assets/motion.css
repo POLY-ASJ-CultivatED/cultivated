@@ -312,9 +312,11 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
     transition: none !important;
   }
   .ce-motion .chart .bar,
-  .ce-motion .chart .col {
+  .ce-motion .chart .col,
+  .ce-motion .c-chart .c-fill {
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
   .ce-motion .pv-main,
   .ce-motion .pv-page,
