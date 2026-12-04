@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="t d">
+  <title id="t">CultivatED — Carbon cuts, made checkable</title>
+  <desc id="d">暖米白纸面上的一张账页：左边是站名与主张，右边是三条可核对的减碳数字：9–11 月 57 次骑行、11 月每天 6,504 步、9 到 11 月打车支出下降 69%。</desc>
+  <style>
+    .bg{fill:#faf9f5}
+    .rule{stroke:#e3ded2;stroke-width:1}
+    .ink{fill:#1f1e1d}
+    .quiet{fill:#6f6a61}
+    .accent{fill:#a94e2c}
+    .dot{fill:#a94e2c}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;letter-spacing:.16em}
+    .serif{font-family:ui-serif,Georgia,'Times New Roman',serif}
+    .num{font-family:ui-serif,Georgia,'Times New Roman',serif;font-size:54px;fill:#1f1e1d}
+    .lab{font-family:ui-sans-serif,-apple-system,'Segoe UI',sans-serif;font-size:13px;fill:#6f6a61}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#161514}
+      .rule{stroke:#3a3733}
+      .ink{fill:#f1ede4}
+      .quiet{fill:#a29b8f}
+      .accent{fill:#e0865c}
+      .dot{fill:#e0865c}
+      .num{fill:#f1ede4}
+      .lab{fill:#a29b8f}
+    }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1200" height="430" rx="14"/>
+  <rect class="rule" x="64" y="46" width="1072" height="338" rx="10" fill="none"/>
+
+  <!-- mood: faint ledger rules -->
+  <g class="rule" opacity=".55">
+    <line x1="64" y1="150" x2="1136" y2="150"/>
+    <line x1="64" y1="196" x2="1136" y2="196"/>
+    <line x1="64" y1="242" x2="1136" y2="242"/>
+  </g>
+
+  <!-- brand -->
+  <circle class="dot" cx="96" cy="86" r="6"/>
+  <text class="serif ink" x="116" y="92" font-size="24">CultivatED</text>
+  <text class="mono quiet" x="600" y="90" text-anchor="middle">ASJ PAZHOU &#183; OUR WORLD &#183; 2026</text>
+
+  <!-- claim -->
+  <text class="serif ink" x="64" y="282" font-size="64">Carbon cuts, made<tspan x="64" dy="70">checkable</tspan></text>
+  <text class="lab" x="66" y="392">Eight people, eight months, one ledger anyone can audit.</text>
+
+  <!-- ledger block -->
+  <text class="mono quiet" x="700" y="120">THE LEDGER</text>
+  <g>
+    <text class="num" x="700" y="182">57</text>
+    <text class="lab" x="700" y="208">rides, Sep&#8211;Nov &#183; &#165;73.10 in total</text>
+    <text class="num" x="700" y="270">6,504</text>
+    <text class="lab" x="700" y="296">steps a day, Nov &#183; app estimate</text>
+    <text class="num accent" x="700" y="358">&#8722;69%</text>
+    <text class="lab" x="700" y="384">daily taxi spend, Sep &#8594; Nov</text>
+  </g>
+
+  <!-- verdict stamp -->
+  <text class="mono accent" x="1136" y="120" text-anchor="end">CHECKABLE</text>
+  <text class="mono quiet" x="1136" y="142" text-anchor="end">EVIDENCE 3 / 8</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300" role="img" aria-labelledby="t2 d2">
+  <title id="t2">How a change reaches the live site</title>
+  <desc id="d2">流程图：site/ 源目录经 ce.mjs check 四道门槛后，由 deploy 整棵拷贝到部署仓库并推送，GitHub Pages 从 main 发布到线上；词表 content.js 通过 i18n-set 改文案，data.js 与 missions-data.js 提供内容。</desc>
+  <style>
+    .bg{fill:#faf9f5}
+    .box{fill:#ffffff;stroke:#e3ded2;stroke-width:1}
+    .rule{stroke:#cfc8b8;stroke-width:1}
+    .ink{fill:#1f1e1d}
+    .quiet{fill:#6f6a61}
+    .accent{fill:#a94e2c}
+    .t{font-family:ui-sans-serif,-apple-system,'Segoe UI',sans-serif;font-size:14px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em}
+    .small{font-family:ui-sans-serif,-apple-system,'Segoe UI',sans-serif;font-size:11.5px}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#161514}
+      .box{fill:#1e1c1a;stroke:#3a3733}
+      .rule{stroke:#4a4641}
+      .ink{fill:#f1ede4}
+      .quiet{fill:#a29b8f}
+      .accent{fill:#e0865c}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="1120" height="300" rx="12"/>
+
+  <!-- three inputs -->
+  <text class="mono quiet" x="48" y="44">CONTENT</text>
+  <rect class="box" x="48" y="58" width="196" height="52" rx="8"/>
+  <text class="mono ink" x="60" y="80">content.js</text>
+  <text class="small quiet" x="60" y="98">3,000+ lines, zh + en keys</text>
+
+  <rect class="box" x="48" y="122" width="196" height="52" rx="8"/>
+  <text class="mono ink" x="60" y="144">data.js</text>
+  <text class="small quiet" x="60" y="162">works, missions, team, phases</text>
+
+  <rect class="box" x="48" y="186" width="196" height="52" rx="8"/>
+  <text class="mono ink" x="60" y="208">missions-data.js</text>
+  <text class="small quiet" x="60" y="226">detail pages, charts, numbers</text>
+
+  <!-- source -->
+  <text class="mono quiet" x="330" y="44">SOURCE</text>
+  <rect class="box" x="330" y="58" width="180" height="180" rx="8"/>
+  <text class="mono ink" x="344" y="88">site/</text>
+  <text class="small quiet" x="344" y="108">15 pages</text>
+  <text class="small quiet" x="344" y="126">one style.css</text>
+  <text class="small quiet" x="344" y="144">plain JS, relative paths</text>
+  <text class="small quiet" x="344" y="176">&#8595; _partials/ sync</text>
+  <text class="small quiet" x="344" y="194">&#8595; ?v= build number</text>
+
+  <!-- gates -->
+  <text class="mono quiet" x="596" y="44">GATES</text>
+  <rect class="box" x="596" y="58" width="196" height="180" rx="8"/>
+  <text class="mono ink" x="610" y="86">ce.mjs check</text>
+  <text class="small quiet" x="610" y="112">01 message &#8805; 6 chars</text>
+  <text class="small quiet" x="610" y="134">02 deploy copy clean</text>
+  <text class="small quiet" x="610" y="156">03 tests all pass</text>
+  <text class="small quiet" x="610" y="178">04 CHANGELOG entry</text>
+  <line class="rule" x1="610" y1="196" x2="778" y2="196"/>
+  <text class="small quiet" x="610" y="218">all four, or no version bump</text>
+
+  <!-- deploy -->
+  <text class="mono quiet" x="864" y="44">PUBLISH</text>
+  <rect class="box" x="864" y="58" width="208" height="180" rx="8"/>
+  <text class="mono ink" x="878" y="86">deploy repo</text>
+  <text class="small quiet" x="878" y="108">whole tree replaced</text>
+  <text class="small quiet" x="878" y="126">commit + push</text>
+  <text class="small quiet" x="878" y="150">GitHub Pages &#8594; main</text>
+  <text class="small quiet" x="878" y="168">live in ~1&#8211;3 min</text>
+  <line class="rule" x1="878" y1="186" x2="1058" y2="186"/>
+  <text class="mono accent" x="878" y="212">v223 LIVE</text>
+
+  <!-- arrows -->
+  <g class="rule" fill="none" stroke-width="1.4">
+    <path d="M244 84 L330 84"/>
+    <path d="M244 148 L330 148"/>
+    <path d="M244 212 L330 212"/>
+    <path d="M510 148 L596 148"/>
+    <path d="M792 148 L864 148"/>
+  </g>
+  <g class="quiet">
+    <path d="M324 80 L330 84 L324 88 Z" fill="#6f6a61"/>
+    <path d="M590 144 L596 148 L590 152 Z" fill="#6f6a61"/>
+    <path d="M858 144 L864 148 L858 152 Z" fill="#6f6a61"/>
+  </g>
+
+  <!-- footer note -->
+  <text class="mono quiet" x="48" y="272">No build step, no npm install, no framework. Every rule above is a script, not a habit.</text>
+</svg>
