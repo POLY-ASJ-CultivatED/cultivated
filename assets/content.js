@@ -2870,8 +2870,8 @@ window.CE_CONTENT = {
 "en": "Stories dropped the phase switcher and read top to bottom, and the timeline stopped crowding on phones."
 },
 "k1498": {
-"zh": "全站 1226 条中英文案收进一处统一管理，切语言不会再漏出中文。",
-"en": "All 1,226 Chinese and English strings moved into one place, so switching language no longer leaks Chinese."
+"zh": "中英文案集中在一处维护，切语言不会再漏出中文。",
+"en": "Chinese and English copy lives in one place, so switching language no longer leaks Chinese."
 },
 "k1499": {
 "zh": "0.6.4 到 0.8.1",
@@ -2902,16 +2902,12 @@ window.CE_CONTENT = {
 "en": "The market survey got a record sheet with date, place, item, origin, price and photo number."
 },
 "k1506": {
-"zh": "全站中文语气重写：标题、正文、按钮都说人话。",
-"en": "Every Chinese headline, paragraph and button was rewritten to sound like a person."
+"zh": "全站中文改成同一个语气：标题、正文、按钮读起来是一套。",
+"en": "Chinese headlines, paragraphs and buttons now share one voice."
 },
 "k1507": {
 "zh": "成果库三个页面第一屏统一；纸迹的名字在页头、导航、标题里统一成 Paper Trail。",
 "en": "The three gallery pages got one first screen, and Paper Trail became the name everywhere."
-},
-"k1508": {
-"zh": "英文版 299 句重写，去掉翻译腔。",
-"en": "299 English sentences were rewritten to drop the translation tone."
 },
 "k1509": {
 "zh": "关于我们、更新日志、反馈、任务、故事页第一屏统一成一个样子。",
