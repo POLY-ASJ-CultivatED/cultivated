@@ -13,6 +13,85 @@
 <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/story-timeline.css">
+  <style>
+    /* 本页专属：长文目录。只用 design-system 的 token 档位，别处不共享。 */
+    .story-toc {
+      max-width: var(--max);
+      margin: var(--sp-6) auto 0;
+      padding: 0 var(--sp-5);
+    }
+    .story-toc > details {
+      border: 1px solid var(--line);
+      border-radius: var(--r-container);
+      background: var(--paper);
+    }
+    .story-toc summary {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      padding: var(--sp-3) var(--sp-4);
+      font-family: var(--mono);
+      font-size: var(--fs-meta);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-quiet);
+      cursor: pointer;
+      list-style: none;
+      transition: color var(--m-feedback) var(--ease-out);
+    }
+    .story-toc summary::-webkit-details-marker { display: none; }
+    .story-toc summary:hover { color: var(--ink); }
+    .story-toc summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: var(--r-control);
+    }
+    .story-toc summary .toc-mark {
+      margin-left: auto;
+      font-size: var(--fs-caption);
+      transition: transform var(--m-swap) var(--ease-out);
+    }
+    .story-toc details[open] summary .toc-mark { transform: rotate(180deg); }
+    .story-toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0 var(--sp-4) var(--sp-4);
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+      gap: var(--sp-1) var(--sp-4);
+      border-top: 1px solid var(--line);
+      padding-top: var(--sp-3);
+    }
+    .story-toc a {
+      display: flex;
+      gap: var(--sp-2);
+      padding: var(--sp-1) 0;
+      font-size: var(--fs-body);
+      line-height: var(--lh-snug);
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-radius: var(--r-control);
+      transition: color var(--m-feedback) var(--ease-out);
+    }
+    .story-toc a:hover { color: var(--accent-deep); }
+    .story-toc a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .story-toc .toc-no {
+      flex: none;
+      font-family: var(--mono);
+      font-size: var(--fs-caption);
+      color: var(--muted);
+      padding-top: 0.15em;
+    }
+    @media (min-width: 48em) {
+      .story-toc { padding: 0 var(--sp-5); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .story-toc summary, .story-toc summary .toc-mark, .story-toc a { transition: none; }
+    }
+  </style>
 </head>
 <body>
 <header class="site-head">
@@ -72,45 +151,38 @@
 </section>
 <div class="story-rail" data-story-rail></div>
 
+<nav class="story-toc" aria-label="目录 / Contents">
+  <details>
+    <summary><span>目录 / Contents</span><span class="toc-mark" aria-hidden="true">▾</span></summary>
+    <ol>
+      <li><a href="#who"><span class="toc-no" aria-hidden="true">01</span><span data-i18n="k0827">八个人，各管一摊</span></a></li>
+      <li><a href="#numbers"><span class="toc-no" aria-hidden="true">02</span><span data-i18n="k0838">几个数字，摆在一起看</span></a></li>
+      <li><a href="#roadmap"><span class="toc-no" aria-hidden="true">03</span><span data-i18n="k0856">从 11 月到明年 6 月，四步走</span></a></li>
+      <li><a href="#method"><span class="toc-no" aria-hidden="true">04</span><span data-i18n="k0866">数字是怎么一步步做出来的</span></a></li>
+      <li><a href="#limits"><span class="toc-no" aria-hidden="true">05</span><span data-i18n="k0875">哪些地方还站不住</span></a></li>
+      <li><a href="#changes"><span class="toc-no" aria-hidden="true">06</span><span data-i18n="k0892">三件小事确实改了</span></a></li>
+      <li><a href="#deliver"><span class="toc-no" aria-hidden="true">07</span><span data-i18n="k0899">四件成品，两件已经成型</span></a></li>
+      <li><a href="#timeline"><span class="toc-no" aria-hidden="true">08</span><span data-i18n="k0915">到 12.18，还剩四步</span></a></li>
+      <li><a href="#mission-map"><span class="toc-no" aria-hidden="true">09</span><span data-i18n="k0924">四个任务，四条路子</span></a></li>
+      <li><a href="#check-it"><span class="toc-no" aria-hidden="true">10</span><span data-i18n="k0942">这一页的数字可以自己查</span></a></li>
+      <li><a href="#open-ends"><span class="toc-no" aria-hidden="true">11</span><span data-i18n="k0950">还没做完的部分，也写在这里</span></a></li>
+      <li><a href="#next"><span class="toc-no" aria-hidden="true">12</span><span data-i18n="k1320">读到这儿，往哪走都行</span></a></li>
+    </ol>
+  </details>
+</nav>
+
 <section id="who" data-story-step="01" data-step-label="谁做了什么" data-step-when="11.05">
   <div class="wrap">
     <div class="sec-head">
       <h2><span class="sec-no" aria-hidden="true">01</span> <span data-i18n="k0827">八个人，各管一摊</span></h2>
-      <p data-i18n="k0828">主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么，下面一条条写着。</p>
+      <p data-i18n="k0828">主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么、各自还缺什么，统一写在团队页，这里只留入口。</p>
     </div>
-    <div class="mission-grid">
-      <a class="work-card" href="mission.html?m=l3">
-        <img src="assets/img/kickoff.jpg" alt="启动会现场">
-        <div class="body">
-          <span class="pill done">MAIN</span>
-          <h3 data-i18n="k0829">主任务 · 减碳足迹</h3>
-          <p data-i18n="k0830">Kellie 和 Shawn。他们交海报、视频和书面方案；自己那部分是把上下学通勤整个换成骑车加地铁，账本按月记。</p>
-        </div>
-      </a>
-      <a class="work-card" href="mission.html?m=m9">
-        <img src="assets/img/paper-leo-andrew.jpg" alt="再生纸制作过程">
-        <div class="body">
-          <span class="pill done">M9</span>
-          <h3 data-i18n="k0084">手工再生纸</h3>
-          <p data-i18n="k0832">Leo 和 Andrew。收废纸、泡、打浆、抄纸、晾干，做了 8 页双语 PPT。手册里「学做再生纸」就是这条。</p>
-        </div>
-      </a>
-      <a class="work-card" href="mission.html?m=m10">
-        <div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></div>
-        <div class="body">
-          <span class="pill done">M10</span>
-          <h3 data-i18n="k0091">校园纸张调查</h3>
-          <p data-i18n="k0834">Nathalie 和 Sunny。他们数了校园一周用掉多少纸，找哪里能省。手册问的「减少了百分之多少」，还没算出来。</p>
-        </div>
-      </a>
-      <a class="work-card" href="mission.html?m=m14">
-        <div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 7l3-5 2 4"/><path d="M17 9l2 3-4 2"/><path d="M8 18l-3-2 2-3"/></svg></div>
-        <div class="body">
-          <span class="pill done">M14</span>
-          <h3 data-i18n="k0097">社区回收物</h3>
-          <p data-i18n="k0836">Dora 和 Ann。查社区回收站收什么、怎么分、最后去哪。现在缺带日期的现场照片。</p>
-        </div>
-      </a>
+    <div class="hero-actions">
+      <a class="btn btn-lime" href="team.html"><span data-i18n="k0992">八个人，四项任务</span></a>
+      <a class="btn btn-ghost" href="mission.html?m=l3"><span data-i18n="k0829">主任务 · 减碳足迹</span></a>
+      <a class="btn btn-ghost" href="mission.html?m=m9"><span data-i18n="k0084">手工再生纸</span></a>
+      <a class="btn btn-ghost" href="mission.html?m=m10"><span data-i18n="k0091">校园纸张调查</span></a>
+      <a class="btn btn-ghost" href="mission.html?m=m14"><span data-i18n="k0097">社区回收物</span></a>
     </div>
     <p class="note" data-i18n="k0837">Dora 和 Ann 还负责 Level 1 食物与交通，和三件小行动一起算在 Climate 这一阶段里。</p>
   </div>
@@ -134,7 +206,7 @@
       <div class="bar-row"><span class="bar-label" data-i18n="k0848">10 月 · 地铁骑行</span><span class="bar-val" data-i18n="k0550">¥54.60 · 17 笔</span><span class="bar ghost"><i style="width:6.4%"></i></span></div>
       <div class="bar-row"><span class="bar-label" data-i18n="k0850">11 月 · 地铁骑行</span><span class="bar-val" data-i18n="k0552">¥200.10 · 57 次</span><span class="bar accent"><i style="width:23.4%"></i></span></div>
     </div>
-    <div class="chart-legend"><span data-i18n="k0852">灰 = 10 月</span><span class="now" data-i18n="k0554">陶土色 = 11 月</span></div>
+    <div class="chart-legend"><span data-i18n="k0852">斜线 = 10 月</span><span class="now" data-i18n="k0554">陶土色 = 11 月</span></div>
     <p class="note" data-i18n="k0854">账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。</p>
     <p class="note"><a class="act" href="evidence.html" data-i18n="k0855">去纸迹逐笔看 →</a></p>
   </div>
@@ -147,10 +219,10 @@
       <p data-i18n="k0857">项目时间线跟徽章的三段各算各的。现在走到第二步。</p>
     </div>
     <ol class="story-timeline">
-      <li class="done"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="when">2026.11</span><h3 data-i18n="k0858">打底 · 已做完</h3><p data-i18n="k0859">11.05 启动会；11.09–11.11 拍了三次；11.02 起逐笔记账；11.22 十四天打卡结束。</p></li>
-      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M6 16l10-10 2 2-10 10H6z"/></svg></span><span class="when">2026.12</span><h3 data-i18n="k0860">定型 · 正在做</h3><p data-i18n="k0861">12.18 交书面方案：问题、目标、行动、分工、证据、时间线都写清。海报主张和视频脚本出第一版。徽章也转到 Our Food。</p></li>
-      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg></span><span class="when">2027.01–04</span><h3 data-i18n="k0862">执行 · 还没开始</h3><p data-i18n="k0863">1 月定范围和基线，2–3 月开始做、收反馈，4 月按同样的方法再测一次。</p></li>
-      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M8 4h8v4c0 4-2 6-4 6s-4-2-4-6zM12 14v4M8 20h8"/></svg></span><span class="when">2027.05–06</span><h3 data-i18n="k0864">登台 · 还没开始</h3><p data-i18n="k0865">海报定稿、视频剪完、英文讲稿彩排，然后当着跨校来宾展示、答问。</p></li>
+      <li class="done"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4.5 12h14.5"></path><path d="M13 6.5l5.5 5.5-5.5 5.5"></path></svg></span><span class="when">2026.11</span><h3 data-i18n="k0858">打底 · 已做完</h3><p data-i18n="k0859">11.05 启动会；11.09–11.11 拍了三次；11.02 起逐笔记账；11.22 十四天打卡结束。</p></li>
+      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">2026.12</span><h3 data-i18n="k0860">定型 · 正在做</h3><p data-i18n="k0861">12.18 交书面方案：问题、目标、行动、分工、证据、时间线都写清。海报主张和视频脚本出第一版。徽章也转到 Our Food。</p></li>
+      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 1 0 8a4 4 0 0 1 0-8"></path><path d="M12 3v2"></path><path d="M12 19v2"></path><path d="M3 12h2"></path><path d="M19 12h2"></path><path d="M6.2 6.2l1.4 1.4"></path><path d="M16.4 16.4l1.4 1.4"></path><path d="M17.8 6.2l-1.4 1.4"></path><path d="M7.6 16.4l-1.4 1.4"></path></svg></span><span class="when">2027.01–04</span><h3 data-i18n="k0862">执行 · 还没开始</h3><p data-i18n="k0863">1 月定范围和基线，2–3 月开始做、收反馈，4 月按同样的方法再测一次。</p></li>
+      <li><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7.5 4.5h9v6a4.5 4.5 0 0 1-9 0z"></path><path d="M7.5 7H5v2.5a3 3 0 0 0 3 3"></path><path d="M16.5 7H19v2.5a3 3 0 0 1-3 3"></path><path d="M12 15v4"></path><path d="M8.5 20h7"></path></svg></span><span class="when">2027.05–06</span><h3 data-i18n="k0864">登台 · 还没开始</h3><p data-i18n="k0865">海报定稿、视频剪完、英文讲稿彩排，然后当着跨校来宾展示、答问。</p></li>
     </ol>
   </div>
 </section>
@@ -194,9 +266,9 @@
       <h2><span class="sec-no" aria-hidden="true">06</span> <span data-i18n="k0892">三件小事确实改了</span></h2>
     </div>
     <div class="change-grid">
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c0-6 4-10 9-11-1 6-4 9-9 11z"/><path d="M12 21C12 14 8 10 3 9c1 6 4 10 9 12z"/></svg></span><h3 data-i18n="k0893">光盘行动</h3><p data-i18n="k0894">不带一次性餐盒的一餐算一次。少一个盒子就少一个盒子，没数就不写数。</p></div>
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M8 4h8l-1 16H9z"/><path d="M7 4h10M12 8v8"/></svg></span><h3 data-i18n="k0895">自带水杯</h3><p data-i18n="k0896">不再买瓶装水。手册把这条写在 Our Food，下一阶段直接归过去，无需重做。</p></div>
-      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg></span><h3 data-i18n="k0897">随手关灯 + 地铁骑行</h3><p data-i18n="k0898">关灯省下的电不多；通勤换成地铁加骑行，账本里逐笔对得上。</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c0-6.5 4-10.5 8-11.5-1 6.5-4 9.5-8 11.5z"></path><path d="M12 21c0-7-4-11-8-12 1 6.5 4 10.5 8 12z"></path></svg></span><h3 data-i18n="k0893">光盘行动</h3><p data-i18n="k0894">不带一次性餐盒的一餐算一次。少一个盒子就少一个盒子，没数就不写数。</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M7 5h10l-1.5 13.5h-7z"></path><path d="M6.5 5h11"></path><path d="M12 9v5"></path></svg></span><h3 data-i18n="k0895">自带水杯</h3><p data-i18n="k0896">不再买瓶装水。手册把这条写在 Our Food，下一阶段直接归过去，无需重做。</p></div>
+      <div class="change-card"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 3l-7.5 11h6l-1 7 7.5-11h-6z"></path></svg></span><h3 data-i18n="k0897">随手关灯 + 地铁骑行</h3><p data-i18n="k0898">关灯省下的电不多；通勤换成地铁加骑行，账本里逐笔对得上。</p></div>
     </div>
   </div>
 </section>
@@ -210,7 +282,7 @@
       <article class="work-card"><img src="assets/img/poster.jpg" alt="海报"><div class="body"><span class="pill wip" data-i18n="k0900">12 月定稿</span><h3 data-i18n="k0901">A1 海报</h3><p data-i18n="k0902">一个主张、几个数字、一个二维码指向本站。</p></div></article>
       <article class="work-card"><img src="assets/img/video.jpg" alt="视频素材"><div class="body"><span class="pill wip" data-i18n="k0903">12 月粗剪</span><h3 data-i18n="k0904">60–90 秒竖屏视频</h3><p data-i18n="k0905">素材一共 17:43，还没剪。人脸会打码。</p></div></article>
       <article class="work-card"><img src="assets/img/deck-en.jpg" alt="英文汇报"><div class="body"><span class="pill done">Done</span><h3 data-i18n="k0906">数据集 + 两版汇报</h3><p data-i18n="k0907">账本、六十次骑行、英文 9 页主版和中文 14 页简读版。</p></div></article>
-      <article class="work-card"><div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v5h4M9 12h6M9 16h5"/></svg></div><div class="body"><span class="pill todo" data-i18n="k0908">12.18 截止</span><h3 data-i18n="k0909">Our World 书面方案</h3><p data-i18n="k0910">问题、目标、行动、分工、证据、时间线，六样都要写清。</p></div></article>
+      <article class="work-card"><div class="cover-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M6 4h8l4 4v12H6z"></path><path d="M14 4v4h4"></path><path d="M9 12h6"></path><path d="M9 16h4"></path></svg></div><div class="body"><span class="pill todo" data-i18n="k0908">12.18 截止</span><h3 data-i18n="k0909">Our World 书面方案</h3><p data-i18n="k0910">问题、目标、行动、分工、证据、时间线，六样都要写清。</p></div></article>
     </div>
     <figure class="viz">
       <figcaption class="viz-lede" data-i18n="k0911">作品库里的七件都在 11 月到 12 月之间做出来：4 件已交，1 件在剪，2 件要等 12.18 之后。</figcaption>
@@ -231,7 +303,7 @@
     </div>
     <ol class="story-timeline compact">
       <li class="done"><span class="node" aria-hidden="true">✓</span><span class="when">11.29</span><h3 data-i18n="k0916">四项证据交齐</h3><p data-i18n="k0917">一件做完就交，交了就算。</p></li>
-      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M6 16l10-10 2 2-10 10H6z"/></svg></span><span class="when">11.30–12.05</span><h3 data-i18n="k0918">海报主张定稿，数字锁住</h3><p data-i18n="k0919">把要写的数定死，后面别再改怎么算。</p></li>
+      <li class="current"><span class="node" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M15 4.5l4 4-9.5 9.5H5.5v-4z"></path><path d="M13 6.5l4 4"></path></svg></span><span class="when">11.30–12.05</span><h3 data-i18n="k0918">海报主张定稿，数字锁住</h3><p data-i18n="k0919">把要写的数定死，后面别再改怎么算。</p></li>
       <li><span class="node" aria-hidden="true">3</span><span class="when">12.05–12.12</span><h3 data-i18n="k0920">视频粗剪 + 方案主线</h3><p data-i18n="k0921">视频先出粗剪，书面方案把主线搭起来。</p></li>
       <li><span class="node" aria-hidden="true">4</span><span class="when">12.12–12.18</span><h3 data-i18n="k0922">定稿、校对、提交</h3><p data-i18n="k0923">最后一遍改完，交上去，再彩排。</p></li>
     </ol>
@@ -390,6 +462,7 @@
   <script src="assets/data.js"></script>
   <script src="assets/catalogue.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
 <script src="assets/session.js"></script>
   <script src="assets/story-rail.js" defer></script>
   <script src="assets/story-timeline.js" defer></script>

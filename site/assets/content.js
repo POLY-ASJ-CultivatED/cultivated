@@ -862,8 +862,8 @@ window.CE_CONTENT = {
 "en": "¥200.10 · 57 rides"
 },
 "k0553": {
-"zh": "灰色 = 10 月",
-"en": "Grey = October"
+"zh": "斜线 = 10 月",
+"en": "Hatched = October"
 },
 "k0554": {
 "zh": "陶土色 = 11 月",
@@ -1206,8 +1206,8 @@ window.CE_CONTENT = {
 "en": "Eight people, one job each"
 },
 "k0828": {
-"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么，下面一条条写着。",
-"en": "The main mission speaks for the whole group. Each side mission looks after its own evidence. The list below shows who did what, one entry at a time."
+"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么、各自还缺什么，统一写在团队页，这里只留入口。",
+"en": "The main task speaks for the whole group. Each sub-task keeps its own evidence. Who did what, and what each one still owes, is on the team page; this page just opens the door."
 },
 "k0829": {
 "zh": "主任务 · 减碳足迹",
@@ -1255,15 +1255,15 @@ window.CE_CONTENT = {
 },
 "k0848": {
 "zh": "10 月 · 地铁骑行",
-"en": "Oct · metro &amp; bikes"
+"en": "Oct · metro & bikes"
 },
 "k0850": {
 "zh": "11 月 · 地铁骑行",
-"en": "Nov · metro &amp; bikes"
+"en": "Nov · metro & bikes"
 },
 "k0852": {
-"zh": "灰 = 10 月",
-"en": "Grey = October"
+"zh": "斜线 = 10 月",
+"en": "Hatched = October"
 },
 "k0854": {
 "zh": "账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。",
@@ -2526,7 +2526,7 @@ window.CE_CONTENT = {
 "en": "Send it over. It gets fixed."
 },
 "k1328": {
-"zh": "PHASE 02 · 自选动作",
+"zh": "阶段 02 · 自选动作",
 "en": "PHASE 02 · OPTIONAL ACTIONS"
 },
 "k1329": {
@@ -2940,5 +2940,45 @@ window.CE_CONTENT = {
 "k1516": {
 "zh": "页脚「关于我们」「更新日志」改成和同栏一样的颜色。",
 "en": "The footer's About and Changelog links were recolored to match their column."
+}
+,
+"k1517": {
+"zh": "结论",
+"en": "Conclusion"
+}
+,
+"k1518": {
+"zh": "0.4.1 到 0.8.4",
+"en": "0.4.1 to 0.8.4"
+}
+,
+"k1519": {
+"zh": "任务页回来，设计系统和英文重来一遍",
+"en": "Tasks return, then the design system and English get rebuilt"
+}
+,
+"k1520": {
+"zh": "任务总览页撤掉，四个任务并进 Our Climate / Our Food / Our World；L3、M9 的详情重写成八节和七节，带数字卡、对比图和证据图。",
+"en": "The task index is gone: the four tasks now live inside Our Climate, Our Food and Our World. L3 and M9 details were rewritten into eight and seven sections, with number cards, comparison charts and photo evidence."
+}
+,
+"k1521": {
+"zh": "全站第一屏收成同一个外壳，四套旧页头从页面和样式表里一起删掉。",
+"en": "Every inner page now opens the same way; the four older page headers were removed from both the pages and the stylesheets."
+}
+,
+"k1522": {
+"zh": "设计系统开始被机器拦住：token 档位写进文档，检查脚本拦写死值；语言切换和阅读模式的转场用同一组时长。",
+"en": "The design system became something a script enforces: token steps live in the docs and hard-coded values fail the check. Language and reading-mode transitions share one set of durations."
+}
+,
+"k1523": {
+"zh": "英文重写 299 句，去掉电报体和名词堆标题；中文一个字没动。文案检查进了发布门槛。",
+"en": "299 English sentences were rewritten to drop telegraphic phrasing and noun-stack headings; the Chinese stayed untouched. Copy checks joined the release gate."
+}
+,
+"k1524": {
+"zh": "条形图、环形图、堆叠条和小节图标换成一整套内嵌 SVG：参考线、斜线纹理、读屏标签都有。",
+"en": "Bar charts, donuts, stacked bars and section icons are now one inline SVG system, with gridlines, hatching and screen-reader labels."
 }
 };
