@@ -1248,8 +1248,14 @@
         note.setAttribute("data-ce-data-note", "");
         note.setAttribute("role", "status");
         note.textContent = (document.documentElement.lang || "").indexOf("zh") === 0 ? DATA_NOTE_ZH : DATA_NOTE_EN;
-        var host = document.querySelector("main") || document.body;
-        if (host) host.insertBefore(note, host.firstChild);
+        /* 插在顶栏之后、正文最前面：插到 body 最前面会跑到 sticky 顶栏上方（实测踩过） */
+        var head = document.querySelector(".site-head");
+        if (head && head.parentElement) {
+          head.parentElement.insertBefore(note, head.nextSibling);
+        } else {
+          var host = document.querySelector("main, .page, .wrap") || document.body;
+          if (host) host.insertBefore(note, host.firstChild);
+        }
       };
       var apiFetch = window.fetch;
       if (apiFetch) {
