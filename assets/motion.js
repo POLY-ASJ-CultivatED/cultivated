@@ -315,6 +315,19 @@
     });
   }
   var STORY_INTRO_KEY = "ce-story-intro-seen";
+  /* ── 入场动效覆盖策略（全站唯一入口，改这里就够） ────────────────
+     1. 首屏：choreHero() → choreograph(true)，hero 里的块不等滚动直接播，
+        保证第一眼就有动静。只有首页这样用（其它页第一屏是静态页头）。
+     2. 其余：页面加载后 900ms / 2200ms 各扫一次，给每个 section 的首块挂
+        .reveal；还没靠近视口的由 scroll / resize 触发懒挂载补挂
+        （rAF 批处理 + 150ms 时间闸，不逐帧读布局）。
+     3. 结果：15 个页面里 14 个有 section 的都覆盖（73 个节，每节一个入场点）；
+        preview.html 是纯 JS 壳、无 section，靠注入内容后调 CE_MOTION.rescan。
+     4. 手写 .reveal 由 eligible() 跳过，不会重复挂。
+     5. 减少动态：prefers-reduced-motion 命中时 transform 归零、--m-instant 压到 .01ms，
+        全部动画退化为瞬时完成，不保留位移。
+     6. 一次性的：进入 .in 后立即 unobserve，不循环、不重复播。
+     注意：不要在这里加无限循环动画；需要常驻动效的走 CSS，不进本函数。 */
   function choreograph(force, lazy) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

@@ -2526,7 +2526,7 @@ window.CE_CONTENT = {
 "en": "Send it over. It gets fixed."
 },
 "k1328": {
-"zh": "PHASE 02 · 自选动作",
+"zh": "阶段 02 · 自选动作",
 "en": "PHASE 02 · OPTIONAL ACTIONS"
 },
 "k1329": {
@@ -2940,5 +2940,10 @@ window.CE_CONTENT = {
 "k1516": {
 "zh": "页脚「关于我们」「更新日志」改成和同栏一样的颜色。",
 "en": "The footer's About and Changelog links were recolored to match their column."
+}
+,
+"k1517": {
+"zh": "结论",
+"en": "Conclusion"
 }
 };
