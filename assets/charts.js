@@ -53,8 +53,7 @@
     return out;
   }
 
-  function node(tag, attrs, cls) {
-    var n = document.createElementNS(SVG_NS, tag);
+  function node(tag, attrs, cls) {    var n = document.createElementNS(SVG_NS, tag);
     if (cls) n.setAttribute("class", cls);
     for (var k in attrs) if (attrs.hasOwnProperty(k)) n.setAttribute(k, attrs[k]);
     return n;
@@ -154,6 +153,101 @@
     host.appendChild(svg);
   }
 
+  function f2(n) { return Math.round(n * 100) / 100; }
+
+  /* 环形的一段扇区：外弧顺时针、内弧逆时针，拼成一个环形切口 */
+  function sector(cx, cy, ro, ri, a0, a1) {
+    var ox0 = cx + ro * Math.sin(a0), oy0 = cy - ro * Math.cos(a0);
+    var ox1 = cx + ro * Math.sin(a1), oy1 = cy - ro * Math.cos(a1);
+    var ix1 = cx + ri * Math.sin(a1), iy1 = cy - ri * Math.cos(a1);
+    var ix0 = cx + ri * Math.sin(a0), iy0 = cy - ri * Math.cos(a0);
+    // 跨度超过半圈必须用大弧，否则整段会被画成小弧
+    var large = (a1 - a0) > Math.PI ? 1 : 0;
+    return "M" + f2(ox0) + " " + f2(oy0) +
+      "A" + f2(ro) + " " + f2(ro) + " 0 " + large + " 1 " + f2(ox1) + " " + f2(oy1) +
+      "L" + f2(ix1) + " " + f2(iy1) +
+      "A" + f2(ri) + " " + f2(ri) + " 0 " + large + " 0 " + f2(ix0) + " " + f2(iy0) + "Z";
+  }
+
+  /* 环形图：段与段之间留 2° 缝，整圈时退化成圆环，中间留洞给 HTML 文本 */
+  function donut(host, segments, opts) {
+    var segs = segments || [];
+    if (!segs.length) return;
+    var width = host.getBoundingClientRect ? Math.round(host.getBoundingClientRect().width) : 0;
+    var size = Math.max(120, Math.min(168, width || 168));
+    var cx = size / 2, cy = size / 2;
+    var ro = size / 2 - 1, ri = size * 0.345;
+    var total = segs.reduce(function (a, s) { return a + (s.pct || 0); }, 0) || 100;
+    var gap = segs.length > 1 ? 2 * Math.PI / 180 : 0;
+    var svg = node("svg", {
+      viewBox: "0 0 " + size + " " + size, width: size, height: size, role: "img"
+    }, "c-donut");
+    if (opts && opts.aria) svg.setAttribute("aria-label", opts.aria);
+    var at = 0;
+    segs.forEach(function (s) {
+      var span = (s.pct || 0) / total * Math.PI * 2;
+      var a0 = at + gap / 2, a1 = at + span - gap / 2;
+      at += span;
+      var cls = "c-donut-seg" + (s.tone === "b" ? " b" : "");
+      var shape;
+      if (a1 - a0 >= Math.PI * 2 - 0.01) {
+        shape = node("circle", {
+          cx: f2(cx), cy: f2(cy), r: f2((ro + ri) / 2),
+          "stroke-width": f2(ro - ri), fill: "none"
+        }, cls);
+      } else if (a1 > a0) {
+        shape = node("path", { d: sector(cx, cy, ro, ri, a0, a1) }, cls);
+      } else {
+        return;
+      }
+      if (s.label) {
+        var t = node("title", {});
+        t.textContent = s.label;
+        shape.appendChild(t);
+      }
+      svg.appendChild(shape);
+    });
+    var old = host.querySelector("svg.c-donut");
+    if (old) host.removeChild(old);
+    host.insertBefore(svg, host.firstChild);
+  }
+
+  /* 堆叠条：整条常圆角，段间留 3px 缝，段本身也是圆角 */
+  function stack(host, segments) {
+    var segs = segments || [];
+    if (!segs.length) return;
+    var w = measure(host);
+    var h = 26;
+    var total = segs.reduce(function (a, s) { return a + (s.pct || 0); }, 0) || 100;
+    var svg = node("svg", {
+      viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "img",
+      "aria-label": segs.map(function (s) { return (s.label || "") + " " + (s.pct || 0) + "%"; }).join(", ")
+    }, "c-stack");
+    svg.appendChild(node("rect", { x: 0, y: 0, width: w, height: h, rx: h / 2 }, "c-stack-track"));
+    var x = 0;
+    segs.forEach(function (s) {
+      var sw = Math.max(8, Math.round(w * (s.pct || 0) / total));
+      var cls = "c-stack-seg" + (s.tone === "b" ? " b" : "");
+      var seg = node("rect", {
+        x: f2(Math.min(x, w - 8)),
+        y: 0,
+        width: f2(Math.max(4, Math.min(sw - 3, w - x - 1))),
+        height: h,
+        rx: 6
+      }, cls);
+      if (s.label) {
+        var t = node("title", {});
+        t.textContent = s.label;
+        seg.appendChild(t);
+      }
+      svg.appendChild(seg);
+      x += sw;
+    });
+    var old = host.querySelector("svg.c-stack");
+    if (old) host.removeChild(old);
+    host.appendChild(svg);
+  }
+
   function buildAll() {
     var hosts = document.querySelectorAll(".chart, .mx-chart");
     for (var i = 0; i < hosts.length; i++) {
@@ -162,7 +256,7 @@
     }
   }
 
-  window.CE_CHARTS = { buildAll: buildAll };
+  window.CE_CHARTS = { buildAll: buildAll, donut: donut, stack: stack };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", buildAll);
