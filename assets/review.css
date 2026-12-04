@@ -29,7 +29,7 @@ body.ce-locked { overflow: hidden; }
   font-size: var(--fs-meta, 13px);
   line-height: var(--lh-tight);
   cursor: pointer;
-  transition: background var(--m-move, 200ms) var(--m-ease-settle), border-color var(--m-move, 200ms) var(--m-ease-settle), transform var(--m-move, 200ms) var(--m-ease-settle);
+  transition: background var(--m-move, 200ms) ease, border-color var(--m-move, 200ms) ease, transform var(--m-move, 200ms) ease;
 } @media (hover: hover) and (pointer: fine) { .acct-btn:hover { background: color-mix(in srgb, var(--ce-ink) 5%, transparent); border-color: color-mix(in srgb, var(--ce-ink) 28%, transparent); } }
 
 .acct-btn:active { transform: scale(0.98); }
@@ -102,7 +102,7 @@ body.ce-locked { overflow: hidden; }
   padding: var(--sp-20);
   background: color-mix(in srgb, var(--ce-ink) 42%, transparent);
   backdrop-filter: blur(3px);
-  animation: ce-fade var(--m-move, 200ms) var(--m-ease-settle);
+  animation: ce-fade var(--m-move, 200ms) ease;
 }
 .ce-modal-card {
   position: relative;
@@ -163,7 +163,7 @@ body.ce-locked { overflow: hidden; }
   font-size: var(--fs-meta, 13px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--m-move, 200ms) var(--m-ease-settle), transform var(--m-move, 200ms) var(--m-ease-settle);
+  transition: opacity var(--m-move, 200ms) ease, transform var(--m-move, 200ms) ease;
 }
 .ce-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
@@ -191,7 +191,7 @@ body.ce-locked { overflow: hidden; }
   background: color-mix(in srgb, var(--surface) 60%, transparent);
   font-size: var(--fs-caption, 12px);
   color: var(--ce-mute);
-  transition: border-color var(--m-surface, 150ms) var(--m-ease-settle), color var(--m-surface, 150ms) var(--m-ease-settle), background var(--m-surface, 150ms) var(--m-ease-settle);
+  transition: border-color var(--m-surface, 150ms) ease, color var(--m-surface, 150ms) ease, background var(--m-surface, 150ms) ease;
 }
 .ce-chip b { color: var(--ce-ink); font-weight: 700; }
 .ce-chip.is-issue { border-color: color-mix(in srgb, var(--clay) 40%, transparent); color: var(--ce-clay); }
@@ -210,7 +210,7 @@ body.ce-locked { overflow: hidden; }
 /* ---------- 抽屉 ---------- */
 .ce-drawer { position: fixed; inset: 0; z-index: 280; display: flex; justify-content: flex-end; }
 .ce-drawer[hidden] { display: none; }
-.ce-drawer-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ce-ink) 34%, transparent); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 200ms) var(--m-ease-settle); }
+.ce-drawer-scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ce-ink) 34%, transparent); backdrop-filter: blur(2px); animation: ce-fade var(--m-move, 200ms) ease; }
 .ce-drawer-panel {
   position: relative;
   width: min(460px, 100%);

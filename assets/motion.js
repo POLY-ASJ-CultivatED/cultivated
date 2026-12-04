@@ -293,7 +293,18 @@
      preview.html 不加载 app.js，只有这一页需要自备兜底。 */
   var fallbackIO = null;
   var fallbackSeen = null;
+  /* 补漏（ticket 03）：已经滚过视口上方的直接显示，不等观察器。有 app.js 时交给它 */
+  function revealPassed() {
+    if (window.CE && typeof window.CE.revealPassed === "function") { window.CE.revealPassed(); return; }
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      if (n.getBoundingClientRect().bottom > 0) return;
+      n.classList.add("in", "instant");
+      if (fallbackIO) fallbackIO.unobserve(n);
+    });
+  }
+
   function observeReveals() {
+    revealPassed();
     if (window.CE && typeof window.CE.observeReveals === "function") { window.CE.observeReveals(); return; }
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { n.classList.add("in"); });
@@ -304,7 +315,8 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add("in"); fallbackIO.unobserve(en.target); }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      /* threshold 0：任何一像素进入就算命中，高块不会因为「只露出一小截」而漏挂 */
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
       fallbackSeen = new WeakSet();
     }
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
@@ -315,19 +327,6 @@
     });
   }
   var STORY_INTRO_KEY = "ce-story-intro-seen";
-  /* ── 入场动效覆盖策略（全站唯一入口，改这里就够） ────────────────
-     1. 首屏：choreHero() → choreograph(true)，hero 里的块不等滚动直接播，
-        保证第一眼就有动静。只有首页这样用（其它页第一屏是静态页头）。
-     2. 其余：页面加载后 900ms / 2200ms 各扫一次，给每个 section 的首块挂
-        .reveal；还没靠近视口的由 scroll / resize 触发懒挂载补挂
-        （rAF 批处理 + 150ms 时间闸，不逐帧读布局）。
-     3. 结果：15 个页面里 14 个有 section 的都覆盖（73 个节，每节一个入场点）；
-        preview.html 是纯 JS 壳、无 section，靠注入内容后调 CE_MOTION.rescan。
-     4. 手写 .reveal 由 eligible() 跳过，不会重复挂。
-     5. 减少动态：prefers-reduced-motion 命中时 transform 归零、--m-instant 压到 .01ms，
-        全部动画退化为瞬时完成，不保留位移。
-     6. 一次性的：进入 .in 后立即 unobserve，不循环、不重复播。
-     注意：不要在这里加无限循环动画；需要常驻动效的走 CSS，不进本函数。 */
   function choreograph(force, lazy) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -401,12 +400,20 @@
         var gr = g.getBoundingClientRect();
         if (gr.top > window.innerHeight * 1.6 || gr.bottom < -window.innerHeight * 0.5) return;
       }
-      /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁 */
+      /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁；
+         已经滚过视口上方的块也不挂——观察器等不到它的回调，挂了就会一直透明（ticket 03） */
       var list = force ? targets(g) : headBlock(g).filter(function (k) {
         var r = k.getBoundingClientRect();
-        return r.top > window.innerHeight * 0.9 || r.bottom < 0;
+        return r.top > window.innerHeight * 0.9;
       });
-      list.forEach(function (k, i) { k.classList.add("reveal"); k.style.setProperty("--i", String(i)); });
+      list.forEach(function (k, i) {
+        k.classList.add("reveal");
+        k.style.setProperty("--i", String(i));
+        /* 票 07：分三档——首屏只淡入不位移，标题极小位移，其余（卡片/列表）小位移 + 错峰 */
+        var tier = /hero|masthead|page-head/.test(g.className || "") ? "hero"
+          : (k.matches("h2, h3, .sec-head, .sec-title") ? "title" : "card");
+        k.setAttribute("data-tier", tier);
+      });
     });
     observeReveals();
     /* 滚动补挂只登记 observer，不重复跑安全网（否则每次滚动都会叠一个 2.5s 定时器） */
@@ -420,7 +427,9 @@
     setTimeout(function () {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
         var r = n.getBoundingClientRect();
-        if (r.top < window.innerHeight * 1.2 && r.bottom > -window.innerHeight * 0.2) n.classList.add("in");
+        /* 已滚过视口上方的直接可见，不做过渡；视口附近的正常淡入（ticket 03） */
+        if (r.bottom <= 0) n.classList.add("in", "instant");
+        else if (r.top < window.innerHeight * 1.2 && r.bottom > -window.innerHeight * 0.2) n.classList.add("in");
       });
     }, 2500);
   }
@@ -446,5 +455,25 @@
     });
   }
   window.addEventListener("scroll", choreOnScroll, { passive: true });
+
+  /* 没有 app.js 的页面（preview）自己补漏：滚动停下 200ms 后扫一遍，只用一个定时器 */
+  var sweepTimer = 0;
+  window.addEventListener("scroll", function () {
+    if (window.CE && typeof window.CE.sweepReveals === "function") return; /* app.js 已负责 */
+    if (sweepTimer) clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(function () {
+      sweepTimer = 0;
+      var vh = window.innerHeight;
+      document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.bottom <= 0) {
+          n.classList.add("in", "instant");
+          if (fallbackIO) fallbackIO.unobserve(n);
+        } else if (r.top < vh && r.bottom > 0) {
+          n.classList.add("in");
+        }
+      });
+    }, 200);
+  }, { passive: true });
   window.addEventListener("resize", choreOnScroll, { passive: true });
 })();

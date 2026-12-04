@@ -23,12 +23,12 @@
     try {
       var c = await a.request("/api/comments?work=" + encodeURIComponent(work));
       out.comments = (c && c.items) || [];
-    } catch (e) {}
+    } catch (e) { out.commentsFailed = true; if (window.CE && window.CE.dataNote) window.CE.dataNote(); }
     try {
       var i = await a.request("/api/work-issues?work=" + encodeURIComponent(work));
       out.issues = (i && i.items) || [];
       out.repo = i && i.owner && i.repo ? i.owner + "/" + i.repo : null;
-    } catch (e) {}
+    } catch (e) { out.issuesFailed = true; if (window.CE && window.CE.dataNote) window.CE.dataNote(); }
     cache[work] = { data: out, at: Date.now() };
     return out;
   }
@@ -39,8 +39,10 @@
     var issues = data ? data.issues.length : 0;
     var open = data ? data.issues.filter(function (i) { return i.state === "open"; }).length : 0;
     var bits = [];
-    bits.push('<span class="ce-chip">' + t("review.comments") + " <b>" + comments + "</b></span>");
-    if (issues) {
+    /* 读不到就不报数字：显示成 0 会让读者以为真的没人评论（票 04） */
+    var commentsText = data && data.commentsFailed ? "—" : comments;
+    bits.push('<span class="ce-chip">' + t("review.comments") + " <b>" + commentsText + "</b></span>");
+    if (issues && !(data && data.issuesFailed)) {
       bits.push('<span class="ce-chip is-issue">' + t("review.issues") + " <b>" + open + "</b>" + (issues !== open ? "/" + issues : "") + "</span>");
     }
     if (canWrite()) {
