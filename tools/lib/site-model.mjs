@@ -93,7 +93,7 @@ export function orphanAssets(dir) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) {
         if (!["uploads", "node_modules", ".git"].includes(e.name)) walk(p);
-      } else if (/\.(html|css|js|mjs|json|svg|xml|txt)$/.test(e.name)) {
+      } else if (/\.(html|css|js|mjs|json|svg|xml|txt|md)$/.test(e.name)) {
         try {
           corpus.push(fs.readFileSync(p, "utf8"));
         } catch {
