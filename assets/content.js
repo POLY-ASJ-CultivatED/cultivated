@@ -1206,8 +1206,8 @@ window.CE_CONTENT = {
 "en": "Eight people, one job each"
 },
 "k0828": {
-"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么，下面一条条写着。",
-"en": "The main mission speaks for the whole group. Each side mission looks after its own evidence. The list below shows who did what, one entry at a time."
+"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么、各自还缺什么，统一写在团队页，这里只留入口。",
+"en": "The main task speaks for the whole group. Each sub-task keeps its own evidence. Who did what, and what each one still owes, is on the team page; this page just opens the door."
 },
 "k0829": {
 "zh": "主任务 · 减碳足迹",
