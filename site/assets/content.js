@@ -758,7 +758,7 @@ window.CE_CONTENT = {
 "en": "How this page was made"
 },
 "k0494": {
-"zh": "版本号按仓库的构建计数换算：前 68 个版本算 0.3.0，之后每三个版本涨一号，0.3.9 之后直接进 0.4.0。每条说明都按提交信息重写，用读者看得懂的话说清楚。0.3.1 以前的历史被压缩过，只剩阶段归纳；没有依据的地方就写「没有记录」，不补细节。",
+"zh": "版本号按发布顺序编排，每三个版本共用一个号，0.3.9 之后直接进 0.4.0。每条说明都按提交信息重写，用读者看得懂的话说清楚。早期版本合并成阶段写，没有依据的地方不补细节。",
 "en": "Version numbers come from the build count in the repository. Each note is rewritten from its commit into plain language a reader can follow. History before v69 is compressed into phase summaries, and where there is no record, the page says so."
 },
 "k0495": {
@@ -2770,8 +2770,8 @@ window.CE_CONTENT = {
 "en": "The first pages went up: a home page, the gallery, three full stories and an evidence library."
 },
 "k1473": {
-"zh": "0.3.1 到 0.3.8",
-"en": "0.3.1 to 0.3.8"
+"zh": "0.3.0 到 0.3.1",
+"en": "0.3.0 to 0.3.1"
 },
 "k1474": {
 "zh": "站点成形",
@@ -2794,8 +2794,8 @@ window.CE_CONTENT = {
 "en": "The site became readable on phones, with navigation, reading progress and a narrow-screen layout."
 },
 "k1479": {
-"zh": "0.3.9 到 0.4.7",
-"en": "0.3.9 to 0.4.7"
+"zh": "0.3.1 到 0.3.2",
+"en": "0.3.1 to 0.3.2"
 },
 "k1480": {
 "zh": "统一版式",
@@ -2814,8 +2814,8 @@ window.CE_CONTENT = {
 "en": "The header settled into its current form: frosted glass, a floating pill row and a shorter bar on phones."
 },
 "k1484": {
-"zh": "0.4.7 到 0.5.5",
-"en": "0.4.7 to 0.5.5"
+"zh": "0.3.2 到 0.3.5",
+"en": "0.3.2 to 0.3.5"
 },
 "k1485": {
 "zh": "长出更多页面",
@@ -2854,8 +2854,8 @@ window.CE_CONTENT = {
 "en": "Each story became its own page, and the gallery moved to artifacts.html."
 },
 "k1494": {
-"zh": "0.5.7 到 0.6.3",
-"en": "0.5.7 to 0.6.3"
+"zh": "0.3.5 到 0.3.6",
+"en": "0.3.5 to 0.3.6"
 },
 "k1495": {
 "zh": "改名，换个读法",
@@ -2874,8 +2874,8 @@ window.CE_CONTENT = {
 "en": "Chinese and English copy lives in one place, so switching language no longer leaks Chinese."
 },
 "k1499": {
-"zh": "0.6.4 到 0.8.1",
-"en": "0.6.4 to 0.8.1"
+"zh": "0.3.6 到 0.4.1",
+"en": "0.3.6 to 0.4.1"
 },
 "k1500": {
 "zh": "任务页长出来，再收回去",
