@@ -814,6 +814,48 @@
      它通过 window.CE.observeReveals 回到这里登记，保证一个元素只 observe 一次。 */
   var io = null;
   var seen = null;
+
+  /* 补漏（ticket 03）：任何滚动速度、任何跳转方式下都不让内容停在透明状态。
+     revealPassed：已经滚过视口上方的直接显示（instant，不做过渡），不再等观察器。
+     sweepReveals：再加上停在视口里却还没被观察器命中的（正常淡入）。
+     滚动停下后的补漏只允许一个定时器，避免每滚一次叠一个。 */
+  function revealPassed() {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      if (n.getBoundingClientRect().bottom > 0) return;
+      n.classList.add("in", "instant");
+      if (io) io.unobserve(n);
+    });
+  }
+
+  var sweepTimer = 0;
+  function sweepReveals() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (r.bottom <= 0) {
+        n.classList.add("in", "instant");
+        if (io) io.unobserve(n);
+      } else if (r.top < vh && r.bottom > 0) {
+        n.classList.add("in");
+      }
+    });
+  }
+  function scheduleSweep() {
+    if (sweepTimer) clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(function () {
+      sweepTimer = 0;
+      sweepReveals();
+    }, 200);
+  }
+
+  /* 打印 / 导出 PDF 不滚动，下方的块永远等不到进场，会印成空白：打印前全部直接显示 */
+  function revealAll() {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      n.classList.add("in", "instant");
+      if (io) io.unobserve(n);
+    });
+  }
+
   function observeReveals() {
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll(".reveal").forEach(function (n) {
@@ -831,10 +873,13 @@
             }
           });
         },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+        /* threshold 0：任何一像素进入就算命中。高块（整段容器）不会因为「只露出一小截」而漏挂 */
+        { rootMargin: "0px 0px -8% 0px", threshold: 0 }
       );
       seen = new WeakSet();
     }
+    /* 登记前先补：已经滚过视口上方的元素，观察器永远等不到回调 */
+    revealPassed();
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
       /* 重复调用（重绘 / 语言切换 / choreograph 二轮）不再重复 observe */
       if (seen.has(n)) return;
@@ -1192,6 +1237,41 @@
     /* 对外暴露唯一那套进场 observer，供 motion.js 的 choreograph 补登记晚挂的 .reveal */
     window.CE = window.CE || {};
     window.CE.observeReveals = observeReveals;
+    window.CE.revealPassed = revealPassed;
+    window.CE.sweepReveals = sweepReveals;
+    window.CE.revealAll = revealAll;
+    /* 补漏事件只挂一次：滚动停下后扫一遍；bfcache 恢复、锚点变化、标签页切回来都补一遍。
+       整段用 try 包住：补漏只是增强，环境不支持时绝不能把后面的初始化（含文案闸门放行）打断 */
+    if (!window.CE.revealSweepBound) {
+      window.CE.revealSweepBound = true;
+      try {
+        window.addEventListener("scroll", scheduleSweep, { passive: true });
+        window.addEventListener("hashchange", scheduleSweep);
+        window.addEventListener("beforeprint", revealAll);
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) sweepReveals();
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) revealPassed();
+        });
+        /* 后插入的块（作品卡、证据卡、阶段卡等异步渲染的内容）也要登记进场：
+           否则它们在最后一次补漏之后才出现，会一直停在透明态。用 rAF 合并同一帧内的多次变更 */
+        var moRoot = document.body || document.documentElement;
+        if ("MutationObserver" in window && moRoot) {
+          var moPending = false;
+          new MutationObserver(function () {
+            if (moPending) return;
+            moPending = true;
+            window.requestAnimationFrame(function () {
+              moPending = false;
+              observeReveals();
+            });
+          }).observe(moRoot, { childList: true, subtree: true });
+        }
+      } catch (err) {
+        /* 没有 body / 没有 MutationObserver 的环境（测试桩、极老浏览器）：跳过补漏绑定 */
+      }
+    }
     applyStatic();
     setupHeader();
     renderAll();

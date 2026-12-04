@@ -293,7 +293,18 @@
      preview.html 不加载 app.js，只有这一页需要自备兜底。 */
   var fallbackIO = null;
   var fallbackSeen = null;
+  /* 补漏（ticket 03）：已经滚过视口上方的直接显示，不等观察器。有 app.js 时交给它 */
+  function revealPassed() {
+    if (window.CE && typeof window.CE.revealPassed === "function") { window.CE.revealPassed(); return; }
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+      if (n.getBoundingClientRect().bottom > 0) return;
+      n.classList.add("in", "instant");
+      if (fallbackIO) fallbackIO.unobserve(n);
+    });
+  }
+
   function observeReveals() {
+    revealPassed();
     if (window.CE && typeof window.CE.observeReveals === "function") { window.CE.observeReveals(); return; }
     if (!("IntersectionObserver" in window)) {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) { n.classList.add("in"); });
@@ -304,7 +315,8 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add("in"); fallbackIO.unobserve(en.target); }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      /* threshold 0：任何一像素进入就算命中，高块不会因为「只露出一小截」而漏挂 */
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
       fallbackSeen = new WeakSet();
     }
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
@@ -388,10 +400,11 @@
         var gr = g.getBoundingClientRect();
         if (gr.top > window.innerHeight * 1.6 || gr.bottom < -window.innerHeight * 0.5) return;
       }
-      /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁 */
+      /* 非强制轮：已在视口里的块不挂进场，避免「先显示→消失→再淡入」的闪烁；
+         已经滚过视口上方的块也不挂——观察器等不到它的回调，挂了就会一直透明（ticket 03） */
       var list = force ? targets(g) : headBlock(g).filter(function (k) {
         var r = k.getBoundingClientRect();
-        return r.top > window.innerHeight * 0.9 || r.bottom < 0;
+        return r.top > window.innerHeight * 0.9;
       });
       list.forEach(function (k, i) { k.classList.add("reveal"); k.style.setProperty("--i", String(i)); });
     });
@@ -407,7 +420,9 @@
     setTimeout(function () {
       document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
         var r = n.getBoundingClientRect();
-        if (r.top < window.innerHeight * 1.2 && r.bottom > -window.innerHeight * 0.2) n.classList.add("in");
+        /* 已滚过视口上方的直接可见，不做过渡；视口附近的正常淡入（ticket 03） */
+        if (r.bottom <= 0) n.classList.add("in", "instant");
+        else if (r.top < window.innerHeight * 1.2 && r.bottom > -window.innerHeight * 0.2) n.classList.add("in");
       });
     }, 2500);
   }
@@ -433,5 +448,25 @@
     });
   }
   window.addEventListener("scroll", choreOnScroll, { passive: true });
+
+  /* 没有 app.js 的页面（preview）自己补漏：滚动停下 200ms 后扫一遍，只用一个定时器 */
+  var sweepTimer = 0;
+  window.addEventListener("scroll", function () {
+    if (window.CE && typeof window.CE.sweepReveals === "function") return; /* app.js 已负责 */
+    if (sweepTimer) clearTimeout(sweepTimer);
+    sweepTimer = setTimeout(function () {
+      sweepTimer = 0;
+      var vh = window.innerHeight;
+      document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
+        var r = n.getBoundingClientRect();
+        if (r.bottom <= 0) {
+          n.classList.add("in", "instant");
+          if (fallbackIO) fallbackIO.unobserve(n);
+        } else if (r.top < vh && r.bottom > 0) {
+          n.classList.add("in");
+        }
+      });
+    }, 200);
+  }, { passive: true });
   window.addEventListener("resize", choreOnScroll, { passive: true });
 })();
