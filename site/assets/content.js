@@ -2981,4 +2981,9 @@ window.CE_CONTENT = {
 "zh": "条形图、环形图、堆叠条和小节图标换成一整套内嵌 SVG：参考线、斜线纹理、读屏标签都有。",
 "en": "Bar charts, donuts, stacked bars and section icons are now one inline SVG system, with gridlines, hatching and screen-reader labels."
 }
+,
+"k1525": {
+"zh": "部分内容暂时读不到，稍后会自动重试。",
+"en": "Some content can't be loaded right now. It will retry automatically."
+}
 };

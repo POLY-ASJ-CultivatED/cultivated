@@ -1239,15 +1239,14 @@
     /* 数据来源失败时给读者一句说明（票 04）：包住 fetch，/api/* 读不到就提示，恢复了自动消失 */
     if (!window.CE.dataNoteBound) {
       window.CE.dataNoteBound = true;
-      var DATA_NOTE_ZH = "部分内容暂时读不到，稍后会自动重试。";
-      var DATA_NOTE_EN = "Some content can't be loaded right now. We'll retry automatically.";
+      var DATA_NOTE_KEY = "k1525";
       window.CE.dataNote = function () {
         if (document.querySelector("[data-ce-data-note]")) return;
         var note = document.createElement("p");
         note.className = "data-note";
         note.setAttribute("data-ce-data-note", "");
         note.setAttribute("role", "status");
-        note.textContent = (document.documentElement.lang || "").indexOf("zh") === 0 ? DATA_NOTE_ZH : DATA_NOTE_EN;
+        note.textContent = t(DATA_NOTE_KEY);
         /* 插在顶栏之后、正文最前面：插到 body 最前面会跑到 sticky 顶栏上方（实测踩过） */
         var head = document.querySelector(".site-head");
         if (head && head.parentElement) {
