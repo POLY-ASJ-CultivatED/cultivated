@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildToSemver } from "./semver.mjs";
 import path from "node:path";
 import crypto from "node:crypto";
 
@@ -35,13 +36,18 @@ export function today(date = new Date()) {
 
 // CHANGELOG.md 认「## v168 — 2026-12-03」这种标题；v 可省
 export function duplicateVersionProblem(text) {
-  const counts = new Map();
+  const seen = new Map();
+  const bad = [];
+  let prev = null;
   for (const line of String(text || "").split("\n")) {
-    const m = line.match(/^##\s*v?(\d+)\b/);
+    const m = line.match(/^##\s*(\d+\.\d+\.\d+)\b/);
     if (!m) continue;
-    counts.set(m[1], (counts.get(m[1]) || 0) + 1);
+    const v = m[1];
+    if (v !== prev && seen.has(v)) bad.push(v);
+    seen.set(v, (seen.get(v) || 0) + 1);
+    prev = v;
   }
-  const dup = [...counts].filter(([, n]) => n > 1).map(([v, n]) => "v" + v + " 出现 " + n + " 次");
+  const dup = [...new Set(bad)].map((v) => v + " 的条目没连在一起");
   if (!dup.length) return null;
   return (
     "CHANGELOG.md 版本号重复：" + dup.join("、") + "。\n" +
@@ -53,11 +59,12 @@ export function duplicateVersionProblem(text) {
 export function changelogProblem(text, version) {
   const dup = duplicateVersionProblem(text);
   if (dup) return dup;
-  const re = new RegExp("^##\\s*v?" + version + "\\b", "m");
+  const label = buildToSemver(version);
+  const re = new RegExp("^##\\s*" + label.replace(/\./g, "\\.") + "\\b", "m");
   if (text && re.test(text)) return null;
   return (
-    "CHANGELOG.md 里没有 v" + version + " 的条目。加一段再发布：\n" +
-    "## v" + version + " — " + today() + "\n" +
+    "CHANGELOG.md 里没有 " + label + " 的条目（构建号 " + version + "）。加一段再发布：\n" +
+    "## " + label + " — " + today() + "\n" +
     "- 改了什么（涉及哪些文件）\n" +
     "- 验证了什么（测试 / check / 线上）"
   );
