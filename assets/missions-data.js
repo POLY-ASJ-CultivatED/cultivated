@@ -214,7 +214,7 @@ window.CE.missionDetail = {
       { no: "05", h: "k1371", p: ["k1372"], note: "k1373", ic: "alert" },
       { no: "06", h: "k1168", p: ["k1169"], ic: "bulb" },
       {
-        no: "07", h: "k1374", p: ["k1375"], ic: "arrow", links: [
+        no: "07", h: "k1355", p: ["k1375"], ic: "arrow", links: [
           { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
           { href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx", label: "k1183" },
           { href: "evidence.html", label: "k1267" }
