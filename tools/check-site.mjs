@@ -4,7 +4,7 @@
 //
 // 用法：
 //   node tools/check-site.mjs                     跑全部检查
-//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,rail）
+//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,entrance,rail）
 //   node tools/check-site.mjs --base http://127.0.0.1:8792/site/   用已有服务
 //   node tools/check-site.mjs --json              输出 JSON
 //
@@ -296,7 +296,8 @@ async function checkTap(browser, base, pages) {
     (under24.length ? `（${under24.slice(0, 4).map((o) => `${o.page}:${o.s} ${o.w}x${o.h}`).join('、')}）` : '') +
     `；主要入口 ${mainSeen} 个里 <44 的 ${mainUnder44.length} 个` +
     (mainUnder44.length ? `（${mainUnder44.slice(0, 4).map((o) => `${o.page}:${o.s} ${o.w}x${o.h}`).join('、')}）` : ''),
-    { under24: under24.length, mainUnder44: mainUnder44.length, mainSeen });
+    { under24: under24.length, mainUnder44: mainUnder44.length, mainSeen,
+      under24list: under24.slice(0, 80), mainUnder44list: mainUnder44.slice(0, 80) });
 }
 
 // 3) 减少动态：开启后不应有运行中的动画，位移类过渡时长应约等于 0
@@ -372,6 +373,12 @@ async function checkContrast(browser, base, pages) {
   for (const page of pages) {
     const { ctx, tab } = await open(browser, base, page, { viewport: { width: 1440, height: 900 } });
     try {
+      /* 先把进场动画一次性放完再量，否则会量到淡入过程中的中间透明度（假阳性） */
+      await tab.evaluate(() => {
+        document.querySelectorAll('.reveal').forEach((n) => n.classList.add('in', 'instant'));
+        window.dispatchEvent(new Event('beforeprint'));
+      });
+      await tab.waitForTimeout(1000);
       const res = await tab.evaluate(() => {
         const parse = (c) => {
           const m = c && c.match(/rgba?\(([^)]+)\)/);
@@ -421,6 +428,8 @@ async function checkContrast(browser, base, pages) {
         const out = [];
         const seen = new Set();
         let unknown = 0;
+        /* 注意：不能因为 aria-hidden 就跳过——那只是对屏幕阅读器隐藏，视觉上照样显示，
+           而对比度标准是按「看得见的文字」算的（语言切换按钮未选中的那种就是这样）。 */
         for (const el of document.querySelectorAll('body *')) {
           const cs = getComputedStyle(el);
           if (cs.display === 'none' || cs.visibility === 'hidden') continue;
@@ -432,6 +441,17 @@ async function checkContrast(browser, base, pages) {
           if (!col) continue;
           const alpha = (col.a ?? 1) * opacityChain(el);
           if (alpha < 0.05) continue;
+          /* 压在图片/视频上的文字：底色由图片决定，检测器看不见，判不了就别判 */
+          const coveredByMedia = (() => {
+            const pos = cs.position;
+            if (pos !== 'absolute' && pos !== 'fixed') return false;
+            let n = el.parentElement;
+            for (let i = 0; n && i < 3; i++, n = n.parentElement) {
+              if (n.querySelector('img, video, picture')) return true;
+            }
+            return false;
+          })();
+          if (coveredByMedia) { unknown += 1; continue; }
           const bg = bgOf(el);
           if (!bg) { unknown += 1; continue; }
           const fg = over({ ...col, a: alpha }, bg);
@@ -445,8 +465,10 @@ async function checkContrast(browser, base, pages) {
           const key = sel(el) + txt;
           if (seen.has(key)) continue;
           seen.add(key);
+          const hex = (c) => '#' + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
           out.push({
             s: sel(el), ratio: +rr.toFixed(2), need, size: Math.round(size), txt,
+            fg: hex(fg), bg: hex(bg), alpha: +alpha.toFixed(2),
             isControl: !!el.closest('button, a[href], summary, [role="button"], label'),
           });
         }
@@ -463,7 +485,8 @@ async function checkContrast(browser, base, pages) {
     `控件文字低于标准 ${controlBad.length} 个` + (controlBad.length ? `（${detail(controlBad)}）` : '') +
     `；正文文字低于标准 ${textBad.length} 个（提示，不计入失败）` + (textBad.length ? `（${detail(textBad)}）` : '') +
     `；背景是图片无法判定 ${unknownTotal} 个`,
-    { control: controlBad.length, text: textBad.length, unknown: unknownTotal });
+    { control: controlBad.length, text: textBad.length, unknown: unknownTotal,
+      controlList: controlBad.slice(0, 120), textList: textBad.slice(0, 120) });
 }
 
 // 6) 缓动扫描：入场类动画不引用过冲 token；样式里不写死缓动字面量
@@ -500,12 +523,19 @@ async function checkEasing() {
       }
     });
   }
-  record('easing', entrance.length === 0 && literals.length === 0,
-    `过冲 token ${overshoot.size} 个；入场动画引用过冲 token ${entrance.length} 处` +
-    (entrance.length ? `（${entrance.slice(0, 3).map((e) => `${e.file}:${e.line} ${e.token}`).join('、')}）` : '') +
-    `；缓动字面量 ${literals.length} 处` +
-    (literals.length ? `（${literals.slice(0, 3).map((e) => `${e.file}:${e.line}`).join('、')}）` : ''),
-    { overshootTokens: overshoot.size, entranceHits: entrance.length, literals: literals.length });
+  // 拆成两项：字面量归票 05（样式表），入场引用过冲 token 归票 06（motion.css）
+  if (want('easing')) {
+    record('easing', literals.length === 0,
+      `缓动字面量 ${literals.length} 处` +
+      (literals.length ? `（${literals.slice(0, 3).map((e) => `${e.file}:${e.line}`).join('、')}）` : ''),
+      { literals: literals.length, list: literals.slice(0, 40) });
+  }
+  if (want('entrance')) {
+    record('entrance', entrance.length === 0,
+      `过冲 token ${overshoot.size} 个；入场动画引用过冲 token ${entrance.length} 处` +
+      (entrance.length ? `（${entrance.slice(0, 3).map((e) => `${e.file}:${e.line} ${e.token}`).join('、')}）` : ''),
+      { overshootTokens: overshoot.size, entranceHits: entrance.length, list: entrance.slice(0, 40) });
+  }
 }
 
 // 7) 目录条：evidence 页吸顶 + 当前小节高亮 + 390 不横向溢出（回归护栏）
@@ -559,7 +589,7 @@ try {
   if (want('reduced')) await checkReduced(browser, base, pages);
   if (want('datanote')) await checkDataNote(browser, base, pages);
   if (want('contrast')) await checkContrast(browser, base, pages);
-  if (want('easing')) await checkEasing();
+  if (want('easing') || want('entrance')) await checkEasing();
   if (want('rail')) await checkRail(browser, base);
 } finally {
   await browser.close();

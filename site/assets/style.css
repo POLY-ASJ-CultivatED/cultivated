@@ -1021,8 +1021,8 @@ section { padding: var(--sp-56) 0; }
 .reveal {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity var(--m-enter, 320ms) cubic-bezier(0.22, 1, 0.36, 1),
-    transform var(--m-enter, 320ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity var(--m-enter, 320ms) var(--m-ease-settle),
+    transform var(--m-enter, 320ms) var(--m-ease-settle);
 }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -1842,11 +1842,16 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   font-size: var(--fs-caption, 12px);
   letter-spacing: 0.02em;
 }
+/* 语言切换：未选中的标签也必须过 AA（4.5:1）。
+   之前靠 opacity 压暗，浅底上只有 3.03:1；改为直接用 token 分色，选中的用 ink、未选中的用 muted。 */
 .lang-label .lang-zh,
-.lang-label .lang-en { opacity: 0.55; }
-.lang-label .lang-sep { opacity: 0.35; }
+.lang-label .lang-en { opacity: 1; color: var(--muted); }
+.lang-label .lang-sep { opacity: 1; color: var(--faint); }
 .lang:not(.on) .lang-zh,
-.lang.on .lang-en { opacity: 1; }
+.lang.on .lang-en { color: var(--ink, #1f1e1d); }
+.lang.on .lang-label .lang-zh,
+.lang.on .lang-label .lang-en { color: var(--paper, #faf9f5); opacity: 0.86; }
+.lang.on .lang-label .lang-sep { color: var(--paper, #faf9f5); opacity: 0.7; }
 .lang .lang-globe {
   width: 20px;
   height: var(--fade-h);
@@ -1862,7 +1867,8 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 
 
 @media (max-width: 640px) {
-  .brand { padding-right: var(--sp-1); }
+  /* 手机端只露出圆点，点按区会被压到 11px 宽；补足到 44×44 */
+  .brand { min-width: 44px; padding-right: var(--sp-1); }
   .lang { width: auto; height: 44px; }
   .site-head .wrap { gap: var(--sp-2); }
 }
@@ -2224,7 +2230,17 @@ a[href*=".pptx"], a[href*=".pdf"] {
   border-top: 1px solid var(--line);
   font-size: var(--fs-caption); color: var(--muted);
 }
-.foot-fine { opacity: .85; }
+/* 页脚小字：靠 opacity 压暗会把 12px 灰字拖到 2.8:1，改为直接用颜色 token */
+.foot-fine { color: var(--faint); }
+
+/* 手机端顶栏按钮与折叠行补足 44 触达 */
+@media (max-width: 640px) {
+  /* 用 .site-head 前缀与前面那条 min-height:40px 同具体度，靠位置在文件末尾取胜 */
+  .site-head .nav-tab, .site-head .acct-btn, .site-head .submit-trigger,
+  .acct-btn, .submit-trigger { min-width: 44px; min-height: 44px; }
+  summary { min-height: 24px; }
+  a.pm-link { padding-block: 2px; }
+}
 
 @media (max-width: 900px) {
   .foot-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
@@ -2379,7 +2395,7 @@ body .page-head h2 { font-size: var(--fs-head); }
 .crumb li { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; }
 .crumb li[hidden] { display: none; }
 .crumb li + li::before { content: "/"; color: var(--line-strong); }
-.crumb a { color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+.crumb a { color: var(--muted); text-decoration: none; padding-block: 1px; border-bottom: 1px solid transparent; }
 @media (hover: hover) and (pointer: fine) {
   .crumb a:hover { color: var(--ink); border-bottom-color: currentColor; }
 }
@@ -2389,4 +2405,13 @@ body .page-head h2 { font-size: var(--fs-head); }
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 手机端顶栏按钮与折叠行补足 44 触达（放在文件末尾，避免被后面的媒体查询盖掉） */
+@media (max-width: 640px) {
+  /* 用 .site-head 前缀与前面那条 min-height:40px 同具体度，靠位置在文件末尾取胜 */
+  .site-head .nav-tab, .site-head .acct-btn, .site-head .submit-trigger,
+  .acct-btn, .submit-trigger { min-width: 44px; min-height: 44px; }
+  summary { min-height: 24px; }
+  a.pm-link { padding-block: 2px; }
 }
