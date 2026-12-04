@@ -316,7 +316,7 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--radius` | `12px` |
 | `--radius-lg` | `18px` |
 
-### 动效 · 时长（27 个）
+### 动效 · 时长（29 个）
 
 | Token | 值 |
 | --- | --- |
@@ -325,6 +325,7 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--d-page` | `var(--m-page)` |
 | `--d-slow` | `var(--m-enter)` |
 | `--m-ambient` | `8s` |
+| `--m-data-grow` | `640ms` |
 | `--m-enter` | `.01ms` |
 | `--m-exit` | `.01ms` |
 | `--m-feedback` | `.01ms` |
@@ -335,6 +336,7 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--m-page` | `.01ms` |
 | `--m-reveal` | `280ms` |
 | `--m-rise` | `12px` |
+| `--m-rise-title` | `6px` |
 | `--m-scale-dialog` | `.96` |
 | `--m-scale-dropdown` | `.97` |
 | `--m-scale-surface` | `.98` |
