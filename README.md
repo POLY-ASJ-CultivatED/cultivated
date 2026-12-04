@@ -99,7 +99,7 @@
 
 ## 我们怎么实现的
 
-<img src="assets/readme/system.svg" alt="流程图：content.js、data.js、missions-data.js 进入 site/ 源目录，经过 ce.mjs check 的四道门槛，由 deploy 整棵拷到部署仓库并推送到 GitHub Pages 的 main 分支，线上版本 v223" width="100%">
+<img src="assets/readme/system.svg" alt="流程图：content.js、data.js、missions-data.js 进入 site/ 源目录，经过 ce.mjs check 的四道门槛，由 deploy 整棵拷到部署仓库并推送到 GitHub Pages 的 main 分支，线上版本号每次发布加一" width="100%">
 
 *一次改动怎么走到线上：内容进源目录，四道门槛过后整棵换树，Pages 只认 main。*
 
@@ -127,7 +127,7 @@ node tools/i18n-set.mjs k1294 --zh "中文" --en "English"
 
 ### 版本号自己走，缓存不背锅
 
-每发一版，`deploy` 把 `tools/.build-number` 加一，把所有资源引用补上 `?v=223` 这样的参数。GitHub Pages 的缓存很犟，这套参数是目前唯一让访客刷新就见新版本的办法。
+每发一版，`deploy` 把 `tools/.build-number` 加一，把所有资源引用补上 `?v=构建号` 这样的参数。GitHub Pages 的缓存很犟，这套参数是目前唯一让访客刷新就见新版本的办法。
 
 ### 发布前有四道门槛
 
@@ -183,7 +183,7 @@ node tools/ce.mjs pending   # 会动哪些文件
 | `files/` | 字体、PDF、视频、证据图片 |
 | `README.md` | 就是这个文件——发布时拷到仓库根，成为 GitHub 首页 |
 
-上一级目录是工具与文档：`tools/`（发布与校验）、`DESIGN-SYSTEM.md`（取值档位）、`DECKS.md`（三套 PPT 流水线）、`CHANGELOG.md`（版本明细，现 0.8.2 / 构建号 v223）、`CONTEXTS.md`（术语口径）。
+上一级目录是工具与文档：`tools/`（发布与校验）、`DESIGN-SYSTEM.md`（取值档位）、`DECKS.md`（三套 PPT 流水线）、`CHANGELOG.md`（版本明细）、`CONTEXTS.md`（术语口径）。
 
 ## 这个站不适合谁
 
