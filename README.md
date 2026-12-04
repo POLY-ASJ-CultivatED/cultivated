@@ -1,101 +1,154 @@
-# CultivatED 工作区
+# CultivatED
 
-这是 ASJ 琶洲校区 Our World 主任务的减碳证据站，外加它的发布工具和三套 PPT 流水线。
-仓库里既能找到上线的静态站，也能找到生成 PPT、校验配额、把改动推到 GitHub Pages 的脚本。
+一所学校的碳账本。8 个人、4 项任务、8 个月，把减碳做成能核对的东西。
 
-线上地址：<https://poly-asj-cultivated.github.io/cultivated/>
-本文写作时线上版本是 v183，数字取自 `tools/.build-number`，会随发布变化。
+- 线上站点 <https://poly-asj-cultivated.github.io/cultivated/>
+- 源码仓库 <https://github.com/POLY-ASJ-CultivatED/cultivated>
+- 写作时线上构建号 v219，数字取自 `tools/.build-number`，每发一版加一
 
-## 接手先跑这三件事
+## 这是什么
+
+2026 学年，ASJ 琶洲校区做 Our World 主任务。我们组抽到的题目是减碳：先算清楚这个校区和这些人的碳是怎么排出去的，再谈怎么减。
+
+这个站就是那本账。没有宣言，只有能核对的东西：每一笔支出、每一张照片、每一页 PPT 都能点回原件；没留到的，页面上就写「缺」，不编。
+
+八个人，指导老师 George：
+
+| 成员 | 负责 |
+| --- | --- |
+| Kellie · Shawn | 主任务（减碳足迹）：海报、视频、书面方案，外加逐笔记账 |
+| Leo · Andrew | Mission 9：手工再生纸 |
+| Nathalie · Sunny | Mission 10：校园纸张调查 |
+| Dora · Ann | Mission 14：社区回收物 |
+
+手册把一学年切成三块，我们的进度是：**Our Climate**（2026.11，已封存）→ **Our Food**（2026.12，进行中）→ **Our World**（未开始）。到 2027.06 收尾：海报定稿、视频成片、跨校展示。
+
+水平方向上是四项任务各干各的，竖直方向上一件事从头记到尾：11.05 启动会、11.09–11.11 三次户外拍摄、11.02 起逐笔记账、11.22 十四天打卡收官。
+
+## 站上有什么
+
+首页顶端四个数字，都能点进去查：
+
+| 数字 | 是什么 |
+| --- | --- |
+| 57 | 9–11 月骑行次数，合计 ¥73.10 |
+| 6,504 | 11 月每天步数，App 估算 |
+| −69% | 日常打车支出，9 月到 11 月 |
+| 12.18 | Our World 书面方案截止日 |
+
+往下每一页只管一件事：
+
+| 页面 | 内容 |
+| --- | --- |
+| 首页 | 最新三件成品、三个阶段进度、往下走的入口 |
+| 纸迹 | 钱花在哪、出行方式、可交出的材料、原始记录。只公开交通相关的账，截图按时间和商户一笔笔归类，页头小计对得上 |
+| 成果库 | 7 件作品，做完的和没做的都在，各标状态；PPTX 能翻页、能下载 |
+| 任务 | 四项任务详情，按「手册原文 → 我们的理解 → 过程 → 数字 → 还缺什么」排 |
+| 完整故事 | 比汇报稿细：谁做了什么、数字从哪来、哪里还没做到 |
+| 关于我们 | 八个人怎么分工、四个阶段走到哪 |
+| 更新日志 | 每一版改了什么，从 v1 到现在 |
+| 反馈 | 访客留言与投稿 |
+
+已经交出去的：手工再生纸 8 页双语 PPT、主任务汇报 PPT、11 月出行账本（22 笔）、三段自拍素材 A/B/C。
+还在做的：60–90 秒竖屏视频、四项任务书面材料、Our World 书面方案。
+
+还缺的也摆在明面上，这是下一批活的清单，不是谦虚：14 天打卡的每日计数、M9 的成品照片、M10 的基线日均、M14 带日期的现场照片、L3 的 30 天汇总表。站上 8 条证据，齐了 3 条。
+
+站点默认英文，页头能切中文（中文版是给同学和老师看的简读版）。证据照片里出现人的，一律打码。
+
+## 我们怎么实现的
+
+代码量不大，麻烦都在「怎么保证页面说的数字能查」这件事上。下面是我们当时做下的几个决定，连同代价。
+
+### 不做构建，也不装依赖
+
+15 个 HTML 页面，一份 CSS，几个原生 JS 脚本，路径全部相对。克隆下来 `python3 -m http.server` 就能看，不用 `npm install`，也不用等编译。
+
+选纯静态不是为了省事，是因为这个站要活到 2027 年 6 月：谁来接手都不该先花一天配环境。代价是全部规矩得靠人守，所以后面那些脚本，其实都是在补这个代价。
+
+### 所有文案放在同一张词表里
+
+`site/assets/content.js` 三千多行，键从 `k0001` 往下排，页面元素挂 `data-i18n`，运行时按当前语言取一条。
+
+这样做的好处是双语的两种说法永远挨着，改一句不会漏另一边。改文案不手改这张表，用：
 
 ```bash
-node tools/progress-read.mjs          # 私有归档有没有新进度
-node tools/ce.mjs check               # 站点自检
-python3 -m http.server 8917           # 然后打开 http://127.0.0.1:8917/site/
+node tools/i18n-set.mjs k1294 --zh "中文" --en "English"
 ```
 
-`progress-read` 输出 `UNCHANGED` 表示归档没变，直接干活；输出 `CHANGED` 就先读完它打印的内容。
-`check` 通过时只打一行：版本一致、链接完整、JS 语法、CSS 配平、文案无残留。
-本地预览在仓库根起服务、访问 `/site/`，或者直接在 `site/` 里起服务访问 `/`，两种都能打开页面。页面里的资源引用是相对路径，跟着入口走。
+一次写两种语言，违反写作规则或漏写一边会被当场拒掉。
+
+### 内容放数据里，页面只负责摆
+
+作品、任务、团队、进度在 `site/assets/data.js`；任务详情的正文、图表、数字在 `site/assets/missions-data.js`。加一件作品就是往数组里加一项，不用碰 HTML。
+
+缺数据的地方就留「待补」，页面上会明说缺什么。宁可挂着一行缺，也不拿好看的估计值顶上。
+
+### 版本号自己走，缓存不背锅
+
+每发一版，`deploy` 把 `tools/.build-number` 加一，再把所有资源引用补上 `?v=219` 这样的参数。GitHub Pages 的缓存很犟，这套参数是目前唯一让访客刷新就见效的办法。
+
+### 发布要过四道关
+
+发布只有一条命令：
+
+```bash
+node tools/ce.mjs deploy "这次改了什么"
+```
+
+但它会先拦：说明至少 6 个字，不能是「更新」这种空话；部署副本没有未提交改动；`node --test tools/tests/*.test.mjs` 全过（15 个测试文件）；`CHANGELOG.md` 里有这一版的条目。四道都过了才升版本号、整棵拷贝、提交、推送、等线上生效。
+
+页面以 `site/` 为准；`tools/` 和 `worker/` 会跟着进部署仓库，给 CI 和上传 Worker 用，但页面只有 `site/` 里的那些。别拿发布去验证工具改动。
+
+### 一致性靠脚本，不靠记性
+
+导航和页脚在 `site/_partials/` 里，靠 `<!-- FOOT:BEGIN -->` 这类标记块同步到每个页面，改一处就全站跟着变。
+
+颜色、字号、间距只能取 `DESIGN-SYSTEM.md` 里的档位，写死值会被 `node tools/check-design.mjs` 拦下；三套 PPT（中文版、英文版、再生纸版）共用一个 `deck_tokens.py`，`python3 tools/check_decks.py` 同样拦写死值。
+
+### 后端不在这个仓库里
+
+登录、上传、反馈都走 Netlify Functions（`netlify/functions`），上传另有一份 Cloudflare Worker（`worker/`）。密钥和口令都不进仓库。
+
+所以克隆下来你拿到的是完整的前端，后台功能不会跟着跑起来；`admin.html` 也需要后端才活。
+
+## 自己跑一下
+
+```bash
+node tools/ce.mjs check                 # 站点自检：版本、链接、JS 语法、CSS 配平、文案残留
+python3 -m http.server 8917             # 在仓库根起服务，打开 http://127.0.0.1:8917/site/
+```
+
+改完想看会动哪些文件，`node tools/ce.mjs pending`。确认没问题再发布。
+
+预览端口别用 8765 和 8899，这两个实测被占过，服务起不来只报一行 `OSError`。关服务别写 `pkill -f "http.server 8765"`，它会匹配到执行它的那条命令，静默不执行；写成 `pkill -f "[h]ttp.server 8917"`，或者按 PID 关。
 
 ## 目录
 
-| 路径 | 是什么 | 能不能改 |
-| --- | --- | --- |
-| `site/` | 站点源目录，13 个 html 页面加 26 个 assets 文件 | 唯一该编辑的地方 |
-| `/root/workspace/cultivated-site/` | 部署副本，推送用的独立 git 仓库 | 不要手改，下次发布覆盖 |
-| `tools/` | 发布、校验、词表、截图脚本 | 可改，但不上线 |
-| `paper-deck/` | 再生纸 PPT 流水线，`build_deck.py` | 可改，走 `DECKS.md` 的规矩 |
-| `deck_tokens.py` | 三套 PPT 共用的配色与字号来源 | 改配色只改这里 |
-| `netlify/` | 上传与反馈的后端 functions，9 个入口加 `_lib` | 只在需要改上传逻辑时动 |
-| `worker/` | Cloudflare Worker `cultivated-upload`，见 `wrangler.toml` | 同上，不是站点托管 |
-| `site/files/` | 字体、PDF、视频、图片和上传产物 | 大文件，不进归档仓库 |
-
-仓库根还有几份文档：[AGENTS.md](AGENTS.md) 是给代理的导航和发布规则，[DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) 定颜色字号间距，[DECKS.md](DECKS.md) 讲三条 PPT 流水线，[CODING_STANDARDS.md](CODING_STANDARDS.md) 讲代码约定，[CONTEXTS.md](CONTEXTS.md) 记术语口径，[CHANGELOG.md](CHANGELOG.md) 记每个版本改了什么。
-
-## 发布
-
-发布只用一个命令，它会自己升版本号、跑 check、拷到部署仓库、提交、推送、等线上生效：
-
-```bash
-node tools/ce.mjs deploy "一句话说明这次改了什么"
-```
-
-发布前有四道硬门槛，任何一道不过都不升版本号：
-
-1. 说明至少 6 个字，不能是 fix、更新 这类空话。
-2. 部署仓库没有未提交改动，`uploads/` 和 `files/preview/up/` 例外。
-3. `node --test tools/tests/*.test.mjs` 全过。
-4. `CHANGELOG.md` 里有本版本条目，站点页面与资源完全没变时豁免。
-
-发布前想看会动哪些文件：
-
-```bash
-node tools/ce.mjs pending
-```
-
-当前输出：`没有未发布改动：副本与源目录一致（忽略版本号差异）`。
-版本号被别的会话顶掉时用 `node tools/ce.mjs changelog --renumber v177`，这条我只验了不带参数时会打印下一个版本号，重排本身没跑过。
-`node tools/ce.mjs changelog` 当前输出：`下一个版本：v184`。
-
-部署只发 `site/`。仓库根的工具和文档不上线，别拿发布去验证工具改动。
-
-## 校验命令
-
-下面每条都在写作时实际跑过：
-
-| 命令 | 结果 |
+| 路径 | 是什么 |
 | --- | --- |
-| `node tools/progress-read.mjs` | `UNCHANGED  progress.md 未变化（远端 3a7c31d）` |
-| `node tools/ce.mjs check` | `✓ check 通过` |
-| `node --test tools/tests/*.test.mjs` | 64 项全过，0 失败 |
-| `node tools/check-design.mjs` | 设计 token 全部合格，共 122 个 |
-| `python3 tools/check_decks.py` | 三套稿子全部合格，共 11 个原语 |
+| `site/` | 站点源目录，唯一该编辑的地方 |
+| `tools/` | 发布、校验、词表、截图脚本。会跟发布进部署仓库供 CI 使用 |
+| `paper-deck/` | 再生纸 PPT 流水线 |
+| `deck_tokens.py` | 三套 PPT 共用的配色与字号来源，改配色只改这里 |
+| `netlify/`、`worker/` | 上传与反馈的后端 |
+| `site/files/` | 字体、PDF、视频、证据图片 |
 
-`node tools/verify-decks.mjs` 会重写 `site/files/` 里的对照图，属于写操作，这次没有跑。
-`node tools/ce.mjs shoot` 依赖 playwright；本仓库不装，脚本会自动去 `/root/workspace/ce-tools/` 找那一份，没有时才需要补。
+部署副本是 `deploy` 自动维护的独立仓库，不要手改，下次发布会被整棵覆盖。
 
-## 内容规模（写作时的实测）
+## 文档
 
-- 作品 7 件：4 件已完成、1 件进行中、2 件待做。
-- 任务 4 项：手工再生纸、校园纸张调查、社区回收物、减碳足迹（本组主任务）。
-- 团队 8 人，证据条目 8 条，证据文件 4 个。
-- 站点 13 个 html 页面，`site/assets/content.js` 共 2872 行中英词表。
-
-## 事实口径
-
-- 英文版是主版本，中文版是简读版；站点默认语言是英文。
-- 证据里出现人脸必须打码。
-- 部署只有 GitHub Pages 一处，别的地址都是过期信息。
-- 文案由 `site/assets/content.js` 统一管理，改词用 `node tools/i18n-set.mjs k1294 --zh "中文" --en "English"`，不要手改近三千行的词表，也不要只改一种语言。
-
-## 已知的坑
-
-- 预览端口别用 8765 和 8899，实测被占过，服务起不来只报一行 `OSError`。换个端口即可，比如 8917。
-- 关服务别用 `pkill -f "http.server 8765"`，它会匹配到自己的命令，静默不执行；写成 `pkill -f "[h]ttp.server 8917"` 或按 PID 关。
-- 版本号、行数、文件个数都会变，本文的数字是写作时的快照，别当成常量断言。
+- [AGENTS.md](AGENTS.md)：给代理和接手人的导航、发布规矩
+- [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)：颜色、字号、间距、圆角、动效的取值档位
+- [DECKS.md](DECKS.md)：三条 PPT 流水线怎么跑
+- [CODING_STANDARDS.md](CODING_STANDARDS.md)：代码约定
+- [CONTEXTS.md](CONTEXTS.md)：术语口径
+- [CHANGELOG.md](CHANGELOG.md)：从 v163 起每一版的改动明细
 
 ## 这份说明不适合谁
 
-只想看站点长什么样的人，读 `site/` 里的说明就够，根目录的工具和三套 PPT 流水线都不用碰。
-不打算发布、只改样式的人，也只需要看 `DESIGN-SYSTEM.md` 和 `site/`。
+- 想找 React、Vite、Next 那种工程结构的人。这里没有组件框架，没有 API 路由，数据是手写的 JS 对象。
+- 想要 Markdown 写作流程的人。这里每页是独立 HTML，文案集中在词表里。
+- 想直接跑起后台的人。登录、上传、反馈都在仓库之外。
+
+页面文案、图片、视频和 PPT 属于本项目作者。仓库没有 LICENSE，转载或引用之前先问一声。
