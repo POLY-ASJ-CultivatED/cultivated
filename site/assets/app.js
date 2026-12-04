@@ -4,6 +4,15 @@
 (function () {
   "use strict";
 
+  /* 首帧语言闸门（style.css）的兜底：app.js 一解析就先挂个定时器，
+   * 后面换文就算抛错、或者 DOMContentLoaded 没等到，1.5 秒后文字也会放出来。
+   * 正常路径是 applyStatic() 换完文立刻 openI18nGate()，轮不到这里。 */
+  try {
+    setTimeout(function () {
+      document.documentElement.setAttribute("data-i18n-ready", "");
+    }, 1500);
+  } catch (e) {}
+
   var D = window.CE_DATA || {};
   var lang = "zh";
 
@@ -34,31 +43,41 @@
   }
   var ASSET_V = "?v=68";
 
+  /* 打开 style.css 里的首帧语言闸门（html:not([data-i18n-ready]) [data-i18n]）。
+   * 换文做完才放行；用 finally，某个词条取不到也不能让文字一直藏着。 */
+  function openI18nGate() {
+    document.documentElement.setAttribute("data-i18n-ready", "");
+  }
+
   function applyStatic() {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = c(el.getAttribute("data-i18n"));
-      if (v) el.textContent = v;
-    });
-    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
-      var v = c(el.getAttribute("data-i18n-title"));
-      if (v) document.title = v;
-    });
-    document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
-      var v = c(el.getAttribute("data-i18n-tip"));
-      if (v) {
-        el.setAttribute("aria-label", v);
-        el.setAttribute("title", v);
+    try {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n"));
+        if (v) el.textContent = v;
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-title"));
+        if (v) document.title = v;
+      });
+      document.querySelectorAll("[data-i18n-tip]").forEach(function (el) {
+        var v = c(el.getAttribute("data-i18n-tip"));
+        if (v) {
+          el.setAttribute("aria-label", v);
+          el.setAttribute("title", v);
+        }
+      });
+      var btn = document.querySelector("[data-lang-toggle]");
+      if (btn) {
+        // 图标按钮：只切状态，不写文字，避免把 svg 冲掉
+        btn.classList.toggle("on", lang === "en");
+        btn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        var label = lang === "en" ? "切换到中文 / Switch to Chinese" : "切换到英文 / Switch to English";
+        btn.setAttribute("aria-label", label);
+        btn.setAttribute("title", label);
       }
-    });
-    var btn = document.querySelector("[data-lang-toggle]");
-    if (btn) {
-      // 图标按钮：只切状态，不写文字，避免把 svg 冲掉
-      btn.classList.toggle("on", lang === "en");
-      btn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-      var label = lang === "en" ? "切换到中文 / Switch to Chinese" : "切换到英文 / Switch to English";
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
+    } finally {
+      openI18nGate();
     }
   }
 
