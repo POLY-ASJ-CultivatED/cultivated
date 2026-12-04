@@ -753,194 +753,6 @@ window.CE_CONTENT = {
 "zh": "版本按阶段分组，每段写这些版本给读者带来了什么变化：多了什么、删了什么、哪里更清楚了。早期版本没有逐条记录，只有阶段小结。",
 "en": "The page groups versions by phase. Each phase describes what changed for a reader and says what was added, what was removed, and what became clearer. Early versions have no record for each release, only a phase summary."
 },
-"k0446": {
-"zh": "起步：站点成形",
-"en": "Starting out: the site takes shape"
-},
-"k0447": {
-"zh": "这一段没有逐条记录，按当时上线的内容归纳。",
-"en": "This phase has no record of each release, so the page groups changes by what went live."
-},
-"k0448": {
-"zh": "三个入口",
-"en": "Three entry points"
-},
-"k0449": {
-"zh": "首页、证据库、成果库上线，全站共用一套页头与页脚。",
-"en": "The home page, evidence and artifacts went live, all sharing one header and footer."
-},
-"k0450": {
-"zh": "作品可提交",
-"en": "Submissions"
-},
-"k0451": {
-"zh": "访客能提交作品，管理员可以决定哪些公开。",
-"en": "Visitors can submit their work, and an admin decides which pieces go public."
-},
-"k0452": {
-"zh": "评论与 issue",
-"en": "Comments and issues"
-},
-"k0453": {
-"zh": "每份作品下面能留言，也能以读者身份提出哪里不对。",
-"en": "Every artifact has a comment box, and readers can flag anything that looks wrong."
-},
-"k0454": {
-"zh": "证据库初版",
-"en": "First evidence page"
-},
-"k0455": {
-"zh": "账本、截图与原始记录上线，数字可以自己核对。",
-"en": "The ledgers, screenshots and raw records went up, so anyone can check the numbers."
-},
-"k0456": {
-"zh": "内容成型",
-"en": "Content takes shape"
-},
-"k0457": {
-"zh": "交通账本有独立页面，只放证据。",
-"en": "The transport ledger now has its own page for evidence only."
-},
-"k0458": {
-"zh": "作品筛选修好：没标作者的作品不再被筛掉。",
-"en": "The artifact filter no longer drops work that has no author tag."
-},
-"k0459": {
-"zh": "成果库按三个阶段分组，Our Food 单开一页；旧链接自动跳转。",
-"en": "The artifact library groups work by the three phases, Our Food has its own page, and old links redirect."
-},
-"k0460": {
-"zh": "三份完整故事上线：Climate、Food、World。",
-"en": "Three full stories went live, for Climate, Food and World."
-},
-"k0461": {
-"zh": "导航转场、阶段高亮、阅读进度、窄屏布局与「减少动态」降级一起上线。",
-"en": "The site gained nav transitions, phase highlighting, reading progress, a narrow-screen layout and reduced-motion fallbacks together."
-},
-"k0462": {
-"zh": "排版统一",
-"en": "Typographic consistency"
-},
-"k0463": {
-"zh": "全站字号、间距、行高统一，页面之间的留白不再各写各的。",
-"en": "Type, spacing and line-height are now the same across the site, so pages no longer set their own spacing."
-},
-"k0464": {
-"zh": "内容分区进场，长页面读起来更有节奏。",
-"en": "Content comes in one section at a time, which gives long pages a steadier rhythm."
-},
-"k0465": {
-"zh": "证据页加了吸顶导航，可以横向定位章节；窄屏上账目排版正常。",
-"en": "The evidence page got a sticky nav for jumping between sections, and ledger tables now behave on narrow screens."
-},
-"k0466": {
-"zh": "修掉两个高亮同时亮起的问题；数字配色与总计一致。",
-"en": "The page no longer lights up two highlights at once, and number colours now match the totals."
-},
-"k0467": {
-"zh": "顶栏定稿",
-"en": "The header settles"
-},
-"k0468": {
-"zh": "这一段版本号涨得最快，其中几版读者看不出差别。下面只列能看见的变化，重复的合并成一条。",
-"en": "Version numbers climbed fastest here, and a reader cannot tell a few releases apart. The list below covers only visible changes, and repeats are merged into one line."
-},
-"k0469": {
-"zh": "顶栏与胶囊行改成磨砂玻璃；手机顶栏从 60px 收到 52px。",
-"en": "The header and the pill row became frosted glass, and on phones the header shrank from 60px to 52px."
-},
-"k0470": {
-"zh": "锚点跳转位置统一；顶栏改为实色，页面顶部的渐隐带撤掉。",
-"en": "Anchor jumps now land in the same place, the header went solid, and the fade band at the top is gone."
-},
-"k0471": {
-"zh": "次顶栏取消，胶囊改成悬浮的一行，页面少一条横线。",
-"en": "The sub-header is gone, the pills float as a single row, and the page lost one horizontal line."
-},
-"k0472": {
-"zh": "胶囊最后定为紧贴顶栏、不带底板。",
-"en": "In the end the pills sit flush against the header and have no backing panel."
-},
-"k0473": {
-"zh": "控件随顶栏缩到 40px；未选中胶囊加实底；选中高亮即时生效。",
-"en": "The controls shrank to 40px with the header, unselected pills got a solid fill, and the highlight shows the moment you pick one."
-},
-"k0474": {
-"zh": "哪些版本被合并了",
-"en": "Which versions were merged"
-},
-"k0475": {
-"zh": "版本",
-"en": "Versions"
-},
-"k0476": {
-"zh": "为什么合并",
-"en": "Why merged"
-},
-"k0477": {
-"zh": "读者看到的是同一件事：顶部那条渐隐带先出现、后被撤掉。",
-"en": "A reader saw one story, where the fade band showed up and then went away."
-},
-"k0478": {
-"zh": "胶囊底板加了又撤，最终没有底板。",
-"en": "The pills got a backing panel, then lost it, and the final design has none."
-},
-"k0479": {
-"zh": "两次重建，页面上没有变化。",
-"en": "The page did not change across two rebuilds."
-},
-"k0480": {
-"zh": "只改了版本号与断点，页面看不出区别。",
-"en": "The version number and breakpoints changed, and the page looks the same."
-},
-"k0481": {
-"zh": "搬家与新增页面",
-"en": "A new home and new pages"
-},
-"k0482": {
-"zh": "站点迁到组织账号，地址变为 poly-asj-cultivated.github.io。",
-"en": "The site moved to an organisation account and now sits at poly-asj-cultivated.github.io."
-},
-"k0483": {
-"zh": "故事页的作品时间线稳定：七件作品按日期落轴，没有日期的也不会消失。",
-"en": "On the story page, the artifact timeline is stable now. Seven artifacts sit by date, and an undated one no longer disappears."
-},
-"k0484": {
-"zh": "新增更新日志页；关于我们补上站点维护者、仓库地址与代码结构。",
-"en": "The changelog page went live, and About us now names the site maintainer and lists the repository address and code layout."
-},
-"k0485": {
-"zh": "任务列表与四个任务详情页上线，任务里能看到做法、图片与幻灯片下载。",
-"en": "A mission index and four mission pages went live, and each mission shows how it was done, its images and a deck you can download."
-},
-"k0486": {
-"zh": "全站换字体并自托管；再生纸图廊统一比例，图注整齐；幻灯片配图标明来源。",
-"en": "The site now hosts its own fonts. Images in the recycled-paper gallery share one ratio with tidy captions, and deck images carry a credit line."
-},
-"k0487": {
-"zh": "三个阶段、多列页脚、阅读节奏",
-"en": "Three phases, a fuller footer and easier reading"
-},
-"k0488": {
-"zh": "成果库分成三层：首页是三张阶段卡，阶段页上半屏读完整故事，下半屏是四个任务位置。Our Climate 已填满；Our Food 与 Our World 标为待定；补上 Our World 页。",
-"en": "The artifact library now has three layers. The index holds three phase cards, each phase page opens with the full story and then lists four mission slots. Our Climate is filled in, Our Food and Our World are marked to be decided, and the Our World page exists now."
-},
-"k0489": {
-"zh": "页脚变成多列，About us 与 Changelog 常驻底部。",
-"en": "The footer now has several columns, and About us and Changelog stay at the bottom."
-},
-"k0490": {
-"zh": "滚动时内容出现得更早，读的时候已经就位；第一次进完整故事有整页入场。",
-"en": "Content shows up earlier as you scroll, so it is already in place when you read it, and a full story plays a whole-page entrance the first time you open it."
-},
-"k0491": {
-"zh": "完整故事加了三节：四个任务各自的做法、怎么自己核对、还没做完的部分。",
-"en": "The full story gained three sections. They explain what each mission does, how to check it yourself, and what is unfinished."
-},
-"k0492": {
-"zh": "字体换成开源版；各阶段故事拆成独立页面；成果库页地址改为 artifacts.html；故事页吸顶导航与顶栏之间留出空隙。",
-"en": "Fonts moved to open-source faces, each phase got a story page of its own, the artifacts page now lives at artifacts.html, and the sticky story nav keeps a gap below the header."
-},
 "k0493": {
 "zh": "这一页怎么来的",
 "en": "How this page was made"
@@ -2501,106 +2313,6 @@ window.CE_CONTENT = {
 "zh": "作品库",
 "en": "Artifacts"
 },
-"k1227": {
-"zh": "0.5.5 到 0.5.7",
-"en": "0.5.5 到 0.5.7"
-},
-"k1228": {
-"zh": "页面瘦身，读者看不出",
-"en": "Slimmer pages, same reading"
-},
-"k1229": {
-"zh": "删掉未被引用的 PDF 阅读器、旧字体和一批过时图片；页面加载更快，内容没有变化。",
-"en": "The unused PDF reader, old font files and a set of outdated images are gone, so pages load faster and the content has not changed."
-},
-"k1230": {
-"zh": "样式统一走 token",
-"en": "Styles run on tokens"
-},
-"k1232": {
-"zh": "完整故事的卡片能整张点",
-"en": "Story cards are fully clickable"
-},
-"k1234": {
-"zh": "页脚和顶栏收成单一来源",
-"en": "One source for header and footer"
-},
-"k1238": {
-"zh": "0.5.7 到 0.6.0",
-"en": "0.5.7 到 0.6.0"
-},
-"k1239": {
-"zh": "证据页改名 Paper Trail，故事页排版修好",
-"en": "The evidence page is now Paper Trail, and the story page fits a phone."
-},
-"k1240": {
-"zh": "「证据库」改叫「纸迹 / Paper Trail」，旧链接仍然有效。",
-"en": "The evidence page is now called Paper Trail (纸迹), and existing links still work."
-},
-"k1241": {
-"zh": "三份完整故事去掉阶段切换按钮，改为一口气读完；手机上的时间线不再挤在一起，金额单位在中英文里都会正确显示。",
-"en": "The three full stories no longer have a phase switcher and now read straight through. The timeline no longer crowds together on a phone, and money units show correctly in both languages."
-},
-"k1242": {
-"zh": "0.6.0",
-"en": "0.6.0"
-},
-"k1243": {
-"zh": "一次样式回滚",
-"en": "A style rollback"
-},
-"k1244": {
-"zh": "清理无用样式时误删了 318 行仍在使用的规则，箭头变大、卡片错位。已全部恢复，页面回到正常。",
-"en": "Cleaning up unused styles took out 318 lines of rules still in use, so arrows grew too big and cards fell out of line. All of it is restored and the pages look right."
-},
-"k1245": {
-"zh": "0.6.0 到 0.6.2",
-"en": "0.6.0 到 0.6.2"
-},
-"k1246": {
-"zh": "站点维护方式重写，发布工具拆开",
-"en": "Site tooling rebuilt"
-},
-"k1247": {
-"zh": "发布与校验拆成独立模块并配了自动测试；版本号只在发布副本里写入，源文件不再被改动。",
-"en": "Publishing and checking now live in separate modules, with automated tests for both. The version number is written only into the release copy, so source files are left alone."
-},
-"k1248": {
-"zh": "0.6.2 到 0.6.3",
-"en": "0.6.2 到 0.6.3"
-},
-"k1249": {
-"zh": "全站文案改写，PPT 换字体",
-"en": "Site copy rewritten, slides restyled"
-},
-"k1250": {
-"zh": "全站 1226 条中英文案收进同一个文件管理，切换语言不会再漏出中文；文案改成只陈述事实，去掉第一人称和对比句式，数字一个没动。",
-"en": "All 1,226 bilingual strings now live in one file, so switching language no longer leaves Chinese behind. The copy states facts only, with no first person and no contrast phrasing, and no number changed."
-},
-"k1251": {
-"zh": "五套幻灯片全部重写并换成 TaoTu 字体，PPT 独立于站点维护。",
-"en": "The five slide decks have all been rewritten in the TaoTu typeface, and the decks are now kept separate from the site."
-},
-"k1252": {
-"zh": "0.3.0",
-"en": "0.3.0"
-},
-"k1253": {
-"zh": "0.3.1 到 0.3.8",
-"en": "0.3.1 到 0.3.8"
-},
-"k1254": {
-"zh": "0.3.9 到 0.4.1",
-"en": "0.3.9 到 0.4.1"
-},
-"k1255": {
-"zh": "0.4.1 到 0.4.7",
-"en": "0.4.1 到 0.4.7"
-},
-"k1256": {
-"zh": "0.4.7 到 0.5.5",
-"en": "0.4.7 到 0.5.5"
-},
 "k1260": {
 "zh": "手册原文",
 "en": "What the handbook says"
@@ -2717,10 +2429,6 @@ window.CE_CONTENT = {
 "zh": "9 → 11 月",
 "en": "Sep → Nov"
 },
-"k1293": {
-"zh": "同期",
-"en": "Same period"
-},
 "k1294": {
 "zh": "市场调查怎么记",
 "en": "How the market survey is recorded"
@@ -2780,63 +2488,51 @@ window.CE_CONTENT = {
 "k1308": {
 "zh": "市场调查已定；无垃圾午餐与包装清单等小组讨论后定。",
 "en": "The market survey is settled; the zero-waste lunch and the packaging list wait for a group discussion."
-}
-,
+},
 "k1309": {
 "zh": "填写反馈",
 "en": "Send feedback"
-}
-,
+},
 "k1320": {
 "zh": "读到这儿，往哪走都行",
 "en": "Where to go from here"
-}
-,
+},
 "k1321": {
 "zh": "三条路，不用再滚回页脚。",
 "en": "Three ways on. You no longer have to scroll back to the footer."
-}
-,
+},
 "k1322": {
 "zh": "看纸迹",
 "en": "See the paper trail"
-}
-,
+},
 "k1323": {
 "zh": "每一笔记账都有原始截图，可以自己核对。",
 "en": "Every ledger line has its raw screenshot, so you can check it yourself."
-}
-,
+},
 "k1324": {
 "zh": "看成果",
 "en": "See the work"
-}
-,
+},
 "k1325": {
 "zh": "四件做出来的东西。",
 "en": "Four things actually made."
-}
-,
+},
 "k1326": {
 "zh": "说哪里不对",
 "en": "Say what is wrong"
-}
-,
+},
 "k1327": {
 "zh": "直接甩过来，改。",
 "en": "Send it over. It gets fixed."
-}
-,
+},
 "k1328": {
 "zh": "PHASE 02 · 自选动作",
 "en": "PHASE 02 · OPTIONAL ACTIONS"
-}
-,
+},
 "k1329": {
 "zh": "阶段 01 · 基础数据",
 "en": "PHASE 01 · BASE DATA"
-}
-,
+},
 "k1330": {
 "zh": "阶段 03 · 还没开始",
 "en": "PHASE 03 · NOT STARTED"
@@ -3005,10 +2701,6 @@ window.CE_CONTENT = {
 "zh": "六步里前四步有现场照片，抄纸和晾干用的是幻灯片里的示意图。补到实拍会一张张换掉。",
 "en": "Four of the six steps have photos taken on site. Forming and drying are diagrams in the deck, and each real photo will replace a diagram as it arrives."
 },
-"k1374": {
-"zh": "接下来",
-"en": "Next"
-},
 "k1375": {
 "zh": "要补的是抄纸和晾干两步的现场照片；拍到就换上，对应说明一起删。",
 "en": "Two steps still need photos taken on site: forming and drying. Each one gets swapped in, and its note goes with it."
@@ -3065,92 +2757,192 @@ window.CE_CONTENT = {
 "zh": "按金额分。低碳单笔金额小，所以占的份额比笔数少得多。",
 "en": "Split by money. A low-carbon ride costs little, so its share of the total is far smaller than its share of rows."
 },
-"k1390": {
-"zh": "0.6.3 到 0.6.9",
-"en": "0.6.3 to 0.6.9"
+"k1470": {
+"zh": "0.3.0",
+"en": "0.3.0"
 },
-"k1391": {
-"zh": "设计系统与交互",
-"en": "Design system and interactions"
+"k1471": {
+"zh": "第一版能看",
+"en": "A first version"
 },
-"k1392": {
-"zh": "更新日志页补齐 0.5.5 到 0.6.3，新增五个阶段块，旧条目不再挤成一团。",
-"en": "Changelog page filled in through 0.6.3 with five new phase blocks, so old entries stop piling up."
+"k1472": {
+"zh": "最早的一批页面立起来：首页、成果库、三份完整故事、证据库。",
+"en": "The first pages went up: a home page, the gallery, three full stories and an evidence library."
 },
-"k1393": {
-"zh": "部署前加了四道硬门槛；公共小工具收成 shared.js，16 个页面共用一份。",
-"en": "Four hard gates before deploy, and shared helpers folded into one file used by sixteen pages."
+"k1473": {
+"zh": "0.3.1 到 0.3.8",
+"en": "0.3.1 to 0.3.8"
 },
-"k1394": {
-"zh": "任务卡整张可点，任务详情排成「手册原文 / 我们的理解 / 我们的计划 / 最终成果」四段。",
-"en": "Whole mission cards became clickable, and mission details were laid out as source, understanding, plan and results."
+"k1474": {
+"zh": "站点成形",
+"en": "The site takes shape"
 },
-"k1395": {
-"zh": "文案表从 1286 条整并到 698 条；清掉英文模式下还会冒出来的中文。",
-"en": "The copy table was merged down from 1,286 entries to 698, and Chinese text stopped leaking into English mode."
+"k1475": {
+"zh": "交通账本单独一页，证据只放证据。",
+"en": "The transport ledger got its own page, so evidence sits on its own."
 },
-"k1396": {
-"zh": "设计系统固化，配色和间距统一走 token；演示稿、再生纸稿接入同一套；卡片进详情的转场能对上你点的那块。",
-"en": "The design system was fixed with colors and spacing on tokens; the deck and recycled-paper mockups joined it, and card-to-detail transitions line up with what you tapped."
+"k1476": {
+"zh": "成果库按三个阶段分组，Our Food 单开一页，旧链接照样能进。",
+"en": "The gallery split into three phases, Our Food got its own page, and old links still work."
 },
-"k1397": {
-"zh": "交互回执补齐 12 处；语言切换和阅读模式的转场统一；把几条靠记性的规矩改成机器拦。",
-"en": "Twelve more interactions got feedback, language and reading-mode transitions were unified, and rules that relied on memory became machine checks."
+"k1477": {
+"zh": "三份完整故事上线：Our Climate、Our Food、Our World。",
+"en": "Three full stories went up: Our Climate, Our Food and Our World."
 },
-"k1398": {
-"zh": "两份 README 按仓库事实重写；按使用者视角做了一次全站体验审计。",
-"en": "Both READMEs were rewritten from the repository itself, and the site got a visitor-first experience audit."
+"k1478": {
+"zh": "手机上也能正常读：导航、阅读进度、窄屏排版都补上了。",
+"en": "The site became readable on phones, with navigation, reading progress and a narrow-screen layout."
 },
-"k1399": {
-"zh": "0.7.0 到 0.7.7",
-"en": "0.7.0 to 0.7.7"
+"k1479": {
+"zh": "0.3.9 到 0.4.7",
+"en": "0.3.9 to 0.4.7"
 },
-"k1400": {
-"zh": "体验审计与文案重写",
-"en": "Experience audit and copy rewrite"
+"k1480": {
+"zh": "统一版式",
+"en": "One layout"
 },
-"k1401": {
-"zh": "审计结论拆成 6 张票逐个落地：反馈提交链路、任务详情兜底、顶栏容量、页脚文案、故事页出口、深层页面面包屑。",
-"en": "The audit split into six tickets and shipped one by one: feedback submission, mission detail fallback, header capacity, footer copy, story page exits and deep-page breadcrumbs."
+"k1481": {
+"zh": "全站字号、行距、留白统一，页面之间不再各写各的。",
+"en": "Type sizes, line heights and spacing were unified across the site."
 },
-"k1402": {
-"zh": "全站文案两轮重写：先修违规句和漏译，再按人话标准改语气。",
-"en": "Two rounds of sitewide copy work: fix broken sentences and missing translations first, then rewrite the tone to sound like a person."
+"k1482": {
+"zh": "证据页加了吸顶导航，滚到哪都知道自己在哪个章节。",
+"en": "The evidence page got a sticky index, so you always know which section you are in."
 },
-"k1403": {
-"zh": "纸迹改名收尾；成果库三个页面先统一第一屏。",
-"en": "The Paper Trail rename wrapped up, and the three gallery pages got a unified first screen."
+"k1483": {
+"zh": "顶栏定成现在的样子：磨砂玻璃、悬浮胶囊、手机上更矮的一行。",
+"en": "The header settled into its current form: frosted glass, a floating pill row and a shorter bar on phones."
 },
-"k1404": {
-"zh": "英文版重写：不再照着中文摘要逐句翻，改成英语母语者会写的样子。",
-"en": "The English version was rewritten instead of translated line by line from the Chinese summary."
+"k1484": {
+"zh": "0.4.7 到 0.5.5",
+"en": "0.4.7 to 0.5.5"
 },
-"k1405": {
-"zh": "首屏骨架统一；部署仓库改成「生成物」对待，不再在副本里合并别人的改动；删掉遗留的跳转壳页面。",
-"en": "First-screen skeletons unified, the deploy repo is now treated as generated output instead of a place to merge changes, and leftover redirect shells were deleted."
+"k1485": {
+"zh": "长出更多页面",
+"en": "More pages"
 },
-"k1406": {
-"zh": "0.7.7 到 0.8.1",
-"en": "0.7.7 to 0.8.1"
+"k1486": {
+"zh": "更新日志和关于我们两页上线。",
+"en": "A changelog page and an about page went up."
 },
-"k1407": {
-"zh": "任务页收束",
-"en": "Mission pages consolidated"
+"k1487": {
+"zh": "作品按日期排在一条时间线上，没有日期的也不会掉。",
+"en": "Works were placed on a dated timeline, and the undated ones stayed visible."
 },
-"k1408": {
-"zh": "任务归属统一到 Our Climate；顶栏收成三格；任务列表页退役，入口并进阶段页。",
-"en": "All missions moved under Our Climate, the header shrank to three tabs, and the mission list page retired with its entries moved into the phase page."
+"k1488": {
+"zh": "四个任务各自有了详情页，做法、照片、幻灯片都能翻。",
+"en": "Each mission got a detail page with its method, photos and slides."
 },
-"k1409": {
-"zh": "任务详情恢复成独立页面，点卡片跳转过去，不再塞在阶段页下半屏。",
-"en": "Mission details became separate pages again, opened by tapping a card instead of sitting at the bottom of the phase page."
+"k1489": {
+"zh": "全站换字体并自己托管；再生纸的照片和幻灯片的来源整理了一遍。",
+"en": "The site switched to self-hosted fonts, and the recycled-paper photos and slide sources were tidied."
 },
-"k1410": {
-"zh": "减碳足迹详情扩到 11 节，加了环形图、堆叠条和每节图标；窄屏重新适配；再生纸、用纸调查、社区回收三个任务统一分节。",
-"en": "The low-carbon mission detail grew to eleven sections with a donut, a stacked bar and section icons; narrow screens were re-fitted; the other three missions moved to the same section layout."
+"k1490": {
+"zh": "成果库分成三层：三张阶段卡、上半屏的完整故事、下半屏的四个任务。",
+"en": "The gallery became three layers: three phase cards, the full story on top and the four missions below."
 },
-"k1411": {
-"zh": "页脚「关于我们」和「更新日志」改了颜色，和同栏其他链接一致。",
-"en": "The footer's About and Changelog links were recolored to match the rest of the column."
+"k1491": {
+"zh": "页脚分成多列，关于我们和更新日志常驻底部。",
+"en": "The footer split into columns, with About and Changelog always at the bottom."
+},
+"k1492": {
+"zh": "完整故事加了三节：四个任务怎么做、怎么自己核对、还没做完的部分。",
+"en": "Full stories gained three sections: how each mission was done, how to check it yourself, and what is still open."
+},
+"k1493": {
+"zh": "三份故事各自独立成页，成果库的地址改成 artifacts.html。",
+"en": "Each story became its own page, and the gallery moved to artifacts.html."
+},
+"k1494": {
+"zh": "0.5.7 到 0.6.3",
+"en": "0.5.7 to 0.6.3"
+},
+"k1495": {
+"zh": "改名，换个读法",
+"en": "A new name, a new read"
+},
+"k1496": {
+"zh": "证据库改叫「纸迹 / Paper Trail」，旧链接还能用。",
+"en": "The evidence library became Paper Trail, and old links kept working."
+},
+"k1497": {
+"zh": "完整故事去掉阶段切换按钮，一口气读完；手机上的时间线不再挤在一起。",
+"en": "Stories dropped the phase switcher and read top to bottom, and the timeline stopped crowding on phones."
+},
+"k1498": {
+"zh": "全站 1226 条中英文案收进一处统一管理，切语言不会再漏出中文。",
+"en": "All 1,226 Chinese and English strings moved into one place, so switching language no longer leaks Chinese."
+},
+"k1499": {
+"zh": "0.6.4 到 0.8.1",
+"en": "0.6.4 to 0.8.1"
+},
+"k1500": {
+"zh": "任务页长出来，再收回去",
+"en": "Missions grow, then settle"
+},
+"k1501": {
+"zh": "任务卡整张能点；任务详情排成四段：手册原文 / 我们的理解 / 我们的计划 / 最终成果。",
+"en": "Whole mission cards became tappable, and details were laid out as source, understanding, plan and results."
+},
+"k1502": {
+"zh": "按钮、卡片、折叠块加了按压和展开反馈；点卡片进详情时，标题从卡片位置滑过去。",
+"en": "Buttons, cards and fold-outs got press and open feedback, and opening a card slides its title into place."
+},
+"k1503": {
+"zh": "切语言时页面平滑过渡，不再硬切。",
+"en": "Switching language now fades smoothly instead of cutting hard."
+},
+"k1504": {
+"zh": "点目录、开图片、填表单都有反馈：目标段落闪一下，图片加载失败显示虚线框。",
+"en": "Jumping to a section, opening an image and filling a form all give feedback; a broken image shows a dashed frame."
+},
+"k1505": {
+"zh": "市场调查加了一张记录表：日期、地点、商品、产地、价格、照片编号。",
+"en": "The market survey got a record sheet with date, place, item, origin, price and photo number."
+},
+"k1506": {
+"zh": "全站中文语气重写：标题、正文、按钮都说人话。",
+"en": "Every Chinese headline, paragraph and button was rewritten to sound like a person."
+},
+"k1507": {
+"zh": "成果库三个页面第一屏统一；纸迹的名字在页头、导航、标题里统一成 Paper Trail。",
+"en": "The three gallery pages got one first screen, and Paper Trail became the name everywhere."
+},
+"k1508": {
+"zh": "英文版 299 句重写，去掉翻译腔。",
+"en": "299 English sentences were rewritten to drop the translation tone."
+},
+"k1509": {
+"zh": "关于我们、更新日志、反馈、任务、故事页第一屏统一成一个样子。",
+"en": "About, changelog, feedback, mission and story pages share one first screen."
+},
+"k1510": {
+"zh": "减碳足迹和手工再生纸先写出详细版：做法、记录、照片。",
+"en": "The low-carbon and recycled-paper missions got their detailed write-ups first: method, records, photos."
+},
+"k1511": {
+"zh": "顶栏收成三格（首页 / 证据 / 成果库），任务列表页撤掉，入口并进阶段页。",
+"en": "The header shrank to three tabs, and the mission list page retired into the phase page."
+},
+"k1512": {
+"zh": "任务详情改回独立页面，点卡片跳过去。",
+"en": "Mission details became separate pages opened from a card."
+},
+"k1513": {
+"zh": "减碳足迹页加厚到 11 节，加了环形图和堆叠条；每节配图标。",
+"en": "The low-carbon page grew to eleven sections with a donut, a stacked bar and section icons."
+},
+"k1514": {
+"zh": "手机小屏上重排图标和图表，条形图滚到时会从零长出来。",
+"en": "Icons and charts were re-fitted for small phones, and bars grow from zero as you reach them."
+},
+"k1515": {
+"zh": "校园用纸、社区回收、手工再生纸三个任务页重排，每节配图标；没做完的部分标「待补」。",
+"en": "The paper-use, community recycling and recycled-paper mission pages were rebuilt section by section; unfinished parts say so."
+},
+"k1516": {
+"zh": "页脚「关于我们」「更新日志」改成和同栏一样的颜色。",
+"en": "The footer's About and Changelog links were recolored to match their column."
 }
 };
