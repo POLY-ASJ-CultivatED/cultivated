@@ -2415,3 +2415,15 @@ body .page-head h2 { font-size: var(--fs-head); }
   summary { min-height: 24px; }
   a.pm-link { padding-block: 2px; }
 }
+
+/* 数据读不到时的说明条（票 04） */
+.data-note {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2, 8px);
+  background: var(--paper-2, #f3f0e8);
+  color: var(--ink-2, #3d3a35);
+  font-size: var(--fs-1, 14px);
+  line-height: 1.5;
+}

@@ -1236,6 +1236,39 @@
   document.addEventListener("DOMContentLoaded", function () {
     /* 对外暴露唯一那套进场 observer，供 motion.js 的 choreograph 补登记晚挂的 .reveal */
     window.CE = window.CE || {};
+    /* 数据来源失败时给读者一句说明（票 04）：包住 fetch，/api/* 读不到就提示，恢复了自动消失 */
+    if (!window.CE.dataNoteBound) {
+      window.CE.dataNoteBound = true;
+      var DATA_NOTE_ZH = "部分内容暂时读不到，稍后会自动重试。";
+      var DATA_NOTE_EN = "Some content can't be loaded right now. We'll retry automatically.";
+      window.CE.dataNote = function () {
+        if (document.querySelector("[data-ce-data-note]")) return;
+        var note = document.createElement("p");
+        note.className = "data-note";
+        note.setAttribute("data-ce-data-note", "");
+        note.setAttribute("role", "status");
+        note.textContent = (document.documentElement.lang || "").indexOf("zh") === 0 ? DATA_NOTE_ZH : DATA_NOTE_EN;
+        var host = document.querySelector("main") || document.body;
+        if (host) host.insertBefore(note, host.firstChild);
+      };
+      var apiFetch = window.fetch;
+      if (apiFetch) {
+        window.fetch = function (input) {
+          var url = typeof input === "string" ? input : (input && input.url) || "";
+          var hit = url.indexOf("/api/") >= 0;
+          var p = apiFetch.apply(this, arguments);
+          if (!hit) return p;
+          return p.then(function (res) {
+            if (!res.ok) window.CE.dataNote();
+            return res;
+          }, function (err) {
+            window.CE.dataNote();
+            throw err;
+          });
+        };
+      }
+    }
+
     window.CE.observeReveals = observeReveals;
     window.CE.revealPassed = revealPassed;
     window.CE.sweepReveals = sweepReveals;

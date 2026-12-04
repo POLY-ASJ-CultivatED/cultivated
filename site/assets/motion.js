@@ -406,7 +406,14 @@
         var r = k.getBoundingClientRect();
         return r.top > window.innerHeight * 0.9;
       });
-      list.forEach(function (k, i) { k.classList.add("reveal"); k.style.setProperty("--i", String(i)); });
+      list.forEach(function (k, i) {
+        k.classList.add("reveal");
+        k.style.setProperty("--i", String(i));
+        /* 票 07：分三档——首屏只淡入不位移，标题极小位移，其余（卡片/列表）小位移 + 错峰 */
+        var tier = /hero|masthead|page-head/.test(g.className || "") ? "hero"
+          : (k.matches("h2, h3, .sec-head, .sec-title") ? "title" : "card");
+        k.setAttribute("data-tier", tier);
+      });
     });
     observeReveals();
     /* 滚动补挂只登记 observer，不重复跑安全网（否则每次滚动都会叠一个 2.5s 定时器） */

@@ -74,3 +74,25 @@ open 280 / slide 300 / settle 320；位移 nudge 4 / travel 8 / rise 12；
 2. 表单族：#3 #4 #2
 3. 卡片与箭头：#6 #7 #9
 4. 收尾：#5 #8 #10 #11；#12 单独立项
+
+## 三档编排与数据条（2026-12，票 07 / 08）
+
+进场不再「一刀切」：由 `motion.js` 给挂上 `.reveal` 的块标 `data-tier`，样式按档取位移量。
+
+| 档位 | 归属 | 位移 | 错峰 | 说明 |
+| --- | --- | --- | --- | --- |
+| `hero` | 页面首屏 / 页头块 | 0 | 无 | 只淡入，不做位移，避免首屏元素「跳一下」 |
+| `title` | 小节标题（`h2`/`h3`/`.sec-head`） | `--m-rise-title`（6px） | 无 | 幅度小，只做「轻微上浮」的暗示 |
+| `card` | 卡片、列表项、其余块 | `--m-rise`（12px） | `--m-stagger` | 幅度与错峰都最大的一档 |
+
+三条硬规则：
+
+1. **入场不用过冲缓动**。`--m-ease-enter`（y = 1.3）只留作交互反馈（按下去弹回那类），
+   所有 `animation:` 简写的入场一律用 `--m-ease-settle`。any 检查脚本的 `entrance` 项会拦。
+2. **数据条先长出来，标签与数字随后出现**。`.chart.in .bar-row` 用 `ce-data-text` 关键帧，
+   延迟 = 条的生长时长 + 逐条错峰，保证读者先看到形状，再读数字。
+3. **减少动态时全部归零**。`prefers-reduced-motion: reduce` 下 `ce-data-text` 设 `animation: none`，
+   位移类过渡时长压到 0.01ms；检查脚本的 `reduced` 项要求「运行中的动画 0 个、位移类过渡 0 个」。
+
+对应 token 在 `site/assets/motion.css` 顶部：`--m-rise`、`--m-rise-title`、`--m-stagger`、`--m-data-grow`、`--m-ease-settle`。
+验证命令：`node tools/check-site.mjs --only entrance,reduced,reveal`。
