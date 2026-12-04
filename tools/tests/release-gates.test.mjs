@@ -37,20 +37,20 @@ test("正常的说明通过", () => {
 });
 
 /* ---------------- changelog 条目 ---------------- */
-test("有本版本标题就通过（v 可省）", () => {
-  assert.equal(changelogProblem("## v168 — 2026-12-02\n- 改了什么", 168), null);
-  assert.equal(changelogProblem("## 168 — 2026-12-02\n- 改了什么", 168), null);
+test("有本版本标题就通过（构建号换成语义化版本再找）", () => {
+  // 构建 168 对应 0.6.4
+  assert.equal(changelogProblem("## 0.6.4 — 2026-12-02\n- 改了什么", 168), null);
 });
 
 test("没有就报出该写的格式", () => {
-  const p = changelogProblem("## v167 — 2026-12-02\n- 上一版", 168);
-  assert.match(p, /没有 v168 的条目/);
-  assert.match(p, /## v168 — \d{4}-\d{2}-\d{2}/);
+  const p = changelogProblem("## 0.6.3 — 2026-12-02\n- 上一版", 168);
+  assert.match(p, /没有 0\.6\.4 的条目/);
+  assert.match(p, /## 0\.6\.4 — \d{4}-\d{2}-\d{2}/);
 });
 
-test("版本号不会被前缀蒙混（v16 不算 v168）", () => {
-  assert.ok(changelogProblem("## v16 — 2026-12-02", 168));
-  assert.ok(changelogProblem("## v1680 — 2026-12-02", 168));
+test("版本号不会被前缀蒙混（0.6 不算 0.6.4）", () => {
+  assert.ok(changelogProblem("## 0.6 — 2026-12-02", 168));
+  assert.ok(changelogProblem("## 0.6.40 — 2026-12-02", 168));
 });
 
 /* ---------------- 部署仓库脏文件 ---------------- */

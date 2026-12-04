@@ -1,80 +1,78 @@
 # CultivatED
 
-把减碳做成看得见的证据。
+一所学校的碳账本。8 个人、4 项任务、8 个月，把减碳做成能核对的东西。
 
-这是 ASJ 琶洲校区 Our World 主任务的站点，记录进度、证据和成品。
-线上地址：<https://poly-asj-cultivated.github.io/cultivated/>
-源码仓库：<https://github.com/POLY-ASJ-CultivatED/cultivated>
-写作时线上版本是 v183，页面引用的资源都带 `?v=183` 参数，版本号由发布脚本统一加。
+线上站点 <https://poly-asj-cultivated.github.io/cultivated/>
+源码 <https://github.com/POLY-ASJ-CultivatED/cultivated>
+
+## 这是什么
+
+2026 学年 ASJ 琶洲校区的 Our World 主任务。我们组的题目是减碳：先把校区和成员的碳排记下来，再谈怎么减。
+
+这个站就是那本账，不写宣言，只放能核对的东西：每一笔支出、每一张照片、每一页 PPT 都能点回原件；没留到的，页面上就写「缺」。
+
+八个人，指导老师 George：
+
+| 成员 | 负责 |
+| --- | --- |
+| Kellie · Shawn | 主任务（减碳足迹）：海报、视频、书面方案，外加逐笔记账 |
+| Leo · Andrew | Mission 9：手工再生纸 |
+| Nathalie · Sunny | Mission 10：校园纸张调查 |
+| Dora · Ann | Mission 14：社区回收物 |
+
+按手册分三块：**Our Climate**（2026.11，已封存）→ **Our Food**（2026.12，进行中）→ **Our World**（未开始）。到 2027.06 收尾：海报定稿、视频成片、跨校展示。
 
 ## 站上有什么
 
-作品 7 件，现状各不相同：
+首页四个数字，都能点进去查：
 
-| 作品 | 状态 |
+| 数字 | 是什么 |
 | --- | --- |
-| 再生纸 · 从废纸到纸浆 | 已完成，PPTX |
-| 主任务汇报 | 已完成，PPTX |
-| 60–90 秒竖屏视频 | 进行中，视频 |
-| 出行账本 · 11 月 | 已完成，数据表 |
-| 自拍素材 A / B / C | 已完成，片段 |
-| 四项任务书面材料 | 待做，文档 |
-| Our World 书面方案 | 待做，PDF |
+| 57 | 9–11 月骑行次数，合计 ¥73.10 |
+| 6,504 | 11 月每天步数，App 估算 |
+| −69% | 日常打车支出，9 月到 11 月 |
+| 12.18 | Our World 书面方案截止日 |
 
-任务 4 项：手工再生纸、校园纸张调查、社区回收物、减碳足迹（本组主任务）。
-团队 8 人，证据条目 8 条，证据文件 4 个。
-整个站是 13 个 html 页面，没有登录也能看完主线。
+每一页只管一件事：
 
-## 页面
+- **首页**：最近三件成品、三阶段进度、往下的入口
+- **纸迹**：钱花在哪、出行方式、可交出的材料、原始记录。只公开交通相关的账，截图按时间和商户归类，页头小计对得上
+- **成果库**：7 件作品，做完的和没做的都标着状态；PPTX 能翻页、能下载
+- **任务**：四项任务详情，按「手册原文 → 我们的理解 → 过程 → 数字 → 还缺什么」排
+- **完整故事**：谁做了什么、数字怎么来、哪里还没做到
+- **关于我们**：分工、四个阶段、谁在维护这个站
+- **更新日志**：每一版改了什么
 
-| 文件 | 标题 | 用来做什么 |
-| --- | --- | --- |
-| [index.html](index.html) | 把减碳做成看得见的证据 | 首页，从目标讲到证据 |
-| [missions.html](missions.html) | 任务 | 四项任务的进度 |
-| [mission.html](mission.html) | 任务 | 单个任务详情 |
-| [evidence.html](evidence.html) | 纸迹 | 证据条目与文件 |
-| [artifacts.html](artifacts.html) | 成果库 | 交付物索引 |
-| [story-our-climate.html](story-our-climate.html) | Our Climate · Full story | 完整叙事，英文为主，可切中文 |
-| [team.html](team.html) | 关于我们 | 团队和分工 |
-| [changelog.html](changelog.html) | 更新日志 | 每个版本改了什么 |
-| [feedback.html](feedback.html) | 提交反馈 | 访客留言 |
-| [preview.html](preview.html) | 预览 | 素材预览 |
-| [admin.html](admin.html) | 站长后台 | 站长自己用，需要登录 |
+已经交出去的：手工再生纸 8 页双语 PPT、主任务汇报 PPT、11 月出行账本（22 笔）、三段自拍素材。
+还在做：60–90 秒竖屏视频、四项任务书面材料、Our World 书面方案。
 
-## 技术上
+缺的东西也写明：14 天打卡的每日计数、M9 成品照片、M10 基线日均、M14 带日期的现场照片、L3 的 30 天汇总表。8 条证据里齐了 3 条。
 
-纯静态，html 加 css 加 js，没有构建步骤，也没有 `npm install`。改完文件刷新就是新的，克隆下来不需要装任何依赖。
+默认英文，页头能切中文（中文是简读版）。照片里有人的一律打码。
 
-- 文案：[assets/content.js](assets/content.js)，2872 行的中英对照表，键从 `k0001` 递增，页面元素挂 `data-i18n` 去取。同一句话只留一个键，两种语言一起改。
-- 数据：[assets/data.js](assets/data.js) 放作品、任务、团队，[assets/missions-data.js](assets/missions-data.js) 放任务流程。
-- 样式：[assets/style.css](assets/style.css) 配分页面的 css，颜色字号一律取值，不写死。
-- 素材：[files/](files/) 里是 PDF、视频、图片，[assets/img/](assets/img/) 是站点用图，字体在 [assets/fonts](assets/fonts)，自托管的 woff2。
-- 公共片段：[_partials](_partials) 里是每页复用的导航和页脚。
+## 我们怎么实现的
 
-页面默认英文，页头有语言按钮能切中文。证据里出现人脸的照片都打过码。
+15 个 HTML 页面，一份 CSS，几个原生 JS，没有框架、没有构建、不用 `npm install`。选纯静态是冲着「这个站要活到明年 6 月」去的：谁接手都不该先花一天配环境。代价是规矩全靠人守，所以有一批脚本专门补这个。
+
+- **文案**：`assets/content.js` 三千多行，键从 `k0001` 排下去，页面挂 `data-i18n` 取。改词用 `node tools/i18n-set.mjs <键> --zh "…" --en "…"`，一次两种语言。
+- **内容**：作品、任务、团队、进度在 `assets/data.js`，任务详情在 `assets/missions-data.js`。加作品就是往数组里加一项。
+- **版本号**：每发一版自动加一，资源引用带 `?v=219`，绕开 GitHub Pages 的缓存。现在线上是 v219。
+- **发布**：`node tools/ce.mjs deploy "说明"` 一条命令，但会先过四道关（说明至少 6 个字、部署副本干净、测试全过、CHANGELOG 有条目），过了才拷贝、推送、等生效。
+- **一致性**：导航页脚在 `_partials/`，靠标记块同步；颜色字号只能取 `DESIGN-SYSTEM.md` 的档位，写死会被 `tools/check-design.mjs` 拦下。
+- **后端**：登录、上传、反馈在仓库之外的 Netlify Functions 和 Cloudflare Worker 里，密钥不进仓库。
 
 ## 本地打开
 
-在这个目录起一个静态服务就够了：
-
 ```bash
-python3 -m http.server 8917
+python3 -m http.server 8917   # 在这里起，打开 http://127.0.0.1:8917/
 ```
 
-打开 <http://127.0.0.1:8917/>，`index.html` 和 `artifacts.html` 都能直接访问，用的是相对路径，不需要改 base。
-端口别挑 8765 和 8899，这两个实测被占过，服务起不来只报一行 `OSError`。
-关服务别用 `pkill -f "http.server 8765"`，它会匹配到执行它的那条命令，实测连自己的 shell 一起杀掉；按 PID 关，或者写成 `pkill -f "[h]ttp.server 8917"`。
+自检用 `node tools/ce.mjs check`（在上一级目录跑）。端口别挑 8765 和 8899，实测被占；关服务用 `pkill -f "[h]ttp.server 8917"`，直接写端口号会连自己的 shell 一起杀。
 
 ## 这个站不适合谁
 
-想找 React、Vite、Next 那种工程结构的人。这里没有组件框架，没有 API 路由，数据都是手写的 js 对象。
-想要 Markdown 博客式写作流程的人，这里每页是独立 html，文案集中在词表里。
+- 想找 React、Vite、Next 那种工程结构的人。这里没有组件框架，没有 API 路由，数据是手写的 JS 对象。
+- 想要 Markdown 写作流程的人。每页是独立 HTML，文案集中在词表里。
+- 想直接跑起后台的人。后台功能依赖仓库之外的服务，克隆下来只有前端。
 
-## 后台与接口
-
-`admin.html` 需要账号，上传和反馈走的是仓库之外的接口，站点目录里没有服务端代码。
-所以克隆下来只克隆了页面，后台功能不会跟着跑起来。
-
-## 版权
-
-仓库里没有 LICENSE 文件，也没有放开源许可证。页面文案、图片、视频和 PPT 属于本项目作者，转载或引用先问一声。
+页面文案、图片、视频和 PPT 属于本项目作者，仓库没有 LICENSE，转载或引用前先问一声。

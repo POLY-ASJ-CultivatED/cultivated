@@ -946,7 +946,7 @@ window.CE_CONTENT = {
 "en": "How this page was made"
 },
 "k0494": {
-"zh": "版本号来自仓库的构建计数。每条说明都按提交信息重写，用读者看得懂的话说清楚。v69 以前的历史被压缩过，只剩阶段归纳；没有依据的地方就写「没有记录」，不补细节。",
+"zh": "版本号按仓库的构建计数换算：前 68 个版本算 0.3.0，之后每三个版本涨一号，0.3.9 之后直接进 0.4.0。每条说明都按提交信息重写，用读者看得懂的话说清楚。0.3.1 以前的历史被压缩过，只剩阶段归纳；没有依据的地方就写「没有记录」，不补细节。",
 "en": "Version numbers come from the build count in the repository. Each note is rewritten from its commit into plain language a reader can follow. History before v69 is compressed into phase summaries, and where there is no record, the page says so."
 },
 "k0495": {
@@ -2502,8 +2502,8 @@ window.CE_CONTENT = {
 "en": "Artifacts"
 },
 "k1227": {
-"zh": "v143 到 v147",
-"en": "v143 to v147"
+"zh": "0.5.5 到 0.5.7",
+"en": "0.5.5 到 0.5.7"
 },
 "k1228": {
 "zh": "页面瘦身，读者看不出",
@@ -2526,8 +2526,8 @@ window.CE_CONTENT = {
 "en": "One source for header and footer"
 },
 "k1238": {
-"zh": "v148 到 v156",
-"en": "v148 to v156"
+"zh": "0.5.7 到 0.6.0",
+"en": "0.5.7 到 0.6.0"
 },
 "k1239": {
 "zh": "证据页改名 Paper Trail，故事页排版修好",
@@ -2542,8 +2542,8 @@ window.CE_CONTENT = {
 "en": "The three full stories no longer have a phase switcher and now read straight through. The timeline no longer crowds together on a phone, and money units show correctly in both languages."
 },
 "k1242": {
-"zh": "v157",
-"en": "v157"
+"zh": "0.6.0",
+"en": "0.6.0"
 },
 "k1243": {
 "zh": "一次样式回滚",
@@ -2554,8 +2554,8 @@ window.CE_CONTENT = {
 "en": "Cleaning up unused styles took out 318 lines of rules still in use, so arrows grew too big and cards fell out of line. All of it is restored and the pages look right."
 },
 "k1245": {
-"zh": "v158 到 v162",
-"en": "v158 to v162"
+"zh": "0.6.0 到 0.6.2",
+"en": "0.6.0 到 0.6.2"
 },
 "k1246": {
 "zh": "站点维护方式重写，发布工具拆开",
@@ -2566,8 +2566,8 @@ window.CE_CONTENT = {
 "en": "Publishing and checking now live in separate modules, with automated tests for both. The version number is written only into the release copy, so source files are left alone."
 },
 "k1248": {
-"zh": "v163 到 v166",
-"en": "v163 to v166"
+"zh": "0.6.2 到 0.6.3",
+"en": "0.6.2 到 0.6.3"
 },
 "k1249": {
 "zh": "全站文案改写，PPT 换字体",
@@ -2582,24 +2582,24 @@ window.CE_CONTENT = {
 "en": "The five slide decks have all been rewritten in the TaoTu typeface, and the decks are now kept separate from the site."
 },
 "k1252": {
-"zh": "v1 到 v68",
-"en": "v1 to v68"
+"zh": "0.3.0",
+"en": "0.3.0"
 },
 "k1253": {
-"zh": "v69 到 v90",
-"en": "v69 to v90"
+"zh": "0.3.1 到 0.3.8",
+"en": "0.3.1 到 0.3.8"
 },
 "k1254": {
-"zh": "v93 到 v100",
-"en": "v93 to v100"
+"zh": "0.3.9 到 0.4.1",
+"en": "0.3.9 到 0.4.1"
 },
 "k1255": {
-"zh": "v101 到 v117",
-"en": "v101 to v117"
+"zh": "0.4.1 到 0.4.7",
+"en": "0.4.1 到 0.4.7"
 },
 "k1256": {
-"zh": "v119 到 v142",
-"en": "v119 to v142"
+"zh": "0.4.7 到 0.5.5",
+"en": "0.4.7 到 0.5.5"
 },
 "k1260": {
 "zh": "手册原文",
@@ -3064,5 +3064,93 @@ window.CE_CONTENT = {
 "k1386": {
 "zh": "按金额分。低碳单笔金额小，所以占的份额比笔数少得多。",
 "en": "Split by money. A low-carbon ride costs little, so its share of the total is far smaller than its share of rows."
+},
+"k1390": {
+"zh": "0.6.3 到 0.6.9",
+"en": "0.6.3 to 0.6.9"
+},
+"k1391": {
+"zh": "设计系统与交互",
+"en": "Design system and interactions"
+},
+"k1392": {
+"zh": "更新日志页补齐 0.5.5 到 0.6.3，新增五个阶段块，旧条目不再挤成一团。",
+"en": "Changelog page filled in through 0.6.3 with five new phase blocks, so old entries stop piling up."
+},
+"k1393": {
+"zh": "部署前加了四道硬门槛；公共小工具收成 shared.js，16 个页面共用一份。",
+"en": "Four hard gates before deploy, and shared helpers folded into one file used by sixteen pages."
+},
+"k1394": {
+"zh": "任务卡整张可点，任务详情排成「手册原文 / 我们的理解 / 我们的计划 / 最终成果」四段。",
+"en": "Whole mission cards became clickable, and mission details were laid out as source, understanding, plan and results."
+},
+"k1395": {
+"zh": "文案表从 1286 条整并到 698 条；清掉英文模式下还会冒出来的中文。",
+"en": "The copy table was merged down from 1,286 entries to 698, and Chinese text stopped leaking into English mode."
+},
+"k1396": {
+"zh": "设计系统固化，配色和间距统一走 token；演示稿、再生纸稿接入同一套；卡片进详情的转场能对上你点的那块。",
+"en": "The design system was fixed with colors and spacing on tokens; the deck and recycled-paper mockups joined it, and card-to-detail transitions line up with what you tapped."
+},
+"k1397": {
+"zh": "交互回执补齐 12 处；语言切换和阅读模式的转场统一；把几条靠记性的规矩改成机器拦。",
+"en": "Twelve more interactions got feedback, language and reading-mode transitions were unified, and rules that relied on memory became machine checks."
+},
+"k1398": {
+"zh": "两份 README 按仓库事实重写；按使用者视角做了一次全站体验审计。",
+"en": "Both READMEs were rewritten from the repository itself, and the site got a visitor-first experience audit."
+},
+"k1399": {
+"zh": "0.7.0 到 0.7.7",
+"en": "0.7.0 to 0.7.7"
+},
+"k1400": {
+"zh": "体验审计与文案重写",
+"en": "Experience audit and copy rewrite"
+},
+"k1401": {
+"zh": "审计结论拆成 6 张票逐个落地：反馈提交链路、任务详情兜底、顶栏容量、页脚文案、故事页出口、深层页面面包屑。",
+"en": "The audit split into six tickets and shipped one by one: feedback submission, mission detail fallback, header capacity, footer copy, story page exits and deep-page breadcrumbs."
+},
+"k1402": {
+"zh": "全站文案两轮重写：先修违规句和漏译，再按人话标准改语气。",
+"en": "Two rounds of sitewide copy work: fix broken sentences and missing translations first, then rewrite the tone to sound like a person."
+},
+"k1403": {
+"zh": "纸迹改名收尾；成果库三个页面先统一第一屏。",
+"en": "The Paper Trail rename wrapped up, and the three gallery pages got a unified first screen."
+},
+"k1404": {
+"zh": "英文版重写：不再照着中文摘要逐句翻，改成英语母语者会写的样子。",
+"en": "The English version was rewritten instead of translated line by line from the Chinese summary."
+},
+"k1405": {
+"zh": "首屏骨架统一；部署仓库改成「生成物」对待，不再在副本里合并别人的改动；删掉遗留的跳转壳页面。",
+"en": "First-screen skeletons unified, the deploy repo is now treated as generated output instead of a place to merge changes, and leftover redirect shells were deleted."
+},
+"k1406": {
+"zh": "0.7.7 到 0.8.1",
+"en": "0.7.7 to 0.8.1"
+},
+"k1407": {
+"zh": "任务页收束",
+"en": "Mission pages consolidated"
+},
+"k1408": {
+"zh": "任务归属统一到 Our Climate；顶栏收成三格；任务列表页退役，入口并进阶段页。",
+"en": "All missions moved under Our Climate, the header shrank to three tabs, and the mission list page retired with its entries moved into the phase page."
+},
+"k1409": {
+"zh": "任务详情恢复成独立页面，点卡片跳转过去，不再塞在阶段页下半屏。",
+"en": "Mission details became separate pages again, opened by tapping a card instead of sitting at the bottom of the phase page."
+},
+"k1410": {
+"zh": "减碳足迹详情扩到 11 节，加了环形图、堆叠条和每节图标；窄屏重新适配；再生纸、用纸调查、社区回收三个任务统一分节。",
+"en": "The low-carbon mission detail grew to eleven sections with a donut, a stacked bar and section icons; narrow screens were re-fitted; the other three missions moved to the same section layout."
+},
+"k1411": {
+"zh": "页脚「关于我们」和「更新日志」改了颜色，和同栏其他链接一致。",
+"en": "The footer's About and Changelog links were recolored to match the rest of the column."
 }
 };

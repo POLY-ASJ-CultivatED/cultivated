@@ -26,6 +26,7 @@ import { validate } from "./lib/validators.mjs";
 import { diffTrees, summarize, toRel, collectFiles } from "./lib/pending.mjs";
 import { acquireLock as lockAcquire, releaseLock as lockRelease, lockStatus } from "./lib/lock.mjs";
 import { renumber as renumberChangelog } from "./lib/changelog.mjs";
+import { buildToSemver } from "./lib/semver.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
@@ -434,10 +435,18 @@ function deployVersion() {
 }
 
 function changelogTopVersion() {
+  // CHANGELOG 里是 0.x.y，换回构建号才能和远端发布计数比较：
+  // 0.3.0 覆盖构建 1–68，之后每个版本号覆盖三个构建。
   try {
     const text = fs.readFileSync(path.join(PROJECT, "CHANGELOG.md"), "utf8");
-    const hits = [...text.matchAll(/^## v(\d+) /gm)].map((m) => Number(m[1]));
-    return hits.length ? Math.max.apply(null, hits) : 0;
+    let best = 0;
+    for (const m of text.matchAll(/^## (\d+)\.(\d+)\.(\d+) /gm)) {
+      const idx = (Number(m[2]) - 3) * 10 + Number(m[3]);
+      if (idx < 0) continue;
+      const build = idx === 0 ? 68 : 69 + (idx - 1) * 3;
+      if (build > best) best = build;
+    }
+    return best;
   } catch {
     return 0;
   }
@@ -718,13 +727,14 @@ if (verb === "build") {
     const logText = fs.existsSync(changelogFile) ? fs.readFileSync(changelogFile, "utf8") : "";
     const badLog = changelogProblem(logText, version);
     if (badLog) {
-      const top = (logText.match(/^## v(\d+) /m) || [])[1];
-      const hint = top && top !== String(version)
-        ? "\n  你写的是 v" + top + "，本版应为 v" + version + "：node tools/ce.mjs changelog --renumber v" + top
+      const top = (logText.match(/^## (\d+\.\d+\.\d+) /m) || [])[1];
+      const label = buildToSemver(version);
+      const hint = top && top !== label
+        ? "\n  你写的是 " + top + "，本版应为 " + label + "：node tools/ce.mjs changelog --renumber " + top
         : "\n  先写条目：node tools/ce.mjs changelog --next 看版本号";
       fail(badLog + hint);
     }
-    ok("CHANGELOG.md 有 v" + version + " 条目");
+    ok("CHANGELOG.md 有 " + buildToSemver(version) + " 条目");
   }
 
   writeVersion(BUILD_FILE, version);
@@ -797,22 +807,23 @@ if (verb === "build") {
   const flag = (rest[0] || "").trim();
   const next = deployVersion();
   if (!flag || flag === "--next") {
-    ok("下一个版本：v" + next);
+    ok("下一个版本：" + buildToSemver(next) + "（构建号 " + next + "）");
     process.exit(0);
   }
-  if (flag !== "--renumber") fail("用法：node tools/ce.mjs changelog [--next | --renumber v177]");
-  const from = String(rest[1] || "").replace(/^v/, "").trim();
-  if (!/^\d+$/.test(from)) fail("要改的版本号不对：给 --renumber v177 这种形式");
+  if (flag !== "--renumber") fail("用法：node tools/ce.mjs changelog [--next | --renumber 0.6.5]");
+  let from = String(rest[1] || "").trim().replace(/^v/, "");
+  if (/^\d+$/.test(from)) from = buildToSemver(Number(from));
+  if (!/^\d+\.\d+\.\d+$/.test(from)) fail("要改的版本号不对：给 --renumber 0.6.5 这种形式");
   const lock = lockAcquire(HERE, "改号");
   if (!lock.ok) fail(lock.message);
   try {
-    if (from === String(next)) {
-      ok("v" + from + " 已经是目标版本，不用改");
+    if (from === buildToSemver(next)) {
+      ok(from + " 已经是目标版本，不用改");
     } else {
       const text = fs.readFileSync(file, "utf8");
       const today = new Date().toISOString().slice(0, 10);
       fs.writeFileSync(file, renumberChangelog(text, from, next, today));
-      ok("v" + from + " 的条目已改为 v" + next + " 并移到最前");
+      ok(from + " 的条目已改为 " + buildToSemver(next) + " 并移到最前");
     }
   } catch (e) {
     lockRelease(HERE);

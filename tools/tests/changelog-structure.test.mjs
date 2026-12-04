@@ -1,6 +1,5 @@
 // CHANGELOG.md 的结构守卫。
-// 起因：说明句里写了字面的「## v<版本>」，改号命令把标题塞回那句话里，连修了两次。
-// 这条测试只认行首、后面跟数字加破折号加日期的版本标题。
+// 版本号是对外显示的 0.x.y（由构建号换算），每条标题独立成行。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -14,34 +13,43 @@ const TEXT = existsSync(SRC) ? readFileSync(SRC, 'utf8') : '';
 const LINES = TEXT.split('\n');
 const skip = TEXT ? false : '没有 CHANGELOG.md（部署仓库/CI 副本）';
 
-test('CHANGELOG 的版本标题都独立成行，格式是「## v<数字> — <YYYY-MM-DD>」', { skip }, () => {
+const HEAD_RE = /^## (\d+\.\d+\.\d+) — \d{4}-\d{2}-\d{2}\s*$/;
+const weight = (v) => v.split('.').map(Number).reduce((sum, n) => sum * 100 + n, 0);
+
+test('版本标题独立成行，格式是「## 0.x.y — YYYY-MM-DD」', { skip }, () => {
   const bad = [];
   LINES.forEach((line, i) => {
-    if (!line.includes('## v')) return;
-    if (/^## v\d+ — \d{4}-\d{2}-\d{2}\s*$/.test(line)) return;
-    // 只允许出现在反引号或引号里的示例，且必须带「版本」字样
-    if (/`[^`]*## v[^`]*`/.test(line) && /版本/.test(line)) return;
+    if (!line.includes('## ')) return;
+    if (HEAD_RE.test(line)) return;
     bad.push(`第 ${i + 1} 行：${line.slice(0, 60)}`);
   });
   assert.deepEqual(bad, [], '版本标题格式不对：\n' + bad.join('\n'));
 });
 
-test('第一条版本条目之前只有说明文字，且说明里不出现字面的「## v」', { skip }, () => {
-  const firstHeading = LINES.findIndex((l) => /^## v\d+ — /.test(l));
+test('第一条版本条目之前只有说明文字，说明里不出现字面的版本标题', { skip }, () => {
+  const firstHeading = LINES.findIndex((l) => HEAD_RE.test(l));
   assert.ok(firstHeading > 0, '没找到版本条目');
   const intro = LINES.slice(0, firstHeading).join('\n');
-  assert.ok(!/## v\d/.test(intro), '说明区里出现了字面的「## v…」，改号命令会被它骗到');
+  assert.ok(!/^## \d+\.\d+\.\d+ /m.test(intro), '说明区里出现了字面的「## 0.x.y」，改号命令会被它骗到');
 });
 
-test('最新的一版必须排在最前（历史遗留的乱序不再追究）', { skip }, () => {
-  const nums = LINES.map((l) => (l.match(/^## v(\d+) — /) || [])[1]).filter(Boolean).map(Number);
-  assert.ok(nums.length > 0, '没有版本条目');
-  assert.equal(nums[0], Math.max(...nums),
-    `最前是 v${nums[0]}，但文件里最大的版本是 v${Math.max(...nums)}：新条目必须加在最前面`);
+test('最新的一版必须排在最前', { skip }, () => {
+  const vs = LINES.map((l) => (l.match(/^## (\d+\.\d+\.\d+) — /) || [])[1]).filter(Boolean);
+  assert.ok(vs.length > 0, '没有版本条目');
+  const top = vs.reduce((a, b) => (weight(a) >= weight(b) ? a : b));
+  assert.equal(vs[0], top, `最前是 ${vs[0]}，但文件里最大的是 ${top}：新条目必须加在最前面`);
 });
 
-test('同一版本号只能出现一次', { skip }, () => {
-  const nums = LINES.map((l) => (l.match(/^## v(\d+) — /) || [])[1]).filter(Boolean);
-  const dup = nums.filter((n, i) => nums.indexOf(n) !== i);
-  assert.deepEqual(dup, [], '重复的版本号：' + [...new Set(dup)].join('、'));
+test('版本号只能一路往下走，同名条目必须挨在一起', { skip }, () => {
+  const vs = LINES.map((l) => (l.match(/^## (\d+\.\d+\.\d+) — /) || [])[1]).filter(Boolean);
+  let prev = null;
+  const seen = new Set();
+  const problems = [];
+  for (const v of vs) {
+    if (prev !== null && weight(v) > weight(prev)) problems.push(`${v} 排在了 ${prev} 后面`);
+    if (v !== prev && seen.has(v)) problems.push(`${v} 的条目没连在一起`);
+    seen.add(v);
+    prev = v;
+  }
+  assert.deepEqual(problems, [], problems.join('；'));
 });
