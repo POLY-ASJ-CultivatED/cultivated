@@ -322,7 +322,12 @@ async function checkReduced(browser, base, pages) {
         const m = [];
         for (const el of document.querySelectorAll('body *')) {
           const cs = getComputedStyle(el);
-          if (cs.animationName && cs.animationName !== 'none') a.push({ s: sel(el), name: cs.animationName });
+          /* 减少动态的通行做法是把时长压到 ~0（1e-05s），而不是删掉动画名，
+             所以只看「是否还在动」：时长 > 0.05s 才算没关掉 */
+          if (cs.animationName && cs.animationName !== 'none') {
+            const durs = (cs.animationDuration || '').split(',').map((d) => parseFloat(d) || 0);
+            if (Math.max.apply(null, durs.concat([0])) > 0.05) a.push({ s: sel(el), name: cs.animationName });
+          }
           const dur = cs.transitionDuration || '';
           if (dur.split(',').some((d) => parseFloat(d) > 0.001)
             && /(^|,)\s*(transform|all)\s*(,|$)/.test(cs.transitionProperty || '')) {
