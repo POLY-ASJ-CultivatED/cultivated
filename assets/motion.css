@@ -12,12 +12,7 @@
   /* 环境动效：骨架屏微光与极慢环境位移 */
   --m-shimmer: 1.6s;
   --m-ambient: 8s;
-  --m-instant: 1ms;
 
-  --d-fast: 140ms;
-  --d-base: 220ms;
-  --d-slow: 420ms;
-  --d-page: 300ms;
   --stagger: 45ms;
   --rise: 14px;
 
@@ -64,10 +59,10 @@
 .ce-motion .bike-cell,
 .ce-motion .ev-card {
   -webkit-tap-highlight-color: transparent;
-  transition: transform var(--d-fast) var(--ease-out),
-              border-color var(--d-base) var(--ease-out),
-              background-color var(--d-base) var(--ease-out),
-              color var(--d-base) var(--ease-out);
+  transition: transform var(--m-feedback) var(--m-ease-settle),
+              border-color var(--m-move) var(--m-ease-settle),
+              background-color var(--m-move) var(--m-ease-settle),
+              color var(--m-move) var(--m-ease-settle);
 }
 
 .ce-motion a:active,
@@ -95,8 +90,8 @@
   .ce-motion .card,
   .ce-motion .ev-card,
   .ce-motion .bike-cell {
-    transition: transform var(--d-base) var(--ease-out),
-                border-color var(--d-base) var(--ease-out);
+    transition: transform var(--m-move) var(--m-ease-settle),
+                border-color var(--m-move) var(--m-ease-settle);
   }
   .ce-motion .card:hover {
     transform: translateY(-2px);
@@ -104,7 +99,7 @@
   }
   .ce-motion .card .cover img,
   .ce-motion .card img.thumb {
-    transition: transform var(--m-move, 200ms) var(--ease-out);
+    transition: transform var(--m-move, 200ms) var(--m-ease-settle);
   }
   .ce-motion .card:hover .cover img,
   .ce-motion .card:hover img.thumb {
@@ -118,7 +113,7 @@
 
 /* ---------------- 3. 区块入场 ----------------
    起止状态在这里定义；过渡时长/曲线统一由文件末尾「逐页改造 v0.4」的
-   .ce-motion .reveal 覆盖（此前的 --d-slow/--ease-out 版本已删除，是死代码）。 */
+   .ce-motion .reveal 覆盖（此前的旧别名时长/缓动版本已删除，是死代码）。 */
 .ce-motion .reveal {
   opacity: 0;
   transform: translateY(var(--rise));
@@ -132,7 +127,7 @@
 /* 列表里的图只淡入，不做模糊（60 张同时模糊会掉帧） */
 .ce-motion img {
   opacity: 0;
-  transition: opacity var(--d-base) var(--ease-out);
+  transition: opacity var(--m-move) var(--m-ease-settle);
 }
 .ce-motion img.img-in {
   opacity: 1;
@@ -141,9 +136,9 @@
 .ce-motion .pv-page img {
   filter: blur(6px);
   transform: scale(1.02);
-  transition: opacity var(--d-base) var(--ease-out),
-              filter var(--d-base) var(--ease-out),
-              transform var(--m-enter, 320ms) var(--ease-out);
+  transition: opacity var(--m-move) var(--m-ease-settle),
+              filter var(--m-move) var(--m-ease-settle),
+              transform var(--m-enter, 320ms) var(--m-ease-settle);
 }
 .ce-motion .pv-page img.img-in {
   filter: none;
@@ -190,9 +185,9 @@
   pointer-events: none;
   opacity: 0;
   transform: translate(0, -50%);
-  transition: transform var(--m-slide, 240ms) var(--ease-out),
-              width var(--m-slide, 240ms) var(--ease-out),
-              opacity var(--m-surface, 150ms) var(--ease-out);
+  transition: transform var(--m-slide, 240ms) var(--m-ease-settle),
+              width var(--m-slide, 240ms) var(--m-ease-settle),
+              opacity var(--m-surface, 150ms) var(--m-ease-settle);
   z-index: 0;
 }
 .nav-pill.on { opacity: 1; }
@@ -200,7 +195,7 @@
 /* ---------------- 8. 语言切换：只淡入新内容 ---------------- */
 .ce-motion body.lang-in .wrap,
 .ce-motion body.lang-in .pv-main {
-  animation: ce-lang-in var(--m-surface, 150ms) var(--ease-out) both;
+  animation: ce-lang-in var(--m-surface, 150ms) var(--m-ease-settle) both;
 }
 @keyframes ce-lang-in {
   from { opacity: 0.35; }
@@ -209,20 +204,20 @@
 
 /* ---------------- 9. 阅读器 ---------------- */
 .ce-motion .pv-main {
-  animation: pv-in var(--d-page) var(--ease-out) both;
+  animation: pv-in var(--m-page) var(--m-ease-settle) both;
 }
 @keyframes pv-in {
   from { opacity: 0; transform: scale(0.985); }
   to { opacity: 1; transform: none; }
 }
 .ce-motion .pv-bar {
-  transition: background-color var(--d-base) var(--ease-out);
+  transition: background-color var(--m-move) var(--m-ease-settle);
 }
 .ce-motion .pv-bar.stuck {
   box-shadow: 0 6px 22px color-mix(in srgb, var(--ink) 10%, transparent);
 }
 .ce-motion .pv-page {
-  animation: pv-page var(--d-slow) var(--ease-out) both;
+  animation: pv-page var(--m-enter) var(--m-ease-settle) both;
 }
 @keyframes pv-page {
   from { opacity: 0; transform: translateY(8px); }
@@ -230,7 +225,7 @@
 }
 /* 页码数字滚动切换 */
 .pv-count {
-  transition: opacity var(--m-feedback, 120ms) var(--ease-out), transform var(--m-surface, 150ms) var(--ease-out);
+  transition: opacity var(--m-feedback, 120ms) var(--m-ease-settle), transform var(--m-surface, 150ms) var(--m-ease-settle);
 }
 .pv-count.roll {
   opacity: 0.2;
@@ -239,8 +234,8 @@
 
 /* ---------------- 10. 返回顶部 ---------------- */
 .ce-motion .to-top {
-  transition: opacity var(--m-move, 200ms) var(--ease-out),
-              transform var(--m-move, 200ms) var(--ease-out),
+  transition: opacity var(--m-move, 200ms) var(--m-ease-settle),
+              transform var(--m-move, 200ms) var(--m-ease-settle),
               border-color var(--m-surface);
 }
 .ce-motion .to-top:not(.on) {
@@ -307,8 +302,8 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
   animation-duration: var(--m-move, 200ms);
   animation-timing-function: var(--ease-in-out);
 }
-::view-transition-old(*) { animation: ce-vt-out var(--m-feedback, 120ms) var(--ease-out) both; }
-::view-transition-new(*) { animation: ce-vt-in var(--m-move, 200ms) var(--ease-out) both; }
+::view-transition-old(*) { animation: ce-vt-out var(--m-feedback, 120ms) var(--m-ease-settle) both; }
+::view-transition-new(*) { animation: ce-vt-in var(--m-move, 200ms) var(--m-ease-settle) both; }
 
 /* ---------------- 11. 减少动态效果：全部退化为静态 ---------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -414,16 +409,14 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
   }
 }
 
-/* 兼容层 v0.2：把现有 --d-* 接到 --m-* 语义令牌。
+/* 兼容层 v0.2（2026-12 收口）：--d-* 与旧缓动别名（含 ease-out 那一档）已全部换成
+   --m-* 并删除定义。
+   只剩仍在用的旧别名：--stagger / --rise（文件内 reveal 在用）、
+   --ease-in-out / --ease-spring（animation 处仍在用），各自接 --m-* 语义档。
    放在文件末尾以确保胜出；全站默认生效，无需任何开关。 */
 :root {
-  --d-fast: var(--m-feedback);
-  --d-base: var(--m-move);
-  --d-slow: var(--m-enter);
-  --d-page: var(--m-page);
   --stagger: var(--m-stagger);
   --rise: var(--m-rise);
-  --ease-out: var(--m-ease-settle);
   --ease-in-out: var(--m-ease-glide);
   --ease-spring: var(--m-ease-enter);
 }

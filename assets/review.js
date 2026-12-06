@@ -16,9 +16,21 @@
     return Boolean(s && (s.role === "teacher" || s.role === "admin"));
   }
 
+  /* 游客没有 session token 时不发请求：本站只部署在 GitHub Pages（没有 /api 后端），
+     这两个接口对游客必然读不到，一预取就会在每个有作品卡的页面页首插一条误报。
+     这里直接返回「读不到」的占位数据（卡上照旧显示「—」），可见内容与以前一致；
+     已登录老师真失败仍然走下面的 catch 提示，兜底不削。 */
+  function canReachApi() {
+    var a = auth();
+    return Boolean(a && typeof a.token === "function" && a.token());
+  }
+
   async function load(work) {
     var a = auth();
     if (!a) return null;
+    if (!canReachApi()) {
+      return { work: work, comments: [], issues: [], commentsFailed: true, issuesFailed: true };
+    }
     var out = { work: work, comments: [], issues: [] };
     try {
       var c = await a.request("/api/comments?work=" + encodeURIComponent(work));
