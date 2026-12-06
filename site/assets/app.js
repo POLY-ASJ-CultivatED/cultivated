@@ -1258,11 +1258,15 @@
       };
       var apiFetch = window.fetch;
       if (apiFetch) {
+        /* 纯过滤/名单类接口：读不到不改变读者所见内容，失败不弹页首提示。
+           /api/site-works 只是站长撤下的作品名单，本站又只部署在 GitHub Pages（没有 /api/ 后端），
+           把它算进来会让每页页首常驻一条误报。 */
+        var QUIET_API = /\/api\/site-works(?:\/|\?|$)/;
         window.fetch = function (input) {
           var url = typeof input === "string" ? input : (input && input.url) || "";
           var hit = url.indexOf("/api/") >= 0;
           var p = apiFetch.apply(this, arguments);
-          if (!hit) return p;
+          if (!hit || QUIET_API.test(url)) return p;
           return p.then(function (res) {
             if (!res.ok) window.CE.dataNote();
             return res;

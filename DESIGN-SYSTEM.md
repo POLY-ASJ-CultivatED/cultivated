@@ -68,6 +68,8 @@ color: color-mix(in srgb, var(--ink) 10%, transparent);
 大字号紧、正文松，是这套排版读起来「不吵」的原因。不要给正文配 `--lh-tight`，也不要给大标题配
 `--lh-loose`。
 
+口径：**首页 h1 可用 `--fs-d3`，内容页一律 `--fs-d2`**（同一层级的标题不因页面不同而漂）。
+
 ## 5. 间距：只用档位表
 
 `--sp-1`(4) `--sp-2`(8) `--sp-3`(12) `--sp-4`(16) `--sp-5`(24) `--sp-6`(32) `--sp-7`(48) `--sp-8`(64)
@@ -107,7 +109,11 @@ color: color-mix(in srgb, var(--ink) 10%, transparent);
 
 补充说明：
 
-- `--d-*`（fast/base/page/slow）是早期的通用档，保留兼容，**新代码用 `--m-*`**。两套别混着写。
+- `--d-*`（fast/base/page/slow）是早期的通用档，**已废弃，仅为兼容保留**：2026-12 已从 `motion.css`
+  删掉定义，使用点全部换成 `--m-*`（`--d-fast`→`--m-feedback`、`--d-base`→`--m-move`、
+  `--d-slow`→`--m-enter`、`--d-page`→`--m-page`）。`--ease-out` / `--ease-in-out` / `--ease-spring`
+  同样是旧别名，等价于 `--m-ease-settle` / `--m-ease-glide` / `--m-ease-enter`；`--ease-out` 已随
+  2026-12 收口整条删除（`story-our-climate.html` 三处也换成 `--m-ease-settle`）。**新代码一律写 `--m-*`**，两套别混着写。
 - 缩放不超过 `--m-scale-dialog` (0.96) / `--m-scale-dropdown` (0.97) / `--m-scale-surface` (0.98)。
   再小就有「弹出来」的廉价感。
 - 移动距离不超过 `--m-rise` (12px) / `--m-travel` (8px)。大幅滑入不属于这套语言。
@@ -316,14 +322,10 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--radius` | `12px` |
 | `--radius-lg` | `18px` |
 
-### 动效 · 时长（29 个）
+### 动效 · 时长（25 个）
 
 | Token | 值 |
 | --- | --- |
-| `--d-base` | `var(--m-move)` |
-| `--d-fast` | `var(--m-feedback)` |
-| `--d-page` | `var(--m-page)` |
-| `--d-slow` | `var(--m-enter)` |
 | `--m-ambient` | `8s` |
 | `--m-data-grow` | `640ms` |
 | `--m-enter` | `.01ms` |
@@ -350,12 +352,11 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--rise` | `var(--m-rise)` |
 | `--stagger` | `var(--m-stagger)` |
 
-### 动效 · 曲线（10 个）
+### 动效 · 曲线（9 个）
 
 | Token | 值 |
 | --- | --- |
 | `--ease-in-out` | `var(--m-ease-glide)` |
-| `--ease-out` | `var(--m-ease-settle)` |
 | `--ease-spring` | `var(--m-ease-enter)` |
 | `--m-ease-enter` | `cubic-bezier(.34, 1.3, .64, 1)` |
 | `--m-ease-expo` | `cubic-bezier(.23, 1, .32, 1)` |

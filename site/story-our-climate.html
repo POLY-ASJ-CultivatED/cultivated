@@ -37,7 +37,7 @@
       color: var(--ink-quiet);
       cursor: pointer;
       list-style: none;
-      transition: color var(--m-feedback) var(--ease-out);
+      transition: color var(--m-feedback) var(--m-ease-settle);
     }
     .story-toc summary::-webkit-details-marker { display: none; }
     .story-toc summary:hover { color: var(--ink); }
@@ -49,7 +49,7 @@
     .story-toc summary .toc-mark {
       margin-left: auto;
       font-size: var(--fs-caption);
-      transition: transform var(--m-swap) var(--ease-out);
+      transition: transform var(--m-swap) var(--m-ease-settle);
     }
     .story-toc details[open] summary .toc-mark { transform: rotate(180deg); }
     .story-toc ol {
@@ -71,7 +71,7 @@
       color: var(--ink-soft);
       text-decoration: none;
       border-radius: var(--r-control);
-      transition: color var(--m-feedback) var(--ease-out);
+      transition: color var(--m-feedback) var(--m-ease-settle);
     }
     .story-toc a:hover { color: var(--accent-deep); }
     .story-toc a:focus-visible {

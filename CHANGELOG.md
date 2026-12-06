@@ -8,6 +8,15 @@ v162 及更早只记在那页上，这里从 v163 起记。
 
 
 
+## 0.8.7 — 2026-12-06
+
+页首那条误报警报条撤掉；动效 token 从两套收到一套。
+
+- `site/assets/app.js`：给 fetch 包装加静默名单，`/api/site-works`（站长撤下的作品名单）读不到时不再往页首弹「内容暂时读不到」。本站只部署在 GitHub Pages、没有 `/api/` 后端，这条提示原本在每一页常驻，是误报
+- `site/assets/review.js`：游客没有 session token 时不预取 `/api/comments`、`/api/work-issues`，直接返回占位数据（作品卡照旧显示「—」，读者看到的字没变），因此也不再由 catch 里直接调 `CE.dataNote()` 插条；已登录老师真失败仍会提示，兜底没削
+- `site/assets/motion.css` + `DESIGN-SYSTEM.md` + `site/story-our-climate.html`：动效 token 收口。删掉第 15 行 `--m-instant: 1ms` 死值（只留 80ms 与减少动效两处）；`--d-base/fast/slow/page` 与 `--ease-out` 的使用点全部换成 `--m-*` 实值（`--m-feedback`/`--m-move`/`--m-enter`/`--m-page`/`--m-ease-settle`），旧定义行整条删除；文档补「首页 h1 用 `--fs-d3`、内容页一律 `--fs-d2`」的口径，并写明旧别名已废弃
+- 验证：`check-design` 退出 0（119 个 token 全走 token，`--verify-doc` 一致）；`node --test tools/tests/*.test.mjs` 112/112 全过；`check-copy` 744 条 0 问题；Chromium 实测 `.story-toc summary` 计算样式与改前逐字符相同（时长 0.12s、同一条 cubic-bezier），即换名没换值；Playwright 四页（index / artifacts / evidence / mission）自动加载后 `[data-ce-data-note]` 全为 `null`，手动调 `CE.dataNote()` 仍能插出 k1525，证明兜底在
+
 ## 0.8.6 — 2026-12-04
 
 完整故事页去掉和团队页重复的分工卡片，只留入口。
