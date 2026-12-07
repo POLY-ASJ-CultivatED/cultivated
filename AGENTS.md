@@ -6,6 +6,14 @@
    部署仓库 `/root/workspace/cultivated-site/` 是**拷贝产物**，不要直接改，改了下次部署会被覆盖。
 2. **发布只用一个命令**：`node tools/ce.mjs deploy "改了啥"` —— 它自己 build 版本号、跑 check、拷贝、提交、推送、等线上生效。
    改完不部署等于没改；只部署不 check 会被 pre-commit 拦住。
+   **改完先跑 `node tools/ce.mjs check`（约 7 秒），别拿 `deploy` 当校验器。** 它和 deploy 跑同一套校验
+   （版本 / 链接 / JS 语法 / CSS 配平 / 文案），但 deploy 还要建副本、推远端、等 CDN，一轮两三分钟。
+   2026-12 有一轮改了链接结构，靠反复 deploy 撞报错撞了 17 次、四十多分钟；同样的错 `check` 一次就全打出来。
+   涉及移动页面 / 改链接结构 / 批量改 HTML 时，改一次跑一次 `check`，绿了再 deploy。
+   **别用全局正则批量改 HTML。** `s.replace(/href="\.\.\//g, ...)` 这类一次性替换会连 `<base href="../../">`、
+   `data-i18n` 属性、JSON 里的字符串一起改掉；2026-12 一轮里把 `<base>` 自己改成了 `href=""`，
+   又把几十处路径改成重复前缀。要批量改就按「逐文件 + 解析后确认目标存在」的方式写小脚本，
+   改完立刻 `check`；单页内的小改直接用 `edit` 精确替换。
    发布前有四道硬门槛，任何一道不过都不动版本号、不搭副本：说明至少 6 个字且不能是 fix/更新 这类词；
    部署仓库不能有未提交改动（uploads/ 与 files/preview/up/ 除外）；`node --test tools/tests/*.test.mjs` 必须全过；
    `CHANGELOG.md` 必须有本版本条目（站点页面与资源完全没变时豁免，发布成功后会记住站点指纹）。
