@@ -18,6 +18,14 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 检查器同步改：`validators.mjs` 链接解析认「无后缀 → 同名 `.html` / 目录下 `index.html`」，导航硬断言换成新写法；`copy-rules.mjs` 补 `REL_PATH`，把 `artifacts/our-climate` 这类无后缀相对路径当路径而不是英文文案（否则误报「第一人称 our」）
 - 验证：`node tools/ce.mjs check` 通过；`node --test tools/tests/*.test.mjs` 112/112 全过；另跑一遍独立脚本按 GitHub Pages 规则解析全部 434 条内部链接，0 死链、其中 266 条页面链接已无 `.html`；故事页正则单测 5 个路径样本全对
 
+同一版本内一并替换站点上的四份 PPT/PDF（构建 241）：
+
+- 用 `guizang-ppt-skill` 重做并替换 `site/files/` 下四组登录稿，**文件名保持不变**（页面上的下载与 pdf.js 预览链接一条都没改，零死链）：再生纸 EN/CN 各 8 页、预告版 EN 6 页 / CN 7 页。另在 `decks-web/` 生成了六份网页 deck（含不在站点的英文主版 9 页、中文简读 14 页）
+- 生成方式：网页 deck（瑞士国际主义版式 + Claude 字体，标题 Serif / 正文 Sans / 元数据 Mono，字体本地内嵌不依赖 CDN）→ Playwright 以 2 倍分辨率（3200×1800）逐页截图 → `python-pptx` 每页铺满 16:9 并写入讲稿备注 → PIL 合成 PDF；转换脚本 `decks-web/build_pptx_pdf.py`、`webdeck2pptx.py`
+- 六份都过了技能自带两个校验器：`validate-swiss-deck` 全 passed、`validate-presenter-mode` 0 errors / 0 warnings，页数与备注数一一对应（9/14/8/8/6/7）。字体实测 h1 = `Claude Serif`、正文 = `Claude Sans`
+- 修掉的真实排版问题：中文简读第 14 页与再生纸 EN 第 4 页内容压过底部分页安全线、再生纸 EN 第 2 页底部溢出 18px
+- 验证：`check-copy` 744 条 0 问题、`node --test` 112/112 全过；四份 PDF 页数实测 8/8/6/7 与 pptx 一致；本地起服务 curl 四组成品 `.pdf` 与 `.pptx` 全 200，`artifacts/our-climate` 页内链接文本未变
+
 ## 0.8.7 — 2026-12-06
 
 页首那条误报警报条撤掉；动效 token 从两套收到一套；空阶段页不再凭空撑出大片空白；成果库页撤掉「完整故事」区块。
