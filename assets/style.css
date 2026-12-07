@@ -2443,3 +2443,13 @@ body .page-head h2 { font-size: var(--fs-head); }
   font-size: var(--fs-1, 14px);
   line-height: 1.5;
 }
+
+/* ≤360px：导航那排实在塞不下，语言胶囊收成一个圆点、tab 收窄，
+   否则页面被顶栏撑出横向滚动（320px 实测溢出 29px）。 */
+@media (max-width: 360px) {
+  .site-head .nav-tab { width: 34px; }
+  .site-head .lang { min-width: 0; padding: 0; }
+  .site-head .lang-label, .site-head .lang-sep,
+  .site-head .lang-en, .site-head .lang-zh { display: none; }
+  .site-head .lang-dot { width: var(--sp-2); height: var(--sp-2); }
+}

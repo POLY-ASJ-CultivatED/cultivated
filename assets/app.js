@@ -436,6 +436,9 @@
   var removedWorks = new Set();
 
   function loadRemoved() {
+    /* 本站只部署在 GitHub Pages，没有 /api/ 后端——这个请求注定失败，
+       还要等一次网络往返，拖慢首屏。直接返回空名单，不碰网络。 */
+    return Promise.resolve(false);
     var auth = window.CE && window.CE.auth;
     var base = auth ? auth.api : "";
     return fetch(base + "/api/site-works", { cache: "no-store" })

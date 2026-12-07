@@ -204,6 +204,8 @@
 .pm-card {
   position: relative;
   display: grid;
+  /* 窄屏下图片固有宽度会撑开 auto 轨道（320px 实测溢出 9px），锁成一列 */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-1);
   padding: var(--sp-3);
   border: 1px solid var(--line);
