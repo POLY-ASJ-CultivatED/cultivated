@@ -8,6 +8,16 @@ v162 及更早只记在那页上，这里从 v163 起记。
 
 
 
+## 0.8.8 — 2026-12-07
+
+站内地址去掉 `.html`，浏览器里看到的是 `…/cultivated/evidence` 这样的干净路径。
+
+- 全站 266 条站内页面链接改写：`href="evidence.html"` → `href="evidence"`、`index.html` → `./`；首页 `./` 在导航里用 `<base href>` 拼，不改文件名也不动服务器（GitHub Pages 本来就两种都认，实测 `/changelog` 与 `/changelog.html` 同内容同 200）
+- 涉及 `site/` 全部 18 个页面、页脚模板 `_partials/footer.html`（13 页同步）与 9 个 `assets/*.js`（`app.js` 预览卡、`data.js`、`catalogue.js` 等）；`assets/content.js` 是给人读的文案，没动
+- 两处运行时判断跟着放宽：`motion.js` 故事页识别正则改成 `.html` 可选，`story-food` 与 `story-food.html` 都能认；`feedback.js` 来源兜底值跟着改
+- 检查器同步改：`validators.mjs` 链接解析认「无后缀 → 同名 `.html` / 目录下 `index.html`」，导航硬断言换成新写法；`copy-rules.mjs` 补 `REL_PATH`，把 `artifacts/our-climate` 这类无后缀相对路径当路径而不是英文文案（否则误报「第一人称 our」）
+- 验证：`node tools/ce.mjs check` 通过；`node --test tools/tests/*.test.mjs` 112/112 全过；另跑一遍独立脚本按 GitHub Pages 规则解析全部 434 条内部链接，0 死链、其中 266 条页面链接已无 `.html`；故事页正则单测 5 个路径样本全对
+
 ## 0.8.7 — 2026-12-06
 
 页首那条误报警报条撤掉；动效 token 从两套收到一套。
