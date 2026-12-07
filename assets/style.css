@@ -1344,6 +1344,21 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
 
 /* hero numbers strip */
 .hero > .wrap > .stats { margin-top: var(--sp-40); }
+
+/* 首屏装进一屏：手机上一屏要塞下标题、副文案、主按钮、数字条四样。
+   只收紧留白与图片比例，元素一个不删；这条排在 .figure/.hero-figure 之后才生效，
+   桌面与平板（≥720px）不受影响。 */
+@media (max-width: 719px) {
+  .hero { padding-top: var(--sp-5); }
+  .hero h1 { margin-top: var(--sp-2); }
+  .hero p.lead { margin-top: var(--sp-2); line-height: var(--lh-body); }
+  .hero-actions { margin-top: var(--sp-3); gap: var(--sp-2) var(--sp-3); }
+  .hero-figure { margin-top: var(--sp-3); }
+  .hero-figure img { aspect-ratio: 21 / 9; }
+  .hero-figure figcaption { padding: var(--sp-2) var(--sp-4); }
+  .hero > .wrap > .stats { margin-top: var(--sp-3); }
+  .hero > .wrap > .stats .stat { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; }
+}
 @media (min-width: 1080px) {
   .hero > .wrap > .stats { margin-top: var(--sp-52); }
   .hero > .wrap > .stats .stat { padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; }
@@ -2040,13 +2055,12 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 /* ---------------- 三阶段故事互链 ---------------- */
 .story-nav { display:flex; flex-wrap:wrap; gap:var(--sp-2, 8px); margin-top: var(--sp-20); }
 .story-nav a { display:inline-flex; align-items:center; min-height:44px; padding:var(--sp-2, 8px) var(--sp-4, 16px); border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-size: var(--fs-meta, 13px); }
-.story-nav a:hover { border-color:var(--ink); }
+@media (hover: hover) and (pointer: fine) { .story-nav a:hover { border-color:var(--ink); } }
 .story-nav a.on { color:var(--bg); background:var(--ink); border-color:var(--ink); }
 /* ---------------- Full story：可视化章节 ---------------- */
 .hero-strip { display:grid; grid-template-columns:repeat(3,1fr); gap: var(--sp-3); margin-top: var(--sp-28); }
 .hero-strip figure { margin: 0; }
 .hero-strip img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius); border:1px solid var(--line); }
-.hero-strip figcaption { margin-top: var(--sp-2); font-size: var(--fs-caption, 12px); color:var(--faint); }
 .mission-grid, .deliver-grid, .change-grid { display:grid; gap:var(--sp-3, 12px); margin-top:var(--sp-1, 4px); }
 .work-card { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; }
 .work-card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-bottom:1px solid var(--line); }
@@ -2094,7 +2108,7 @@ a.work-card:active { transform: none; }
 /* ---------------- 徽章三阶段：阶段卡与切换 ---------------- */
 .phase-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .phase-card.is-grey { opacity:1; background:var(--surface-2); border-style:dashed; border-color:var(--line); cursor:default; }
-.phase-card.is-grey:hover { transform:none; border-color:var(--line); }
+@media (hover: hover) and (pointer: fine) { .phase-card.is-grey:hover { transform:none; border-color:var(--line); } }
 .phase-card.is-grey h3 { color:var(--ink-soft); }
 .phase-card.is-grey p, .phase-card.is-grey .phase-meta { color:var(--muted); }
 .phase-card .phase-meta, .entry .phase-meta {
@@ -2107,7 +2121,7 @@ a.work-card:active { transform: none; }
   border: 1px solid var(--line); background: transparent; color: var(--ink);
   font: inherit; font-size: var(--fs-meta, 13px); cursor: pointer;
 }
-.phase-switch button:hover { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .phase-switch button:hover { border-color: var(--ink); } }
 @media (max-width: 680px) {
   /* 登录控件：窄屏只留图标与徽标，命中区仍是 44px */
   .site-head .acct-btn { min-height: 44px; min-width: 44px; padding: 0 var(--sp-2); gap: var(--sp-1); justify-content: center; }
@@ -2224,7 +2238,7 @@ a[href*=".pptx"], a[href*=".pdf"] {
 .foot-col { display: grid; gap: var(--sp-2); align-content: start; }
 .foot-col h4 { margin: 0 0 var(--sp-1); font-family: var(--sans); font-size: var(--fs-caption); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .foot-col a { font-size: var(--fs-meta); color: var(--ink); text-decoration: none; }
-.foot-col a:hover { color: var(--accent); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) { .foot-col a:hover { color: var(--accent); text-decoration: underline; } }
 .foot-base {
   display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4);
   justify-content: space-between; align-items: baseline;

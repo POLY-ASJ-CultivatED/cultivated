@@ -3011,4 +3011,29 @@ window.CE_CONTENT = {
 "zh": "数据说明：这个阶段还没开始，所以作品区和数字都是空的。灰卡留在这里是为了不让它和别的阶段混在一起，点开也没有作品可看。等 Our World 真正开始，作品会按任务逐件接进来，数字再按实际件数填。",
 "en": "Data note: this phase has not begun, so the work area and all figures are empty. The grey card is kept here so the phase is not confused with the others, and opening it shows no work yet. Once Our World starts, work will be added task by task and figures will be filled in from real counts."
 }
+,
+"k1531": {
+"zh": "0.8.5 到 0.8.8",
+"en": "0.8.5 to 0.8.8"
+}
+,
+"k1532": {
+"zh": "收尾：一眼看懂，也不添乱",
+"en": "Finishing pass: legible at a glance, nothing in the way"
+}
+,
+"k1533": {
+"zh": "手机打开首页，标题、导语、按钮和四个关键数字都在第一屏，不用先滚一下。",
+"en": "On a phone, the title, lede, buttons and four key numbers all fit the first screen, with no scrolling."
+}
+,
+"k1534": {
+"zh": "出行的数字会从零跳到终值，约一秒；12 月 18 日这样的日期保持不动，免得读成一个数量。",
+"en": "Travel figures count up from zero in about a second; a date like 18 December stays still so it does not read as a quantity."
+}
+,
+"k1535": {
+"zh": "图下面不再挂一句解说，上下文写进正文；手机点一下也不会留下假的悬停色。",
+"en": "Images no longer carry a caption line. Context lives in the copy, and a tap on a phone no longer leaves a fake hover colour behind."
+}
 };

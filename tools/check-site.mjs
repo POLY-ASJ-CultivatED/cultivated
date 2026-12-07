@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// 站点行为检查：一条命令验证四类外部行为，任何一项不达标以非零退出。
+// 站点行为检查：一条命令验证九类外部行为，任何一项不达标以非零退出。
 // 只读站点文件；本地起一个静态服务，/api/* 一律 404（模拟没有后端）。
 //
 // 用法：
 //   node tools/check-site.mjs                     跑全部检查
-//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,entrance,rail）
+//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,entrance,rail,fold）
 //   node tools/check-site.mjs --base http://127.0.0.1:8792/site/   用已有服务
 //   node tools/check-site.mjs --json              输出 JSON
 //
@@ -582,6 +582,47 @@ async function checkRail(browser, base) {
     { ...data, overflow });
 }
 
+// 9) 首屏：手机上首页标题、导语、按钮、数字条要一起装进 844 高的一屏，
+//    桌面同样量一遍。底边高出视口 2px 以内算过（取整误差）。
+const FOLD_SELECTORS = ['h1', '.hero-lede, .lede, .hero p', '.hero-actions, .cta-row, .hero .btn', '.stat-row, .stats, .hero-stats'];
+async function checkFold(browser, base) {
+  const VIEWPORTS = [
+    { name: '手机', width: 390, height: 844, isMobile: true, hasTouch: true },
+    { name: '桌面', width: 1440, height: 900 },
+  ];
+  const parts = [];
+  let pass = true;
+  for (const vp of VIEWPORTS) {
+    const { ctx, tab } = await open(browser, base, 'index', {
+      viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1,
+      isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch,
+    });
+    try {
+      // 等统计数字由 app.js 填进 DOM、进场动画跑完，否则量到的是初始态
+      await tab.waitForTimeout(900);
+      const m = await tab.evaluate((sels) => {
+        let bottom = 0;
+        for (const sel of sels) {
+          const el = document.querySelector(sel);
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (r.height === 0) continue;
+          bottom = Math.max(bottom, r.bottom);
+        }
+        return { foldBottom: Math.round(bottom), vh: window.innerHeight };
+      }, FOLD_SELECTORS);
+      const over = m.foldBottom - m.vh;
+      if (over > 2) pass = false;
+      parts.push({ vp: vp.name, ...m, over });
+    } finally {
+      await ctx.close();
+    }
+  }
+  record('fold', pass,
+    parts.map((p) => `${p.vp} ${p.vp === '手机' ? '390×844' : '1440×900'} 首屏底边 ${p.foldBottom}px / ${p.vh}px（${p.over > 2 ? `超出 ${p.over}px` : `余 ${-p.over}px`}）`).join('；'),
+    parts);
+}
+
 const chromium = await loadChromium();
 const started = BASE_OPT ? null : await startServer();
 const base = BASE_OPT || started.base;
@@ -596,6 +637,7 @@ try {
   if (want('contrast')) await checkContrast(browser, base, pages);
   if (want('easing') || want('entrance')) await checkEasing();
   if (want('rail')) await checkRail(browser, base);
+  if (want('fold')) await checkFold(browser, base);
 } finally {
   await browser.close();
   if (started) started.server.close();

@@ -36,8 +36,20 @@
     document.querySelectorAll("img:not(.img-in)").forEach(markImg);
   }
 
-  /* ---------------- 2. 数字滚动 ---------------- */
+  /* ---------------- 2. 数字滚动 ----------------
+     票 04：首页关键数字（57、6,504、-69%）从 0 数到目标值，约 1s，时长走 --m-count。
+     千分位/小数点按原格式还原；开播前先把宽度锁住，数字变化不顶动版面。
+     日期（如 12.18 交稿日）是标记不是累计量：data.js 里标 static，不参与跳字。
+     同一次会话只播一次（sessionStorage 标记），回访首页直接显示终值。 */
   var counted = new WeakSet();
+  var COUNTED_KEY = "ce-stats-counted-v1";
+
+  function alreadyCounted() {
+    try { return sessionStorage.getItem(COUNTED_KEY) === "1"; } catch (e) { return false; }
+  }
+  function markCounted() {
+    try { sessionStorage.setItem(COUNTED_KEY, "1"); } catch (e) {}
+  }
 
   function fmtNumber(v, dec) {
     return v.toLocaleString("en-US", {
@@ -46,16 +58,19 @@
     });
   }
 
-  function setupCounter(el) {
-    if (counted.has(el) || reduced) return;
-    var raw = (el.textContent || "").trim();
-    // 只让「会一路累积的东西」跳字：时长 17:43、百分比 -69%。
-    // 组员数 8、交稿日 12.18 是标记，不是累加量，跳字反而读错，直接静态显示。
-    var isTime = /^\d{1,3}:\d{2}$/.test(raw);
-    var isPct = /^-?\d+(?:\.\d+)?%$/.test(raw);
-    if (!isTime && !isPct) return;
+  function countDuration() {
+    var ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--m-count"));
+    return isFinite(ms) && ms > 0 ? ms : 1000;
+  }
 
-    var dur = 900;
+  function setupCounter(el) {
+    if (counted.has(el) || reduced || alreadyCounted()) return;
+    if (el.getAttribute("data-static") === "true") return;
+    var raw = (el.textContent || "").trim();
+    var isTime = /^\d{1,3}:\d{2}$/.test(raw);
+    var m = raw.match(/^((-?)[0-9]+(?:,[0-9]{3})*(?:\.\d+)?)(%?)$/);
+    if (!isTime && !m) return;
+
     var top = 0;
     var render;
 
@@ -68,31 +83,35 @@
         return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
       };
     } else {
-      var pctTxt = raw.replace("%", "");
-      var dec = (pctTxt.split(".")[1] || "").length;
-      top = parseFloat(pctTxt.replace(/,/g, ""));
+      var dec = ((m[1].split(".")[1]) || "").length;
+      top = parseFloat(m[1].replace(/,/g, ""));
       if (!isFinite(top) || top === 0) return;
-      render = function (v) { return fmtNumber(v, dec) + "%"; };
+      var suffix = m[3];
+      render = function (v) { return fmtNumber(v, dec) + suffix; };
     }
 
     counted.add(el);
+    // 宽度锁：以终值那串字的实际宽度为准，从 0 数到顶值时不横向抖
+    el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + "px";
     el.textContent = render(0);
 
     if (!("IntersectionObserver" in window)) {
       el.textContent = raw;
       return;
     }
+    var dur = countDuration();
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         io.disconnect();
+        markCounted();
         var t0 = performance.now();
         (function step(now) {
           var p = Math.min(1, (now - t0) / dur);
           var eased = 1 - Math.pow(1 - p, 3);
           el.textContent = render(top * eased);
           if (p < 1) requestAnimationFrame(step);
-          else el.textContent = raw;
+          else { el.textContent = raw; el.style.minWidth = ""; }
         })(performance.now());
       });
     }, { threshold: 0.5 });
@@ -161,11 +180,29 @@
     });
   }
 
+  /* ---------------- 2b. 成果图揭开（票 04） ----------------
+     首页那张成果图从下往上掀开，像被端出来；会话内只播一次。 */
+  var UNFOLD_KEY = "ce-figure-unfolded-v1";
+  function unfoldHeroFigure() {
+    if (reduced) return;
+    var img = document.querySelector(".hero-figure img");
+    if (!img || img.classList.contains("ce-unfolding")) return;
+    try { if (sessionStorage.getItem(UNFOLD_KEY) === "1") return; } catch (e) {}
+    img.classList.add("ce-unfolding");
+    var done = function () {
+      img.classList.remove("ce-unfolding");
+      try { sessionStorage.setItem(UNFOLD_KEY, "1"); } catch (e) {}
+    };
+    img.addEventListener("animationend", done, { once: true });
+    setTimeout(done, 900);
+  }
+
   /* ---------------- 启动 & 动态内容监听 ---------------- */
   function runAll() {
     scanImages();
     scanCounters();
     scanCharts();
+    unfoldHeroFigure();
   }
 
   if (document.readyState === "loading") {

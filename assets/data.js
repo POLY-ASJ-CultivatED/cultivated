@@ -14,7 +14,7 @@ window.CE_DATA = {
     { value: "57", label: "k1038" },
     { value: "6,504", label: "k0841" },
     { value: "-69%", aux: true, label: "k0566" },
-    { value: "12.18", label: "k1041" }
+    { value: "12.18", static: true, label: "k1041" }
   ],
 
   /* 团队 */
