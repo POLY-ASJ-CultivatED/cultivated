@@ -4,7 +4,7 @@
 //
 // 用法：
 //   node tools/check-site.mjs                     跑全部检查
-//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,entrance,rail,fold）
+//   node tools/check-site.mjs --only reveal,tap   只跑指定项（reveal,tap,reduced,datanote,contrast,easing,entrance,rail,fold,narrow）
 //   node tools/check-site.mjs --base http://127.0.0.1:8792/site/   用已有服务
 //   node tools/check-site.mjs --json              输出 JSON
 //
@@ -623,6 +623,36 @@ async function checkFold(browser, base) {
     parts);
 }
 
+// 10) 窄屏不溢出：320px 视口下任何元素都不能横向撑破页面。
+//     任务卡的 grid auto 轨道会被图片固有宽度撑开，就是这条检查漏掉的。
+async function checkNarrow(browser, base) {
+  const VIEWPORT = { width: 320, height: 844 };
+  const parts = [];
+  let pass = true;
+  for (const page of ['index', 'artifacts/our-climate', 'story-our-climate', 'evidence']) {
+    const { ctx, tab } = await open(browser, base, page, { viewport: VIEWPORT, deviceScaleFactor: 1 });
+    try {
+      await tab.waitForTimeout(400);
+      const m = await tab.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const over = [...document.querySelectorAll('body *')]
+          .map((e) => ({ cls: (e.className || "").toString().slice(0, 40), right: e.getBoundingClientRect().right }))
+          .filter((x) => x.right > vw + 1)
+          .slice(0, 5);
+        return { sw: document.documentElement.scrollWidth, vw, over };
+      });
+      const bad = m.sw > m.vw + 1;
+      if (bad) pass = false;
+      parts.push({ page, ...m, bad });
+    } finally {
+      await ctx.close();
+    }
+  }
+  record('narrow', pass,
+    parts.map((p) => `${p.page} 320px 滚动宽 ${p.sw}/${p.vw}${p.bad ? ` 溢出 ${p.over.map((o) => o.cls).join(",")}` : ""}`).join('；'),
+    parts);
+}
+
 const chromium = await loadChromium();
 const started = BASE_OPT ? null : await startServer();
 const base = BASE_OPT || started.base;
@@ -638,6 +668,7 @@ try {
   if (want('easing') || want('entrance')) await checkEasing();
   if (want('rail')) await checkRail(browser, base);
   if (want('fold')) await checkFold(browser, base);
+  if (want('narrow')) await checkNarrow(browser, base);
 } finally {
   await browser.close();
   if (started) started.server.close();

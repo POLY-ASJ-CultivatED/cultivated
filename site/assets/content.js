@@ -3041,4 +3041,19 @@ window.CE_CONTENT = {
 "zh": "首页四个数字按意思上色：变好的绿、变差的红，日期不上色。",
 "en": "The four front-page numbers are colour-coded by meaning: green for improvement, red for a worsening, and dates stay plain."
 }
+,
+"k1537": {
+"zh": "目录",
+"en": "Contents"
+}
+,
+"k1538": {
+"zh": "目录",
+"en": "Contents"
+}
+,
+"k1539": {
+"zh": "窄屏适配修好了：任务卡图片不再出框，320px 下也不横向滚动；目录标题跟着中英切换走。",
+"en": "Narrow-screen fixes: mission images stay inside their cards, no sideways scrolling at 320px, and the contents label follows the language switch."
+}
 };

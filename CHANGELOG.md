@@ -15,6 +15,17 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - `data.js` 的 stats 条目标上 `tone`，`app.js` 渲染时挂类；计数动效只改文本、不动类，跳字过程中颜色保持
 - 验证：390×844 与 1440×900 取色实测（`rgb(47,99,72)` / `rgb(71,118,90)` / `rgb(29,74,52)`，12.18 为墨色）；`check-site` contrast 15 页 0 处不达标；`check-design` 121 token 通过
 
+## 0.8.9 — 2026-12-07
+
+同一版本内修窄屏适配与首屏加载（构建 244）：
+
+- 目录标题跟随语言：`story-our-climate.html` 的目录 `<summary>` 原本写死「目录 / Contents」，英文界面也露中文，改成 `data-i18n="k1537"`（英文 Contents / 中文目录），`aria-label` 同步
+- 任务卡图片溢出：`.pm-card` 是 grid，320px 下 `auto` 轨道被图片固有宽度撑到 292px、比卡片宽 46px；加 `grid-template-columns: minmax(0, 1fr)` 锁成一列
+- 顶栏窄屏溢出：≤360px 时语言胶囊收成圆点、tab 收窄到 34px，320px 下页面不再横向滚动（之前顶栏把页面撑到 349px）
+- 首屏少一次无效请求：`loadRemoved()` 直接返回空名单——站点只部署在 GitHub Pages、没有 `/api/` 后端，这个请求注定失败还拖一次网络往返；实测首页不再发任何 `/api/` 请求
+- 首屏字体预加载：serif 标题与 sans 正文各一个 `woff2` 加 `preload`，减少字体到位前的空白
+- 验证：`check-site` 新增第 10 项 `narrow`（index / artifacts/our-climate / story-our-climate / evidence 四页 320px 滚动宽 = 视口宽）；Playwright 实测目录在英文/中文下分别显示 Contents / 目录；`check-copy` 757 条 0 问题；`check-design` 121 token 通过
+
 ## 0.8.8 — 2026-12-07
 
 站内地址去掉 `.html`，浏览器里看到的是 `…/cultivated/evidence` 这样的干净路径。
