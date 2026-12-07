@@ -30,8 +30,8 @@ window.CE.missionDetail = {
       caption: "k1038"
     } },
     results: { note: "k1274", links: [
-      { href: "evidence.html", label: "k1267" },
-      { href: "artifacts.html", label: "k1268" }
+      { href: "evidence", label: "k1267" },
+      { href: "artifacts", label: "k1268" }
     ] },
     sections: [
       {
@@ -54,8 +54,8 @@ window.CE.missionDetail = {
       }
     ],
     links: [
-      { href: "evidence.html", label: "k1163" },
-      { href: "story-our-climate.html", label: "k1164" }
+      { href: "evidence", label: "k1163" },
+      { href: "story-our-climate", label: "k1164" }
     ],
     // 详情页的完整版：分节 + 数字卡 + 图表 + 证据图。内容与数字都取自已有核定记录，
     // 缺的地方写「待补」，不编。
@@ -134,13 +134,13 @@ window.CE.missionDetail = {
       { no: "09", h: "k1352", p: ["k1353"], note: "k1354", ic: "alert" },
       {
         no: "10", h: "k1383", p: ["k1384"], ic: "check", links: [
-          { href: "evidence.html", label: "k1163" },
-          { href: "story-our-climate.html", label: "k1164" }
+          { href: "evidence", label: "k1163" },
+          { href: "story-our-climate", label: "k1164" }
         ]
       },
       {
         no: "11", h: "k1355", p: ["k1356"], ic: "arrow", links: [
-          { href: "evidence.html", label: "k1163" }
+          { href: "evidence", label: "k1163" }
         ]
       }
     ]
@@ -163,8 +163,8 @@ window.CE.missionDetail = {
     understanding: "k1277",
     plan: { text: "k1278", steps: ["k1171"] },
     results: { note: "k1279", links: [
-      { href: "evidence.html", label: "k1267" },
-      { href: "artifacts.html", label: "k1268" }
+      { href: "evidence", label: "k1267" },
+      { href: "artifacts", label: "k1268" }
     ] },
     sections: [
       {
@@ -217,7 +217,7 @@ window.CE.missionDetail = {
         no: "07", h: "k1355", p: ["k1375"], ic: "arrow", links: [
           { href: "files/OurWorld-M9-Recycled-Paper-EN-2026.11.29.pptx", label: "k1182" },
           { href: "files/OurWorld-M9-Recycled-Paper-CN-2026.11.29.pptx", label: "k1183" },
-          { href: "evidence.html", label: "k1267" }
+          { href: "evidence", label: "k1267" }
         ]
       }
     ]
@@ -240,8 +240,8 @@ window.CE.missionDetail = {
     understanding: "k1282",
     plan: { text: "k1283" },
     results: { note: "k1284", links: [
-      { href: "evidence.html", label: "k1267" },
-      { href: "artifacts.html", label: "k1268" }
+      { href: "evidence", label: "k1267" },
+      { href: "artifacts", label: "k1268" }
     ] },
     detail: [
       { no: "01", type: "handbook", h: "k1260", ic: "book" },
@@ -250,8 +250,8 @@ window.CE.missionDetail = {
       { no: "04", h: "k1189", p: ["k1190"], ic: "alert" },
       {
         no: "05", h: "k1191", p: ["k1192"], note: "k1284", ic: "arrow", links: [
-          { href: "evidence.html", label: "k1267" },
-          { href: "artifacts.html", label: "k1268" }
+          { href: "evidence", label: "k1267" },
+          { href: "artifacts", label: "k1268" }
         ]
       }
     ],
@@ -276,8 +276,8 @@ window.CE.missionDetail = {
     understanding: "k1287",
     plan: { text: "k1288" },
     results: { note: "k1289", links: [
-      { href: "evidence.html", label: "k1267" },
-      { href: "artifacts.html", label: "k1268" }
+      { href: "evidence", label: "k1267" },
+      { href: "artifacts", label: "k1268" }
     ] },
     detail: [
       { no: "01", type: "handbook", h: "k1260", ic: "book" },
@@ -286,8 +286,8 @@ window.CE.missionDetail = {
       { no: "04", h: "k1198", p: ["k1199"], ic: "alert" },
       {
         no: "05", h: "k1200", p: ["k1201"], note: "k1289", ic: "doc", links: [
-          { href: "evidence.html", label: "k1267" },
-          { href: "artifacts.html", label: "k1268" }
+          { href: "evidence", label: "k1267" },
+          { href: "artifacts", label: "k1268" }
         ]
       }
     ],

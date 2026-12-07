@@ -9,7 +9,7 @@
   var API = window.CE_API_BASE || (LOCAL ? location.origin : "https://cultivated-upload.netlify.app");
   var KEY = "ce_role_token";
   var UPLOAD = "https://cultivated-upload.netlify.app/";
-  var ADMIN = "admin.html";
+  var ADMIN = "admin";
 
   var LABEL = { admin: "站长", teacher: "老师", member: "组员", guest: "访客" };
   var LABEL_EN = { admin: "Admin", teacher: "Teacher", member: "Member", guest: "Guest" };
@@ -215,11 +215,11 @@
     var items = [];
     if (state.can.admin) {
       items.push({ href: ADMIN, title: t("auth.admin"), note: t("auth.admin.note"), ext: false });
-      items.push({ href: "artifacts.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
+      items.push({ href: "artifacts", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
       items.push({ href: UPLOAD, title: t("auth.upload"), note: t("auth.upload.note"), ext: true });
       items.push({ action: "health", title: t("auth.health"), note: t("auth.health.note") });
     } else if (state.role === "teacher") {
-      items.push({ href: "artifacts.html", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
+      items.push({ href: "artifacts", title: t("auth.comment"), note: t("auth.comment.note"), ext: false });
     } else if (state.role === "member") {
       items.push({ href: UPLOAD, title: t("auth.upload"), note: t("auth.upload.note"), ext: true });
     }

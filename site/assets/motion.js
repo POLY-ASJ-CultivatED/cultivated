@@ -334,7 +334,7 @@
     /* 页面已改名，旧判定 /\/story\.html$/ 一年多没命中过：根目录 story-our-climate.html，
        artifacts/ 下 story-food.html / story-world.html。三个页面的 body 都没有可用标记
        （<body> 裸标签），所以只能按路径匹配。 */
-    if (/\/story(?:-(?:our-)?(?:climate|food|world))?\.html$/.test(location.pathname)) {
+    if (/\/story(?:-(?:our-)?(?:climate|food|world))?(?:\.html)?\/?$/.test(location.pathname)) {
       var seen = false;
       try { seen = localStorage.getItem(STORY_INTRO_KEY) === "1"; } catch (e) { seen = true; }
       if (!seen) {
