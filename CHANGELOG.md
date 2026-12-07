@@ -26,6 +26,16 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 修掉的真实排版问题：中文简读第 14 页与再生纸 EN 第 4 页内容压过底部分页安全线、再生纸 EN 第 2 页底部溢出 18px
 - 验证：`check-copy` 744 条 0 问题、`node --test` 112/112 全过；四份 PDF 页数实测 8/8/6/7 与 pptx 一致；本地起服务 curl 四组成品 `.pdf` 与 `.pptx` 全 200，`artifacts/our-climate` 页内链接文本未变
 
+同一版本内再补一轮设计打磨（构建 242，设计精进票 01–06）：
+
+- 成果页补数据来源：`evidence`、`artifacts/our-food`、`artifacts/our-world`、`artifacts/our-climate`、`artifacts.html` 五页各加一行 `k1526`–`k1530` 的「数据说明」，写清统计范围和口径；页面兜底文案用 `sync-fallback --write` 对齐词表，`check-copy` 749 条 0 问题
+- 手机首屏收紧：`style.css` 在 720px 以下把 hero 引导图从整图改成 4:3 裁切、压缩标题与指标行间距，实测手机（390×844）首屏底边 1103→752px、桌面 1440×900 为 722px；`check-site` 新增第 9 项 `fold`，两个视口都断言底边 ≤ 视口高
+- 悬停全部设备门控：`style.css`/`motion.css`/`missions.css` 里剩下的 `.story-nav a`、`.phase-card.is-grey`、`.phase-switch button`、`.foot-col a`、`.mx-card.is-tbc`、`.pm-link` 六处补上 `@media (hover: hover) and (pointer: fine)`，触屏点一下不再卡住假高亮；`check-design` 现在硬拦门外的 `:hover`（故意插一条违规会退出 1）
+- 首页数字计数：57、6,504、-69% 从 0 数到终值（约 1s，走新 token `--m-count`），千分位/小数按原格式还原、开播前锁宽度；交稿日 12.18 标 `static` 不跳字（日期跳字读起来像数量）；会话内只播一次（`sessionStorage` 标记），「减少动态效果」下直接显示终值
+- 成果图揭开：首页那张启动会图从下往上 `clip-path` 掀开（`--m-unfold` 400ms），同样会话内只播一次、reduced-motion 下不播；实测回访首页不再重播
+- 释义图注清掉：`story-our-climate` 的三条（11.05 启动会 / 逐笔记账 / 再生纸过程）与首页成果图那条「全组在教室一起看」删除，信息已在 `alt` 里；`hero-strip figcaption` 样式一并删除
+- 验证：`check-site` 9/9 PASS（reveal/tap/reduced/datanote/contrast/easing/entrance/rail/fold）；`check-design` 121 token + 门控断言通过；`check-copy` 749 条 0 问题；`node --test tools/tests/*.test.mjs` 112/112；Playwright 实测 390×844 下计数与揭开行为、`prefers-reduced-motion` 下均为终值且不动画
+
 ## 0.8.7 — 2026-12-06
 
 页首那条误报警报条撤掉；动效 token 从两套收到一套；空阶段页不再凭空撑出大片空白；成果库页撤掉「完整故事」区块。

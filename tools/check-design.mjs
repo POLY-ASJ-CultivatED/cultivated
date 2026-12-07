@@ -43,6 +43,46 @@ if (args.includes("--sync-doc") || args.includes("--verify-doc")) {
   process.exit(0);
 }
 
+/* 悬停门控（票 06）：触屏点一下会卡住假高亮，所以 :hover 只能活在
+   @media (hover: hover) 或 (pointer: fine) 的设备门里；
+   触屏专用块（hover: none / pointer: coarse）和 prefers-reduced-motion 的复位不算违规。 */
+function scanHoverGate(dir) {
+  const bad = [];
+  for (const name of fs.readdirSync(dir).filter((n) => n.endsWith(".css"))) {
+    const file = path.join(dir, name);
+    const src = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const safe = [];
+    const reMedia = /@media[^{]*\{/g;
+    let m;
+    while ((m = reMedia.exec(src))) {
+      if (!/(hover:\s*hover|pointer:\s*fine|hover:\s*none|pointer:\s*coarse|prefers-reduced-motion)/.test(m[0])) continue;
+      let i = m.index + m[0].length;
+      let depth = 1;
+      while (i < src.length && depth > 0) {
+        if (src[i] === "{") depth++;
+        else if (src[i] === "}") depth--;
+        i++;
+      }
+      safe.push([m.index, i]);
+    }
+    const reHover = /:hover(?![-a-zA-Z0-9_])/g;
+    let h;
+    while ((h = reHover.exec(src))) {
+      if (safe.some((g) => h.index >= g[0] && h.index < g[1])) continue;
+      bad.push({ file: path.relative(PROJECT, file), line: src.slice(0, h.index).split("\n").length });
+    }
+  }
+  return bad;
+}
+
+const hoverBad = scanHoverGate(path.join(siteDir, "assets"));
+if (hoverBad.length) {
+  console.error("✗ 有 " + hoverBad.length + " 处 :hover 没有设备门控（触屏会卡住假高亮）：");
+  for (const b of hoverBad) console.error("    " + b.file + ":" + b.line);
+  console.error("  包进 @media (hover: hover) and (pointer: fine) 里再提交。");
+  process.exit(1);
+}
+
 const total = Object.values(byFile).reduce((n, l) => n + l.length, 0);
 
 if (args.includes("--update-baseline")) {

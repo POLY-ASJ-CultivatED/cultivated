@@ -322,11 +322,12 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--radius` | `12px` |
 | `--radius-lg` | `18px` |
 
-### 动效 · 时长（25 个）
+### 动效 · 时长（27 个）
 
 | Token | 值 |
 | --- | --- |
 | `--m-ambient` | `8s` |
+| `--m-count` | `1000ms` |
 | `--m-data-grow` | `640ms` |
 | `--m-enter` | `.01ms` |
 | `--m-exit` | `.01ms` |
@@ -349,6 +350,7 @@ PPT 与网站共用同一套审美，但刻度不同：屏幕用 px，投影用 
 | `--m-swap` | `.01ms` |
 | `--m-swap-gap` | `0ms` |
 | `--m-travel` | `8px` |
+| `--m-unfold` | `400ms` |
 | `--rise` | `var(--m-rise)` |
 | `--stagger` | `var(--m-stagger)` |
 

@@ -43,6 +43,9 @@
   /* 票 07：三档位移与数据条生长 */
   --m-rise-title: 6px;
   --m-data-grow: 640ms;
+  /* 票 04：数字计数与成果图揭开（会话内只播一次） */
+  --m-count: 1000ms;
+  --m-unfold: 400ms;
   --m-scale-surface: .98;
   --m-scale-dropdown: .97;
   --m-scale-dialog: .96;
@@ -494,8 +497,11 @@ a:not(.card):not(.ev-card):active {
 .chip[aria-pressed="true"] {
   transition-duration: var(--m-surface), var(--m-feedback);
 }
-.chip:hover {
-  transform: translateY(-1px);
+/* 票 06：位移只在有鼠标的设备上生效，触屏点一下不该「粘住」 */
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    transform: translateY(-1px);
+  }
 }
 :is(input, select, textarea):focus-visible {
   /* 阴影不参与过渡（票 08）：避免每次变化都重绘整层 */
@@ -779,10 +785,11 @@ img.is-broken {
 }
 .submit-trigger[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
 
-/* #10 行动链接：整条轻微前移，方向感来自位移 */
+/* #10 行动链接：整条轻微前移，方向感来自位移；只在有鼠标的设备上生效（票 06） */
 .act { display: inline-block; transition: transform var(--m-feedback) var(--m-ease-spring); }
-.act:hover { transform: translateX(var(--m-nudge)); }
-
+@media (hover: hover) and (pointer: fine) {
+  .act:hover { transform: translateX(var(--m-nudge)); }
+}
 /* #11 表单标签：聚焦时上移缩小，键盘挡屏时也能看出在填哪栏 */
 .field > span {
   display: inline-block;
@@ -822,3 +829,14 @@ img.is-broken {
   animation-delay: calc(var(--m-enter, 320ms) + var(--i, 0) * var(--m-stagger, 70ms));
 }
 @keyframes ce-data-text { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------------- 14. 成果图揭开（票 04） ----------------
+   从下往上掀开，像把东西「端出来」；会话内只播一次，回访不再重播。
+   只改影像本身，不碰版位：clip-path 不回传布局。 */
+@keyframes ce-unfold {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+.ce-motion .hero-figure img.ce-unfolding {
+  animation: ce-unfold var(--m-unfold) var(--m-ease-settle) both;
+}
