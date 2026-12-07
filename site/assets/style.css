@@ -2469,3 +2469,4 @@ body .page-head h2 { font-size: var(--fs-head); }
 /* 组员入口：橙色 + 下划线，和正文里的文字链区分开 */
 .upload-entry .act.member-entry { color: var(--accent); text-decoration: underline; text-underline-offset: var(--sp-1); }
 .upload-entry .act.member-entry::after { content: " →"; }
+.c-chart .c-fill-ink { fill: var(--ink); }

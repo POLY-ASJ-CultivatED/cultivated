@@ -63,7 +63,12 @@ const validators = [
         const okHtml = fs.existsSync(path.join(dir, target + ".html"));
         const okIdx = fs.existsSync(path.join(dir, target, "index.html")) ||
           fs.existsSync(path.join(dir, target.replace(/\/$/, "") + ".html"));
-        if (!okFile && !okHtml && !okIdx) missing.push(page + " → " + ref);
+        if (!okFile && !okHtml && !okIdx) {
+          // 报错必须带上「按什么基准解析」：否则改的人会按文件目录去手算，
+          // 和这里的 base 算法对不上，越改越乱（2026-12 真实卡了十几轮）。
+          const how = base ? `base=${base}` : "无 <base>，按页面所在目录";
+          missing.push(`${page} → ${ref}   [解析基准：${how} → ${target}]`);
+        }
       }
     }
     return missing.length ? "引用了不存在的文件：\n    " + missing.slice(0, 8).join("\n    ") : null;
@@ -342,6 +347,22 @@ const validators = [
       }
     }
     return stale.length ? stale.join("；") : null;
+  },
+
+  // 子目录页面靠 <base href="../"> 让顶栏的裸链接（href="evidence"）指回站点根。
+  // 少了这个标签，整条顶栏全废，而报错只会显示成「一堆链接不存在」——
+  // 2026-12 把根级长篇搬进 artifacts/xxx/ 时就是这样卡了十几轮。这里直接点名。
+  function subdirPagesNeedBase(dir) {
+    const bad = [];
+    for (const page of pages(dir)) {
+      if (page.split("/").length - 1 === 0) continue;
+      const file = path.join(dir, page);
+      if (!fs.existsSync(file)) continue;
+      if (!/<base\s[^>]*href=/i.test(fs.readFileSync(file, "utf8"))) bad.push(page);
+    }
+    if (!bad.length) return null;
+    return "子目录页面缺 <base>（顶栏裸链接会全部失效）：\n    " + bad.join("\n    ") +
+      "\n    修法：<head> 里加 <base href=\"../\">，层级多深就几个 ../；\n    或把该页站内链接全改写成带正确相对前缀的形式。";
   }
 ];
 
