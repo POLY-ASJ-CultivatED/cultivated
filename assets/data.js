@@ -203,7 +203,7 @@ window.CE_DATA = {
       phase: "climate",
       desc: "k1101",
       status: "done", badge: "DATA", date: "11.02–11.20", by: "Shawn",
-      href: "evidence.html", cover: "assets/img/ledger.jpg"
+      href: "evidence", cover: "assets/img/ledger.jpg"
     },
     {
       title: "k1102",

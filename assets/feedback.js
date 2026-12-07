@@ -45,7 +45,7 @@
 
     var from = new URLSearchParams(window.location.search).get("from")
     if (!from) {
-      try { from = new URL(document.referrer).pathname.split("/").pop() || "index.html" } catch (e) { from = "index.html" }
+      try { from = new URL(document.referrer).pathname.split("/").pop() || "index" } catch (e) { from = "index" }
     }
     source.value = from.replace(/[^a-zA-Z0-9._/-]/g, "").slice(0, 120)
     langField.value = currentLang()

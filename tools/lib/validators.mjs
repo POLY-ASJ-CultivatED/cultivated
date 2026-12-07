@@ -58,7 +58,12 @@ const validators = [
         const clean = ref.split("?")[0].split("#")[0];
         if (!clean) continue;
         const target = path.posix.normalize(path.posix.join(baseDir || ".", clean));
-        if (!fs.existsSync(path.join(dir, target))) missing.push(page + " → " + ref);
+        // 站内链接现在写不带后缀的干净地址：foo 对应磁盘上的 foo.html，目录对应 index.html
+        const okFile = fs.existsSync(path.join(dir, target));
+        const okHtml = fs.existsSync(path.join(dir, target + ".html"));
+        const okIdx = fs.existsSync(path.join(dir, target, "index.html")) ||
+          fs.existsSync(path.join(dir, target.replace(/\/$/, "") + ".html"));
+        if (!okFile && !okHtml && !okIdx) missing.push(page + " → " + ref);
       }
     }
     return missing.length ? "引用了不存在的文件：\n    " + missing.slice(0, 8).join("\n    ") : null;
@@ -167,10 +172,12 @@ const validators = [
   function navComplete(dir) {
     const file = path.join(dir, "index.html");
     const html = fs.readFileSync(file, "utf8");
-    for (const must of ["index.html", "evidence.html", "artifacts.html"]) {
-      if (!html.includes('href="' + must + '"')) return "index.html 导航缺少 " + must;
+    // 内部链接统一用不带 .html 的干净地址（GitHub Pages 两种都认）
+    const nav = [['./', "首页"], ["evidence", "纸迹"], ["artifacts", "成果库"]];
+    for (const [href, name] of nav) {
+      if (!html.includes('href="' + href + '"')) return "index.html 导航缺少 " + name + "（href=" + href + "）";
     }
-    if (!html.includes('class="about-link" href="team.html"')) return "index.html 页脚缺少 About us 入口";
+    if (!html.includes('class="about-link" href="team"')) return "index.html 页脚缺少 About us 入口（href=team）";
     return null;
   },
 
