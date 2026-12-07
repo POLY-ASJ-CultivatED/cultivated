@@ -31,12 +31,14 @@ export const TARGETS = [
   "artifacts/our-world.html",
   "artifacts/our-climate/full-story.html",
   "artifacts/our-food/full-story.html",
-  "artifacts/our-world/full-story.html"
+  "artifacts/our-world/full-story.html",
+  "paper-trail/raw-records.html"
 ];
 
-// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」
+// 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」，原始记录页算「纸迹」
 export function activeTab(page) {
   if (page.startsWith("artifacts/")) return "artifacts";
+  if (page.startsWith("paper-trail/")) return "evidence";
   const base = path.posix.basename(page).replace(/\.html$/, "");
   return TABS.includes(base) ? base : "";
 }
