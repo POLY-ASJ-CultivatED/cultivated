@@ -3013,8 +3013,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1531": {
-"zh": "0.8.5 到 0.8.8",
-"en": "0.8.5 to 0.8.8"
+"zh": "0.8.5 到 0.8.9",
+"en": "0.8.5 to 0.8.9"
 }
 ,
 "k1532": {
@@ -3035,5 +3035,10 @@ window.CE_CONTENT = {
 "k1535": {
 "zh": "图下面不再挂一句解说，上下文写进正文；手机点一下也不会留下假的悬停色。",
 "en": "Images no longer carry a caption line. Context lives in the copy, and a tap on a phone no longer leaves a fake hover colour behind."
+}
+,
+"k1536": {
+"zh": "首页四个数字按意思上色：变好的绿、变差的红，日期不上色。",
+"en": "The four front-page numbers are colour-coded by meaning: green for improvement, red for a worsening, and dates stay plain."
 }
 };

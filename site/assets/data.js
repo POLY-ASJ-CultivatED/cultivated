@@ -10,10 +10,11 @@
 
 window.CE_DATA = {
   /* 首页顶部四个数字 */
+  /* tone 只给「成绩」类数字：g 系是改善，r1 是变差；日期之类的标记不给色 */
   stats: [
-    { value: "57", label: "k1038" },
-    { value: "6,504", label: "k0841" },
-    { value: "-69%", aux: true, label: "k0566" },
+    { value: "57", tone: "g2", label: "k1038" },
+    { value: "6,504", tone: "g1", label: "k0841" },
+    { value: "-69%", tone: "g3", label: "k0566" },
     { value: "12.18", static: true, label: "k1041" }
   ],
 
