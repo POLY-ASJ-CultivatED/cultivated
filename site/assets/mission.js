@@ -72,7 +72,7 @@
         : "There is no mission for this link. Go to the mission list to see what is available."));
       var back = el("p", "mx-links");
       var a = el("a", "act", zh ? "← 去看这个阶段的四个任务" : "← See the four missions");
-      a.href = "artifacts/our-climate.html";
+      a.href = "artifacts/our-climate";
       back.appendChild(a);
       wrap.appendChild(back);
     }

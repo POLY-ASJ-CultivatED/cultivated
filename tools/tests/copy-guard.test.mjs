@@ -18,10 +18,10 @@ function fixture() {
   write(
     path.join(dir, "index.html"),
     [
-      '<a href="index.html">Home</a>',
-      '<a href="evidence.html">Evidence</a>',
-      '<a href="artifacts.html">Artifacts</a>',
-      '<a class="about-link" href="team.html">About us</a>',
+      '<a href="./">Home</a>',
+      '<a href="evidence">Evidence</a>',
+      '<a href="artifacts">Artifacts</a>',
+      '<a class="about-link" href="team">About us</a>',
       '<link rel="stylesheet" href="assets/style.css">',
       '<script src="assets/app.js"></script>',
     ].join("\n")

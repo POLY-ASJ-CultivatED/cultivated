@@ -39,8 +39,8 @@
 
   // 上传作品用 ?up=<id>（id 可能被截断，不能从 key 还原），静态作品用 ?k=<slug>
   function resolveUrl(w, i) {
-    if (w && w.upId) return "preview.html?up=" + encodeURIComponent(w.upId);
-    return "preview.html?k=" + encodeURIComponent(keyOf(w, i));
+    if (w && w.upId) return "preview?up=" + encodeURIComponent(w.upId);
+    return "preview?k=" + encodeURIComponent(keyOf(w, i));
   }
 
   // 解析当前页面参数：k 优先，其次旧链接 w 下标，最后 up

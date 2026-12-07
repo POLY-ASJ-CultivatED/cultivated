@@ -145,7 +145,7 @@
       .map(function (f, i) {
         var thumb = f.dir + "/thumb.jpg" + ASSET_V;
         return (
-          '<a class="ev-card reveal" href="preview.html?ev=' + i + '">' +
+          '<a class="ev-card reveal" href="preview?ev=' + i + '">' +
           '<span class="ev-id">' + esc(f.id) + "</span>" +
           '<div class="ev-thumb"><img src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async"></div>' +
           '<div class="ev-body"><b>' + esc(t(f.title)) + "</b>" +
@@ -165,7 +165,7 @@
     for (var i = 1; i <= B.count; i++) {
       var n = pad2(i);
       html +=
-        '<a class="bike-cell reveal" href="preview.html?bike=1&n=' + (i - 1) + '" title="' + esc("#" + i) + '">' +
+        '<a class="bike-cell reveal" href="preview?bike=1&n=' + (i - 1) + '" title="' + esc("#" + i) + '">' +
         '<img src="' + esc(B.thumb) + "/t" + n + '.jpg' + ASSET_V + '" alt="" loading="lazy" decoding="async">' +
         '<span class="bike-no">' + i + "</span></a>";
     }
@@ -478,7 +478,7 @@
       acts += '<span class="act go">' + esc(t(T.open)) + " →</span>";
     }
     if (w.preview && w.preview.kind === "pdf") {
-      acts += '<a class="act ev" href="evidence.html#raw">' + esc(t("k0534")) + "</a>";
+      acts += '<a class="act ev" href="evidence#raw">' + esc(t("k0534")) + "</a>";
     }
     if (w.downloads) {
       acts += w.downloads
@@ -498,7 +498,7 @@
     var hit = "";
     if (w.preview) {
       // 用稳定 key 寻址；?w=<下标> 会在合并上传作品后整体漂移（见 catalogue.js）
-      var target = window.CE && window.CE.catalogue ? window.CE.catalogue.resolveUrl(w, i) : "preview.html?w=" + i;
+      var target = window.CE && window.CE.catalogue ? window.CE.catalogue.resolveUrl(w, i) : "preview?w=" + i;
       hit = '<a class="card-hit" href="' + esc(target) + '" aria-label="' + esc(t(T.preview)) + '"></a>';
     } else if (w.href) {
       hit = '<a class="card-hit" href="' + esc(w.href) + '" aria-label="' + esc(t(T.open)) + '"></a>';
@@ -574,7 +574,7 @@
         var head = wcard.querySelector("h3, h2");
         if (head) head.style.viewTransitionName = "ce-title";
       }
-      var a = ev.target.closest('a[href^="preview.html"]');
+      var a = ev.target.closest('a[href^="preview"]');
       if (!a) return;
       var card = a.closest(".card");
       var img = card && card.querySelector(".cover img");
@@ -735,7 +735,7 @@
   }
   function prefetchIdle() {
     try {
-      var pages = ["story-our-climate.html", "evidence.html", "artifacts.html", "team.html", "feedback.html"]
+      var pages = ["story-our-climate", "evidence", "artifacts", "team", "feedback"]
       var run = function () {
         try {
           pages.forEach(function (url) {

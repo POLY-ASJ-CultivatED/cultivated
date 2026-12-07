@@ -263,7 +263,7 @@
     locHost.setAttribute("aria-label", lang === "zh" ? "语言" : "Language");
     localeList.forEach(function (l) {
       var link = document.createElement("a");
-      link.href = "preview.html?w=" + idx + "&lang=" + encodeURIComponent(l.code);
+      link.href = "preview?w=" + idx + "&lang=" + encodeURIComponent(l.code);
       link.textContent = l.label ? (l.label[lang] || l.label.en || l.code) : l.code;
       if (activeLocale && l.code === activeLocale.code) link.setAttribute("aria-current", "true");
       locHost.appendChild(link);
