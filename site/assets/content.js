@@ -887,7 +887,7 @@ window.CE_CONTENT = {
 },
 "k0559": {
 "zh": "走出来的证据",
-"en": "Evidence on foot"
+"en": "Paper trail on foot"
 },
 "k0560": {
 "zh": "手表每天记的步数，10 月和 11 月摆在一起看。目标是 5,000 步，满圈就是做到了。",
@@ -2988,8 +2988,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1526": {
-"zh": "数据说明：这一页的出行数字来自组员 11 月账本截图，逐笔记录和月度合计都在证据页；记账从 2026 年 9 月开始，到现在还只有 11 月一个月是完整的。作品区按任务接入，网格里没有作品时就是还没有提交。",
-"en": "Data note: the travel figures on this page come from a team member's November ledger screenshots; the itemised entries and monthly totals are on the Evidence page. Bookkeeping began in September 2026, and only November is a complete month so far. Work items are added task by task; an empty grid means nothing has been submitted yet."
+"zh": "数据说明：这一页的出行数字来自组员 11 月账本截图，逐笔记录和月度合计都在纸迹页；记账从 2026 年 9 月开始，到现在还只有 11 月一个月是完整的。作品区按任务接入，网格里没有作品时就是还没有提交。",
+"en": "Data note: the travel figures on this page come from a team member's November ledger screenshots; the itemised entries and monthly totals are on the Paper Trail page. Bookkeeping began in September 2026, and only November is a complete month so far. Work items are added task by task; an empty grid means nothing has been submitted yet."
 }
 ,
 "k1527": {
@@ -3013,8 +3013,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1531": {
-"zh": "0.8.5 到 0.8.9",
-"en": "0.8.5 to 0.8.9"
+"zh": "0.8.5 到 0.9.0",
+"en": "0.8.5 to 0.9.0"
 }
 ,
 "k1532": {
@@ -3055,5 +3055,15 @@ window.CE_CONTENT = {
 "k1539": {
 "zh": "窄屏适配修好了：任务卡图片不再出框，320px 下也不横向滚动；目录标题跟着中英切换走。",
 "en": "Narrow-screen fixes: mission images stay inside their cards, no sideways scrolling at 320px, and the contents label follows the language switch."
+}
+,
+"k1541": {
+"zh": "证据页英文名统一为 Paper Trail；折叠块改用左侧小箭头，四个任务标记形状一致。",
+"en": "The evidence page is called Paper Trail in English throughout; collapsible blocks use one small left arrow, and all four mission tags share the same shape."
+}
+,
+"k1540": {
+"zh": "长篇搬到各阶段页面下面了，从首页进来走的也是这一层地址。",
+"en": "Long reads now sit under their stage, and that is the path visitors take from the front page too."
 }
 };

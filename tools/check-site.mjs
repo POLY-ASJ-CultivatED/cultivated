@@ -350,7 +350,8 @@ async function checkReduced(browser, base, pages) {
 
 // 4) 数据说明：没有后端时，页面要有一句「部分内容暂时读不到」的说明
 async function checkDataNote(browser, base, pages) {
-  const targets = pages.filter((p) => p.startsWith('artifacts/'));
+  // full-story 是长文页（拿不到数据说明是正常的），只看成果网格页
+  const targets = pages.filter((p) => p.startsWith('artifacts/') && !p.endsWith('/full-story'));
   const missing = [];
   for (const page of targets) {
     const { ctx, tab } = await open(browser, base, page, { viewport: { width: 1440, height: 900 } });
@@ -629,7 +630,7 @@ async function checkNarrow(browser, base) {
   const VIEWPORT = { width: 320, height: 844 };
   const parts = [];
   let pass = true;
-  for (const page of ['index', 'artifacts/our-climate', 'story-our-climate', 'evidence']) {
+  for (const page of ['index', 'artifacts/our-climate', 'artifacts/our-climate/full-story', 'evidence']) {
     const { ctx, tab } = await open(browser, base, page, { viewport: VIEWPORT, deviceScaleFactor: 1 });
     try {
       await tab.waitForTimeout(400);

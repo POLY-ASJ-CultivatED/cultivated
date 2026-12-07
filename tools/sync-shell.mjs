@@ -26,17 +26,17 @@ export const TARGETS = [
   "changelog.html",
   "feedback.html",
   "team.html",
-  "story-our-climate.html",
   "artifacts/our-climate.html",
   "artifacts/our-food.html",
   "artifacts/our-world.html",
-  "artifacts/story-food.html",
-  "artifacts/story-world.html"
+  "artifacts/our-climate/full-story.html",
+  "artifacts/our-food/full-story.html",
+  "artifacts/our-world/full-story.html"
 ];
 
 // 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」
 export function activeTab(page) {
-  if (page.startsWith("artifacts/") || page === "story-our-climate.html") return "artifacts";
+  if (page.startsWith("artifacts/")) return "artifacts";
   const base = path.posix.basename(page).replace(/\.html$/, "");
   return TABS.includes(base) ? base : "";
 }

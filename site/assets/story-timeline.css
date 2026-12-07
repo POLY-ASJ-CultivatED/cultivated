@@ -51,9 +51,18 @@
   font-size: var(--fs-meta);
   color: var(--muted);
 }
-.viz-sec summary { cursor: pointer; color: var(--accent); }
-.viz-sec summary::marker { content: "+ "; }
-.viz-sec[open] summary::marker { content: "− "; }
+/* 折叠标记统一用左侧小箭头，与全站一致；不再用「+ / −」文字，
+   避免行首多一个符号又把箭头推到右边。 */
+.viz-sec summary { cursor: pointer; color: var(--accent); list-style: none; }
+.viz-sec summary::-webkit-details-marker { display: none; }
+.viz-sec summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  margin-right: var(--sp-1);
+  transition: transform var(--m-fast) var(--m-ease-move);
+}
+.viz-sec[open] summary::before { transform: rotate(90deg); }
 .viz-sec p { margin: var(--sp-2) 0 0; max-width: 72ch; line-height: 1.6; }
 
 @media (max-width: 560px) {

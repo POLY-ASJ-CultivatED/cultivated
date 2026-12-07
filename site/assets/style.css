@@ -1958,7 +1958,13 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .toc-k { font-family: var(--mono); font-size: var(--fs-caption, 12px); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 var(--sp-1, 4px); }
 .toc-list {
   display: flex; flex-wrap: nowrap; gap: var(--sp-2, 8px); list-style: none;
-  margin: 0; padding: 0 0 var(--sp-1, 4px);
+  /* 左右留出内边距：否则滚到一半的下一颗胶囊会被容器边缘切出一条竖线，
+     看着像页面左边多了根黑线（390px 实测露出那条边）。 */
+  margin: 0; padding: 0 var(--sp-6, 20px) var(--sp-1, 4px);
+  /* 滚动到一半的胶囊会在容器边缘被切成一条硬竖线（看着像左/右边多一根黑线）。
+     用两端淡出代替硬裁切：内容该露多少露多少，但边缘不再出现直角切片。 */
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--sp-6, 20px), #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--sp-6, 20px), #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
   overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
   scrollbar-width: none; scroll-snap-type: x proximity;
 }
