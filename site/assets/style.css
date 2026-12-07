@@ -1770,6 +1770,8 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
 .ev-list, #works, .team { content-visibility: auto; }
 .ev-list { contain-intrinsic-size: auto 480px; }
 #works { contain-intrinsic-size: auto 1500px; }
+/* 空阶段没有作品：别按 1500px 预留高度，否则标题下方撑出一大片空白 */
+#works:empty { content-visibility: visible; contain-intrinsic-size: auto 0; }
 .team { contain-intrinsic-size: auto 720px; }
 
 /* 骑行原图：按源分辨率显示，不放大模糊 */
