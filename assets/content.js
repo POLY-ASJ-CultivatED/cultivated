@@ -826,8 +826,8 @@ window.CE_CONTENT = {
 "en": "Where the money went, split by taxi, metro and bike"
 },
 "k0544": {
-"zh": "10 月算整月，11 月只记到 28 号。长途打车单独列出来，不算进通勤对比。",
-"en": "October is a full month; November runs to the 28th. Long taxi trips are listed separately and stay out of the commute comparison."
+"zh": "10 月算整月，11 月只记到 28 号。",
+"en": "October is a full month; November runs to the 28th."
 },
 "k0545": {
 "zh": "10 月 · 打车",

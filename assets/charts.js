@@ -32,6 +32,7 @@
   function toneOf(row) {
     var bar = row.querySelector(".bar, .mx-bar-track");
     if (!bar) return "accent";
+    if (bar.classList.contains("ink")) return "ink";
     if (bar.classList.contains("ghost")) return "ghost";
     if (bar.classList.contains("accent")) return "accent";
     return "accent";
@@ -143,7 +144,7 @@
       var fw = Math.max(2, Math.round(w * r.pct / 100));
       var fillRect = node("rect", {
         x: 0, y: by, width: fw, height: BAR_H, rx: BAR_H / 2
-      }, r.tone === "ghost" ? "c-fill c-fill-ghost" : "c-fill");
+      }, r.tone === "ghost" ? "c-fill c-fill-ghost" : r.tone === "ink" ? "c-fill c-fill-ink" : "c-fill");
       if (r.tone === "ghost") fillRect.style.fill = "url(#" + id + ")";
       svg.appendChild(fillRect);
     });
