@@ -10,8 +10,8 @@
 <meta name="description" content="CultivatED 纸迹：出行账本、交通记录裁图、材料清单。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=254">
-  <link rel="stylesheet" href="assets/motion.css?v=254">
+<link rel="stylesheet" href="assets/style.css?v=255">
+  <link rel="stylesheet" href="assets/motion.css?v=255">
 </head>
 <body>
 
@@ -64,7 +64,6 @@
       <li><a href="#g2" data-toc-id="g2" data-i18n="k0532">出行方式</a></li>
       <li><a href="#g3" data-toc-id="g3" data-i18n="k0533">可交出的材料</a></li>
       <li><a href="#raw" data-toc-id="raw" data-i18n="k0534">原始记录</a></li>
-      <li><a href="#food" data-toc-id="food" data-i18n="k0021">Our Food</a></li>
     </ol>
   </div>
 </div>
@@ -119,15 +118,15 @@
       <span class="sec-num">02 · COMPARISON</span>
       <h2 data-i18n="k0543">钱花在哪：打车、地铁、骑行分开算</h2>
       <p data-i18n="k0544">
-        10 月算整月，11 月只记到 28 号。长途打车（单笔 ≥100 元）单独列出来，不算进通勤对比。
+        10 月算整月，11 月只记到 28 号。长途打车单独列出来，不算进通勤对比。
       </p>
     </div>
 
-    <div class="chart">
+    <div class="chart chart-bars">
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0545">10 月 · 打车</span>
         <span class="bar-val" data-i18n="k0546">¥854.39 · 24 笔</span>
-        <span class="bar ghost"><i style="width:100%"></i></span>
+        <span class="bar ghost ink"><i style="width:100%"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0547">11 月 · 打车</span>
@@ -137,7 +136,7 @@
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0549">10 月 · 地铁与骑行</span>
         <span class="bar-val" data-i18n="k0550">¥54.60 · 17 笔</span>
-        <span class="bar ghost"><i style="width:6.4%"></i></span>
+        <span class="bar ghost ink"><i style="width:6.4%"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0551">11 月 · 地铁与骑行</span>
@@ -146,9 +145,10 @@
       </div>
     </div>
     <div class="chart-legend">
-      <span data-i18n="k0553">斜线 = 10 月</span>
+      <span class="base" data-i18n="k0553">黑色 = 10 月</span>
       <span class="now" data-i18n="k0554">陶土色 = 11 月</span>
     </div>
+    <p class="chart-note" data-i18n="k1546">长途打车指单笔 ≥100 元的行程（回老家和出游），不计入通勤对比。</p>
 
     <div class="stats" id="compare" style="margin-top:34px"></div>
 
@@ -187,7 +187,7 @@
   <div class="wrap">
     <div class="shift">
       <div class="shift-head">
-        <h2><span data-i18n="k0561">换掉的是习惯，车费只是其中一部分</span></h2>
+        <h2><span data-i18n="k0561">省钱是结果，改的是习惯</span></h2>
       </div>
       <div class="shift-grid">
         <div class="shift-col before">
@@ -205,7 +205,7 @@
         <div class="shift-num"><b class="g2">15 → 24</b><span data-i18n="k0568">骑行次数</span></div>
         <div class="shift-num"><b class="g1">+1,409</b><span data-i18n="k0569">日均步数（10 → 11 月）</span></div>
       </div>
-      <p class="shift-note" data-i18n="k0570">这些数字来自支付宝交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车（单笔 ≥100 元，回老家和出游）单独列出，不算进通勤对比。</p>
+      <p class="shift-note" data-i18n="k0570">这些数字来自交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车单独列出，不算进通勤对比。</p>
     </div>
   </div>
 </section><section class="grp" id="g3">
@@ -236,24 +236,27 @@
     <div class="page-head" style="padding-bottom:18px">
       <span class="eyebrow">RAW RECORDS</span>
       <h2><span data-i18n="k0576">原始记录（可查证）</span></h2>
-      <p data-i18n="k0577">上面的数字都来自这些交通记录。点开能一笔一笔核对；这里只放交通条目，日期、金额、时间戳都没改。</p>
+      <p data-i18n="k0577">上面的数字都来自这些记录。点开能一笔一笔核对；这里只放交通和计数，日期、金额、时间戳都没改。</p>
     </div>
     <a id="raw"></a>
-    <div class="ev-list" id="evidence-files"></div>
-  </div>
-</section>
-
-<section class="grp" id="food">
-  <div class="wrap">
-    <p class="grp-k" data-i18n="k1222">OUR FOOD · 进行中</p>
-    <h2 class="grp-h" data-i18n="k0578">Our Food：三项自选，数字先留空</h2>
-    <p class="note">
-      <b data-i18n="k0138">三项自选：</b>
-      <span data-i18n="k0580">无垃圾午餐，自带水杯餐具（已经做过，不用再做）；少用过度包装，加一份购物清单；本地市场调查。数字先空着，不补也不猜。光盘行动也算在这里，但不写成手册要求。</span>
-    </p>
-    <p class="note" style="margin-top:12px">
-      <a class="act" href="artifacts/our-food.html" data-i18n="k0581">去 Our Food 阶段页看故事和作品 →</a>
-    </p>
+    <div class="ev-list">
+      <a class="ev-card" href="paper-trail/raw-records">
+        <span class="ev-id">01</span>
+        <div class="ev-thumb"><img src="files/evidence/transport/e01/thumb.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="ev-body"><b data-i18n="k1542">交通账本</b><span class="ev-span" data-i18n="k1548">11 月逐笔交通记录，4 份裁切图。</span></div>
+      </a>
+      <a class="ev-card" href="paper-trail/raw-records">
+        <span class="ev-id">02</span>
+        <div class="ev-thumb"><img src="files/evidence/bike/thumb/t01.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="ev-body"><b data-i18n="k1543">骑行订单</b><span class="ev-span" data-i18n="k1549">60 次骑行的订单详情。</span></div>
+      </a>
+      <a class="ev-card" href="paper-trail/raw-records">
+        <span class="ev-id">03</span>
+        <div class="ev-thumb"><img src="files/evidence/steps/nov-daily.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="ev-body"><b data-i18n="k1544">打卡与步数</b><span class="ev-span" data-i18n="k1550">10 月与 11 月的每日计数。</span></div>
+      </a>
+    </div>
+    <p class="raw-more"><a class="act" href="paper-trail/raw-records" data-i18n="k1545">完整原始记录请进 →</a></p>
   </div>
 </section>
 
@@ -302,14 +305,14 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=254"></script>
-<script src="assets/content.js?v=254"></script>
-  <script src="assets/data.js?v=254"></script>
-  <script src="assets/catalogue.js?v=254"></script>
-<script src="assets/app.js?v=254"></script>
-<script src="assets/charts.js?v=254"></script>
-<script src="assets/session.js?v=254"></script>
-  <script src="assets/toc-rail.js?v=254" defer></script>
-  <script src="assets/motion.js?v=254" defer></script>
+<script src="assets/shared.js?v=255"></script>
+<script src="assets/content.js?v=255"></script>
+  <script src="assets/data.js?v=255"></script>
+  <script src="assets/catalogue.js?v=255"></script>
+<script src="assets/app.js?v=255"></script>
+<script src="assets/charts.js?v=255"></script>
+<script src="assets/session.js?v=255"></script>
+  <script src="assets/toc-rail.js?v=255" defer></script>
+  <script src="assets/motion.js?v=255" defer></script>
 </body>
 </html>

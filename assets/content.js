@@ -802,8 +802,8 @@ window.CE_CONTENT = {
 "en": "November transport ledger"
 },
 "k0538": {
-"zh": "截图取自支付宝记账本同一页。按时间和商户一笔一笔归类，页头的金额和每天的小计对得上。",
-"en": "The screenshot comes from a single page of the Alipay ledger. Rows are sorted by time and merchant, and the total at the top matches what the daily rows add up to."
+"zh": "截图取自微信记账本同一页。按时间和商户一笔一笔归类，页头的金额和每天的小计对得上。",
+"en": "The screenshot comes from a single page of the WeChat ledger. Rows are sorted by time and merchant, and the total at the top matches what the daily rows add up to."
 },
 "k0539": {
 "zh": "同一本账里还有打车，只作记录：",
@@ -826,8 +826,8 @@ window.CE_CONTENT = {
 "en": "Where the money went, split by taxi, metro and bike"
 },
 "k0544": {
-"zh": "10 月算整月，11 月只记到 28 号。长途打车（单笔 ≥100 元）单独列出来，不算进通勤对比。",
-"en": "October counts in full, but November only covers 1 to 28. Long taxi trips (single fare ≥¥100) are listed on their own and kept out of the commute comparison."
+"zh": "10 月算整月，11 月只记到 28 号。长途打车单独列出来，不算进通勤对比。",
+"en": "October is a full month; November runs to the 28th. Long taxi trips are listed separately and stay out of the commute comparison."
 },
 "k0545": {
 "zh": "10 月 · 打车",
@@ -862,8 +862,8 @@ window.CE_CONTENT = {
 "en": "¥200.10 · 57 rides"
 },
 "k0553": {
-"zh": "斜线 = 10 月",
-"en": "Hatched = October"
+"zh": "黑色 = 10 月",
+"en": "Black = October"
 },
 "k0554": {
 "zh": "陶土色 = 11 月",
@@ -894,8 +894,8 @@ window.CE_CONTENT = {
 "en": "The steps the watch recorded each day, with October and November side by side. The goal is 5,000 steps, and a full ring means you made it."
 },
 "k0561": {
-"zh": "换掉的是习惯，车费只是其中一部分",
-"en": "The habit changed, and the fare is part of that."
+"zh": "省钱是结果，改的是习惯",
+"en": "Saving money is the result; the habit is the change"
 },
 "k0562": {
 "zh": "以前",
@@ -930,8 +930,8 @@ window.CE_CONTENT = {
 "en": "daily steps, Oct → Nov"
 },
 "k0570": {
-"zh": "这些数字来自支付宝交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车（单笔 ≥100 元，回老家和出游）单独列出，不算进通勤对比。",
-"en": "These numbers come from the Alipay transport records for 1 September to 28 November 2026, counted line by line. Long taxi trips (single fare ≥¥100, trips home and outings) are listed on their own and kept out of the commute comparison."
+"zh": "这些数字来自交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车单独列出，不算进通勤对比。",
+"en": "These numbers come from the transport records, 01 Sep to 28 Nov 2026, counted row by row. Long taxi trips are listed separately and stay out of the commute comparison."
 },
 "k0571": {
 "zh": "这一栏写手上有的：实物还是文件，缺哪件也写在这里。",
@@ -958,8 +958,8 @@ window.CE_CONTENT = {
 "en": "Raw records, checkable"
 },
 "k0577": {
-"zh": "上面的数字都来自这些交通记录。点开能一笔一笔核对；这里只放交通条目，日期、金额、时间戳都没改。",
-"en": "Every number above comes from these transport records. You can open one and check it row by row. Only transport entries appear here, and the dates, amounts and timestamps are unchanged."
+"zh": "上面的数字都来自这些记录。点开能一笔一笔核对；这里只放交通和计数，日期、金额、时间戳都没改。",
+"en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
 },
 "k0578": {
 "zh": "Our Food：三项自选，数字先留空",
@@ -1322,8 +1322,8 @@ window.CE_CONTENT = {
 "en": "Record"
 },
 "k0868": {
-"zh": "逐笔记录，来源是支付宝记账本，11.02–11.20。",
-"en": "The group logs every row from the Alipay ledger between 2 and 20 November."
+"zh": "逐笔记录，来源是微信记账本，11.02–11.20。",
+"en": "The group logs every row from the WeChat ledger between 2 and 20 November."
 },
 "k0869": {
 "zh": "裁",
@@ -1866,8 +1866,8 @@ window.CE_CONTENT = {
 "en": "Transport ledger · November"
 },
 "k1101": {
-"zh": "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
-"en": "The Alipay ledger lists transport records for metro, HelloBike and Qianan, and you can check each one row by row. Non-transport transactions are not published."
+"zh": "记账本中的交通记录，地铁与骑行（美团、哈啰、滴滴青桔）逐笔可查；非交通交易不公开。",
+"en": "Transport records in the ledger, metro and bikes (Meituan, Hello, Didi Qingju) checkable row by row. Non-transport transactions are not published."
 },
 "k1102": {
 "zh": "自拍素材 A / B / C",
@@ -1894,8 +1894,8 @@ window.CE_CONTENT = {
 "en": "The final submitted document locks its topic in December."
 },
 "k1109": {
-"zh": "60 次骑行的订单详情；状态栏和广告已裁掉，行程信息全部保留。",
-"en": "The order pages for 60 rides have the status bar and ads cropped, with every trip detail kept."
+"zh": "60 次骑行的订单详情；状态栏和广告已裁掉，隐私信息已脱敏，行程信息已展示。",
+"en": "The order pages for 60 rides: status bar and ads cropped, private details redacted, every trip detail shown."
 },
 "k1110": {
 "zh": "5,000 步/天",
@@ -1934,8 +1934,8 @@ window.CE_CONTENT = {
 "en": "Metro · city pass"
 },
 "k1119": {
-"zh": "骑行（美团 / 哈啰 / 骑安）",
-"en": "Bikes (Meituan / Hello / Qianan)"
+"zh": "骑行（美团、哈啰、滴滴青桔）",
+"en": "Bikes (Meituan, Hello, Didi Qingju)"
 },
 "k1120": {
 "zh": "长途打车（≥100 元，回老家与出游，不计入通勤对比）",
@@ -2714,8 +2714,8 @@ window.CE_CONTENT = {
 "en": "Mission · CultivatED"
 },
 "k1376": {
-"zh": "来源是支付宝记账本：按时间和商户一笔笔归类，首页金额和每天小计对得上。跟交通无关的交易不公开。",
-"en": "The source is the Alipay ledger: rows sorted by time and merchant, and the page totals match the daily subtotals. Transactions unrelated to transport stay private."
+"zh": "来源是微信记账本：按时间和商户一笔笔归类，首页金额和每天小计对得上。跟交通无关的交易不公开。",
+"en": "The source is the WeChat ledger: rows sorted by time and merchant, and the page totals match the daily subtotals. Transactions unrelated to transport stay private."
 },
 "k1377": {
 "zh": "记了多少",
@@ -3065,5 +3065,55 @@ window.CE_CONTENT = {
 "k1540": {
 "zh": "长篇搬到各阶段页面下面了，从首页进来走的也是这一层地址。",
 "en": "Long reads now sit under their stage, and that is the path visitors take from the front page too."
+}
+,
+"k1542": {
+"zh": "交通账本",
+"en": "Transport ledger"
+}
+,
+"k1543": {
+"zh": "骑行订单",
+"en": "Bike order pages"
+}
+,
+"k1544": {
+"zh": "打卡与步数",
+"en": "Check-ins and steps"
+}
+,
+"k1545": {
+"zh": "完整原始记录请进 →",
+"en": "Open all raw records →"
+}
+,
+"k1546": {
+"zh": "长途打车指单笔 ≥100 元的行程（回老家和出游），不计入通勤对比。",
+"en": "Long taxi trips are single fares of ¥100 or more, trips home and outings, and stay out of the commute comparison."
+}
+,
+"k1547": {
+"zh": "原始记录 · CultivatED",
+"en": "Raw records · CultivatED"
+}
+,
+"k1548": {
+"zh": "11 月逐笔交通记录，4 份裁切图。",
+"en": "November transport, row by row, in 4 cropped sheets."
+}
+,
+"k1549": {
+"zh": "60 次骑行的订单详情。",
+"en": "Order pages for 60 rides."
+}
+,
+"k1550": {
+"zh": "10 月与 11 月的每日计数。",
+"en": "Daily counts for October and November."
+}
+,
+"k1551": {
+"zh": "上面的数字都来自这些原始记录。点开能一笔一笔核对；这里只放交通与计数，日期、金额、时间戳都没改。",
+"en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
 }
 };

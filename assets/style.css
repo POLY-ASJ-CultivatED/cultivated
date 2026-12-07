@@ -2459,3 +2459,13 @@ body .page-head h2 { font-size: var(--fs-head); }
   .site-head .lang-en, .site-head .lang-zh { display: none; }
   .site-head .lang-dot { width: var(--sp-2); height: var(--sp-2); }
 }
+
+/* 证据页：10 月改用墨色实心条，图例同步，四行拉开；小字注释单列 */
+.chart.chart-bars { gap: var(--sp-5); }
+.chart-legend span.base::before { background: var(--ink); }
+.bar.ink i { background: var(--ink); }
+.chart-note { margin-top: var(--sp-3); color: var(--muted); font-size: var(--fs-caption); line-height: var(--lh-body); }
+.raw-more { margin-top: var(--sp-4); }
+/* 组员入口：橙色 + 下划线，和正文里的文字链区分开 */
+.upload-entry .act.member-entry { color: var(--accent); text-decoration: underline; text-underline-offset: var(--sp-1); }
+.upload-entry .act.member-entry::after { content: " →"; }

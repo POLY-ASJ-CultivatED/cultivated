@@ -826,8 +826,8 @@ window.CE_CONTENT = {
 "en": "Where the money went, split by taxi, metro and bike"
 },
 "k0544": {
-"zh": "10 月算整月，11 月只记到 28 号。长途打车（单笔 ≥100 元）单独列出来，不算进通勤对比。",
-"en": "October counts in full, but November only covers 1 to 28. Long taxi trips (single fare ≥¥100) are listed on their own and kept out of the commute comparison."
+"zh": "10 月算整月，11 月只记到 28 号。长途打车单独列出来，不算进通勤对比。",
+"en": "October is a full month; November runs to the 28th. Long taxi trips are listed separately and stay out of the commute comparison."
 },
 "k0545": {
 "zh": "10 月 · 打车",
@@ -862,8 +862,8 @@ window.CE_CONTENT = {
 "en": "¥200.10 · 57 rides"
 },
 "k0553": {
-"zh": "灰色 = 10 月",
-"en": "Grey = October"
+"zh": "黑色 = 10 月",
+"en": "Black = October"
 },
 "k0554": {
 "zh": "陶土色 = 11 月",
@@ -887,15 +887,15 @@ window.CE_CONTENT = {
 },
 "k0559": {
 "zh": "走出来的证据",
-"en": "Evidence on foot"
+"en": "Paper trail on foot"
 },
 "k0560": {
 "zh": "手表每天记的步数，10 月和 11 月摆在一起看。目标是 5,000 步，满圈就是做到了。",
 "en": "The steps the watch recorded each day, with October and November side by side. The goal is 5,000 steps, and a full ring means you made it."
 },
 "k0561": {
-"zh": "换掉的是习惯，车费只是其中一部分",
-"en": "The habit changed, and the fare is part of that."
+"zh": "省钱是结果，改的是习惯",
+"en": "Saving money is the result; the habit is the change"
 },
 "k0562": {
 "zh": "以前",
@@ -930,8 +930,8 @@ window.CE_CONTENT = {
 "en": "daily steps, Oct → Nov"
 },
 "k0570": {
-"zh": "这些数字来自支付宝交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车（单笔 ≥100 元，回老家和出游）单独列出，不算进通勤对比。",
-"en": "These numbers come from the Alipay transport records for 1 September to 28 November 2026, counted line by line. Long taxi trips (single fare ≥¥100, trips home and outings) are listed on their own and kept out of the commute comparison."
+"zh": "这些数字来自交通记录，2026.09.01–11.28，一笔一笔数出来的。长途打车单独列出，不算进通勤对比。",
+"en": "These numbers come from the transport records, 01 Sep to 28 Nov 2026, counted row by row. Long taxi trips are listed separately and stay out of the commute comparison."
 },
 "k0571": {
 "zh": "这一栏写手上有的：实物还是文件，缺哪件也写在这里。",
@@ -958,8 +958,8 @@ window.CE_CONTENT = {
 "en": "Raw records, checkable"
 },
 "k0577": {
-"zh": "上面的数字都来自这些交通记录。点开能一笔一笔核对；这里只放交通条目，日期、金额、时间戳都没改。",
-"en": "Every number above comes from these transport records. You can open one and check it row by row. Only transport entries appear here, and the dates, amounts and timestamps are unchanged."
+"zh": "上面的数字都来自这些记录。点开能一笔一笔核对；这里只放交通和计数，日期、金额、时间戳都没改。",
+"en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
 },
 "k0578": {
 "zh": "Our Food：三项自选，数字先留空",
@@ -1206,8 +1206,8 @@ window.CE_CONTENT = {
 "en": "Eight people, one job each"
 },
 "k0828": {
-"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么，下面一条条写着。",
-"en": "The main mission speaks for the whole group. Each side mission looks after its own evidence. The list below shows who did what, one entry at a time."
+"zh": "主任务对外代表全组；每个分任务自己管自己的证据。谁做了什么、各自还缺什么，统一写在团队页，这里只留入口。",
+"en": "The main task speaks for the whole group. Each sub-task keeps its own evidence. Who did what, and what each one still owes, is on the team page; this page just opens the door."
 },
 "k0829": {
 "zh": "主任务 · 减碳足迹",
@@ -1255,15 +1255,15 @@ window.CE_CONTENT = {
 },
 "k0848": {
 "zh": "10 月 · 地铁骑行",
-"en": "Oct · metro &amp; bikes"
+"en": "Oct · metro & bikes"
 },
 "k0850": {
 "zh": "11 月 · 地铁骑行",
-"en": "Nov · metro &amp; bikes"
+"en": "Nov · metro & bikes"
 },
 "k0852": {
-"zh": "灰 = 10 月",
-"en": "Grey = October"
+"zh": "斜线 = 10 月",
+"en": "Hatched = October"
 },
 "k0854": {
 "zh": "账本最新核定：11 月交通 22 笔 ¥211.66，其中低碳 16 笔 ¥60.20；打车 6 笔 ¥151.46 单列，不计入低碳。10 月对照 ¥788.51。PPT 里还有另一套数，三套并列，待拍板。",
@@ -1866,8 +1866,8 @@ window.CE_CONTENT = {
 "en": "Transport ledger · November"
 },
 "k1101": {
-"zh": "支付宝记账本中的交通记录，地铁、哈啰、骑安逐笔可查；非交通交易不公开。",
-"en": "The Alipay ledger lists transport records for metro, HelloBike and Qianan, and you can check each one row by row. Non-transport transactions are not published."
+"zh": "记账本中的交通记录，地铁与骑行（美团、哈啰、滴滴青桔）逐笔可查；非交通交易不公开。",
+"en": "Transport records in the ledger, metro and bikes (Meituan, Hello, Didi Qingju) checkable row by row. Non-transport transactions are not published."
 },
 "k1102": {
 "zh": "自拍素材 A / B / C",
@@ -1894,8 +1894,8 @@ window.CE_CONTENT = {
 "en": "The final submitted document locks its topic in December."
 },
 "k1109": {
-"zh": "60 次骑行的订单详情；状态栏和广告已裁掉，行程信息全部保留。",
-"en": "The order pages for 60 rides have the status bar and ads cropped, with every trip detail kept."
+"zh": "60 次骑行的订单详情；状态栏和广告已裁掉，隐私信息已脱敏，行程信息已展示。",
+"en": "The order pages for 60 rides: status bar and ads cropped, private details redacted, every trip detail shown."
 },
 "k1110": {
 "zh": "5,000 步/天",
@@ -1934,8 +1934,8 @@ window.CE_CONTENT = {
 "en": "Metro · city pass"
 },
 "k1119": {
-"zh": "骑行（美团 / 哈啰 / 骑安）",
-"en": "Bikes (Meituan / Hello / Qianan)"
+"zh": "骑行（美团、哈啰、滴滴青桔）",
+"en": "Bikes (Meituan, Hello, Didi Qingju)"
 },
 "k1120": {
 "zh": "长途打车（≥100 元，回老家与出游，不计入通勤对比）",
@@ -2940,5 +2940,180 @@ window.CE_CONTENT = {
 "k1516": {
 "zh": "页脚「关于我们」「更新日志」改成和同栏一样的颜色。",
 "en": "The footer's About and Changelog links were recolored to match their column."
+}
+,
+"k1517": {
+"zh": "结论",
+"en": "Conclusion"
+}
+,
+"k1518": {
+"zh": "0.4.1 到 0.8.4",
+"en": "0.4.1 to 0.8.4"
+}
+,
+"k1519": {
+"zh": "任务页回来，设计系统和英文重来一遍",
+"en": "Tasks return, then the design system and English get rebuilt"
+}
+,
+"k1520": {
+"zh": "任务总览页撤掉，四个任务并进 Our Climate / Our Food / Our World；L3、M9 的详情重写成八节和七节，带数字卡、对比图和证据图。",
+"en": "The task index is gone: the four tasks now live inside Our Climate, Our Food and Our World. L3 and M9 details were rewritten into eight and seven sections, with number cards, comparison charts and photo evidence."
+}
+,
+"k1521": {
+"zh": "全站第一屏收成同一个外壳，四套旧页头从页面和样式表里一起删掉。",
+"en": "Every inner page now opens the same way; the four older page headers were removed from both the pages and the stylesheets."
+}
+,
+"k1522": {
+"zh": "设计系统开始被机器拦住：token 档位写进文档，检查脚本拦写死值；语言切换和阅读模式的转场用同一组时长。",
+"en": "The design system became something a script enforces: token steps live in the docs and hard-coded values fail the check. Language and reading-mode transitions share one set of durations."
+}
+,
+"k1523": {
+"zh": "英文重写 299 句，去掉电报体和名词堆标题；中文一个字没动。文案检查进了发布门槛。",
+"en": "299 English sentences were rewritten to drop telegraphic phrasing and noun-stack headings; the Chinese stayed untouched. Copy checks joined the release gate."
+}
+,
+"k1524": {
+"zh": "条形图、环形图、堆叠条和小节图标换成一整套内嵌 SVG：参考线、斜线纹理、读屏标签都有。",
+"en": "Bar charts, donuts, stacked bars and section icons are now one inline SVG system, with gridlines, hatching and screen-reader labels."
+}
+,
+"k1525": {
+"zh": "部分内容暂时读不到，稍后会自动重试。",
+"en": "Some content can't be loaded right now. It will retry automatically."
+}
+,
+"k1526": {
+"zh": "数据说明：这一页的出行数字来自组员 11 月账本截图，逐笔记录和月度合计都在纸迹页；记账从 2026 年 9 月开始，到现在还只有 11 月一个月是完整的。作品区按任务接入，网格里没有作品时就是还没有提交。",
+"en": "Data note: the travel figures on this page come from a team member's November ledger screenshots; the itemised entries and monthly totals are on the Paper Trail page. Bookkeeping began in September 2026, and only November is a complete month so far. Work items are added task by task; an empty grid means nothing has been submitted yet."
+}
+,
+"k1527": {
+"zh": "数据说明：这一页现在没有可填的数字。市场调查 12 月才开始，表格里每一格都留空，等真去市场看了、拍过照，再按实际件数填；没记下的不算证据。等调查有结果，本地和进口的件数会写进表格，出处是每次调查的日期和照片编号。",
+"en": "Data note: there are no figures to report on this page yet. The market survey starts in December, so every field is left blank until a real visit and photos exist; only counted items count as evidence. Once the survey produces results, the local and imported counts will be filled in from each visit's date and photo number."
+}
+,
+"k1528": {
+"zh": "数据说明：这一页的数字栏全部空着，因为 Our Food 12 月才从 Climate 转过来，三项自选里只有市场调查定了，另两项等小组讨论。等开始做，才按实际次数和件数填；现在这一页写的是做什么、怎么做，不是做成了多少。",
+"en": "Data note: every figure on this page is blank because Our Food only starts in December, when the phase moves on from Climate. Of the three optional actions, only the market survey is settled; the other two await the group's decision. Counts will be filled in from real use once work begins, so this page currently describes what will be done, not how much has been done."
+}
+,
+"k1529": {
+"zh": "数据说明：Our World 还没开始，这一页所有数字位都画成破折号，不是零。入门必做、自选活动、展示次数这些要等真做过才填，条形按真实件数画、不换算成百分比。M14 和跨校展示只是牵涉到这个板块，不能算成它的成绩。",
+"en": "Data note: Our World has not started, so every figure here is an em dash rather than a zero. The warm-up action, optional actions and showcase count stay blank until they actually happen, and bars are drawn from real counts rather than converted into percentages. M14 and the cross-school showcase only relate to this phase; they do not count as results for it."
+}
+,
+"k1530": {
+"zh": "数据说明：这个阶段还没开始，所以作品区和数字都是空的。灰卡留在这里是为了不让它和别的阶段混在一起，点开也没有作品可看。等 Our World 真正开始，作品会按任务逐件接进来，数字再按实际件数填。",
+"en": "Data note: this phase has not begun, so the work area and all figures are empty. The grey card is kept here so the phase is not confused with the others, and opening it shows no work yet. Once Our World starts, work will be added task by task and figures will be filled in from real counts."
+}
+,
+"k1531": {
+"zh": "0.8.5 到 0.9.0",
+"en": "0.8.5 to 0.9.0"
+}
+,
+"k1532": {
+"zh": "收尾：一眼看懂，也不添乱",
+"en": "Finishing pass: legible at a glance, nothing in the way"
+}
+,
+"k1533": {
+"zh": "手机打开首页，标题、导语、按钮和四个关键数字都在第一屏，不用先滚一下。",
+"en": "On a phone, the title, lede, buttons and four key numbers all fit the first screen, with no scrolling."
+}
+,
+"k1534": {
+"zh": "出行的数字会从零跳到终值，约一秒；12 月 18 日这样的日期保持不动，免得读成一个数量。",
+"en": "Travel figures count up from zero in about a second; a date like 18 December stays still so it does not read as a quantity."
+}
+,
+"k1535": {
+"zh": "图下面不再挂一句解说，上下文写进正文；手机点一下也不会留下假的悬停色。",
+"en": "Images no longer carry a caption line. Context lives in the copy, and a tap on a phone no longer leaves a fake hover colour behind."
+}
+,
+"k1536": {
+"zh": "首页四个数字按意思上色：变好的绿、变差的红，日期不上色。",
+"en": "The four front-page numbers are colour-coded by meaning: green for improvement, red for a worsening, and dates stay plain."
+}
+,
+"k1537": {
+"zh": "目录",
+"en": "Contents"
+}
+,
+"k1538": {
+"zh": "目录",
+"en": "Contents"
+}
+,
+"k1539": {
+"zh": "窄屏适配修好了：任务卡图片不再出框，320px 下也不横向滚动；目录标题跟着中英切换走。",
+"en": "Narrow-screen fixes: mission images stay inside their cards, no sideways scrolling at 320px, and the contents label follows the language switch."
+}
+,
+"k1541": {
+"zh": "证据页英文名统一为 Paper Trail；折叠块改用左侧小箭头，四个任务标记形状一致。",
+"en": "The evidence page is called Paper Trail in English throughout; collapsible blocks use one small left arrow, and all four mission tags share the same shape."
+}
+,
+"k1540": {
+"zh": "长篇搬到各阶段页面下面了，从首页进来走的也是这一层地址。",
+"en": "Long reads now sit under their stage, and that is the path visitors take from the front page too."
+}
+,
+"k1542": {
+"zh": "交通账本",
+"en": "Transport ledger"
+}
+,
+"k1543": {
+"zh": "骑行订单",
+"en": "Bike order pages"
+}
+,
+"k1544": {
+"zh": "打卡与步数",
+"en": "Check-ins and steps"
+}
+,
+"k1545": {
+"zh": "完整原始记录请进 →",
+"en": "Open all raw records →"
+}
+,
+"k1546": {
+"zh": "长途打车指单笔 ≥100 元的行程（回老家和出游），不计入通勤对比。",
+"en": "Long taxi trips are single fares of ¥100 or more, trips home and outings, and stay out of the commute comparison."
+}
+,
+"k1547": {
+"zh": "原始记录 · CultivatED",
+"en": "Raw records · CultivatED"
+}
+,
+"k1548": {
+"zh": "11 月逐笔交通记录，4 份裁切图。",
+"en": "November transport, row by row, in 4 cropped sheets."
+}
+,
+"k1549": {
+"zh": "60 次骑行的订单详情。",
+"en": "Order pages for 60 rides."
+}
+,
+"k1550": {
+"zh": "10 月与 11 月的每日计数。",
+"en": "Daily counts for October and November."
+}
+,
+"k1551": {
+"zh": "上面的数字都来自这些原始记录。点开能一笔一笔核对；这里只放交通与计数，日期、金额、时间戳都没改。",
+"en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
 }
 };
