@@ -2986,4 +2986,29 @@ window.CE_CONTENT = {
 "zh": "部分内容暂时读不到，稍后会自动重试。",
 "en": "Some content can't be loaded right now. It will retry automatically."
 }
+,
+"k1526": {
+"zh": "数据说明：这一页的出行数字来自组员 11 月账本截图，逐笔记录和月度合计都在证据页；记账从 2026 年 9 月开始，到现在还只有 11 月一个月是完整的。作品区按任务接入，网格里没有作品时就是还没有提交。",
+"en": "Data note: the travel figures on this page come from a team member's November ledger screenshots; the itemised entries and monthly totals are on the Evidence page. Bookkeeping began in September 2026, and only November is a complete month so far. Work items are added task by task; an empty grid means nothing has been submitted yet."
+}
+,
+"k1527": {
+"zh": "数据说明：这一页现在没有可填的数字。市场调查 12 月才开始，表格里每一格都留空，等真去市场看了、拍过照，再按实际件数填；没记下的不算证据。等调查有结果，本地和进口的件数会写进表格，出处是每次调查的日期和照片编号。",
+"en": "Data note: there are no figures to report on this page yet. The market survey starts in December, so every field is left blank until a real visit and photos exist; only counted items count as evidence. Once the survey produces results, the local and imported counts will be filled in from each visit's date and photo number."
+}
+,
+"k1528": {
+"zh": "数据说明：这一页的数字栏全部空着，因为 Our Food 12 月才从 Climate 转过来，三项自选里只有市场调查定了，另两项等小组讨论。等开始做，才按实际次数和件数填；现在这一页写的是做什么、怎么做，不是做成了多少。",
+"en": "Data note: every figure on this page is blank because Our Food only starts in December, when the phase moves on from Climate. Of the three optional actions, only the market survey is settled; the other two await the group's decision. Counts will be filled in from real use once work begins, so this page currently describes what will be done, not how much has been done."
+}
+,
+"k1529": {
+"zh": "数据说明：Our World 还没开始，这一页所有数字位都画成破折号，不是零。入门必做、自选活动、展示次数这些要等真做过才填，条形按真实件数画、不换算成百分比。M14 和跨校展示只是牵涉到这个板块，不能算成它的成绩。",
+"en": "Data note: Our World has not started, so every figure here is an em dash rather than a zero. The warm-up action, optional actions and showcase count stay blank until they actually happen, and bars are drawn from real counts rather than converted into percentages. M14 and the cross-school showcase only relate to this phase; they do not count as results for it."
+}
+,
+"k1530": {
+"zh": "数据说明：这个阶段还没开始，所以作品区和数字都是空的。灰卡留在这里是为了不让它和别的阶段混在一起，点开也没有作品可看。等 Our World 真正开始，作品会按任务逐件接进来，数字再按实际件数填。",
+"en": "Data note: this phase has not begun, so the work area and all figures are empty. The grey card is kept here so the phase is not confused with the others, and opening it shows no work yet. Once Our World starts, work will be added task by task and figures will be filled in from real counts."
+}
 };
