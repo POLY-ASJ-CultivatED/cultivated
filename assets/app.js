@@ -131,7 +131,7 @@
     el.innerHTML = D.stats
       .map(function (s) {
         return (
-          '<div class="stat"><b' + (s.static ? ' data-static="true"' : "") + ">" + esc(s.value) + "</b><span>" + esc(t(s.label)) + "</span></div>"
+          '<div class="stat"><b' + (s.tone ? ' class="' + esc(s.tone) + '"' : "") + (s.static ? ' data-static="true"' : "") + ">" + esc(s.value) + "</b><span>" + esc(t(s.label)) + "</span></div>"
         );
       })
       .join("");
