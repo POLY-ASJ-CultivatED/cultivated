@@ -20,8 +20,9 @@ v162 及更早只记在那页上，这里从 v163 起记。
 
 ## 0.8.7 — 2026-12-06
 
-页首那条误报警报条撤掉；动效 token 从两套收到一套；空阶段页不再凭空撑出大片空白。
+页首那条误报警报条撤掉；动效 token 从两套收到一套；空阶段页不再凭空撑出大片空白；成果库页撤掉「完整故事」区块。
 
+- `site/artifacts.html`：删掉页尾「完整故事」整块（标题 + STORY 01 Our Food / STORY 02 Our World 两张卡）。故事页本身还在，底部导航、三张阶段页的「看完整故事」按钮都没动，只是成果库不再重复给入口
 - `site/assets/style.css`：`#works` 的 `content-visibility: auto` 配 `contain-intrinsic-size: auto 1500px`，在没有作品的阶段页（Our Food / Our World）上按 1500px 预留高度，导致「Works from this phase」标题下面空一大片、空状态卡被顶到底下。加 `#works:empty { content-visibility: visible; contain-intrinsic-size: auto 0; }` 后空网格高度归零（实测 0px），页面总高 6137→4637、5809→4309；有作品的页面不受影响
 - `site/artifacts/our-food.html`、`site/artifacts/story-food.html`：记录表里「记录位」原来是重复行（our-food 两行、story-food 三行，标签完全一样，看着像渲染出错），改成「记录位 1 / 2 / 3」。只加语言中立序号，没动文案键 k1304/k1305
 - 验证：`check-design` 退出 0（119 token）、`check-copy` 744 条 0 问题、`node --test` 112/112 全过；Playwright 390px 实测两页 `#works` 高度为 0、截图确认空状态卡紧贴标题
