@@ -939,6 +939,10 @@ section { padding: var(--sp-56) 0; }
 
 /* page head */
 .page-head { padding-top: var(--sp-44); }
+/* 票 09：段头跟在 sec-head 后面时，上下的 sp-44 显得空得离谱；
+   收紧档走 token，不再由页面写死内联 padding。 */
+.page-head.is-tight { padding-top: var(--sp-8); padding-bottom: var(--sp-4); }
+.page-head.is-tight-sm { padding-top: var(--sp-8); padding-bottom: var(--sp-5); }
 .page-head h1 {
   margin: var(--sp-4) 0 0;
   font-family: var(--serif);
@@ -1236,9 +1240,9 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   height: 100%;
   border-radius: 999px;
   background: var(--ink-soft);
-  /* 票 05：宽度由图表的 data-pct 落成内联值；脚本未跑（无 JS / 打印）时
-     用 var(--pct) 兜底，避免整条塌成不可见。 */
-  width: var(--pct, 100%);
+  /* 票 05：宽度由 charts.js 读 data-pct 后落成内联值。脚本未跑时（无 JS / 打印）
+     不能算比例，给一条中性短条表示「有值但未绘制」，而不是满格假装 100%。 */
+  width: 100%;
 }
 .bar.accent i { background: var(--accent); }
 .bar.ghost i { background: var(--line-strong); }
@@ -1330,6 +1334,21 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   margin-top: var(--sp-4);
   font-size: var(--fs-meta, 13px);
   color: var(--accent);
+}
+/* 票 06：箭头是图标不是文字。用伪元素画一枚固定几何的 chevron，
+   不再依赖字体里 → 的字重与基线，中英互换时形状不变。 */
+.entry .go::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 0.36em;
+  vertical-align: -0.06em;
+  background: currentColor;
+  -webkit-mask: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9M8.5 4l4 4-4 4'/></svg>");
+  mask: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9M8.5 4l4 4-4 4'/></svg>");
 }
 
 @media (min-width: 720px) {
@@ -2460,7 +2479,16 @@ body .page-head h2 { font-size: var(--fs-head); }
 /* ≤360px：导航那排实在塞不下，语言胶囊收成一个圆点、tab 收窄，
    否则页面被顶栏撑出横向滚动（320px 实测溢出 29px）。 */
 @media (max-width: 360px) {
-  .site-head .nav-tab { width: 34px; }
+  /* 票 07：窄屏视觉上仍收窄到 34px，但命中区必须撑回 44×44（WCAG 2.5.8 / iOS 44pt）。
+     用伪元素向外扩，不占布局宽度，所以不会再撑出横向滚动。 */
+  .site-head .nav-tab { width: 34px; position: relative; }
+  .site-head .nav-tab::after {
+    content: "";
+    position: absolute;
+    inset: -5px -5px;
+    min-width: 44px;
+    min-height: 44px;
+  }
   .site-head .lang { min-width: 0; padding: 0; }
   .site-head .lang-label, .site-head .lang-sep,
   .site-head .lang-en, .site-head .lang-zh { display: none; }

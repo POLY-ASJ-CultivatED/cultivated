@@ -1346,6 +1346,7 @@
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ pick(t.getAttribute('data-month')); });
   });
-  var start = tabs[tabs.length - 1].getAttribute('data-month');
-  pick(start);
+  // 默认停在 11 月：证据页和气候页讲的都是 10 月 vs 11 月这组对比
+  var preferred = tabs.filter(function(t){ return t.getAttribute('data-month') === '11'; })[0];
+  pick((preferred || tabs[tabs.length - 1]).getAttribute('data-month'));
 })();

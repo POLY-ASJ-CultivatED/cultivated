@@ -54,8 +54,8 @@ window.CE_CONTENT = {
 "en": "Nov 2026 · 7 works"
 },
 "k0020": {
-"zh": "进去看 →",
-"en": "Open →"
+"zh": "进去看",
+"en": "Open"
 },
 "k0021": {
 "zh": "Our Food",
