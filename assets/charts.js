@@ -170,6 +170,7 @@
       lab.style.setProperty("--i", i);
       svg.appendChild(lab);
 
+      // 数值右对齐到轨道右缘：跟着短条走会让 6.4% 那行的数字挤在左侧看不见
       var val = node("text", { x: w, y: top + 11, "text-anchor": "end" }, "c-val");
       val.textContent = r.val;
       val.style.setProperty("--i", i);
