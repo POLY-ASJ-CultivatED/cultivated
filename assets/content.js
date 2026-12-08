@@ -810,8 +810,8 @@ window.CE_CONTENT = {
 "en": "The same ledger also lists taxi rides, which are recorded for reference only."
 },
 "k0540": {
-"zh": "交通账本截图。这里只留交通相关的记录和合计，日期、金额都没改。",
-"en": "This is a screenshot of the transport ledger. Only transport records and totals appear here, and the dates and amounts are unchanged."
+"zh": "交通账本截图，按月分开。这里只留交通相关的记录，日期、金额都没改。",
+"en": "The transport ledger screenshots, one per month. Only transport rows are kept; dates and amounts are unchanged."
 },
 "k0541": {
 "zh": "三条规矩。",
@@ -2618,8 +2618,8 @@ window.CE_CONTENT = {
 "en": "The day came to ¥17.70. Transport was one row of ¥1.80 at 16:06, a HelloBike ride. November had 16 low-carbon rows like it."
 },
 "k1351": {
-"zh": "账本截图：2026 年 11 月，交通总支出 ¥211.66。",
-"en": "Ledger screenshot: November 2026, ¥211.66 on transport."
+"zh": "账本截图，按月分开：9 月 45 笔、10 月 12 笔、11 月 66 笔、12 月 28 笔交通支出。",
+"en": "Ledger screenshots by month: 45 transport rows in September, 12 in October, 66 in November, 28 in December."
 },
 "k1352": {
 "zh": "三套数还没并成一套",

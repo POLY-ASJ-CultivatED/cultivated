@@ -9,7 +9,8 @@ import path from "node:path";
  */
 
 // 这些目录里不会有需要盖章的页面（上传素材、静态资源、模板片段）
-export const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets", "_partials"];
+// worker/ 是部署仓库里的 Cloudflare Worker 遗留目录，不是站点页面，不参与页面级校验
+export const PAGE_SKIP = ["uploads", "files", "node_modules", ".git", "assets", "_partials", "worker"];
 
 // 只存在本机、永远不随站点上线的素材（整棵拷贝会误公开，2026-11-30 实测踩到）
 export const LOCAL_ONLY = [];

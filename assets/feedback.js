@@ -25,13 +25,33 @@
       if (status) status.textContent = String(message.value.length)
       if (message.getAttribute("aria-invalid")) setInvalid(false)
     }
+    // 减少动效时瞬时到位：smooth 滚动要退化成 auto（票 03）
+    function reduceMotion() {
+      try {
+        return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      } catch (e) { return false }
+    }
+    // 按元素位置自己算滚动，不走原生锚点跳转：把目标放到视口中间，
+    // 已经在视口里可见就不动，省得整页无谓抖一下。
+    function centerOn(el) {
+      if (!el) return
+      try {
+        var vh = window.innerHeight || document.documentElement.clientHeight
+        var r = el.getBoundingClientRect()
+        if (r.top >= 0 && r.bottom <= vh) return
+        var top = (window.pageYOffset || document.documentElement.scrollTop || 0) + r.top - Math.max(16, (vh - r.height) / 2)
+        var max = (document.documentElement.scrollHeight || 0) - vh
+        if (top > max) top = max
+        if (top < 0) top = 0
+        window.scrollTo({ top: top, behavior: reduceMotion() ? "auto" : "smooth" })
+      } catch (e) {
+        try { window.scrollTo(0, el.getBoundingClientRect().top + (window.pageYOffset || 0) - 40) } catch (e2) {}
+      }
+    }
     function setInvalid(on) {
       if (on) {
         message.setAttribute("aria-invalid", "true")
-        try {
-          var bad = message.closest(".field") || message
-          bad.scrollIntoView({ block: "center", behavior: "smooth" })
-        } catch (e) {}
+        centerOn(message.closest(".field") || message)
         message.setAttribute("aria-describedby", "feedback-count feedback-status")
       } else {
         message.removeAttribute("aria-invalid")

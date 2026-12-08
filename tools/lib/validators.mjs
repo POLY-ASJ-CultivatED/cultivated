@@ -347,6 +347,22 @@ const validators = [
       }
     }
     return stale.length ? stale.join("；") : null;
+  },
+
+  // 子目录页面靠 <base href="../"> 让顶栏的裸链接（href="evidence"）指回站点根。
+  // 少了这个标签，整条顶栏全废，而报错只会显示成「一堆链接不存在」——
+  // 2026-12 把根级长篇搬进 artifacts/xxx/ 时就是这样卡了十几轮。这里直接点名。
+  function subdirPagesNeedBase(dir) {
+    const bad = [];
+    for (const page of pages(dir)) {
+      if (page.split("/").length - 1 === 0) continue;
+      const file = path.join(dir, page);
+      if (!fs.existsSync(file)) continue;
+      if (!/<base\s[^>]*href=/i.test(fs.readFileSync(file, "utf8"))) bad.push(page);
+    }
+    if (!bad.length) return null;
+    return "子目录页面缺 <base>（顶栏裸链接会全部失效）：\n    " + bad.join("\n    ") +
+      "\n    修法：<head> 里加 <base href=\"../\">，层级多深就几个 ../；\n    或把该页站内链接全改写成带正确相对前缀的形式。";
   }
 ];
 
@@ -366,22 +382,3 @@ export function validate(dir, ctx = {}) {
   }
   return problems;
 }
-
-  // 子目录页面靠 <base href="../"> 让顶栏的裸链接（href="evidence"）指回站点根。
-  // 少了这个标签，整条顶栏全废，而报错会显示成「一堆链接不存在」——
-  // 2026-12 把根级长篇搬进 artifacts/xxx/ 时就是这样卡了十几轮。这里直接点名。
-  function subdirPagesNeedBase(dir) {
-    const bad = [];
-    for (const page of pages(dir)) {
-      const depth = page.split("/").length - 1;
-      if (depth === 0) continue;
-      const file = path.join(dir, page);
-      if (!fs.existsSync(file)) continue;
-      const html = fs.readFileSync(file, "utf8");
-      if (!/<base\s[^>]*href=/i.test(html)) bad.push(page);
-    }
-    if (!bad.length) return null;
-    return "子目录页面缺 <base>（顶栏的裸链接会全部失效）：\n    " + bad.join("\n    ") +
-      "\n    修法：在 <head> 里加 <base href=\"" + "../" + "\">（层级多深就几个 ../）；" +
-      "\n    或者把该页所有站内链接改写成带正确相对前缀的形式。";
-  }

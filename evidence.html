@@ -10,8 +10,8 @@
 <meta name="description" content="CultivatED 纸迹：出行账本、交通记录裁图、材料清单。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=257">
-  <link rel="stylesheet" href="assets/motion.css?v=257">
+<link rel="stylesheet" href="assets/style.css?v=259">
+  <link rel="stylesheet" href="assets/motion.css?v=259">
 </head>
 <body>
 
@@ -98,9 +98,20 @@
 
       <aside class="ledger-side">
         <figure class="figure tall">
-          <img src="assets/img/ledger.jpg" alt="支付宝记账本 11 月流水截图">
+          <div class="ledger-months">
+            <img class="ledger-shot" data-month="09" src="assets/img/ledger-09.jpg" alt="微信账单 9 月交通支出逐条截图" decoding="async">
+            <img class="ledger-shot" data-month="10" src="assets/img/ledger-10.jpg" alt="微信账单 10 月交通支出逐条截图" decoding="async" hidden>
+            <img class="ledger-shot" data-month="11" src="assets/img/ledger-11.jpg" alt="微信账单 11 月交通支出逐条截图" decoding="async" hidden>
+            <img class="ledger-shot" data-month="12" src="assets/img/ledger-12.jpg" alt="微信账单 12 月交通支出逐条截图" decoding="async" hidden>
+          </div>
+          <div class="ledger-tabs" role="tablist" aria-label="账单月份">
+            <button type="button" class="ledger-tab" data-month="09" role="tab" aria-selected="false">9 月</button>
+            <button type="button" class="ledger-tab" data-month="10" role="tab" aria-selected="false">10 月</button>
+            <button type="button" class="ledger-tab" data-month="11" role="tab" aria-selected="false">11 月</button>
+            <button type="button" class="ledger-tab" data-month="12" role="tab" aria-selected="false">12 月</button>
+          </div>
           <figcaption data-i18n="k0540">
-            交通账本截图。这里只留交通相关的记录和合计，日期、金额都没改。
+            交通账本截图，按月分开。这里只留交通相关的记录，日期、金额都没改。
           </figcaption>
         </figure>
         <p class="note">
@@ -126,22 +137,22 @@
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0545">10 月 · 打车</span>
         <span class="bar-val" data-i18n="k0546">¥854.39 · 24 笔</span>
-        <span class="bar ghost ink"><i style="width:100%"></i></span>
+        <span class="bar ghost ink"><i data-pct="100"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0547">11 月 · 打车</span>
         <span class="bar-val" data-i18n="k0548">¥151.46 · 6 笔</span>
-        <span class="bar accent"><i style="width:17.7%"></i></span>
+        <span class="bar accent"><i data-pct="17.7"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0549">10 月 · 地铁与骑行</span>
         <span class="bar-val" data-i18n="k0550">¥54.60 · 17 笔</span>
-        <span class="bar ghost ink"><i style="width:6.4%"></i></span>
+        <span class="bar ghost ink"><i data-pct="6.4"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0551">11 月 · 地铁与骑行</span>
         <span class="bar-val" data-i18n="k0552">¥200.10 · 57 次</span>
-        <span class="bar accent"><i style="width:23.4%"></i></span>
+        <span class="bar accent"><i data-pct="23.4"></i></span>
       </div>
     </div>
     <div class="chart-legend">
@@ -305,14 +316,14 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=257"></script>
-<script src="assets/content.js?v=257"></script>
-  <script src="assets/data.js?v=257"></script>
-  <script src="assets/catalogue.js?v=257"></script>
-<script src="assets/app.js?v=257"></script>
-<script src="assets/charts.js?v=257"></script>
-<script src="assets/session.js?v=257"></script>
-  <script src="assets/toc-rail.js?v=257" defer></script>
-  <script src="assets/motion.js?v=257" defer></script>
+<script src="assets/shared.js?v=259"></script>
+<script src="assets/content.js?v=259"></script>
+  <script src="assets/data.js?v=259"></script>
+  <script src="assets/catalogue.js?v=259"></script>
+<script src="assets/app.js?v=259"></script>
+<script src="assets/charts.js?v=259"></script>
+<script src="assets/session.js?v=259"></script>
+  <script src="assets/toc-rail.js?v=259" defer></script>
+  <script src="assets/motion.js?v=259" defer></script>
 </body>
 </html>

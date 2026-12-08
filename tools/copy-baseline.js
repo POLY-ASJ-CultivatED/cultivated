@@ -802,16 +802,16 @@ window.CE_CONTENT = {
 "en": "November transport ledger"
 },
 "k0538": {
-"zh": "截图取自支付宝记账本同一页。按时间和商户一笔一笔归类，页头的金额和每天的小计对得上。",
-"en": "The screenshot comes from a single page of the Alipay ledger. Rows are sorted by time and merchant, and the total at the top matches what the daily rows add up to."
+"zh": "截图取自微信记账本同一页。按时间和商户一笔一笔归类，页头的金额和每天的小计对得上。",
+"en": "The screenshot comes from a single page of the WeChat ledger. Rows are sorted by time and merchant, and the total at the top matches what the daily rows add up to."
 },
 "k0539": {
 "zh": "同一本账里还有打车，只作记录：",
 "en": "The same ledger also lists taxi rides, which are recorded for reference only."
 },
 "k0540": {
-"zh": "交通账本截图。这里只留交通相关的记录和合计，日期、金额都没改。",
-"en": "This is a screenshot of the transport ledger. Only transport records and totals appear here, and the dates and amounts are unchanged."
+"zh": "交通账本截图，按月分开。这里只留交通相关的记录，日期、金额都没改。",
+"en": "The transport ledger screenshots, one per month. Only transport rows are kept; dates and amounts are unchanged."
 },
 "k0541": {
 "zh": "三条规矩。",
@@ -826,8 +826,8 @@ window.CE_CONTENT = {
 "en": "Where the money went, split by taxi, metro and bike"
 },
 "k0544": {
-"zh": "10 月算整月，11 月只记到 28 号。长途打车单独列出来，不算进通勤对比。",
-"en": "October is a full month; November runs to the 28th. Long taxi trips are listed separately and stay out of the commute comparison."
+"zh": "10 月算整月，11 月只记到 28 号。",
+"en": "October is a full month; November runs to the 28th."
 },
 "k0545": {
 "zh": "10 月 · 打车",
@@ -1322,8 +1322,8 @@ window.CE_CONTENT = {
 "en": "Record"
 },
 "k0868": {
-"zh": "逐笔记录，来源是支付宝记账本，11.02–11.20。",
-"en": "The group logs every row from the Alipay ledger between 2 and 20 November."
+"zh": "逐笔记录，来源是微信记账本，11.02–11.20。",
+"en": "The group logs every row from the WeChat ledger between 2 and 20 November."
 },
 "k0869": {
 "zh": "裁",
@@ -2618,8 +2618,8 @@ window.CE_CONTENT = {
 "en": "The day came to ¥17.70. Transport was one row of ¥1.80 at 16:06, a HelloBike ride. November had 16 low-carbon rows like it."
 },
 "k1351": {
-"zh": "账本截图：2026 年 11 月，交通总支出 ¥211.66。",
-"en": "Ledger screenshot: November 2026, ¥211.66 on transport."
+"zh": "账本截图，按月分开：9 月 45 笔、10 月 12 笔、11 月 66 笔、12 月 28 笔交通支出。",
+"en": "Ledger screenshots by month: 45 transport rows in September, 12 in October, 66 in November, 28 in December."
 },
 "k1352": {
 "zh": "三套数还没并成一套",
@@ -2714,8 +2714,8 @@ window.CE_CONTENT = {
 "en": "Mission · CultivatED"
 },
 "k1376": {
-"zh": "来源是支付宝记账本：按时间和商户一笔笔归类，首页金额和每天小计对得上。跟交通无关的交易不公开。",
-"en": "The source is the Alipay ledger: rows sorted by time and merchant, and the page totals match the daily subtotals. Transactions unrelated to transport stay private."
+"zh": "来源是微信记账本：按时间和商户一笔笔归类，首页金额和每天小计对得上。跟交通无关的交易不公开。",
+"en": "The source is the WeChat ledger: rows sorted by time and merchant, and the page totals match the daily subtotals. Transactions unrelated to transport stay private."
 },
 "k1377": {
 "zh": "记了多少",

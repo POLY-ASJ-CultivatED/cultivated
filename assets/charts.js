@@ -23,10 +23,15 @@
   function pctOf(row) {
     var fill = row.querySelector(".bar i, .mx-bar-fill");
     if (!fill) return 0;
+    /* 票 05：数据优先读 data-pct；旧的 style="width:X%" 仍兼容（迁移期双读，不用一次改完） */
+    var attr = fill.getAttribute("data-pct");
+    if (attr !== null && attr !== "") {
+      return Math.max(0, Math.min(100, parseFloat(attr) || 0));
+    }
     var w = fill.getAttribute("style") || "";
     var m = w.match(/width\s*:\s*([0-9.]+)%/);
     if (m) return Math.max(0, Math.min(100, parseFloat(m[1])));
-    return Math.max(0, Math.min(100, parseFloat(fill.getAttribute("data-pct")) || 0));
+    return 0;
   }
 
   function toneOf(row) {
@@ -69,7 +74,18 @@
     return Math.max(220, Math.round(w || 320));
   }
 
+  /* 票 05：宽度不再写死在 HTML 里。data-pct 是唯一数据源，
+     这里把它落成元素的 width，CSS 只负责外观。 */
+  function applyPct(host) {
+    var fills = host.querySelectorAll(".bar i[data-pct], .mx-bar-fill[data-pct]");
+    for (var i = 0; i < fills.length; i++) {
+      var p = Math.max(0, Math.min(100, parseFloat(fills[i].getAttribute("data-pct")) || 0));
+      fills[i].style.width = p + "%";
+    }
+  }
+
   function draw(host) {
+    applyPct(host);
     var rows = collect(host);
     if (!rows.length) return;
 
@@ -126,14 +142,37 @@
       }, "c-grid"));
     });
 
+    /* 票 04：SVG 文字不会自动省略，长标签会直接压到右侧数值上。
+       这里按「标签最多占 62% 宽度」实测截断，完整文案仍留在 aria-label 里。 */
+    function fitLabel(el, text, maxW) {
+      el.textContent = text;
+      if (typeof el.getComputedTextLength !== "function") return;
+      var full = text;
+      try {
+        if (el.getComputedTextLength() <= maxW) return;
+        var lo = 1, hi = full.length;
+        while (lo < hi) {
+          var mid = Math.ceil((lo + hi) / 2);
+          el.textContent = full.slice(0, mid) + "\u2026";
+          if (el.getComputedTextLength() <= maxW) lo = mid; else hi = mid - 1;
+        }
+        el.textContent = full.slice(0, Math.max(1, lo)) + "\u2026";
+      } catch (e) { el.textContent = full; }
+    }
+
     rows.forEach(function (r, i) {
       var top = i * ROW_H;
       var lab = node("text", { x: 0, y: top + 11 }, "c-label");
-      lab.textContent = r.label;
+      /* 完整标签留在读屏用的 aria-label 里，可见文字按宽度截断 */
+      if (r.label) lab.setAttribute("aria-label", r.label);
+      fitLabel(lab, r.label, Math.max(60, w * 0.62));
+      /* 错峰序号给可见文字用：淡入必须打在看得见的元素上（票 01） */
+      lab.style.setProperty("--i", i);
       svg.appendChild(lab);
 
       var val = node("text", { x: w, y: top + 11, "text-anchor": "end" }, "c-val");
       val.textContent = r.val;
+      val.style.setProperty("--i", i);
       svg.appendChild(val);
 
       var by = top + barTop;
@@ -145,6 +184,7 @@
       var fillRect = node("rect", {
         x: 0, y: by, width: fw, height: BAR_H, rx: BAR_H / 2
       }, r.tone === "ghost" ? "c-fill c-fill-ghost" : r.tone === "ink" ? "c-fill c-fill-ink" : "c-fill");
+      fillRect.style.setProperty("--i", i);
       if (r.tone === "ghost") fillRect.style.fill = "url(#" + id + ")";
       svg.appendChild(fillRect);
     });

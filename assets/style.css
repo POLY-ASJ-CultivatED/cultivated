@@ -385,7 +385,8 @@ a:focus-visible, button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .submit-menu[popover] { transition-duration: var(--m-stagger, 70ms); }
+  /* 票 02：保留时序（不要让展开变成硬切），但起点位移必须清掉 */
+  .submit-menu[popover] { transition-duration: var(--m-stagger, 70ms); transform: none !important; }
 }
 .submit-item {
   display: flex;
@@ -1235,6 +1236,9 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   height: 100%;
   border-radius: 999px;
   background: var(--ink-soft);
+  /* 票 05：宽度由图表的 data-pct 落成内联值；脚本未跑（无 JS / 打印）时
+     用 var(--pct) 兜底，避免整条塌成不可见。 */
+  width: var(--pct, 100%);
 }
 .bar.accent i { background: var(--accent); }
 .bar.ghost i { background: var(--line-strong); }
@@ -1401,7 +1405,9 @@ button.card {
 
 /* ---------------- preview lightbox ---------------- */
 body.lb-lock { overflow: hidden; }
-.lightbox { position: fixed; inset: 0; z-index: 200; display: none; }
+/* 全屏查看层用动态视口高度：手机地址栏收起/展开时（100vh 是静态视口）内容不被遮挡。
+   先写 100vh 给不认 dvh 的旧浏览器兜底，再用 dvh 覆盖。 */
+.lightbox { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 200; display: none; }
 .lightbox.open { display: block; }
 .lb-veil {
   position: absolute;
@@ -1716,16 +1722,18 @@ body.lb-lock { overflow: hidden; }
 
 .bar i {
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform var(--m-enter, 320ms) var(--m-ease-settle);
+  /* 起点不压到 0：0 宽的条在入场前几帧等于不存在，视觉上像闪一下（票 01） */
+  transform: scaleX(0.06);
+  opacity: 0.5;
+  transition: transform var(--m-enter, 320ms) var(--m-ease-settle), opacity var(--m-enter, 320ms) var(--m-ease-settle);
   transition-delay: calc(var(--i, 0) * var(--m-stagger));
 }
-.chart.in .bar i { transform: scaleX(1); }
+.chart.in .bar i { transform: scaleX(1); opacity: 1; }
 
 /* SVG 条也照同样的节奏从零长出来，滚到跟前才长 */
 @keyframes ce-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { transform: scaleX(0.06); opacity: 0.5; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 .ce-motion .c-chart .c-fill {
   transform-box: fill-box;
@@ -1741,7 +1749,6 @@ body.lb-lock { overflow: hidden; }
 
 
 .stat b, .steps-avg { display: inline-block; }
-@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .to-top {
   position: fixed; right: 16px; bottom: 22px; z-index: 60;
@@ -2470,3 +2477,10 @@ body .page-head h2 { font-size: var(--fs-head); }
 .upload-entry .act.member-entry { color: var(--accent); text-decoration: underline; text-underline-offset: var(--sp-1); }
 .upload-entry .act.member-entry::after { content: " →"; }
 .c-chart .c-fill-ink { fill: var(--ink); }
+
+/* 账单分月：图 + 月份小标签 */
+.ledger-months { display: block; }
+.ledger-shot { width: 100%; height: auto; display: block; border-radius: var(--r-container); }
+.ledger-tabs { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
+.ledger-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
+.ledger-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
