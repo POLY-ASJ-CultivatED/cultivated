@@ -10,9 +10,9 @@
     ind.className = "toc-ind";
     ind.setAttribute("aria-hidden", "true");
     ind.style.opacity = "0";
-    list.appendChild(ind);
+    rail.appendChild(ind);
   } else if (list) {
-    ind = list.querySelector(".toc-ind");
+    ind = list.querySelector(".toc-ind") || rail.querySelector(".toc-ind");
   }
   if (!list || !links.length) return;
 
@@ -53,10 +53,16 @@
   function center(link) {
     var li = link.parentNode;
     if (!li) return;
+    // 第一颗胶囊不居中：否则列表被推出一截，首项贴着左缘只露出半个，看着像「没顶到最左」
+    if (li === list.firstElementChild) {
+      if (list.scrollTo) list.scrollTo({ left: 0, behavior: reduce ? "auto" : "smooth" });
+      else list.scrollLeft = 0;
+      return;
+    }
     var listRect = list.getBoundingClientRect();
     var liRect = li.getBoundingClientRect();
     var left = liRect.left - listRect.left + list.scrollLeft;
-    var target = left - (list.clientWidth - li.offsetWidth) / 2;
+    var target = left - (list.clientWidth - liRect.width) / 2;
     var maxLeft = list.scrollWidth - list.clientWidth;
     target = Math.max(0, Math.min(target, maxLeft));
     if (list.scrollTo) list.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
@@ -82,8 +88,19 @@
     if (!ind) return;
     if (!link) { ind.style.opacity = "0"; return; }
     ind.style.opacity = "";
-    ind.style.transform = "translateY(" + link.offsetTop + "px)";
-    ind.style.blockSize = link.offsetHeight + "px";
+    // .toc-list 是 overflow-x:auto 的滚动容器，绝对定位子元素会跟着内容滚走。
+    // 这里补偿 scrollTop/scrollLeft，让指示块始终钉在可视区左上，只纵向移动。
+    var lb = link.getBoundingClientRect();
+    var rb = rail.getBoundingClientRect();
+    // 竖条挂在 rail（不在横向滚动容器里），用视口矩形求差即可；
+    // list 横向滚动不会影响 rail，竖条因此稳定钉在左缘
+    // top:0 相对 rail 的 border box，所以直接用视口差，别再减 padding（减了会偏 8px）
+    var y = lb.top - rb.top;
+    ind.style.left = "0px";
+    // 只做纵向位移。横向若拿 scrollLeft 去补，会把竖条推到容器外（实测 x 变成负值）；
+    // 它在 .toc-list 里的水平位置由 CSS 的 inset-inline-start 决定，外面再包一层遮罩就好。
+    ind.style.transform = "translateY(" + y + "px)";
+    ind.style.blockSize = lb.height + "px";
   }
 
   function progress() {
@@ -98,9 +115,16 @@
        这里没有任何计时器，平滑滚动多慢都不会被抢回去。 */
     if (pinned) {
       if (pick === pinned) pinned = null;
-      else { activate(pinned.link); return; }
+      else {
+        activate(pinned.link);
+        // 平滑滚动途中竖条要一路跟着走，不能只在换段时定位
+        placeInd(active || pinned.link);
+        return;
+      }
     }
     activate(pick.link);
+    // 同一段内滚动时 activate 不会重定位，这里补一次
+    placeInd(active || pick.link);
   }
 
   function schedule() {

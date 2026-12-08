@@ -773,6 +773,9 @@ img.is-broken {
 .toc-list { position: relative; }
 .toc-ind {
   position: absolute;
+  /* 必须显式 top:0：absolute 不给 top 时会停在静态位置（排在列表元素之后），
+     transform 再叠加，竖条就整体偏下一大截 */
+  inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   border-radius: 2px;
@@ -828,7 +831,9 @@ img.is-broken {
 @media (prefers-reduced-motion: reduce) {
   [id]:target, section.is-anchor-hit, .hero-copy > *, img.is-broken,
   .submit-menu[popover], .submit-trigger::after, .act,
-  .field > span, [data-skeleton] > *:not(.sk), .toc-ind, .lightbox,
+  /* 注意：.toc-ind 的 transform 是「位置」不是动效，不能在这里锁死，
+     否则滚动时指示条永远停在 0，看起来像偏移 */
+  .field > span, [data-skeleton] > *:not(.sk), .lightbox,
   [data-lang-toggle] svg {
     animation: none !important;
     transition: none !important;
