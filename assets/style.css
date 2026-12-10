@@ -835,6 +835,12 @@ section { padding: var(--sp-56) 0; }
   padding: var(--sp-3) var(--sp-1);
   border-bottom: 1px solid var(--line);
 }
+/* 首页第三节行式家族专用：名称 / 分类 / 长说明三列对齐。
+   长说明原本在 flex 行里自适应宽度，第二行会比第一行短一截，往下滚时左右边缘不齐。 */
+.rows .row .name { flex: 0 1 16ch; }
+.rows .row .meta:first-of-type { flex: 0 1 16ch; min-width: 16ch; }
+.rows .row .meta:nth-of-type(2) { flex: 1 1 40ch; max-width: 62ch; }
+
 .row .name { flex: 1 1 14ch; min-width: 14ch; font-size: var(--fs-body, 15px); color: var(--ink); }
 /* 名字栏最小 14ch：宽度不够时让整行换行，而不是把它挤成一字一行 */
 
@@ -895,6 +901,12 @@ section { padding: var(--sp-56) 0; }
   .row .amt { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
   .row .delta { grid-column: 2; grid-row: 2; justify-self: end; }
   .row .meta { grid-column: 1 / -1; grid-row: 3; }
+  /* 首页第三节有两段 meta：第一个放名称同一行右侧，第二个长说明独占下一行，
+     否则两段文字会被放进同一格叠在一起。 */
+  .rows .row .meta:first-of-type {
+    grid-column: 2; grid-row: 1; justify-self: end; text-align: right;
+  }
+  .rows .row .meta:nth-of-type(2) { grid-row: 2; }
 }
 
 /* total is the focal point of this page */
