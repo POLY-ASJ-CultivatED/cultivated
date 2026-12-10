@@ -54,8 +54,8 @@ window.CE_CONTENT = {
 "en": "Nov 2026 · 7 works"
 },
 "k0020": {
-"zh": "进去看 →",
-"en": "Open →"
+"zh": "进去看",
+"en": "Open"
 },
 "k0021": {
 "zh": "Our Food",
@@ -3068,8 +3068,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1542": {
-"zh": "交通账本",
-"en": "Transport ledger"
+"zh": "账单",
+"en": "Bills"
 }
 ,
 "k1543": {
@@ -3098,8 +3098,8 @@ window.CE_CONTENT = {
 }
 ,
 "k1548": {
-"zh": "11 月逐笔交通记录，4 份裁切图。",
-"en": "November transport, row by row, in 4 cropped sheets."
+"zh": "9–12 月的逐笔账单，按商家拆开。",
+"en": "Bills from September to December, split by merchant."
 }
 ,
 "k1549": {
@@ -3115,5 +3115,80 @@ window.CE_CONTENT = {
 "k1551": {
 "zh": "上面的数字都来自这些原始记录。点开能一笔一笔核对；这里只放交通与计数，日期、金额、时间戳都没改。",
 "en": "Every number above comes from these records. Open one and check it row by row; only transport and daily counts live here, with dates, amounts and timestamps unchanged."
+}
+,
+"k1552": {
+"zh": "全部",
+"en": "All"
+}
+,
+"k1553": {
+"zh": "骑车记录",
+"en": "Rides"
+}
+,
+"k1554": {
+"zh": "账单",
+"en": "Bills"
+}
+,
+"k1555": {
+"zh": "骑车",
+"en": "Bike"
+}
+,
+"k1556": {
+"zh": "地铁",
+"en": "Metro"
+}
+,
+"k1557": {
+"zh": "美团",
+"en": "Meituan"
+}
+,
+"k1558": {
+"zh": "哈啰",
+"en": "Hellobike"
+}
+,
+"k1559": {
+"zh": "滴滴",
+"en": "DiDi"
+}
+,
+"k1560": {
+"zh": "广州城市通",
+"en": "Guangzhou Transit"
+}
+,
+"k1561": {
+"zh": "微信智慧出行",
+"en": "WeChat Transit"
+}
+,
+"k1562": {
+"zh": "全国一卡通",
+"en": "National T-Union"
+}
+,
+"k1563": {
+"zh": "支付宝账单",
+"en": "Alipay statement"
+}
+,
+"k1564": {
+"zh": "滴滴出行账单",
+"en": "DiDi statement"
+}
+,
+"k1565": {
+"zh": "步数",
+"en": "Steps"
+}
+,
+"k1566": {
+"zh": "9–12 月的交通账单，按商家拆开；金额和日期都照原图。",
+"en": "Transport bills from September to December, split by merchant; amounts and dates are as they appear in the screenshots."
 }
 };

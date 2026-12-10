@@ -2526,3 +2526,18 @@ body .page-head h2 { font-size: var(--fs-head); }
 .ledger-tabs { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
 .ledger-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
 .ledger-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+/* 原始记录分类：全部 / 骑车记录 / 账单，沿用账本分月那套小标签 */
+.raw-cascade { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-5); }
+.raw-row { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.raw-row[data-row="2"] { margin-left: var(--sp-4); }
+.raw-row[data-row="3"] { margin-left: var(--sp-7); }
+.raw-row[hidden], .bill-set[hidden] { display: none; }
+.raw-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
+.raw-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+.raw-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 账单：一组一组往下排，每张都是原始截图 */
+.bill-view { display: flex; flex-direction: column; gap: var(--sp-6); }
+.bill-set { display: flex; flex-direction: column; gap: var(--sp-3); }
+.bill-h { font-size: var(--fs-meta); letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.bill-shots { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 760px; }
+.bill-shots img { width: 100%; display: block; border: 1px solid var(--line); border-radius: var(--r-container); }
