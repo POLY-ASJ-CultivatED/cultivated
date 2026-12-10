@@ -1350,3 +1350,77 @@
   var preferred = tabs.filter(function(t){ return t.getAttribute('data-month') === '11'; })[0];
   pick((preferred || tabs[tabs.length - 1]).getAttribute('data-month'));
 })();
+
+/* 原始记录页：账单 / 骑车记录 / 步数，选一层往下一行长，最多三行 */
+(function initRawCascade(){
+  var root = document.querySelector('.raw-cascade');
+  if (!root) return;
+  var topButtons = [].slice.call(root.querySelectorAll('[data-toprow]'));
+  var subRow = root.querySelector('[data-row="2"]');
+  var subButtons = [].slice.call(root.querySelectorAll('[data-sub]'));
+  var merRow = root.querySelector('[data-row="3"]');
+  var merButtons = [].slice.call(root.querySelectorAll('[data-merchant]'));
+  var sections = {
+    bills: document.getElementById('bills'),
+    rides: document.getElementById('rides'),
+    steps: document.getElementById('steps')
+  };
+  var sets = [].slice.call(document.querySelectorAll('.bill-set[data-bill]'));
+  var GROUPS = {
+    bike: ['meituan', 'hello', 'didi'],
+    metro: ['gzcity', 'wxpay', 'yikatong']
+  };
+  var state = { top: 'bills', sub: 'all', merchant: null };
+
+  function mark(btn, on){ btn.setAttribute('aria-selected', on ? 'true' : 'false'); }
+
+  function render(){
+    Object.keys(sections).forEach(function(k){
+      if (sections[k]) sections[k].hidden = state.top !== k;
+    });
+    if (subRow) subRow.hidden = state.top !== 'bills';
+    topButtons.forEach(function(b){ mark(b, b.getAttribute('data-toprow') === state.top); });
+    subButtons.forEach(function(b){ mark(b, b.getAttribute('data-sub') === state.sub); });
+
+    var group = GROUPS[state.sub] || [];
+    if (merRow) merRow.hidden = state.top !== 'bills' || !group.length;
+    merButtons.forEach(function(b){
+      var mine = b.getAttribute('data-group') === state.sub;
+      b.hidden = !mine;
+      mark(b, mine && b.getAttribute('data-merchant') === state.merchant);
+    });
+
+    var show;
+    if (state.top !== 'bills') show = [];
+    else if (state.sub === 'all') show = ['all'];
+    else show = state.merchant ? [state.merchant] : group;
+    sets.forEach(function(s){ s.hidden = show.indexOf(s.getAttribute('data-bill')) < 0; });
+  }
+
+  topButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.top = b.getAttribute('data-toprow');
+      if (state.top !== 'bills') { state.sub = 'all'; state.merchant = null; }
+      render();
+    });
+  });
+  subButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.sub = b.getAttribute('data-sub');
+      state.merchant = null;
+      render();
+    });
+  });
+  merButtons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-merchant');
+      state.merchant = state.merchant === id ? null : id;
+      render();
+    });
+  });
+
+  // 从别的页面带锚点进来时直接落到对应一层
+  var hash = (window.location.hash || '').replace('#', '');
+  if (hash === 'rides' || hash === 'steps') state.top = hash;
+  render();
+})();

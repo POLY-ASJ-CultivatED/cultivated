@@ -6,12 +6,12 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title data-i18n-title="k1547">原始记录 · CultivatED</title>
-<meta name="description" content="CultivatED · 原始记录（可查证）：交通账本、骑行订单、打卡与步数。">
+<meta name="description" content="CultivatED · 原始记录（可查证）：账单、骑行订单、步数。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
 <base href="../">
-<link rel="stylesheet" href="assets/style.css?v=263">
-<link rel="stylesheet" href="assets/motion.css?v=263">
+<link rel="stylesheet" href="assets/style.css?v=264">
+<link rel="stylesheet" href="assets/motion.css?v=264">
 </head>
 <body>
 
@@ -52,18 +52,92 @@
     <span class="eyebrow">RAW RECORDS</span>
     <h1><span data-i18n="k0576">原始记录（可查证）</span></h1>
     <p data-i18n="k1551">上面的数字都来自这些原始记录。点开能一笔一笔核对；这里只放交通与计数，日期、金额、时间戳都没改。</p>
+    <div class="raw-cascade">
+      <div class="raw-row" role="tablist" aria-label="原始记录">
+        <button type="button" class="raw-tab" role="tab" data-toprow="bills" aria-selected="true" data-i18n="k1554">账单</button>
+        <button type="button" class="raw-tab" role="tab" data-toprow="rides" aria-selected="false" data-i18n="k1553">骑车记录</button>
+        <button type="button" class="raw-tab" role="tab" data-toprow="steps" aria-selected="false" data-i18n="k1565">步数</button>
+      </div>
+      <div class="raw-row" role="tablist" aria-label="账单分类" data-row="2">
+        <button type="button" class="raw-tab" role="tab" data-sub="all" aria-selected="true" data-i18n="k1552">全部</button>
+        <button type="button" class="raw-tab" role="tab" data-sub="bike" aria-selected="false" data-i18n="k1555">骑车</button>
+        <button type="button" class="raw-tab" role="tab" data-sub="metro" aria-selected="false" data-i18n="k1556">地铁</button>
+      </div>
+      <div class="raw-row" role="tablist" aria-label="商家" data-row="3" hidden>
+        <button type="button" class="raw-tab" role="tab" data-merchant="meituan" data-group="bike" aria-selected="false" data-i18n="k1557">美团</button>
+        <button type="button" class="raw-tab" role="tab" data-merchant="hello" data-group="bike" aria-selected="false" data-i18n="k1558">哈啰</button>
+        <button type="button" class="raw-tab" role="tab" data-merchant="didi" data-group="bike" aria-selected="false" data-i18n="k1559">滴滴</button>
+        <button type="button" class="raw-tab" role="tab" data-merchant="gzcity" data-group="metro" aria-selected="false" data-i18n="k1560">广州城市通</button>
+        <button type="button" class="raw-tab" role="tab" data-merchant="wxpay" data-group="metro" aria-selected="false" data-i18n="k1561">微信智慧出行</button>
+        <button type="button" class="raw-tab" role="tab" data-merchant="yikatong" data-group="metro" aria-selected="false" data-i18n="k1562">全国一卡通</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="grp" id="transport">
+<section class="grp" id="bills">
   <div class="wrap">
-    <h2 class="grp-h" data-i18n="k1542">交通账本</h2>
-    <p class="note" data-i18n="k1548">11 月逐笔交通记录，4 份裁切图。</p>
-    <div class="ev-list" id="evidence-files"></div>
+    <h2 class="grp-h" data-i18n="k1554">账单</h2>
+    <p class="note" data-i18n="k1566">9–12 月的交通账单，按商家拆开；金额和日期都照原图。</p>
+    <div class="bill-view">
+      <div class="bill-set" data-bill="all">
+        <h3 class="bill-h" data-i18n="k1563">支付宝账单</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/all-2026-12.jpg" alt="支付宝账单，2026 年 12 月逐笔" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-11-1.jpg" alt="支付宝账单，2026 年 11 月逐笔（一）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-11-2.jpg" alt="支付宝账单，2026 年 11 月逐笔（二）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-11-3.jpg" alt="支付宝账单，2026 年 11 月逐笔（三）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-10a.jpg" alt="支付宝账单，2026 年 10 月逐笔（上半）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-10b-1.jpg" alt="支付宝账单，2026 年 10 月逐笔（下半）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-10b-2.jpg" alt="支付宝账单，2026 年 10 月逐笔（末段）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-09-1.jpg" alt="支付宝账单，2026 年 9 月逐笔（一）" loading="lazy" decoding="async">
+          <img src="files/evidence/bills/all-2026-09-2.jpg" alt="支付宝账单，2026 年 9 月逐笔（二）" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="meituan" hidden>
+        <h3 class="bill-h" data-i18n="k1557">美团</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/meituan.jpg" alt="美团结算逐笔" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="hello" hidden>
+        <h3 class="bill-h" data-i18n="k1558">哈啰</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/hello.jpg" alt="哈啰结算逐笔" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="didi" hidden>
+        <h3 class="bill-h" data-i18n="k1564">滴滴出行账单</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/transport/e01/00.jpg" alt="滴滴出行账单，11 月下旬" loading="lazy" decoding="async">
+          <img src="files/evidence/transport/e02/00.jpg" alt="滴滴出行账单，11 月上旬到 10 月中" loading="lazy" decoding="async">
+          <img src="files/evidence/transport/e03/00.jpg" alt="滴滴出行账单，10 月中到 9 月下旬" loading="lazy" decoding="async">
+          <img src="files/evidence/transport/e04/00.jpg" alt="滴滴出行账单，9 月下旬到 9 月初" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="gzcity" hidden>
+        <h3 class="bill-h" data-i18n="k1560">广州城市通</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/gzcity.jpg" alt="广州地铁城市通乘车逐笔" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="wxpay" hidden>
+        <h3 class="bill-h" data-i18n="k1561">微信智慧出行</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/wxpay.jpg" alt="微信支付智慧出行逐笔" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="bill-set" data-bill="yikatong" hidden>
+        <h3 class="bill-h" data-i18n="k1562">全国一卡通</h3>
+        <div class="bill-shots">
+          <img src="files/evidence/bills/yikatong.jpg" alt="江苏交通一卡通逐笔" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="grp" id="rides">
+<section class="grp" id="rides" hidden>
   <div class="wrap">
     <h2 class="grp-h" data-i18n="k1543">骑行订单</h2>
     <p class="note" data-i18n="k1549">60 次骑行的订单详情。</p>
@@ -71,7 +145,7 @@
   </div>
 </section>
 
-<section class="grp" id="steps">
+<section class="grp" id="steps" hidden>
   <div class="wrap">
     <h2 class="grp-h" data-i18n="k1544">打卡与步数</h2>
     <p class="note" data-i18n="k1550">10 月与 11 月的每日计数。</p>
@@ -127,13 +201,13 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=263"></script>
-<script src="assets/content.js?v=263"></script>
-<script src="assets/data.js?v=263"></script>
-<script src="assets/catalogue.js?v=263"></script>
-<script src="assets/app.js?v=263"></script>
-<script src="assets/charts.js?v=263"></script>
-<script src="assets/session.js?v=263"></script>
-<script src="assets/motion.js?v=263" defer></script>
+<script src="assets/shared.js?v=264"></script>
+<script src="assets/content.js?v=264"></script>
+<script src="assets/data.js?v=264"></script>
+<script src="assets/catalogue.js?v=264"></script>
+<script src="assets/app.js?v=264"></script>
+<script src="assets/charts.js?v=264"></script>
+<script src="assets/session.js?v=264"></script>
+<script src="assets/motion.js?v=264" defer></script>
 </body>
 </html>
