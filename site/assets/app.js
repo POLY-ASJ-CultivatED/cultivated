@@ -830,25 +830,19 @@
     });
   }
 
-  var sweepTimer = 0;
+  /* 补漏不再由滚动触发（票 03）：observer 回调自己处理「掠过去了」的情况，
+     这里只留一次性的整页补扫，给 hashchange / bfcache 恢复这类跳转兜底。 */
   function sweepReveals() {
-    var vh = window.innerHeight || document.documentElement.clientHeight;
     document.querySelectorAll(".reveal:not(.in)").forEach(function (n) {
       var r = n.getBoundingClientRect();
       if (r.bottom <= 0) {
         n.classList.add("in", "instant");
         if (io) io.unobserve(n);
-      } else if (r.top < vh && r.bottom > 0) {
+      } else if (r.top < (window.innerHeight || document.documentElement.clientHeight) && r.bottom > 0) {
         n.classList.add("in");
+        if (io) io.unobserve(n);
       }
     });
-  }
-  function scheduleSweep() {
-    if (sweepTimer) clearTimeout(sweepTimer);
-    sweepTimer = setTimeout(function () {
-      sweepTimer = 0;
-      sweepReveals();
-    }, 200);
   }
 
   /* 打印 / 导出 PDF 不滚动，下方的块永远等不到进场，会印成空白：打印前全部直接显示 */
@@ -872,6 +866,12 @@
           entries.forEach(function (en) {
             if (en.isIntersecting) {
               en.target.classList.add("in");
+              io.unobserve(en.target);
+            } else if (en.boundingClientRect.bottom <= 0) {
+              /* 票 03：快速滚动时块可能整块从视口上方掠过去，这一帧回调到的就是「已经在上方」。
+                 直接补成瞬时显示，别让它停在透明态 —— 原来那条裸 scroll 补漏干的就是这件事，
+                 现在由观察器自己在回调里收口，不再需要监听滚动。 */
+              en.target.classList.add("in", "instant");
               io.unobserve(en.target);
             }
           });
@@ -1285,13 +1285,13 @@
     window.CE.revealPassed = revealPassed;
     window.CE.sweepReveals = sweepReveals;
     window.CE.revealAll = revealAll;
-    /* 补漏事件只挂一次：滚动停下后扫一遍；bfcache 恢复、锚点变化、标签页切回来都补一遍。
+    /* 补漏事件只挂一次：bfcache 恢复、锚点变化、标签页切回来都补一遍。
+       滚动这条已经撤了（票 03）：进场由下面的 observer 回调收口，不再需要裸滚动监听。
        整段用 try 包住：补漏只是增强，环境不支持时绝不能把后面的初始化（含文案闸门放行）打断 */
     if (!window.CE.revealSweepBound) {
       window.CE.revealSweepBound = true;
       try {
-        window.addEventListener("scroll", scheduleSweep, { passive: true });
-        window.addEventListener("hashchange", scheduleSweep);
+        window.addEventListener("hashchange", sweepReveals);
         window.addEventListener("beforeprint", revealAll);
         window.addEventListener("pageshow", function (e) {
           if (e.persisted) sweepReveals();
@@ -1330,4 +1330,23 @@
       });
     }
   });
+})();
+
+/* 账单截图按月切换：默认选最新有数据的月 */
+(function initLedgerTabs(){
+  var wrap = document.querySelector('.ledger-months');
+  if (!wrap) return;
+  var shots = [].slice.call(wrap.querySelectorAll('.ledger-shot'));
+  var tabs = [].slice.call(document.querySelectorAll('.ledger-tab'));
+  if (!shots.length || !tabs.length) return;
+  function pick(month){
+    shots.forEach(function(s){ s.hidden = s.getAttribute('data-month') !== month; });
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-month') === month ? 'true' : 'false'); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ pick(t.getAttribute('data-month')); });
+  });
+  // 默认停在 11 月：证据页和气候页讲的都是 10 月 vs 11 月这组对比
+  var preferred = tabs.filter(function(t){ return t.getAttribute('data-month') === '11'; })[0];
+  pick((preferred || tabs[tabs.length - 1]).getAttribute('data-month'));
 })();

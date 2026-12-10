@@ -98,9 +98,20 @@
 
       <aside class="ledger-side">
         <figure class="figure tall">
-          <img src="assets/img/ledger.jpg" alt="支付宝记账本 11 月流水截图">
+          <div class="ledger-months">
+            <img class="ledger-shot" data-month="09" src="assets/img/ledger-09.jpg" alt="微信账单 9 月交通支出逐条截图" decoding="async">
+            <img class="ledger-shot" data-month="10" src="assets/img/ledger-10.jpg" alt="微信账单 10 月交通支出逐条截图" decoding="async" hidden>
+            <img class="ledger-shot" data-month="11" src="assets/img/ledger-11.jpg" alt="微信账单 11 月交通支出逐条截图" decoding="async" hidden>
+            <img class="ledger-shot" data-month="12" src="assets/img/ledger-12.jpg" alt="微信账单 12 月交通支出逐条截图" decoding="async" hidden>
+          </div>
+          <div class="ledger-tabs" role="tablist" aria-label="账单月份">
+            <button type="button" class="ledger-tab" data-month="09" role="tab" aria-selected="false">9 月</button>
+            <button type="button" class="ledger-tab" data-month="10" role="tab" aria-selected="false">10 月</button>
+            <button type="button" class="ledger-tab" data-month="11" role="tab" aria-selected="false">11 月</button>
+            <button type="button" class="ledger-tab" data-month="12" role="tab" aria-selected="false">12 月</button>
+          </div>
           <figcaption data-i18n="k0540">
-            交通账本截图。这里只留交通相关的记录和合计，日期、金额都没改。
+            交通账本截图，按月分开。这里只留交通相关的记录，日期、金额都没改。
           </figcaption>
         </figure>
         <p class="note">
@@ -126,22 +137,22 @@
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0545">10 月 · 打车</span>
         <span class="bar-val" data-i18n="k0546">¥854.39 · 24 笔</span>
-        <span class="bar ghost ink"><i style="width:100%"></i></span>
+        <span class="bar ghost ink"><i data-pct="100"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0547">11 月 · 打车</span>
         <span class="bar-val" data-i18n="k0548">¥151.46 · 6 笔</span>
-        <span class="bar accent"><i style="width:17.7%"></i></span>
+        <span class="bar accent"><i data-pct="17.7"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0549">10 月 · 地铁与骑行</span>
         <span class="bar-val" data-i18n="k0550">¥54.60 · 17 笔</span>
-        <span class="bar ghost ink"><i style="width:6.4%"></i></span>
+        <span class="bar ghost ink"><i data-pct="6.4"></i></span>
       </div>
       <div class="bar-row">
         <span class="bar-label" data-i18n="k0551">11 月 · 地铁与骑行</span>
         <span class="bar-val" data-i18n="k0552">¥200.10 · 57 次</span>
-        <span class="bar accent"><i style="width:23.4%"></i></span>
+        <span class="bar accent"><i data-pct="23.4"></i></span>
       </div>
     </div>
     <div class="chart-legend">
@@ -167,7 +178,7 @@
   </section>
 <section class="sec-flush">
   <div class="wrap">
-    <div class="page-head" style="padding-bottom:16px">
+    <div class="page-head is-tight">
       <span class="eyebrow">60 RIDES</span>
       <h2><span data-i18n="k0558">一次一张截图</span></h2>
       <p id="bike-note"></p>
@@ -176,7 +187,7 @@
   </div>
 </section><section class="sec-flush">
   <div class="wrap">
-    <div class="page-head" style="padding-bottom:16px">
+    <div class="page-head is-tight">
       <span class="eyebrow">DAILY STEPS</span>
       <h2><span data-i18n="k0559">走出来的证据</span></h2>
       <p data-i18n="k0560">手表每天记的步数，10 月和 11 月摆在一起看。目标是 5,000 步，满圈就是做到了。</p>
@@ -233,7 +244,7 @@
   </div>
 </section><section class="sec-flush">
   <div class="wrap">
-    <div class="page-head" style="padding-bottom:18px">
+    <div class="page-head is-tight-sm">
       <span class="eyebrow">RAW RECORDS</span>
       <h2><span data-i18n="k0576">原始记录（可查证）</span></h2>
       <p data-i18n="k0577">上面的数字都来自这些记录。点开能一笔一笔核对；这里只放交通和计数，日期、金额、时间戳都没改。</p>

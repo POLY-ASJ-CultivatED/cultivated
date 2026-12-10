@@ -1,0 +1,8 @@
+/* ===== Claude 字体（用户指定）===== */
+@font-face{font-family:'Claude Serif';src:url('../fonts/claude-serif-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Claude Serif';src:url('../fonts/claude-serif-700.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Claude Sans';src:url('../fonts/claude-sans-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Anthropic Mono';src:url('../fonts/claude-mono-400.ttf') format('truetype');font-weight:400;font-display:swap}
+h1,h2,h3,blockquote,.h-hero,.h-xl,.h-sub,.num-mega,.stat-nb,.yr{font-family:'Claude Serif','Noto Serif SC','Songti SC',serif!important}
+p,span,div,li,body,.lead,.t-body-sm,.stat-label,.t-cat,.kicker{font-family:'Claude Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif!important}
+.t-meta,.mono,code,.chrome-min{font-family:'Anthropic Mono',ui-monospace,'SF Mono',Menlo,monospace!important}

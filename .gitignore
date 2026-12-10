@@ -6,3 +6,9 @@ progress-repo/
 tools/.progress-seen.json
 __pycache__/
 *.pyc
+
+# decks-web：按体积约定只入脚本与页面。
+# 字体（8MB）、预览总览图（1.7MB）、页面图片（与 paper-deck/assets 同一份）都不入库。
+decks-web/fonts/
+decks-web/preview/
+decks-web/*/images/

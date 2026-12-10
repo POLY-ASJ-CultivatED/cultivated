@@ -385,7 +385,8 @@ a:focus-visible, button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .submit-menu[popover] { transition-duration: var(--m-stagger, 70ms); }
+  /* 票 02：保留时序（不要让展开变成硬切），但起点位移必须清掉 */
+  .submit-menu[popover] { transition-duration: var(--m-stagger, 70ms); transform: none !important; }
 }
 .submit-item {
   display: flex;
@@ -834,6 +835,12 @@ section { padding: var(--sp-56) 0; }
   padding: var(--sp-3) var(--sp-1);
   border-bottom: 1px solid var(--line);
 }
+/* 首页第三节行式家族专用：名称 / 分类 / 长说明三列对齐。
+   长说明原本在 flex 行里自适应宽度，第二行会比第一行短一截，往下滚时左右边缘不齐。 */
+.rows .row .name { flex: 0 1 16ch; }
+.rows .row .meta:first-of-type { flex: 0 1 16ch; min-width: 16ch; }
+.rows .row .meta:nth-of-type(2) { flex: 1 1 40ch; max-width: 62ch; }
+
 .row .name { flex: 1 1 14ch; min-width: 14ch; font-size: var(--fs-body, 15px); color: var(--ink); }
 /* 名字栏最小 14ch：宽度不够时让整行换行，而不是把它挤成一字一行 */
 
@@ -894,6 +901,12 @@ section { padding: var(--sp-56) 0; }
   .row .amt { grid-column: 2; grid-row: 1; justify-self: end; text-align: right; }
   .row .delta { grid-column: 2; grid-row: 2; justify-self: end; }
   .row .meta { grid-column: 1 / -1; grid-row: 3; }
+  /* 首页第三节有两段 meta：第一个放名称同一行右侧，第二个长说明独占下一行，
+     否则两段文字会被放进同一格叠在一起。 */
+  .rows .row .meta:first-of-type {
+    grid-column: 2; grid-row: 1; justify-self: end; text-align: right;
+  }
+  .rows .row .meta:nth-of-type(2) { grid-row: 2; }
 }
 
 /* total is the focal point of this page */
@@ -938,6 +951,10 @@ section { padding: var(--sp-56) 0; }
 
 /* page head */
 .page-head { padding-top: var(--sp-44); }
+/* 票 09：段头跟在 sec-head 后面时，上下的 sp-44 显得空得离谱；
+   收紧档走 token，不再由页面写死内联 padding。 */
+.page-head.is-tight { padding-top: var(--sp-8); padding-bottom: var(--sp-4); }
+.page-head.is-tight-sm { padding-top: var(--sp-8); padding-bottom: var(--sp-5); }
 .page-head h1 {
   margin: var(--sp-4) 0 0;
   font-family: var(--serif);
@@ -1235,6 +1252,9 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   height: 100%;
   border-radius: 999px;
   background: var(--ink-soft);
+  /* 票 05：宽度由 charts.js 读 data-pct 后落成内联值。脚本未跑时（无 JS / 打印）
+     不能算比例，给一条中性短条表示「有值但未绘制」，而不是满格假装 100%。 */
+  width: 100%;
 }
 .bar.accent i { background: var(--accent); }
 .bar.ghost i { background: var(--line-strong); }
@@ -1327,6 +1347,21 @@ html[lang="en"] .hero h1 { font-size: var(--fs-d3); letter-spacing: -0.02em; }
   font-size: var(--fs-meta, 13px);
   color: var(--accent);
 }
+/* 票 06：箭头是图标不是文字。用伪元素画一枚固定几何的 chevron，
+   不再依赖字体里 → 的字重与基线，中英互换时形状不变。 */
+.entry .go::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 0.36em;
+  vertical-align: -0.06em;
+  background: currentColor;
+  -webkit-mask: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9M8.5 4l4 4-4 4'/></svg>");
+  mask: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9M8.5 4l4 4-4 4'/></svg>");
+}
 
 @media (min-width: 720px) {
   .hero-figure { margin-top: 0; }
@@ -1401,7 +1436,9 @@ button.card {
 
 /* ---------------- preview lightbox ---------------- */
 body.lb-lock { overflow: hidden; }
-.lightbox { position: fixed; inset: 0; z-index: 200; display: none; }
+/* 全屏查看层用动态视口高度：手机地址栏收起/展开时（100vh 是静态视口）内容不被遮挡。
+   先写 100vh 给不认 dvh 的旧浏览器兜底，再用 dvh 覆盖。 */
+.lightbox { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 200; display: none; }
 .lightbox.open { display: block; }
 .lb-veil {
   position: absolute;
@@ -1716,16 +1753,18 @@ body.lb-lock { overflow: hidden; }
 
 .bar i {
   transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform var(--m-enter, 320ms) var(--m-ease-settle);
+  /* 起点不压到 0：0 宽的条在入场前几帧等于不存在，视觉上像闪一下（票 01） */
+  transform: scaleX(0.06);
+  opacity: 0.5;
+  transition: transform var(--m-enter, 320ms) var(--m-ease-settle), opacity var(--m-enter, 320ms) var(--m-ease-settle);
   transition-delay: calc(var(--i, 0) * var(--m-stagger));
 }
-.chart.in .bar i { transform: scaleX(1); }
+.chart.in .bar i { transform: scaleX(1); opacity: 1; }
 
 /* SVG 条也照同样的节奏从零长出来，滚到跟前才长 */
 @keyframes ce-grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { transform: scaleX(0.06); opacity: 0.5; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 .ce-motion .c-chart .c-fill {
   transform-box: fill-box;
@@ -1741,7 +1780,6 @@ body.lb-lock { overflow: hidden; }
 
 
 .stat b, .steps-avg { display: inline-block; }
-@keyframes popIn { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
 
 .to-top {
   position: fixed; right: 16px; bottom: 22px; z-index: 60;
@@ -1960,11 +1998,13 @@ a, button, .card, .bike-cell, .ev-card, .steps-card, .chip, .lang, .act, .to-top
   display: flex; flex-wrap: nowrap; gap: var(--sp-2, 8px); list-style: none;
   /* 左右留出内边距：否则滚到一半的下一颗胶囊会被容器边缘切出一条竖线，
      看着像页面左边多了根黑线（390px 实测露出那条边）。 */
-  margin: 0; padding: 0 var(--sp-6, 20px) var(--sp-1, 4px);
+  /* 左边不留内边距：选中项要能贴着内容左缘起（用户要求「顶到最左」） */
+  margin: 0; padding: 0 0 var(--sp-1, 4px) 0;
   /* 滚动到一半的胶囊会在容器边缘被切成一条硬竖线（看着像左/右边多一根黑线）。
      用两端淡出代替硬裁切：内容该露多少露多少，但边缘不再出现直角切片。 */
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--sp-6, 20px), #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--sp-6, 20px), #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
+  /* 只在右边淡出；左边直接透明不再是问题（首项本就贴边） */
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--sp-6, 20px)), transparent 100%);
   overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
   scrollbar-width: none; scroll-snap-type: x proximity;
 }
@@ -2453,7 +2493,16 @@ body .page-head h2 { font-size: var(--fs-head); }
 /* ≤360px：导航那排实在塞不下，语言胶囊收成一个圆点、tab 收窄，
    否则页面被顶栏撑出横向滚动（320px 实测溢出 29px）。 */
 @media (max-width: 360px) {
-  .site-head .nav-tab { width: 34px; }
+  /* 票 07：窄屏视觉上仍收窄到 34px，但命中区必须撑回 44×44（WCAG 2.5.8 / iOS 44pt）。
+     用伪元素向外扩，不占布局宽度，所以不会再撑出横向滚动。 */
+  .site-head .nav-tab { width: 34px; position: relative; }
+  .site-head .nav-tab::after {
+    content: "";
+    position: absolute;
+    inset: -5px -5px;
+    min-width: 44px;
+    min-height: 44px;
+  }
   .site-head .lang { min-width: 0; padding: 0; }
   .site-head .lang-label, .site-head .lang-sep,
   .site-head .lang-en, .site-head .lang-zh { display: none; }
@@ -2470,3 +2519,10 @@ body .page-head h2 { font-size: var(--fs-head); }
 .upload-entry .act.member-entry { color: var(--accent); text-decoration: underline; text-underline-offset: var(--sp-1); }
 .upload-entry .act.member-entry::after { content: " →"; }
 .c-chart .c-fill-ink { fill: var(--ink); }
+
+/* 账单分月：图 + 月份小标签 */
+.ledger-months { display: block; }
+.ledger-shot { width: 100%; height: auto; display: block; border-radius: var(--r-container); }
+.ledger-tabs { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
+.ledger-tab { font: inherit; font-size: var(--fs-caption); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-pill); background: transparent; color: var(--muted); cursor: pointer; }
+.ledger-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }

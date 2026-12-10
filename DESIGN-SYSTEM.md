@@ -168,6 +168,35 @@ color: color-mix(in srgb, var(--ink) 10%, transparent);
 - **token 先查值**：`--sp-8` 是 64px 不是 8px，间距一律先看文件顶层变量表再用。
 - 迁移状态：Our Food 已按此骨架；其余页面按后续批次迁移，别顺手一起改。
 
+**长列表 `.ev-list` / `#works` / `.team`**：超过一屏的列表必须同时做到两件事，缺一件就算没写完。
+
+```css
+/* 1) 离屏渲染：跳过视口外的布局与绘制，滚动才跟得上手 */
+.ev-list, #works, .team { content-visibility: auto; }
+.ev-list { contain-intrinsic-size: auto 480px; }
+#works  { contain-intrinsic-size: auto 1500px; }
+.team   { contain-intrinsic-size: auto 720px; }
+
+/* 2) 空态兜底：容器没内容时别按预留高度撑出空白 */
+#works:empty { content-visibility: visible; contain-intrinsic-size: auto 0; }
+```
+
+- **离屏渲染**用 `content-visibility: auto`，配一个与真实行高接近的 `contain-intrinsic-size`
+  当占位，否则滚动条长度会跳。
+- **空态兜底**必须写：同一套容器在没有子元素时（筛选后全空、阶段还没交作品），
+  `contain-intrinsic-size` 预留的高度会变成一大片空白。加 `:empty` 规则把它归零，
+  或者由 JS 渲染一条空态文案——二选一，不能两样都没有。
+- 新增长列表页照这两段抄，别自己另发明一套占位尺寸。
+
+**全屏查看层 `.lightbox`**：高度用动态视口单位，不用静态 `vh`。
+
+```css
+.lightbox { position: fixed; inset: 0; height: 100vh; height: 100dvh; }
+```
+
+`100vh` 是地址栏展开时的静态视口，手机上地址栏一收起，底部就被推出屏幕。
+先写 `100vh` 给不认 `dvh` 的旧浏览器兜底，紧跟一行 `100dvh` 覆盖。
+
 ## 9. 反模式（写之前先确认没踩）
 
 - ❌ 直接写 `#ff0000`、`rgba(...)`、`14px`、`350ms` —— 扫描器会拦。
@@ -178,6 +207,8 @@ color: color-mix(in srgb, var(--ink) 10%, transparent);
 - ❌ 无限循环动画（旋转、呼吸、流光）。
 - ❌ 卡片圆角混用 12/16/20 —— 只有 12 和 18 两档。
 - ❌ emoji 当图标。
+- ❌ 长列表只写 `content-visibility` 不写空态兜底 —— 空列表会撑出一大片预留空白。
+- ❌ 全屏层用写死的 `100vh` 撑高度 —— 手机地址栏一变就露底或溢出。
 
 ## 10. 自动校验
 

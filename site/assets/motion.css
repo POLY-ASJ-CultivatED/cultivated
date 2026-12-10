@@ -317,7 +317,9 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
     transform: none !important;
     transition: none !important;
   }
-  .ce-motion .chart.in .bar-row {
+  /* 票 01：目标已从隐藏的 .bar-row 迁到可见的 SVG 文字，降级也要跟着搬 */
+  .ce-motion .chart.in .c-label,
+  .ce-motion .chart.in .c-val {
     animation: none !important;
     opacity: 1 !important;
   }
@@ -333,9 +335,26 @@ html.reader-vt::view-transition-new(root) { animation: ce-vt-in var(--m-move) va
   }
   .ce-motion .scroll-progress { display: none !important; }
   html.ce-motion { scroll-behavior: auto; }
+  /* 票 02：view-transition 的伪元素不在 .ce-motion 作用域内，必须单独点名，
+     否则「减少动态效果」下切语言/跨页仍会位移淡入。 */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  html.lang-vt::view-transition-new(root),
+  html.reader-vt::view-transition-old(root),
+  html.reader-vt::view-transition-new(root) {
+    animation: none !important;
+  }
   .ce-motion .toc-list a,
   .ce-motion .pv-clip { transition: none !important; }
   .ce-motion .rail-fill { transition: none !important; }
+  /* 票 02：降级只留透明度反馈，起点位移要一起清掉，否则「关掉了动画」还会跳一下 */
+  .to-top,
+  .to-top.on { transform: none !important; }
+  .submit-menu[popover],
+  .submit-menu[popover]:popover-open { transform: none !important; }
   .ce-motion a:active,
   .ce-motion button:active,
   .ce-motion .card:active,
@@ -754,6 +773,9 @@ img.is-broken {
 .toc-list { position: relative; }
 .toc-ind {
   position: absolute;
+  /* 必须显式 top:0：absolute 不给 top 时会停在静态位置（排在列表元素之后），
+     transform 再叠加，竖条就整体偏下一大截 */
+  inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: 2px;
   border-radius: 2px;
@@ -809,7 +831,9 @@ img.is-broken {
 @media (prefers-reduced-motion: reduce) {
   [id]:target, section.is-anchor-hit, .hero-copy > *, img.is-broken,
   .submit-menu[popover], .submit-trigger::after, .act,
-  .field > span, [data-skeleton] > *:not(.sk), .toc-ind, .lightbox,
+  /* 注意：.toc-ind 的 transform 是「位置」不是动效，不能在这里锁死，
+     否则滚动时指示条永远停在 0，看起来像偏移 */
+  .field > span, [data-skeleton] > *:not(.sk), .lightbox,
   [data-lang-toggle] svg {
     animation: none !important;
     transition: none !important;
@@ -823,8 +847,11 @@ img.is-broken {
 .reveal[data-tier="title"] { --rise: var(--m-rise-title, 6px); }
 .reveal[data-tier="card"] { --rise: var(--m-rise, 12px); }
 
-/* 数据条先长出来，标签与数字随后出现（票 07） */
-.chart.in .bar-row {
+/* 数据条先长出来，标签与数字随后出现（票 07 / 票 01）
+   目标必须是看得见的 SVG 元素：原来的 .bar-row 已被 charts.js 移进 .chart-src 视觉隐藏，
+   动画打在那上面等于没人看得到。 */
+.ce-motion .chart.in .c-label,
+.ce-motion .chart.in .c-val {
   animation: ce-data-text var(--m-enter, 320ms) var(--m-ease-settle) both;
   animation-delay: calc(var(--m-enter, 320ms) + var(--i, 0) * var(--m-stagger, 70ms));
 }

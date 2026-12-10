@@ -49,7 +49,7 @@ window.CE.missionDetail = {
     ],
     outputs: [
       {
-        img: "assets/img/ledger.jpg",
+        img: "assets/img/ledger-11.jpg",
         caption: "k1162"
       }
     ],
@@ -129,7 +129,7 @@ window.CE.missionDetail = {
       },
       {
         no: "08", h: "k1349", p: ["k1350"], ic: "clock",
-        figure: { img: "assets/img/ledger.jpg", caption: "k1351" }
+        figure: { img: "assets/img/ledger-11.jpg", caption: "k1351" }
       },
       { no: "09", h: "k1352", p: ["k1353"], note: "k1354", ic: "alert" },
       {
