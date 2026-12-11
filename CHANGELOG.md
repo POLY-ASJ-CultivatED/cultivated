@@ -30,6 +30,14 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 上传站已发布（2 个页面 + 10 个函数），自测 13 项全过；新增 netlify/tests/work.test.mjs 8 项（权限、封面校验、软删除、删文件与 blob 清理）。
 - 校验：netlify 测试 18 项全过；tools 测试 112 项全过；node tools/ce.mjs check 绿。
 
+同版本补：阶段页链接去掉 `?phase=` 参数（构建 269）
+
+- 阶段页从 build 266 起各自独立（`stages/our-climate`、`our-food`、`our-world`），`?phase=` 是旧的单页切换留下的：首页两个入口、成果库两张阶段卡、Our World 故事页的回链都还带着它，打开后 URL 多一串没用的参数。
+- `site/assets/app.js` 的 `setupBadgePhases()` 不再读 `location.search` 的 `phase`，也不再按 URL（含 `#phase-hub`）决定加载后滚不滚；当前阶段高亮仍按 `badgePhases` 的日期算，页头「跳到当前阶段」按钮照旧滚到那张卡。
+- 回链 `artifacts?phase=world` 改成 `artifacts`，成果库默认高亮当前阶段。
+- 改 `site/index.html`、`site/artifacts/index.html`、`site/stages/our-world/full-story.html`、`site/assets/app.js`、`HANDOFF.md`。
+- 校验：`node tools/ce.mjs check` 通过；线上三处入口与 `stages/our-climate` 的 URL 不再带 `?phase=`。
+
 ## 0.9.6 — 2026-12-10
 
 原始记录页改三层分类，账单按商家拆开（构建 264）：

@@ -102,7 +102,7 @@ site/
 └─ assets/           style.css、content.js（词表）、data.js、shared.js、motion.css
 ```
 
-当前阶段定位规则在 `site/assets/data.js` 的 `badgePhases`：Climate 从 2026-01-01、**Food 从 2026-12-01**、World 无日期（灰位）。支持 `?phase=climate|food` 深链覆盖。
+当前阶段定位规则在 `site/assets/data.js` 的 `badgePhases`：Climate 从 2026-01-01、**Food 从 2026-12-01**、World 无日期（灰位）。阶段页各自独立，不再用 `?phase=` 参数；成果库默认高亮按日期算出的当前阶段，「跳到当前阶段」按钮滚到那张卡。
 
 作品 7 条，全部 `phase: "climate"`。数字口径有三套并存（站点 stats / 账本核定 / PPT），**这是已知问题，改之前必须问用户，不要自己统一**。
 
