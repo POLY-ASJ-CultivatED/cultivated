@@ -15,12 +15,18 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
        -webkit-text-size-adjust:100%;padding:28px 20px 60px}
-  .wrap{max-width:560px;margin:0 auto}
+  .wrap{max-width:600px;margin:0 auto}
   .brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
          text-transform:uppercase;color:var(--faint);margin-bottom:26px}
   .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
   h1{font:500 clamp(26px,7vw,34px)/1.16 var(--serif);margin:0 0 10px}
-  .lede{color:var(--muted);margin:0 0 28px;max-width:44ch}
+  .lede{color:var(--muted);margin:0 0 22px;max-width:44ch}
+  ol.steps{margin:0 0 24px;padding:0;list-style:none;counter-reset:step;display:grid;gap:9px}
+  ol.steps li{position:relative;padding-left:28px;font-size:14px;color:var(--muted)}
+  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:2px;
+    width:19px;height:19px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;
+    line-height:19px;text-align:center}
+  ol.steps b{color:var(--ink);font-weight:600}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
   label{display:block;font-size:13px;color:var(--faint);margin:16px 0 6px}
   input[type=text],textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);
@@ -31,6 +37,7 @@
     background:var(--ink);color:var(--paper);font:inherit;font-size:14px;cursor:pointer}
   button.ghost{background:transparent;color:var(--ink)}
   button:active{transform:scale(.98)}
+  button[disabled]{opacity:.55;cursor:default}
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
   .drop{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:18px;
         text-align:center;color:var(--faint);font-size:14px;background:var(--paper)}
@@ -40,20 +47,44 @@
   .msg{margin-top:14px;font-size:14px}
   .msg.err{color:#a3352a}
   .msg.ok{color:var(--ok)}
-  .who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
   .who b{font-weight:600}
   .hint{font-size:12.5px;color:var(--faint);margin-top:10px}
   .hide{display:none!important}
   a{color:var(--accent)}
-  ol.steps{margin:0 0 24px;padding:0;list-style:none;counter-reset:step;display:grid;gap:9px}
-  ol.steps li{position:relative;padding-left:28px;font-size:14px;color:var(--muted)}
-  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:2px;
-    width:19px;height:19px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;
-    line-height:19px;text-align:center}
-  ol.steps b{color:var(--ink);font-weight:600}
-  ul.formats{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+  ul.formats{margin:18px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
   ul.formats li{margin:2px 0}
-#netlify-badge{display:none!important}
+  /* 页签 */
+  .tabs{display:flex;gap:8px;margin:14px 0 18px;border-bottom:1px solid var(--line)}
+  .tab{border:0;background:transparent;color:var(--muted);border-radius:0;padding:10px 2px;margin-right:16px;
+       border-bottom:2px solid transparent;min-height:auto}
+  .tab.is-on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  /* 我的作品列表 */
+  .mine-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .mine-item:last-child{border-bottom:0}
+  .mine-thumb{width:52px;height:52px;border-radius:9px;overflow:hidden;flex:0 0 52px;background:var(--paper);
+              border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+              font-size:11px;color:var(--faint);text-transform:uppercase}
+  .mine-thumb img{width:100%;height:100%;object-fit:cover}
+  .mine-main{flex:1;min-width:0}
+  .mine-main b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mine-main small{color:var(--faint);font-size:12.5px}
+  .mine-off{opacity:.5}
+  /* 编辑 */
+  .cover-box{margin-bottom:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);
+             min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;text-align:center}
+  .cover-box img{width:100%;max-height:260px;object-fit:cover;display:block}
+  .file-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .file-row:last-child{border-bottom:0}
+  .file-row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .file-row .size{color:var(--faint);font-size:12px;flex:0 0 auto}
+  .file-row button{min-height:36px;padding:0 12px;font-size:12.5px}
+  .cover-flag{color:var(--accent);font-size:12px;flex:0 0 auto}
+  .file-add{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--ink);
+            border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;background:var(--paper)}
+  .file-add input{display:none}
+  .sub{color:var(--faint);font-size:12.5px;margin-top:6px}
+  #netlify-badge{display:none!important}
 </style>
 </head>
 <body>
@@ -61,14 +92,12 @@
   <div class="brand"><span class="dot"></span>CultivatED · 提交入口</div>
   <h1>交一份东西上来</h1>
   <p class="lede">交完直接出现在作品库里，不用等我。标题写清楚是什么，别人一眼能懂。</p>
-
   <ol class="steps">
     <li><b>要码</b>：找 Shawn 要一个邀请码，一人一个，这台手机会记住 90 天。</li>
-    <li><b>传</b>：选文件、填标题。标题会原样出现在作品卡上，别写「最终版」「新建」。</li>
+    <li><b>传</b>：选文件、填标题。一个作品最多 4 个文件，交完还能改。</li>
     <li><b>等</b>：传完几十秒到几分钟，成果库里就会出现；交错了找 Shawn 撤下，不用自己删。</li>
   </ol>
 
-  <!-- 登录 -->
   <section class="card" id="login-card">
     <label for="code">组内邀请码</label>
     <input id="code" type="text" inputmode="latin" autocomplete="one-time-code" placeholder="例如 A7F2-9K3Q">
@@ -77,25 +106,60 @@
     <p class="hint">没有码、或者码失效了，找 Shawn 要新的。换手机也要重新输一次。</p>
   </section>
 
-  <!-- 上传 -->
-  <section class="card hide" id="upload-card">
+  <section class="card hide" id="app-card">
     <div class="who"><span>已登录：<b id="who-name">—</b></span>
-      <button class="ghost" id="logout-btn">退出</button></div>
-    <label for="title">标题</label>
-    <input id="title" type="text" placeholder="例如：11 月自拍素材 B 段">
-    <label for="desc">一句话说明（可空）</label>
-    <textarea id="desc" placeholder="这段拍的是什么、谁剪的"></textarea>
-    <label for="coauthors">联合作者（可空，多人用逗号分隔）</label>
-    <input id="coauthors" type="text" placeholder="例如：Andrew">
-    <p class="hint">联合作者必须是组内成员；提交后会显示为「你 + 联合作者」。</p>
-    <div class="drop">
-      <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.pptx,.docx,.xlsx,.key,.zip">
-      选文件 · 图片 / PDF / 文档 / 压缩包，单个 6MB 以内
+      <button class="ghost" id="logout-btn" type="button">退出</button></div>
+    <div class="tabs" role="tablist">
+      <button class="tab is-on" type="button" data-tab="new" role="tab">交新的</button>
+      <button class="tab" type="button" data-tab="mine" role="tab">我交过的 <span id="mine-count"></span></button>
     </div>
-    <div class="bar" id="bar"><i></i></div>
-    <div class="row"><button id="send-btn">上传</button>
-      <span class="hint" id="send-hint">单文件上限 6MB · 照片会自动压小</span></div>
-    <p class="msg hide" id="send-msg"></p>
+
+    <!-- 交新的 -->
+    <div id="pane-new">
+      <label for="title">标题</label>
+      <input id="title" type="text" placeholder="例如：11 月自拍素材 B 段">
+      <label for="desc">一句话说明（可空）</label>
+      <textarea id="desc" placeholder="这段拍的是什么、谁剪的"></textarea>
+      <label for="coauthors">联合作者（可空，多人用逗号分隔）</label>
+      <input id="coauthors" type="text" placeholder="例如：Andrew">
+      <div class="drop">
+        <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.pptx,.docx,.xlsx,.key,.zip">
+        选文件 · 图片 / PDF / 文档 / 压缩包，单个 6MB 以内
+      </div>
+      <div class="bar" id="bar"><i></i></div>
+      <div class="row"><button id="create-btn" type="button">上传</button>
+        <span class="hint" id="create-hint">传完可以继续加文件、换封面、改标题</span></div>
+      <p class="msg hide" id="create-msg"></p>
+    </div>
+
+    <!-- 我交过的 -->
+    <div id="pane-mine" class="hide">
+      <p class="sub">点一条就能改标题、说明、封面，或者加/删文件。</p>
+      <div id="mine-list"></div>
+    </div>
+
+    <!-- 编辑一个作品 -->
+    <div id="pane-edit" class="hide">
+      <div class="cover-box" id="edit-cover">还没有封面，先用一张图片当封面吧</div>
+      <label for="e-title">标题</label>
+      <input id="e-title" type="text">
+      <label for="e-desc">一句话说明</label>
+      <textarea id="e-desc"></textarea>
+      <label for="e-coauthors">联合作者（逗号分隔）</label>
+      <input id="e-coauthors" type="text">
+      <label>文件（最多 4 个）</label>
+      <div id="e-files"></div>
+      <div class="row" id="e-addrow">
+        <label class="file-add">+ 加文件<input id="e-add-file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.pptx,.docx,.xlsx,.key,.zip"></label>
+        <label class="file-add">+ 单独传封面<input id="e-add-cover" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic"></label>
+      </div>
+      <div class="row">
+        <button id="save-btn" type="button">保存改动</button>
+        <button class="ghost" id="hide-btn" type="button">藏起来</button>
+        <button class="ghost" id="back-btn" type="button">返回列表</button>
+      </div>
+      <p class="msg hide" id="edit-msg"></p>
+    </div>
   </section>
 
   <ul class="formats">
@@ -108,27 +172,35 @@
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); };
-  var loginCard = $("#login-card"), uploadCard = $("#upload-card");
-  var loginMsg = $("#login-msg"), sendMsg = $("#send-msg");
+  var loginCard = $("#login-card"), appCard = $("#app-card");
+  var loginMsg = $("#login-msg"), createMsg = $("#create-msg"), editMsg = $("#edit-msg");
   var bar = $("#bar"), barFill = bar.querySelector("i");
+  var state = { me: null, work: null, mine: [] };
 
   function show(el, yes) { el.classList.toggle("hide", !yes); }
   function msg(el, text, kind) {
     el.textContent = text || "";
     el.className = "msg" + (kind ? " " + kind : "") + (text ? "" : " hide");
   }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function mb(n) { return (n / 1024 / 1024).toFixed(n < 1024 * 1024 ? 2 : 1) + " MB"; }
+  function isImg(f) { return f && (f.kind === "image" || /^(jpg|jpeg|png|webp|gif|heic)$/i.test(f.ext || "")); }
 
   fetch("/api/me", { credentials: "same-origin" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (me) {
-      if (me) enter(me.name);
-    })
+    .then(function (me) { if (me) enter(me.name); })
     .catch(function () {});
 
   function enter(name) {
+    state.me = name;
     $("#who-name").textContent = name;
     show(loginCard, false);
-    show(uploadCard, true);
+    show(appCard, true);
+    loadMine();
   }
 
   $("#login-btn").addEventListener("click", function () {
@@ -147,20 +219,63 @@
       })
       .catch(function () { msg(loginMsg, "网络不行，再试一次", "err"); });
   });
-
-  $("#code").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") $("#login-btn").click();
-  });
+  $("#code").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#login-btn").click(); });
 
   $("#logout-btn").addEventListener("click", function () {
     fetch("/api/logout", { method: "POST" }).finally(function () {
-      show(uploadCard, false);
-      show(loginCard, true);
+      state.me = null; state.work = null;
+      show(appCard, false); show(loginCard, true);
+      msg(loginMsg, "");
     });
   });
 
+  /* ---------- 页签 ---------- */
+  function tab(name) {
+    var isNew = name === "new";
+    $("[data-tab=new]").classList.toggle("is-on", isNew);
+    $("[data-tab=mine]").classList.toggle("is-on", !isNew);
+    show($("#pane-new"), isNew);
+    show($("#pane-mine"), !isNew);
+    show($("#pane-edit"), false);
+    if (!isNew) loadMine();
+  }
+  $("[data-tab=new]").addEventListener("click", function () { state.work = null; tab("new"); });
+  $("[data-tab=mine]").addEventListener("click", function () { state.work = null; tab("mine"); });
 
-  // 手机原图动辄 5MB 起，先压到能过的尺寸；非图片原样返回
+  /* ---------- 我的列表 ---------- */
+  function loadMine() {
+    fetch("/api/mine", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+      .then(function (d) {
+        state.mine = d.items || [];
+        $("#mine-count").textContent = state.mine.length ? "(" + state.mine.length + ")" : "";
+        renderMine();
+      })
+      .catch(function () { $("#mine-list").innerHTML = '<p class="msg err">列表读不出来，刷新试试</p>'; });
+  }
+
+  function renderMine() {
+    var host = $("#mine-list");
+    if (!state.mine.length) {
+      host.innerHTML = '<p class="sub">还没交过东西。' +
+        '切到「交新的」，传一个文件就会出现在这里。</p>';
+      return;
+    }
+    host.innerHTML = state.mine.map(function (it) {
+      var thumb = it.cover ? '<img src="' + esc(it.cover) + '" alt="">' : esc((it.ext || "file"));
+      var files = (it.files || []).length;
+      return '<div class="mine-item' + (it.hidden ? " mine-off" : "") + '" data-id="' + esc(it.id) + '">' +
+        '<div class="mine-thumb">' + thumb + "</div>" +
+        '<div class="mine-main"><b>' + esc(it.title) + "</b><small>" + files + " 个文件 · " +
+        esc(String(it.at || "").slice(0, 10)) + (it.hidden ? " · 已藏起来" : "") + "</small></div>" +
+        "</div>";
+    }).join("");
+    Array.prototype.forEach.call(host.querySelectorAll(".mine-item"), function (el) {
+      el.addEventListener("click", function () { openEditor(el.getAttribute("data-id")); });
+    });
+  }
+
+  /* ---------- 上传一个文件 ---------- */
   function shrink(file) {
     return new Promise(function (resolve) {
       if (!/^image\//.test(file.type) || file.size <= 2 * 1024 * 1024 || !window.createImageBitmap) return resolve(file);
@@ -178,58 +293,174 @@
     });
   }
 
-  $("#send-btn").addEventListener("click", function () {
+  function uploadFile(file, fields, onProgress) {
+    return shrink(file).then(function (small) {
+      return new Promise(function (resolve) {
+        var fd = new FormData();
+        Object.keys(fields || {}).forEach(function (k) { if (fields[k]) fd.append(k, fields[k]); });
+        fd.append("file", small);
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/api/upload");
+        xhr.withCredentials = true;
+        if (onProgress) xhr.upload.onprogress = function (e) {
+          if (e.lengthComputable) onProgress(e.loaded / e.total);
+        };
+        xhr.onload = function () {
+          var d = {};
+          try { d = JSON.parse(xhr.responseText); } catch (err) {}
+          resolve({ ok: xhr.status >= 200 && xhr.status < 300, status: xhr.status, d: d });
+        };
+        xhr.onerror = function () { resolve({ ok: false, status: 0, d: { error: "网络断了，重试一次" } }); };
+        xhr.send(fd);
+      });
+    });
+  }
+
+  $("#create-btn").addEventListener("click", function () {
     var file = $("#file").files[0];
     var title = $("#title").value.trim();
-    if (!title) return msg(sendMsg, "标题要填", "err");
-    if (!file) return msg(sendMsg, "还没选文件", "err");
-
-    $("#send-btn").disabled = true;
-    shrink(file).then(function (small) {
-    var fd = new FormData();
-    fd.append("title", title);
-    fd.append("desc", $("#desc").value.trim());
-    fd.append("coAuthors", $("#coauthors").value.trim());
-    fd.append("file", small);
-
-    var xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/upload");
-    xhr.withCredentials = true;
+    if (!title) return msg(createMsg, "标题要填", "err");
+    if (!file) return msg(createMsg, "还没选文件", "err");
+    var btn = $("#create-btn");
+    btn.disabled = true;
     bar.style.display = "block";
     barFill.style.transform = "scaleX(0)";
-    msg(sendMsg, "上传中…");
-
-    xhr.upload.onprogress = function (e) {
-      if (e.lengthComputable) barFill.style.transform = "scaleX(" + (e.loaded / e.total).toFixed(3) + ")";
-    };
-    xhr.onload = function () {
-      var d = {};
-      try { d = JSON.parse(xhr.responseText); } catch (err) {}
-      if (xhr.status >= 200 && xhr.status < 300) {
+    msg(createMsg, "上传中…");
+    uploadFile(file, {
+      title: title,
+      desc: $("#desc").value.trim(),
+      coAuthors: $("#coauthors").value.trim()
+    }, function (p) { barFill.style.transform = "scaleX(" + p.toFixed(3) + ")"; })
+      .then(function (r) {
+        btn.disabled = false;
         barFill.style.transform = "scaleX(1)";
-        if (d.listed === false) {
-          msg(sendMsg, "文件传上去了，但没进成果库清单，找 Shawn 说一声", "err");
-        } else {
-          msg(sendMsg, "交好了：" + d.item.title + "。几十秒后刷新成果库就能看到。", "ok");
-        }
-        $("#file").value = "";
-        $("#title").value = "";
-        $("#desc").value = "";
-        $("#coauthors").value = "";
-        $("#send-btn").disabled = false;
-      } else if (xhr.status === 401) {
-        $("#send-btn").disabled = false;
-        show(uploadCard, false);
-        show(loginCard, true);
-        msg(loginMsg, "登录过期了，重新输一次邀请码", "err");
-      } else {
-        $("#send-btn").disabled = false;
-        msg(sendMsg, d.error || "传不上去", "err");
-      }
-    };
-    xhr.onerror = function () { $("#send-btn").disabled = false; msg(sendMsg, "网络断了，重试一次", "err"); };
-    xhr.send(fd);
+        if (!r.ok) return msg(createMsg, (r.d && r.d.error) || "传不上去", "err");
+        $("#file").value = ""; $("#title").value = ""; $("#desc").value = ""; $("#coauthors").value = "";
+        msg(createMsg, "");
+        state.work = r.d.item;
+        loadMine();
+        openEditor(r.d.item.id);
+      });
+  });
+
+  /* ---------- 编辑器 ---------- */
+  function openEditor(id) {
+    var it = state.mine.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    state.work = it;
+    show($("#pane-new"), false);
+    show($("#pane-mine"), false);
+    show($("#pane-edit"), true);
+    renderEditor();
+  }
+
+  function renderEditor() {
+    var it = state.work;
+    if (!it) return;
+    $("#e-title").value = it.title || "";
+    $("#e-desc").value = it.desc || "";
+    $("#e-coauthors").value = (it.coAuthors || []).join(", ");
+    $("#hide-btn").textContent = it.hidden ? "放出来" : "藏起来";
+
+    var cover = $("#edit-cover");
+    cover.innerHTML = it.cover
+      ? '<img src="' + esc(it.cover) + '" alt="">'
+      : "还没有封面，用一张图片当封面吧";
+
+    var files = it.files || [];
+    $("#e-files").innerHTML = files.map(function (f, i) {
+      var isCover = it.cover === f.url;
+      return '<div class="file-row" data-url="' + esc(f.url) + '">' +
+        '<span class="name">' + esc(f.name || f.url.split("/").pop()) + "</span>" +
+        '<span class="size">' + mb(f.size || 0) + "</span>" +
+        (isImg(f) ? (isCover
+          ? '<span class="cover-flag">封面</span>'
+          : '<button type="button" class="ghost" data-cover="1">设为封面</button>') : "") +
+        (files.length > 1 ? '<button type="button" class="ghost" data-remove="1">删掉</button>' : "") +
+        "</div>";
+    }).join("");
+
+    Array.prototype.forEach.call($("#e-files").querySelectorAll("[data-cover]"), function (b) {
+      b.addEventListener("click", function () {
+        var row = b.closest(".file-row");
+        patchWork({ cover: row.getAttribute("data-url") }, "封面已换");
+      });
     });
+    Array.prototype.forEach.call($("#e-files").querySelectorAll("[data-remove]"), function (b) {
+      b.addEventListener("click", function () {
+        var row = b.closest(".file-row");
+        if (!confirm("把这个文件从作品里删掉？删了就找不回来了。")) return;
+        patchWork({ removeFile: row.getAttribute("data-url") }, "已删掉");
+      });
+    });
+    show($("#e-addrow"), true);
+  }
+
+  function patchWork(patch, okText) {
+    patch.id = state.work.id;
+    return fetch("/api/work", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(patch)
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) { msg(editMsg, (res.d && res.d.error) || "没改成", "err"); return false; }
+        state.work = res.d.item;
+        renderEditor();
+        msg(editMsg, okText || "改好了", "ok");
+        loadMine();
+        return true;
+      })
+      .catch(function () { msg(editMsg, "网络断了，再试一次", "err"); return false; });
+  }
+
+  $("#save-btn").addEventListener("click", function () {
+    patchWork({
+      title: $("#e-title").value.trim(),
+      desc: $("#e-desc").value.trim(),
+      coAuthors: $("#e-coauthors").value.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean)
+    }, "已保存");
+  });
+
+  $("#hide-btn").addEventListener("click", function () {
+    patchWork({ hidden: !state.work.hidden }, state.work.hidden ? "已放出来" : "已藏起来");
+  });
+
+  $("#back-btn").addEventListener("click", function () {
+    state.work = null;
+    show($("#pane-edit"), false);
+    tab("mine");
+  });
+
+  $("#e-add-file").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    msg(editMsg, "追加中…");
+    uploadFile(file, { workId: state.work.id, role: "file" })
+      .then(function (r) {
+        e.target.value = "";
+        if (!r.ok) return msg(editMsg, (r.d && r.d.error) || "没传上去", "err");
+        state.work = r.d.item;
+        renderEditor();
+        msg(editMsg, "文件加好了", "ok");
+        loadMine();
+      });
+  });
+
+  $("#e-add-cover").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    msg(editMsg, "封面上传中…");
+    uploadFile(file, { workId: state.work.id, role: "cover" })
+      .then(function (r) {
+        e.target.value = "";
+        if (!r.ok) return msg(editMsg, (r.d && r.d.error) || "封面没传上去", "err");
+        state.work = r.d.item;
+        renderEditor();
+        msg(editMsg, "封面换好了", "ok");
+        loadMine();
+      });
   });
 })();
 </script>

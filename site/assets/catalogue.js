@@ -39,7 +39,11 @@
 
   // 上传作品用 ?up=<id>（id 可能被截断，不能从 key 还原），静态作品用 ?k=<slug>
   function resolveUrl(w, i) {
-    if (w && w.upId) return "preview?up=" + encodeURIComponent(w.upId);
+    if (w && w.upId) {
+      // 有封面或已转成翻页预览才进阅读器；都没有就直接开原文件
+      if (!w.preview && !w.cover && w.href) return w.href;
+      return "preview?up=" + encodeURIComponent(w.upId);
+    }
     return "preview?k=" + encodeURIComponent(keyOf(w, i));
   }
 

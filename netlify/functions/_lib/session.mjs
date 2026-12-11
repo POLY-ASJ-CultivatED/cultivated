@@ -222,3 +222,49 @@ export async function writeManifest(data, sha) {
     sha
   );
 }
+
+/* ---------------- 作品（v2：一个作品多个文件 + 封面） ---------------- */
+
+export const MAX_FILES = 4;
+
+// 老条目是「一个文件」：url/kind/ext/size；新条目是 files[] + cover。读的时候统一成新的形状。
+export function normalizeItem(it) {
+  if (!it || typeof it !== "object") return it;
+  if (!Array.isArray(it.files)) {
+    it.files = it.url
+      ? [{ url: it.url, name: it.file || "", ext: it.ext || "", kind: it.kind || "", size: it.size || 0 }]
+      : [];
+  }
+  if (it.cover === undefined) it.cover = it.kind === "image" ? it.url || null : null;
+  if (it.hidden === undefined) it.hidden = false;
+  return it;
+}
+
+export function isImageFile(f) {
+  return !!f && (f.kind === "image" || /^(jpg|jpeg|png|webp|gif|heic)$/i.test(f.ext || ""));
+}
+
+// 读-改-写清单，带重试：两个人同时交东西时，后写的会重读再改，不会互相覆盖。
+export async function mutateManifest(mutator, message) {
+  for (let i = 0; i < 4; i++) {
+    const { data, sha } = await readJson("uploads/index.json");
+    if (!Array.isArray(data.items)) data.items = [];
+    data.items = data.items.map(normalizeItem);
+    const out = mutator(data.items);
+    if (!out || out.ok === false) return { ok: false, reason: (out && out.reason) || "改不了" };
+    const body = Buffer.from(JSON.stringify(data, null, 1) + "\n", "utf8").toString("base64");
+    if (await putFile("uploads/index.json", body, message, sha)) return { ok: true, value: out.value };
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return { ok: false, reason: "清单写不进去，稍后再试" };
+}
+
+// 一次请求里判断身份：组员（cookie）或站长（admin cookie）
+export async function whoIs(request) {
+  const s = await readSession(request);
+  if (s) return { name: s.name, admin: false };
+  const admin = await readAdmin(request);
+  if (admin) return { name: "站长", admin: true };
+  return null;
+}
+

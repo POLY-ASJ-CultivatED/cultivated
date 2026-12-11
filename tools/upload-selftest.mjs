@@ -50,6 +50,12 @@ async function main() {
   const adm = await req("/api/admin/login", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
   add("管理页缺少口令被拒", adm.status === 400 || adm.status === 401, "HTTP " + adm.status);
 
+  // 5b. 我的作品 / 改作品：未登录要拒绝
+  const mineList = await req("/api/mine");
+  add("/api/mine 未登录返回 401", mineList.status === 401, "HTTP " + mineList.status);
+  const workEdit = await req("/api/work", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  add("/api/work 未登录返回 401", workEdit.status === 401, "HTTP " + workEdit.status);
+
   // 6. 反馈接口只对线上站点放开跨域（改名后最容易断的一条）
   const pre = await req("/api/feedback", { method: "OPTIONS", headers: { origin: SITE } });
   add("反馈预检放行线上站点", pre.headers.get("access-control-allow-origin") === SITE, "ACAO=" + (pre.headers.get("access-control-allow-origin") || "无"));
