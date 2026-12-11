@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://poly-asj-cultivated.github.io/cultivated/">
+  <a href="https://poly-asj.github.io/cultivated/">
     <img src="assets/readme/hero.svg" alt="CultivatED — 一张账页：戴陶土色圆点的站名，标题 Carbon cuts, made checkable，右侧三条数字：9–11 月 57 次骑行共 ¥73.10、11 月每天 6,504 步、9 到 11 月打车支出下降 69%，右上角戳记 CHECKABLE / EVIDENCE 3 / 8" width="100%">
   </a>
 </p>
@@ -7,8 +7,8 @@
 <h3 align="center">一所学校的碳账本：8 个人、4 项任务、8 个月，把减碳做成能核对的东西</h3>
 
 <p align="center">
-  <a href="https://poly-asj-cultivated.github.io/cultivated/"><b>打开线上站点</b></a> ·
-  <a href="https://poly-asj-cultivated.github.io/cultivated/changelog.html">更新日志</a> ·
+  <a href="https://poly-asj.github.io/cultivated/"><b>打开线上站点</b></a> ·
+  <a href="https://poly-asj.github.io/cultivated/changelog.html">更新日志</a> ·
   <a href="#我们怎么实现的">我们怎么实现的</a> ·
   <a href="#还缺什么">还缺什么</a>
 </p>

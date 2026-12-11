@@ -33,7 +33,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROJECT = path.resolve(HERE, "..");
 const SOURCE = path.join(PROJECT, "site");
 const PUBLISH = "/root/workspace/cultivated-site";
-const LIVE = "https://poly-asj-cultivated.github.io/cultivated";
+const LIVE = "https://poly-asj.github.io/cultivated";
 const LOCAL = process.env.CE_SHOOT_BASE || "http://127.0.0.1:8899/site";
 const BUILD_FILE = path.join(HERE, ".build-number");
 // 页面名单改成自动扫描：site 下所有 .html（含 artifacts/ 等子目录）都算一页。

@@ -16,6 +16,26 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 新增 site/files/evidence/bills/ 14 张切片图；assets/app.js 加级联切换，支持 #rides / #steps 锚点直达。
 - 校验：node tools/ce.mjs check 绿（17 个测试）；check-design.mjs 121 个 token 全绿；无头浏览器实测三层点击、9 张账单图全部加载、无 JS 报错。
 
+同版本修复：URL 结构与命名（构建 265）
+
+- 部署脚本的线上地址跟上组织改名：tools/ce.mjs 的 LIVE 从 poly-asj-cultivated.github.io 改为 poly-asj.github.io；页脚模板、team 页与其余页面里的 GitHub 地址一并换到 Poly-ASJ。不修的话 deploy 最后一步会轮询一个已 404 的域名，发布成功也报失败。
+- Food / World 两个阶段页的「看完整故事」原本都指向 Climate 的故事（复制页面时没改），改为各自的 full-story；这两页的完整故事此前入链为 0。
+- 全站 29 处 href 去掉 .html 后缀，与导航、页脚的裸地址写法统一；改前逐个验证目标文件存在。
+- admin.html：自带导航的「作品库」改用主站词表键 k0442「成果库」，并加 noindex；k1226 成为死词（未清理）。
+- team.html：仓库结构段按磁盘真实结构重写（原来写的 story-our-climate.html 不存在，更新日志停在 v118）；k1003 从「看这 118 版」改为「看每一版」，兜底已同步。
+- 删空的 site/files/leo-andrew-paper/；room/ 未入 git、bike2/ 与 preview/cn、preview/en 零引用但保留，数据等确认后再删。
+- 校验：node tools/ce.mjs check 绿（17 个测试文件、链接完整、JS 语法、CSS 配平、文案无残留）。
+
+同版本修复：URL 结构与命名（构建 265）
+
+- 部署脚本的线上地址跟上组织改名：tools/ce.mjs 的 LIVE 从 poly-asj-cultivated.github.io 改为 poly-asj.github.io；页脚模板、team 页与其余页面里的 GitHub 地址一并换到 Poly-ASJ。不修的话 deploy 最后一步会轮询一个已 404 的域名，发布成功也报失败。
+- Food / World 两个阶段页的「看完整故事」原本都指向 Climate 的故事（复制页面时没改），改为各自的 full-story；这两页的完整故事此前入链为 0。
+- 全站 29 处 href 去掉 .html 后缀，与导航、页脚的裸地址写法统一；改前逐个验证目标文件存在。
+- admin.html：自带导航的「作品库」改用主站词表键 k0442「成果库」，并加 noindex；k1226 成为死词（未清理）。
+- team.html：仓库结构段按磁盘真实结构重写（原来写的 story-our-climate.html 不存在，更新日志停在 v118）；k1003 从「看这 118 版」改为「看每一版」，兜底已同步。
+- 删空的 site/files/leo-andrew-paper/；room/ 未入 git、bike2/ 与 preview/cn、preview/en 零引用但保留，数据等确认后再删。
+- 校验：node tools/ce.mjs check 绿（17 个测试文件、链接完整、JS 语法、CSS 配平、文案无残留）。
+
 ## 0.9.5 — 2026-12-08
 
 首页第三节换成行式家族（构建 261）：
