@@ -221,3 +221,31 @@ Access 的好处是：**登录这件事不用我们写**，Cloudflare 在门口�
 - 删除/隐藏走 GitHub API 直接提交，会和本地未推送的部署提交分叉，
   再部署时会 `Not possible to fast-forward`。处理：`git reset --soft origin/main` 后重提。
 - GitHub Pages 有 CDN 延迟：删了文件，`raw/` 地址还会 200 一阵，属正常。
+## 十四、2026-12-11 现状与收尾
+
+通道**已经建好并在线**（Netlify），不是「只写没搭」：
+
+- 地址 `https://cultivated-upload.netlify.app/`，国内可直连；邀请码登录，单文件 6MB。
+- 上传写进主站仓库 `main` 的 `uploads/raw/` 与 `uploads/index.json`；主站 deploy 用 `KEEP` 保住这两个目录。
+- PPTX / DOCX / XLSX / Key 由 `convert.yml` 调 `tools/convert.mjs` 转成逐页图。
+- 站长页 `/admin.html` 可隐藏、删除。
+- **拦路的是没人用**：清单长期为空（0 条），说明问题在「不知道怎么用」，不在技术。
+
+这一轮的改动：
+
+| 改动 | 为什么 |
+| --- | --- |
+| 上传页加「要码 → 传 → 等」三步说明，去掉「视频也能传」的误导，改说「视频发 Shawn」 | 6MB 卡死视频，写着能传只会让人白等 |
+| 成功提示改成「几十秒后刷新成果库就能看到」；清单没写进去时显示半成功警告 | 以前 `listed:false` 也报「交好了」，站上却不出现 |
+| `feedback.mjs` 放行来源改成 `https://poly-asj.github.io`（旧域名留一档） | 站点改名后**反馈表单已经坏了**，跨域被拒 |
+| `session.mjs` 仓库名改 `Poly-ASJ/cultivated`；Issue 通知链接改 `/artifacts/` | 旧组织名 + 已经不存在的 works.html |
+| 新增 `tools/upload-selftest.mjs`，11 项公开检查（含跨域），可带邀请码跑真登录 | 坏了没人知道；也让「通道到底通不通」有一句话的答案 |
+| 新增 `.github/workflows/upload-health.yml`，每天 06:00 自测 | 同上，自动盯 |
+| 主站成果库的「组员入口」下补一句「需要邀请码；照片、PDF、PPT 直接传，视频发给 Shawn」 | 入口旁边就该说清门槛 |
+| 新增 `docs/上传通道运维.md` | 发码、换 `SESSION_SECRET`、故障对照、发布纪律都写在一处 |
+
+还没做（要你拍板）：
+
+- 想把 6MB 抬上去（比如 25MB）要先确认 Netlify 函数体积上限与仓库写入耗时，现在按 6MB 兜底。
+- 视频仍然人工：微信发 Shawn，他放进 `site/files/` 再部署。
+

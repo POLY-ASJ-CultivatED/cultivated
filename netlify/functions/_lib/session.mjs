@@ -1,7 +1,7 @@
 // 共用：会话签名、邀请码、GitHub 写入
 // 运行时：Netlify Functions v2（标准 Request/Response）
 
-export const REPO = process.env.REPO || "POLY-ASJ-CultivatED/cultivated";
+export const REPO = process.env.REPO || "Poly-ASJ/cultivated";
 const BRANCH = process.env.BRANCH || "main";
 const COOKIE = "ce_sess";
 const MAX_DAYS = 90;
@@ -146,7 +146,7 @@ export async function notify(item) {
     `**时间**：${item.at}`,
     `**文件**：\`${item.url}\``,
     "",
-    `直接看：[作品库](https://poly-asj-cultivated.github.io/cultivated/works.html)`
+    `直接看：[成果库](https://poly-asj.github.io/cultivated/artifacts/)`
   ].filter(Boolean).join("\n");
 
   const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {

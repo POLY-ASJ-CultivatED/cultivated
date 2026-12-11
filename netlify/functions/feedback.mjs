@@ -6,8 +6,9 @@ export const config = { path: "/api/feedback", method: ["POST", "OPTIONS"] };
 
 // 只放行线上站点来源：预检和应答都带 ACAO；其他来源不回显，也不写 `*`。
 // 本地预览不再放行，浏览器里试反馈会拿不到跨域头，属预期。
-const SITE_ORIGIN = "https://poly-asj-cultivated.github.io";
-const ALLOWED_ORIGINS = new Set([SITE_ORIGIN]);
+const SITE_ORIGIN = "https://poly-asj.github.io";
+const LEGACY_ORIGIN = "https://poly-asj-cultivated.github.io";   // 组织改名前的地址，仍可能有人从旧标签页提交
+const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, LEGACY_ORIGIN]);
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
 

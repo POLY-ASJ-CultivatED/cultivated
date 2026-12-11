@@ -3191,4 +3191,9 @@ window.CE_CONTENT = {
 "zh": "9–12 月的交通账单，按商家拆开；金额和日期都照原图。",
 "en": "Transport bills from September to December, split by merchant; amounts and dates are as they appear in the screenshots."
 }
+,
+"k1567": {
+"zh": "需要邀请码；照片、PDF、PPT 直接传，视频发给 Shawn。",
+"en": "Needs an invite code. Photos, PDFs and slides go straight in; send videos to Shawn."
+}
 };

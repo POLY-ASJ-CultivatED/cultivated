@@ -12,6 +12,7 @@ node_bundler = "esbuild"
 [build]
 publish = "/sdcard/CultivatED/netlify/public"
 publishOrigin = "config"
+base = "/sdcard/CultivatED/netlify"
 functions = "/sdcard/CultivatED/netlify/functions"
 
 [build.environment]

@@ -6,6 +6,20 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.9.7 — 2026-12-11
+
+上传通道收尾：修好反馈跨域、补使用说明、加自测（构建 267）。
+
+- 修 bug：站点改名后 feedback.mjs 只放行旧域名 poly-asj-cultivated.github.io，线上反馈表单的跨域预检一直被打回。放行来源改为 https://poly-asj.github.io，旧域名保留一档。
+- 上传页重写说明：标题下加「要码 → 传 → 等」三步；删掉「视频也能传」的误导（6MB 卡死视频），改成「视频和超大文件发 Shawn」；成功提示改成「几十秒后刷新成果库就能看到」；清单没写进去时显示半成功警告（以前 listed:false 也报「交好了」）。
+- upload.mjs：体积提示用真实上限常量；写仓库异常带上原因；半成功返回 warning。
+- session.mjs：仓库名改 Poly-ASJ/cultivated；上传通知里的链接从旧域名 + 不存在的 works.html 改成 /artifacts/。
+- 新增 tools/upload-selftest.mjs：11 项公开检查（路由、鉴权、跨域），带 CE_UPLOAD_CODE 可跑真登录；新增 .github/workflows/upload-health.yml 每天 06:00 跑一次。
+- 主站成果库「组员入口」下补一句门槛说明（k1567，中英各一）。
+- 新增 docs/上传通道运维.md：发码、换密钥、故障对照、发布纪律。
+- 上传站已用 Netlify CLI 发布（3 个文件 + 9 个函数）；自测 11 项全过。
+- 校验：node --test netlify/tests/*.test.mjs 10 项全过；node --test tools/tests/*.test.mjs 112 项全过；node tools/ce.mjs check 绿。
+
 ## 0.9.6 — 2026-12-10
 
 原始记录页改三层分类，账单按商家拆开（构建 264）：

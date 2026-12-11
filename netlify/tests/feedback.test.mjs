@@ -33,7 +33,7 @@ registerHooks({
   }
 });
 
-const SITE_ORIGIN = "https://poly-asj-cultivated.github.io";
+const SITE_ORIGIN = "https://poly-asj.github.io";
 const FOREIGN_ORIGIN = "https://evil.example";
 
 const feedback = await import("../functions/feedback.mjs");
@@ -72,7 +72,7 @@ const valid = {
   name: "Private Name",
   contact: "private@example.test",
   message: "The Artifacts filter is confusing.",
-  source: "works.html",
+  source: "artifacts/",
   lang: "en",
   website: ""
 };

@@ -45,6 +45,12 @@
   .hint{font-size:12.5px;color:var(--faint);margin-top:10px}
   .hide{display:none!important}
   a{color:var(--accent)}
+  ol.steps{margin:0 0 24px;padding:0;list-style:none;counter-reset:step;display:grid;gap:9px}
+  ol.steps li{position:relative;padding-left:28px;font-size:14px;color:var(--muted)}
+  ol.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:2px;
+    width:19px;height:19px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;
+    line-height:19px;text-align:center}
+  ol.steps b{color:var(--ink);font-weight:600}
   ul.formats{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
   ul.formats li{margin:2px 0}
 #netlify-badge{display:none!important}
@@ -56,13 +62,19 @@
   <h1>交一份东西上来</h1>
   <p class="lede">交完直接出现在作品库里，不用等我。标题写清楚是什么，别人一眼能懂。</p>
 
+  <ol class="steps">
+    <li><b>要码</b>：找 Shawn 要一个邀请码，一人一个，这台手机会记住 90 天。</li>
+    <li><b>传</b>：选文件、填标题。标题会原样出现在作品卡上，别写「最终版」「新建」。</li>
+    <li><b>等</b>：传完几十秒到几分钟，成果库里就会出现；交错了找 Shawn 撤下，不用自己删。</li>
+  </ol>
+
   <!-- 登录 -->
   <section class="card" id="login-card">
     <label for="code">组内邀请码</label>
     <input id="code" type="text" inputmode="latin" autocomplete="one-time-code" placeholder="例如 A7F2-9K3Q">
     <div class="row"><button id="login-btn">进去</button></div>
     <p class="msg err hide" id="login-msg"></p>
-    <p class="hint">邀请码找 Shawn 要，一人一个。进去之后这台手机会记住 90 天。</p>
+    <p class="hint">没有码、或者码失效了，找 Shawn 要新的。换手机也要重新输一次。</p>
   </section>
 
   <!-- 上传 -->
@@ -77,8 +89,8 @@
     <input id="coauthors" type="text" placeholder="例如：Andrew">
     <p class="hint">联合作者必须是组内成员；提交后会显示为「你 + 联合作者」。</p>
     <div class="drop">
-      <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.mp4,.webm,.mov,.pptx,.docx,.xlsx,.key,.zip">
-      也可以直接把文件选进来 · 图片 / PDF / 视频 / PPTX
+      <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.pdf,.pptx,.docx,.xlsx,.key,.zip">
+      选文件 · 图片 / PDF / 文档 / 压缩包，单个 6MB 以内
     </div>
     <div class="bar" id="bar"><i></i></div>
     <div class="row"><button id="send-btn">上传</button>
@@ -87,9 +99,9 @@
   </section>
 
   <ul class="formats">
-    <li>图片、PDF：站上能直接看</li>
-    <li>PPTX / DOCX / 表格：先给下载，之后我补预览</li>
-    <li>视频很大，传之前先问一句，别白等</li>
+    <li>图片：会自动压到 2000px，手机原图直接传就行</li>
+    <li>PDF：站上能逐页翻；PPTX / DOCX / 表格：先能下载，我另外补翻页预览</li>
+    <li>视频和超大文件（超过 6MB）：微信直接发 Shawn，别在这里等</li>
   </ul>
 </div>
 
@@ -195,7 +207,11 @@
       try { d = JSON.parse(xhr.responseText); } catch (err) {}
       if (xhr.status >= 200 && xhr.status < 300) {
         barFill.style.transform = "scaleX(1)";
-        msg(sendMsg, "交好了：" + d.item.title + "（" + d.item.kind + "）", "ok");
+        if (d.listed === false) {
+          msg(sendMsg, "文件传上去了，但没进成果库清单，找 Shawn 说一声", "err");
+        } else {
+          msg(sendMsg, "交好了：" + d.item.title + "。几十秒后刷新成果库就能看到。", "ok");
+        }
         $("#file").value = "";
         $("#title").value = "";
         $("#desc").value = "";

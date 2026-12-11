@@ -1,0 +1,17 @@
+name: upload-health
+# 上传通道每天自测一次：不登录也能查的路由、鉴权、跨域。挂了会在 Actions 里红。
+# 手动跑：Actions → upload-health → Run workflow（想连真登录就自己加 CE_UPLOAD_CODE 环境变量）。
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 22 * * *"   # UTC 22:00 = 北京时间 06:00
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 上传通道自测
+        run: node tools/upload-selftest.mjs
