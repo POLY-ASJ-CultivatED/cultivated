@@ -553,13 +553,22 @@ a:focus-visible, button:focus-visible {
   padding: var(--sp-3) var(--sp-20);
   font-size: var(--fs-body, 15px);
   font-weight: 500;
-  border: 1px solid transparent;
+  /* 裸 .btn = 次要按钮：--surface 底 + --line 边（DESIGN-SYSTEM.md §8）。
+     此前这里只有一条透明边、也没有底色，成果库页头「跳到当前阶段」掉回了浏览器默认灰按钮。 */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
   transition: background var(--m-move, 200ms), border-color var(--m-move, 200ms), color var(--m-move, 200ms), transform var(--m-move, 200ms);
 }
 .btn:active { transform: scale(0.99); }
-.btn-lime { background: var(--ink); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: #000; } }
+/* 次按钮悬停：只提边框亮度，不做位移 */
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.btn-lime):not(.btn-ghost):hover { border-color: var(--line-strong); }
+}
+.btn-lime { background: var(--ink); border-color: var(--ink); color: var(--bg); } @media (hover: hover) and (pointer: fine) { .btn-lime:hover { background: #000; } }
 
 .btn-ghost {
+  background: transparent;
   border-color: transparent;
   color: var(--ink-soft);
   padding-inline: var(--sp-1);
