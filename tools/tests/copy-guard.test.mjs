@@ -19,14 +19,14 @@ function fixture() {
     path.join(dir, "index.html"),
     [
       '<a href="./">Home</a>',
-      '<a href="evidence">Evidence</a>',
+      '<a href="paper-trail">Paper trail</a>',
       '<a href="artifacts">Artifacts</a>',
       '<a class="about-link" href="team">About us</a>',
       '<link rel="stylesheet" href="assets/style.css">',
       '<script src="assets/app.js"></script>',
     ].join("\n")
   );
-  for (const p of ["evidence.html", "artifacts.html", "team.html"]) {
+  for (const p of ["paper-trail.html", "artifacts.html", "team.html"]) {
     write(path.join(dir, p), '<link rel="stylesheet" href="assets/style.css">');
   }
   write(path.join(dir, "assets", "style.css"), "body { color: #333; }\n");

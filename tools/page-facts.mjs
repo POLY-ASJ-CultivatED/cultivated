@@ -16,15 +16,27 @@ const pages = [];
 
 const strip = (s) => s.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const hrefs = (s) => [...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !/^(https?:|mailto:|#|javascript:)/.test(h));
+const baseOf = (s) => (s.match(/<base[^>]*href="([^"]*)"/i) || [null, "./"])[1];
+// 干净地址要回落到磁盘上的真实页面：x -> x.html 或 x/index.html
+const resolvePage = (target) => {
+  if (target.endsWith(".html")) return target;
+  if (fs.existsSync(path.join(SITE, target + ".html"))) return target + ".html";
+  if (fs.existsSync(path.join(SITE, target, "index.html"))) return path.join(target, "index.html");
+  return null;
+};
 
 const rows = [];
 const inbound = new Map();
 for (const file of pages) {
   const src = fs.readFileSync(file, "utf8");
   const rel = file.replace(/^site\//, "");
+  const base = baseOf(src);
   for (const h of hrefs(src)) {
-    const target = path.normalize(path.join(path.dirname(rel), h.split("#")[0])).replace(/^\.\//, "");
-    if (target.endsWith(".html")) inbound.set(target, (inbound.get(target) || 0) + 1);
+    const raw = h.split("#")[0].split("?")[0];
+    if (!raw) continue;
+    const joined = path.normalize(path.join(path.dirname(rel), base, raw)).replace(/^\.\//, "");
+    const target = resolvePage(joined);
+    if (target) inbound.set(target, (inbound.get(target) || 0) + 1);
   }
   const title = (src.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1];
   const h1 = (src.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1];

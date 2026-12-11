@@ -36,6 +36,17 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 删空的 site/files/leo-andrew-paper/；room/ 未入 git、bike2/ 与 preview/cn、preview/en 零引用但保留，数据等确认后再删。
 - 校验：node tools/ce.mjs check 绿（17 个测试文件、链接完整、JS 语法、CSS 配平、文案无残留）。
 
+同版本第三改：URL 结构重排（构建 266）
+
+- 纸迹统一到 /paper-trail：evidence.html 搬成 paper-trail/index.html（补 <base href="../">），旧 /evidence 留跳转桩。
+- 成果库列表页从 artifacts.html 搬进 artifacts/index.html，消除「页面与同名目录并存」的歧义；/artifacts 地址不变。
+- 三个阶段页从 artifacts/our-* 搬到 stages/our-*（它们是阶段页，不是成果），6 个旧地址各留跳转桩。
+- 顶栏/页脚模板、admin 自带导航、app.js 的 evidence#raw 与预取列表、mission.js 的返回链接同步到新地址。
+- 工具链同步：validators 导航断言、sync-shell 的 TABS/TARGETS/activeTab、ce.mjs 截图页表、check-site 窄屏页表、page-facts 的干净地址回落、3 个测试夹具。
+- team 页仓库结构、README、AGENTS.md 的路径示例同步；AGENTS.md 事实口径的域名改成新地址。
+- 校验：node --test tools/tests/*.test.mjs 112 项全过；node tools/ce.mjs check 绿。
+- 兼容：/evidence 与 /artifacts/our-* 共 7 个旧地址由跳转桩兜住；/artifacts.html 不再单独存在（站内早已不用该写法）。
+
 ## 0.9.5 — 2026-12-08
 
 首页第三节换成行式家族（构建 261）：

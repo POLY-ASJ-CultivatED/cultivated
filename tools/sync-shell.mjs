@@ -16,29 +16,29 @@ import path from "node:path";
 import { applyBlocks, runCli } from "./lib/partial-sync.mjs";
 
 const PROJECT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const TABS = ["index", "evidence", "artifacts"];
+const TABS = ["index", "paper-trail", "artifacts"];
 
 export const TARGETS = [
   "index.html",
-  "evidence.html",
-  "artifacts.html",
+  "paper-trail/index.html",
+  "artifacts/index.html",
   "mission.html",
   "changelog.html",
   "feedback.html",
   "team.html",
-  "artifacts/our-climate.html",
-  "artifacts/our-food.html",
-  "artifacts/our-world.html",
-  "artifacts/our-climate/full-story.html",
-  "artifacts/our-food/full-story.html",
-  "artifacts/our-world/full-story.html",
+  "stages/our-climate.html",
+  "stages/our-food.html",
+  "stages/our-world.html",
+  "stages/our-climate/full-story.html",
+  "stages/our-food/full-story.html",
+  "stages/our-world/full-story.html",
   "paper-trail/raw-records.html"
 ];
 
 // 当前页该点亮哪个 tab：artifacts/ 下的页面与气候故事页算「成果库」，原始记录页算「纸迹」
 export function activeTab(page) {
-  if (page.startsWith("artifacts/")) return "artifacts";
-  if (page.startsWith("paper-trail/")) return "evidence";
+  if (page.startsWith("artifacts/") || page.startsWith("stages/")) return "artifacts";
+  if (page.startsWith("paper-trail/")) return "paper-trail";
   const base = path.posix.basename(page).replace(/\.html$/, "");
   return TABS.includes(base) ? base : "";
 }

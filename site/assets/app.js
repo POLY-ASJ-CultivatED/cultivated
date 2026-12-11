@@ -481,7 +481,7 @@
       acts += '<span class="act go">' + esc(t(T.open)) + " →</span>";
     }
     if (w.preview && w.preview.kind === "pdf") {
-      acts += '<a class="act ev" href="evidence#raw">' + esc(t("k0534")) + "</a>";
+      acts += '<a class="act ev" href="paper-trail#raw">' + esc(t("k0534")) + "</a>";
     }
     if (w.downloads) {
       acts += w.downloads
@@ -738,7 +738,7 @@
   }
   function prefetchIdle() {
     try {
-      var pages = ["story-our-climate", "evidence", "artifacts", "team", "feedback"]
+      var pages = ["paper-trail/index", "artifacts/index", "team", "feedback"]
       var run = function () {
         try {
           pages.forEach(function (url) {

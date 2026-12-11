@@ -53,8 +53,8 @@
 | 页面 | 它只管一件事 |
 | --- | --- |
 | `index.html` 首页 | 四个数字、最近三件成品、三个阶段进度、往下的入口 |
-| `evidence.html` 纸迹 | 钱花在哪、出行方式、可交出的材料、原始记录。只公开交通相关的账，截图按时间和商户一笔笔归类，页头小计对得上 |
-| `artifacts.html` 成果库 | 7 件作品，做完的和没做的都在，各标状态；PPTX 能翻页、能下载 |
+| `paper-trail/index.html` 纸迹 | 钱花在哪、出行方式、可交出的材料、原始记录。只公开交通相关的账，截图按时间和商户一笔笔归类，页头小计对得上 |
+| `artifacts/index.html` 成果库 | 7 件作品，做完的和没做的都在，各标状态；PPTX 能翻页、能下载 |
 | `mission.html` 任务 | 四项任务详情，按「手册原文 → 我们的理解 → 计划 → 成果」四段排 |
 | `story-our-climate.html` 完整故事 | 比汇报稿细：谁做了什么、数字从哪来、哪里还没做到 |
 | `team.html` 关于我们 | 八个人怎么分工、四个阶段走到哪、谁在维护这个站 |
@@ -169,7 +169,7 @@ python3 -m http.server 8917        # 在仓库根，打开 http://127.0.0.1:8917
 node tools/ce.mjs check            # 自检：版本、链接、JS 语法、CSS 配平、文案残留
 node tools/ce.mjs pending          # 会动哪些文件（忽略发布时补的版本号后缀）
 node tools/ce.mjs status           # 版本、锁、并行会话、发布副本状态
-node tools/ce.mjs probe evidence.html   # 某页真实渲染：标题、tab、高亮块、眉标
+node tools/ce.mjs probe paper-trail/index.html   # 某页真实渲染：标题、tab、高亮块、眉标
 ```
 
 端口别挑 8765 和 8899，这两个被占过，服务起不来只报一行 `OSError`。关服务别写 `pkill -f "http.server 8765"`，它会匹配到执行它的那条命令、静默不执行；写成 `pkill -f "[h]ttp.server 8917"`，或者按 PID 关。

@@ -21,7 +21,7 @@
    写之前先看该写哪个号：`node tools/ce.mjs changelog --next`；同一个版本号出现两次会被 `check` 直接拦下。给人看的摘要仍写在 `site/changelog.html`。
    发布前想看会动哪些文件：`node tools/ce.mjs pending`（忽略发布时补的版本号后缀，只列真改动）；
    开工前想看全局状态：`node tools/ce.mjs status`（版本、锁、并行会话、发布副本）；想看某页真实渲染：
-   `node tools/ce.mjs probe evidence.html [--nojs]`（标题、当前 tab、高亮块位置、眉标文本，`--nojs` 关脚本）。
+   `node tools/ce.mjs probe paper-trail/index.html [--nojs]`（标题、当前 tab、高亮块位置、眉标文本，`--nojs` 关脚本）。
    版本号被别的会话顶掉时：`node tools/ce.mjs changelog --renumber v177` 自动改号并挪到最前（重复条目会被去掉）。
    部署仓库是生成物：推送被拒时 `deploy` 会自动对齐远端、按源目录整棵重建再推（不 merge），版本号也取远端已发的号 +1；
    真要手动救，别 rebase，`git -C /root/workspace/cultivated-site reset --hard origin/main` 后重跑 deploy。
@@ -47,7 +47,7 @@
    `python3 tools/check_decks.py` 会拦写死值，`node tools/verify-decks.mjs` 会确认画面没变。
 
 事实口径（别再从记忆里推）：英文版是**主版本**、中文版是给同学/中文老师的简读版；网站默认语言英文；
-证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://poly-asj-cultivated.github.io/cultivated/`）。
+证据里出现人脸必须打码；部署只有 GitHub Pages 一处（`https://poly-asj.github.io/cultivated/`）。
 
 ## 并发会话与工作树（2026-12 立）
 
