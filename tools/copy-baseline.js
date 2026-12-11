@@ -1678,8 +1678,8 @@ window.CE_CONTENT = {
 "en": "Every claim on a page should be one click away from what backs it."
 },
 "k1003": {
-"zh": "看这 118 版改了什么 →",
-"en": "See what changed across 118 versions →"
+"zh": "看每一版改了什么 →",
+"en": "See what changed in every version →"
 },
 "k1004": {
 "zh": "代码在 GitHub 上",

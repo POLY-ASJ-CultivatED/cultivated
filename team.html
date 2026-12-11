@@ -10,8 +10,8 @@
 <meta name="description" content="CultivatED 关于我们：八个人、四项任务与四个阶段。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c2603c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="assets/style.css?v=264">
-  <link rel="stylesheet" href="assets/motion.css?v=264">
+<link rel="stylesheet" href="assets/style.css?v=265">
+  <link rel="stylesheet" href="assets/motion.css?v=265">
 </head>
 <body>
 
@@ -111,7 +111,7 @@
         页面上每句话，都要能被点开核对。
       </p>
       <p class="who-links">
-        <a class="act" href="changelog.html" data-i18n="k1003">看这 118 版改了什么 →</a>
+        <a class="act" href="changelog" data-i18n="k1003">看每一版改了什么 →</a>
       </p>
     </div>
 
@@ -120,18 +120,23 @@
       <p data-i18n="k1005">
         仓库是公开的，页面、样式、脚本、数据和检查工具都在里面；想核对某个数字怎么来的，可以直接翻源码。
       </p>
-      <p><a class="act" href="https://github.com/POLY-ASJ-CultivatED/cultivated" target="_blank" rel="noopener">github.com/POLY-ASJ-CultivatED/cultivated ↗</a></p>
+      <p><a class="act" href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener">github.com/Poly-ASJ/cultivated ↗</a></p>
 
       <h4 data-i18n="k1006">仓库结构</h4>
       <pre class="repo-tree">cultivated/              仓库根目录就是站点本身
 ├── index.html           首页：数字、作品卡、入口
 ├── evidence.html        纸迹：账目、截图、原始记录
-├── artifacts.html           成果库：按三个阶段分组
-├── story-our-climate.html           完整故事：图文与图表
+├── paper-trail/         原始记录：账单、骑行的逐条明细
+├── artifacts.html       成果库：按三个阶段分组
+├── artifacts/           各阶段页面
+│   ├── our-climate      阶段 01：页面与完整故事
+│   ├── our-food         阶段 02：页面与完整故事
+│   └── our-world        阶段 03：页面与完整故事
+├── mission.html         任务详情：按编号打开
 ├── team.html            关于我们（本页）
-├── changelog.html       更新日志：v1 → v118
+├── changelog.html       更新日志
 ├── admin.html           站长后台：审核与撤下作品
-├── artifacts/           各阶段作品页
+├── preview.html         成果库阅读器
 ├── assets/              样式、脚本、数据、字体与图片
 │   ├── data.js          全站数据（作品、团队、阶段）
 │   ├── style.css        设计令牌与页面样式
@@ -183,7 +188,7 @@
 
       <nav class="foot-col" aria-label="Code">
         <h4 data-i18n="k0711">代码</h4>
-        <a href="https://github.com/POLY-ASJ-CultivatED/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub 仓库 ↗</a>
+        <a href="https://github.com/Poly-ASJ/cultivated" target="_blank" rel="noopener" data-i18n="k0712">GitHub 仓库 ↗</a>
       </nav>
     </div>
 
@@ -195,12 +200,12 @@
 </footer>
 <!-- FOOT:END -->
 
-<script src="assets/shared.js?v=264"></script>
-<script src="assets/content.js?v=264"></script>
-  <script src="assets/data.js?v=264"></script>
-  <script src="assets/catalogue.js?v=264"></script>
-<script src="assets/app.js?v=264"></script>
-<script src="assets/session.js?v=264"></script>
-  <script src="assets/motion.js?v=264" defer></script>
+<script src="assets/shared.js?v=265"></script>
+<script src="assets/content.js?v=265"></script>
+  <script src="assets/data.js?v=265"></script>
+  <script src="assets/catalogue.js?v=265"></script>
+<script src="assets/app.js?v=265"></script>
+<script src="assets/session.js?v=265"></script>
+  <script src="assets/motion.js?v=265" defer></script>
 </body>
 </html>
