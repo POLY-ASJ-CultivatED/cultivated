@@ -55,7 +55,7 @@ window.CE.missionDetail = {
     ],
     links: [
       { href: "evidence", label: "k1163" },
-      { href: "story-our-climate", label: "k1164" }
+      { href: "stages/our-climate/full-story", label: "k1164" }
     ],
     // 详情页的完整版：分节 + 数字卡 + 图表 + 证据图。内容与数字都取自已有核定记录，
     // 缺的地方写「待补」，不编。
@@ -135,7 +135,7 @@ window.CE.missionDetail = {
       {
         no: "10", h: "k1383", p: ["k1384"], ic: "check", links: [
           { href: "evidence", label: "k1163" },
-          { href: "story-our-climate", label: "k1164" }
+          { href: "stages/our-climate/full-story", label: "k1164" }
         ]
       },
       {

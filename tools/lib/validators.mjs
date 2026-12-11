@@ -74,6 +74,31 @@ const validators = [
     return missing.length ? "引用了不存在的文件：\n    " + missing.slice(0, 8).join("\n    ") : null;
   },
 
+  // 数据文件里的站内链接：页面脚本读 assets/data.js、assets/missions-data.js 的 href
+  // 直接生成 <a>，静态扫描扫不到（2026-12 任务详情的「读完整故事」指向 v254 已搬走的
+  // story-our-climate，线上 404 而 check 全绿）。这里按站点根解析每一个 href。
+  function dataLinksExist(dir) {
+    const missing = [];
+    for (const name of ["data.js", "missions-data.js"]) {
+      const file = path.join(dir, "assets", name);
+      if (!fs.existsSync(file)) continue;
+      const src = fs.readFileSync(file, "utf8");
+      for (const m of src.matchAll(/["']?href["']?\s*:\s*["']([^"']+)["']/g)) {
+        const ref = m[1];
+        if (/^(https?:|mailto:|tel:|data:|#|javascript:)/.test(ref)) continue;
+        const clean = ref.split("?")[0].split("#")[0];
+        if (!clean) continue;
+        // 这两份数据都在站点根页面（mission.html、index.html）渲染，按站点根解析
+        const target = path.posix.normalize(clean.replace(/^\.?\//, ""));
+        const okFile = fs.existsSync(path.join(dir, target));
+        const okHtml = fs.existsSync(path.join(dir, target + ".html"));
+        const okIdx = fs.existsSync(path.join(dir, target, "index.html"));
+        if (!okFile && !okHtml && !okIdx) missing.push("assets/" + name + " → " + ref);
+      }
+    }
+    return missing.length ? "数据文件引用了不存在的页面：\n    " + missing.slice(0, 8).join("\n    ") : null;
+  },
+
   function jsParses(dir) {
     const assets = path.join(dir, "assets");
     if (!fs.existsSync(assets)) return null;

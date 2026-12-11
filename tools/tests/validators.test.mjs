@@ -75,6 +75,19 @@ test("引用了不存在的文件会被拦下", (t) => {
   assert.match(problems[0], /nope\.html/);
 });
 
+test("数据文件里指向不存在页面的链接会被拦下", (t) => {
+  const f = fixture();
+  t.after(() => f.cleanup());
+  write(
+    path.join(f.dir, "assets", "missions-data.js"),
+    'window.CE = { missionDetail: { l3: { links: [{ href: "story-our-climate", label: "k1164" }] } } };\n'
+  );
+  const problems = validate(f.dir, { project: f.project });
+  const hit = problems.find((p) => p.startsWith("dataLinksExist"));
+  assert.ok(hit, "应报 dataLinksExist，实际：" + problems.join(" | "));
+  assert.match(hit, /story-our-climate/);
+});
+
 test("带 <base> 的子目录页面按 base 语义解析链接", (t) => {
   const f = fixture();
   t.after(() => f.cleanup());

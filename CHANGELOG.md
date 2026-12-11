@@ -6,6 +6,24 @@ v162 及更早只记在那页上，这里从 v163 起记。
 部署时强制：`tools/ce.mjs deploy` 会检查这里有没有目标版本号的条目，没有就拒绝发布
 （站点页面和资源完全没变时豁免）。条目格式：两井号 + 版本号 + 破折号 + 日期，下面跟几条要点。
 
+## 0.9.8 — 2026-12-11
+
+阶段页链接去掉 `?phase=` 参数（构建 270）
+
+- 阶段页从 build 266 起各自独立（`stages/our-climate`、`our-food`、`our-world`），`?phase=` 是旧的单页切换留下的：首页两个入口、成果库两张阶段卡、Our World 故事页的回链都还带着它，打开后 URL 多一串没用的参数。
+- `site/assets/app.js` 的 `setupBadgePhases()` 不再读 `location.search` 的 `phase`，也不再按 URL（含 `#phase-hub`）决定加载后滚不滚；当前阶段高亮仍按 `badgePhases` 的日期算，页头「跳到当前阶段」按钮照旧滚到那张卡。
+- 回链 `artifacts?phase=world` 改成 `artifacts`，成果库默认高亮当前阶段。
+- 改 `site/index.html`、`site/artifacts/index.html`、`site/stages/our-world/full-story.html`、`site/assets/app.js`、`HANDOFF.md`。
+- 校验：`node tools/ce.mjs check` 通过；线上三处入口与 `stages/our-climate` 的 URL 不再带 `?phase=`。
+
+同版本补：任务详情「读完整故事」指向已搬走的页面（构建 270，与上面同一版）
+
+- 修死链：\`site/assets/missions-data.js\` 两处 \`href: "story-our-climate"\`（L3 任务详情的「读完整故事 →」与第十节的链接）改指 \`stages/our-climate/full-story\`。该页 v254 已随完整故事搬进阶段目录，链接没跟上，点开是 GitHub Pages 404。
+- 旧地址补跳转桩：新增 \`site/story-our-climate.html\`，自动跳到 \`stages/our-climate/full-story\`，带 canonical 与 noindex；写法和 v266 给 \`artifacts/our-*\` 留的跳转桩一致，外部旧书签不再 404。
+- 校验补一道：\`tools/lib/validators.mjs\` 新增 \`dataLinksExist\`，扫 \`assets/data.js\` 与 \`assets/missions-data.js\` 里的 href，按站点根解析后必须存在。这些链接由页面脚本渲染，原来的链接校验只扫静态 HTML，所以 \`check\` 全绿、线上照样 404。
+- 测试：\`tools/tests/validators.test.mjs\` 新增一条用例，覆盖「数据文件指向不存在页面」被拦下。
+- 校验：\`node --test tools/tests/*.test.mjs\` 113 项全过；\`node tools/ce.mjs check\` 绿；线上 \`story-our-climate\` 返回 200 并跳转，\`missions-data.js\` 里旧地址 0 处、新地址 2 处。
+
 ## 0.9.7 — 2026-12-11
 
 上传通道收尾：修好反馈跨域、补使用说明、加自测（构建 267）。
@@ -36,14 +54,6 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 修了一个一直没生效的 hover：入场动画 `.ce-motion .reveal.in` 的 `transform: none` 特异性高于 `.entry:hover`，这几张卡过去悬停只换描边、根本没有位移。现在位移改走独立的 `translate` 属性，与入场的 `transform` 互不覆盖；过渡里补上 `box-shadow`，时长走 `--m-move`，错峰延迟只留在入场那两项。
 - 只改 `site/assets/motion.css`（新增 #6b 一节），未动 HTML 与文案。同一个 bug 也压着首页和其它带 `.reveal` 的卡片，这次按需求只改这三张，没有顺手扩大到全站。
 - 校验：`node tools/check-design.mjs` 绿（121 个 token 全覆盖）；`node tools/ce.mjs check` 绿（17 个测试文件）；Playwright 实测 1440 / 390 与减少动效三种状态下计算样式符合预期。
-
-同版本补：阶段页链接去掉 `?phase=` 参数（构建 270）
-
-- 阶段页从 build 266 起各自独立（`stages/our-climate`、`our-food`、`our-world`），`?phase=` 是旧的单页切换留下的：首页两个入口、成果库两张阶段卡、Our World 故事页的回链都还带着它，打开后 URL 多一串没用的参数。
-- `site/assets/app.js` 的 `setupBadgePhases()` 不再读 `location.search` 的 `phase`，也不再按 URL（含 `#phase-hub`）决定加载后滚不滚；当前阶段高亮仍按 `badgePhases` 的日期算，页头「跳到当前阶段」按钮照旧滚到那张卡。
-- 回链 `artifacts?phase=world` 改成 `artifacts`，成果库默认高亮当前阶段。
-- 改 `site/index.html`、`site/artifacts/index.html`、`site/stages/our-world/full-story.html`、`site/assets/app.js`、`HANDOFF.md`。
-- 校验：`node tools/ce.mjs check` 通过；线上三处入口与 `stages/our-climate` 的 URL 不再带 `?phase=`。
 
 ## 0.9.6 — 2026-12-10
 
