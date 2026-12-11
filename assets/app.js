@@ -1191,17 +1191,15 @@
     if (!hub) return;
     var cards = Array.prototype.slice.call(hub.querySelectorAll(".phase-card[data-phase-id]"));
     if (!cards.length) return;
-    var wanted = "";
-    try { wanted = new URLSearchParams(window.location.search).get("phase") || ""; } catch (e) {}
-    if (!cards.some(function (c) { return c.getAttribute("data-phase-id") === wanted && c.getAttribute("href"); })) wanted = currentPhaseId();
+    var wanted = currentPhaseId();
     cards.forEach(function (c) {
       var on = c.getAttribute("data-phase-id") === wanted;
       c.classList.toggle("current", on);
       if (on) c.setAttribute("aria-current", "true"); else c.removeAttribute("aria-current");
     });
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* 首访不自动滚：先前加载后 80ms 无条件把当前阶段卡居中，把首屏 h1 顶到吸顶栏底下
-       （实测 1440 下 h1 只剩 3px 可见、390 下已在视口上方 236px）。现在只在 URL 明确要求定位时才滚。 */
+    /* 加载时不自动滚：阶段页从 build 266 起各自独立，不再有 ?phase= 深链要跟随；
+       只有页头「跳到当前阶段」按钮（data-jump-phase）会滚到当前卡。 */
     function scrollToCurrentCard() {
       var cur = hub.querySelector(".phase-card.current") ||
                 hub.querySelector(".phase-card.is-current") ||
@@ -1214,12 +1212,6 @@
         (window.pageYOffset || document.documentElement.scrollTop || 0) - headH - 16;
       window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
     }
-    var wantsJump = false;
-    try {
-      wantsJump = window.location.hash === "#phase-hub" ||
-        !!new URLSearchParams(window.location.search).get("phase");
-    } catch (e) { wantsJump = false; }
-    if (wantsJump) window.setTimeout(scrollToCurrentCard, 80);
     /* 页头「跳到当前阶段」按钮由 HTML 侧加 data-jump-phase；用委托，按钮晚到也能绑上 */
     document.addEventListener("click", function (e) {
       var btn = e.target.closest && e.target.closest("[data-jump-phase]");
