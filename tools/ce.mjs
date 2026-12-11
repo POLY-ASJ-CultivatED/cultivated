@@ -541,10 +541,10 @@ async function shoot(args = []) {
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    for (const p of ["index.html", "artifacts.html", "evidence.html", "team.html"]) {
+    for (const p of ["index.html", "artifacts/index.html", "paper-trail/index.html", "team.html"]) {
       await page.goto(LOCAL + "/" + p + "?v=" + version, { waitUntil: "networkidle" });
       await page.waitForTimeout(600);
-      const file = out + "/" + label + "-" + p.replace(".html", "") + ".png";
+      const file = out + "/" + label + "-" + p.replace(/\/index\.html$/, "").replace(".html", "") + ".png";
       await page.screenshot({ path: file, fullPage: false });
       if (errors.length) console.log("  ! 控制台报错 " + p + "：" + errors.join(" | "));
     }

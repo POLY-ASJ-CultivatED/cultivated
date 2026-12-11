@@ -9,8 +9,8 @@ const nav = ({ active = "2", current = 2 } = {}) =>
   `<div class="nav-tabs" data-nav-tabs${active === null ? "" : ` data-active="${active}"`}>\n` +
   `  <div class="nav-indicator"></div>\n` +
   `  <a class="nav-tab" href="index.html">首页</a>\n` +
-  `  <a class="nav-tab" href="evidence.html"${current === 1 ? ' aria-current="page"' : ""}>纸迹</a>\n` +
-  `  <a class="nav-tab" href="artifacts.html"${current === 2 ? ' aria-current="page"' : ""}>成果库</a>\n` +
+  `  <a class="nav-tab" href="paper-trail"${current === 1 ? ' aria-current="page"' : ""}>纸迹</a>\n` +
+  `  <a class="nav-tab" href="artifacts"${current === 2 ? ' aria-current="page"' : ""}>成果库</a>\n` +
   `  <a class="nav-tab" href="missions.html">任务</a>\n` +
   `</div>`;
 

@@ -178,7 +178,7 @@ const validators = [
     const file = path.join(dir, "index.html");
     const html = fs.readFileSync(file, "utf8");
     // 内部链接统一用不带 .html 的干净地址（GitHub Pages 两种都认）
-    const nav = [['./', "首页"], ["evidence", "纸迹"], ["artifacts", "成果库"]];
+    const nav = [['./', "首页"], ["paper-trail", "纸迹"], ["artifacts", "成果库"]];
     for (const [href, name] of nav) {
       if (!html.includes('href="' + href + '"')) return "index.html 导航缺少 " + name + "（href=" + href + "）";
     }
@@ -349,7 +349,7 @@ const validators = [
     return stale.length ? stale.join("；") : null;
   },
 
-  // 子目录页面靠 <base href="../"> 让顶栏的裸链接（href="evidence"）指回站点根。
+  // 子目录页面靠 <base href="../"> 让顶栏的裸链接（href="paper-trail"）指回站点根。
   // 少了这个标签，整条顶栏全废，而报错只会显示成「一堆链接不存在」——
   // 2026-12 把根级长篇搬进 artifacts/xxx/ 时就是这样卡了十几轮。这里直接点名。
   function subdirPagesNeedBase(dir) {

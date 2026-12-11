@@ -630,7 +630,7 @@ async function checkNarrow(browser, base) {
   const VIEWPORT = { width: 320, height: 844 };
   const parts = [];
   let pass = true;
-  for (const page of ['index', 'artifacts/our-climate', 'artifacts/our-climate/full-story', 'evidence']) {
+  for (const page of ['index', 'stages/our-climate', 'stages/our-climate/full-story', 'paper-trail/index']) {
     const { ctx, tab } = await open(browser, base, page, { viewport: VIEWPORT, deviceScaleFactor: 1 });
     try {
       await tab.waitForTimeout(400);
