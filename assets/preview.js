@@ -219,11 +219,22 @@
       for (var ui = 0; ui < list.length; ui++) {
         if (list[ui].id !== upId) continue;
         var it = list[ui];
-        if (!it.preview || !it.preview.src) break;
+        var upFiles = it.files && it.files.length
+          ? it.files
+          : (it.url ? [{ url: it.url, ext: it.ext, kind: it.kind }] : []);
+        var upCover = it.cover || "";
+        // 转过的（PPT/PDF）走逐页预览；只有图片的用封面当大图；都没有就不进阅读器
+        var upPreview = it.preview && it.preview.src
+          ? { kind: "pdf", src: it.preview.src, fallback: it.preview.fallback }
+          : (upCover ? { kind: "image", src: upCover } : null);
+        if (!upPreview) break;
         D.works = [{
           title: { zh: it.title, en: it.title },
-          preview: { kind: "pdf", src: it.preview.src, fallback: it.preview.fallback },
-          downloads: [{ href: it.url, label: { zh: "下载", en: "Download" } }]
+          preview: upPreview,
+          cover: upCover,
+          downloads: upFiles.map(function (f) {
+            return { href: f.url, label: { zh: (f.ext || "文件").toUpperCase(), en: (f.ext || "file").toUpperCase() } };
+          })
         }].concat(D.works || []);
         break;
       }

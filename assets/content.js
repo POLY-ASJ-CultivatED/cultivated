@@ -3193,7 +3193,7 @@ window.CE_CONTENT = {
 }
 ,
 "k1567": {
-"zh": "需要邀请码；照片、PDF、PPT 直接传，视频发给 Shawn。",
-"en": "Needs an invite code. Photos, PDFs and slides go straight in; send videos to Shawn."
+"zh": "需要邀请码；一个作品最多 4 个文件，传完还能改标题和封面。",
+"en": "Needs an invite code. Up to 4 files per work, and you can edit the title and cover afterwards."
 }
 };

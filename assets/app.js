@@ -405,13 +405,18 @@
 
   /* 上传条目 → 作品卡。字段对齐 cardHtml 的期望，避免两套渲染 */
   function uploadToWork(it) {
+    var files = it.files && it.files.length
+      ? it.files
+      : (it.url ? [{ url: it.url, ext: it.ext, kind: it.kind, size: it.size }] : []);
+    var first = files[0] || {};
+    var kindOf = it.kind || first.kind;
     var label = {
       image: "k1207",
       pdf: "PDF",
       video: "k1211",
       deck: "PPTX", doc: "DOCX", sheet: "XLSX", slides: "KEY",
       archive: "k1212"
-    }[it.kind] || "FILE";
+    }[kindOf] || "FILE";
     var badge = typeof label === "string" ? label : null;
     var day = String(it.at || "").slice(0, 10);
     return {
@@ -420,15 +425,17 @@
       status: "done",
       badge: badge,
       date: { zh: day.replace(/-/g, "."), en: day },
-      href: it.url,
+      href: first.url || it.url,
       order: -1,
       upId: it.id,
       by: it.by,
       preview: it.preview && it.preview.src
         ? { kind: "pdf", src: it.preview.src, fallback: it.preview.fallback }
         : null,
-      cover: it.kind === "image" ? it.url : "",
-      downloads: [{ href: it.url, label: "k1213" }]
+      cover: it.cover || (kindOf === "image" ? first.url || "" : ""),
+      downloads: files.map(function (f) {
+        return { href: f.url, label: { zh: (f.ext || "文件").toUpperCase(), en: (f.ext || "file").toUpperCase() } };
+      })
     };
   }
 
