@@ -37,6 +37,14 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 只改 `site/assets/motion.css`（新增 #6b 一节），未动 HTML 与文案。同一个 bug 也压着首页和其它带 `.reveal` 的卡片，这次按需求只改这三张，没有顺手扩大到全站。
 - 校验：`node tools/check-design.mjs` 绿（121 个 token 全覆盖）；`node tools/ce.mjs check` 绿（17 个测试文件）；Playwright 实测 1440 / 390 与减少动效三种状态下计算样式符合预期。
 
+同版本补：阶段页链接去掉 `?phase=` 参数（构建 270）
+
+- 阶段页从 build 266 起各自独立（`stages/our-climate`、`our-food`、`our-world`），`?phase=` 是旧的单页切换留下的：首页两个入口、成果库两张阶段卡、Our World 故事页的回链都还带着它，打开后 URL 多一串没用的参数。
+- `site/assets/app.js` 的 `setupBadgePhases()` 不再读 `location.search` 的 `phase`，也不再按 URL（含 `#phase-hub`）决定加载后滚不滚；当前阶段高亮仍按 `badgePhases` 的日期算，页头「跳到当前阶段」按钮照旧滚到那张卡。
+- 回链 `artifacts?phase=world` 改成 `artifacts`，成果库默认高亮当前阶段。
+- 改 `site/index.html`、`site/artifacts/index.html`、`site/stages/our-world/full-story.html`、`site/assets/app.js`、`HANDOFF.md`。
+- 校验：`node tools/ce.mjs check` 通过；线上三处入口与 `stages/our-climate` 的 URL 不再带 `?phase=`。
+
 ## 0.9.6 — 2026-12-10
 
 原始记录页改三层分类，账单按商家拆开（构建 264）：
