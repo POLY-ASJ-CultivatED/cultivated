@@ -629,6 +629,51 @@ body.story-intro .wrap {
   .about-link:hover { text-underline-offset: 4px; }
 }
 
+/* #6b 徽章三阶段卡（成果库 01 / 02 / 03）：悬停浮起 = 上移 8px + 一层投影。
+   入场终态 .ce-motion .reveal.in 的 transform:none 特异性比 .entry:hover 高，
+   这几张卡以前悬停只换描边、位移根本没生效。这里把位移放到独立的 translate 上，
+   与入场的 transform 互不覆盖；过渡保留入场那一档（--m-reveal + 错峰），
+   只让位移 / 阴影 / 描边走 --m-move，且不吃错峰延迟。 */
+/* 选择器带上 .reveal 是为了压过下面那条全站反馈规则
+   (:is(a, button, …):not(.card):not(.ev-card) 是 0,3,0，会把 transition 整个接管)。 */
+a.entry.phase-card.reveal {
+  translate: 0 0;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+  transition:
+    opacity var(--m-reveal) var(--m-ease-out),
+    transform var(--m-reveal) var(--m-ease-settle),
+    translate var(--m-move) var(--m-ease-glide),
+    box-shadow var(--m-move) var(--m-ease-glide),
+    border-color var(--m-move) var(--m-ease-glide);
+  transition-delay:
+    calc(min(var(--i, 0), 4) * var(--m-stagger)),
+    calc(min(var(--i, 0), 4) * var(--m-stagger)),
+    0s,
+    0s,
+    0s;
+}
+/* 当前阶段卡自带 --accent 内描边，叠投影时不能把它丢了 */
+a.entry.phase-card.reveal.current {
+  box-shadow:
+    0 0 0 1px var(--accent) inset,
+    0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.entry.phase-card.reveal:hover {
+    translate: 0 calc(-1 * var(--m-travel));
+    box-shadow: 0 18px 44px -12px color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  a.entry.phase-card.reveal.current:hover {
+    box-shadow:
+      0 0 0 1px var(--accent) inset,
+      0 18px 44px -12px color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+}
+/* 减少动态：只保留颜色与投影，位移归零 */
+@media (prefers-reduced-motion: reduce) {
+  a.entry.phase-card.reveal:hover { translate: none; }
+}
+
 /* #7 箭头族：返回链接左移，方向感明确 */
 .pv-back { transition: transform var(--m-move) var(--m-ease-spring); }
 @media (hover: hover) { .pv-back:hover { transform: translateX(calc(-1 * var(--m-nudge))); } }

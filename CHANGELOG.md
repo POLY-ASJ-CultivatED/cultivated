@@ -30,6 +30,13 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 上传站已发布（2 个页面 + 10 个函数），自测 13 项全过；新增 netlify/tests/work.test.mjs 8 项（权限、封面校验、软删除、删文件与 blob 清理）。
 - 校验：netlify 测试 18 项全过；tools 测试 112 项全过；node tools/ce.mjs check 绿。
 
+同版本补：成果库三张阶段卡悬停浮起（构建 269）
+
+- 成果库顶部 01 / 02 / 03 三张阶段卡，鼠标悬停时整卡上移 8px 并浮起一层柔和投影；当前阶段卡保留陶土色描边。触屏设备不触发，`prefers-reduced-motion` 下只留投影、不做位移。
+- 修了一个一直没生效的 hover：入场动画 `.ce-motion .reveal.in` 的 `transform: none` 特异性高于 `.entry:hover`，这几张卡过去悬停只换描边、根本没有位移。现在位移改走独立的 `translate` 属性，与入场的 `transform` 互不覆盖；过渡里补上 `box-shadow`，时长走 `--m-move`，错峰延迟只留在入场那两项。
+- 只改 `site/assets/motion.css`（新增 #6b 一节），未动 HTML 与文案。同一个 bug 也压着首页和其它带 `.reveal` 的卡片，这次按需求只改这三张，没有顺手扩大到全站。
+- 校验：`node tools/check-design.mjs` 绿（121 个 token 全覆盖）；`node tools/ce.mjs check` 绿（17 个测试文件）；Playwright 实测 1440 / 390 与减少动效三种状态下计算样式符合预期。
+
 ## 0.9.6 — 2026-12-10
 
 原始记录页改三层分类，账单按商家拆开（构建 264）：
