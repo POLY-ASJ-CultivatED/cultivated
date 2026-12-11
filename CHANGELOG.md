@@ -24,6 +24,14 @@ v162 及更早只记在那页上，这里从 v163 起记。
 - 测试：\`tools/tests/validators.test.mjs\` 新增一条用例，覆盖「数据文件指向不存在页面」被拦下。
 - 校验：\`node --test tools/tests/*.test.mjs\` 113 项全过；\`node tools/ce.mjs check\` 绿；线上 \`story-our-climate\` 返回 200 并跳转，\`missions-data.js\` 里旧地址 0 处、新地址 2 处。
 
+同版本补：成果库页头「跳到当前阶段」补回按钮外观（构建 271，与上面同一版）
+
+- 那枚按钮是裸 `.btn`（没带 `.btn-lime` / `.btn-ghost`），而 `.btn` 基类只给了一条透明边、没设底色和字色，浏览器就把 `<button>` 的默认灰底（#efefef）、纯黑字直接画了出来：暖米白页面上一块冷灰，和全站配色对不上，也没有看得见的边。
+- `site/assets/style.css` 的 `.btn` 基类补成设计系统 §8 的次按钮配方：`--surface` 底 + `--line` 描边 + `--ink` 字色；悬停只把描边提到 `--line-strong`，不做位移。
+- `.btn-ghost` 显式写成透明底 + 透明边，`.btn-lime` 描边取 `--ink`（与自身底色同色），首页与阶段页的主按钮、故事页的幽灵按钮外观不变。
+- 改 `site/assets/style.css`（HTML 不动，仍是 `<button class="btn" data-jump-phase>`）。
+- 校验：`node tools/check-design.mjs` 通过（设计值全走 token）；`node tools/ce.mjs check` 通过；用 Playwright 把旧 CSS 注入页面、逐页拉 `.btn` 的计算样式对比，只有成果库这一枚变化（灰底/纯黑 → 白底/暖灰边/墨色字），其余页面两处属性差异（描边色 = 底色）像素上不可见。
+
 ## 0.9.7 — 2026-12-11
 
 上传通道收尾：修好反馈跨域、补使用说明、加自测（构建 267）。
